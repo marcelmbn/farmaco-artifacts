@@ -1,0 +1,47 @@
+--- human message 1 @ 2026-08-26T01:32:49.857649Z ---
+
+Set up two protein targets using the uploaded files: PGK2 (PGK2_cmp47.fasta, PGK2_cmp47_receptor.pdb, chain A, human PGK2) and PGK1 (PGK1_cmp45.fasta, PGK1_cmp45_receptor.pdb, chain A, human PGK1).
+
+This is a small pilot test for a new Stage 1 workflow, scoped to the co_crystal pocket only. Do the following, in order:
+
+1. Generate 25 molecules with pocketxmol_sample against PGK2, using pocket_coord [52.42, 43.78, 25.95] and radius 8.0 (the co_crystal pocket).
+2. Normalize/canonicalize each generated molecule at this point. Do not enumerate tautomers -- treat each generated molecule as a single fixed state, no tautomer expansion.
+3. Compute SA_Score and QED for each normalized molecule, and apply the standard hard filters used in prior runs (structural alerts pass, MW 250-450, cLogP 1-5.5, TPSA 40-120, HBD <3, HBA <8, rotatable bonds <8, |formal charge| <1). Only molecules passing these cheap filters proceed to the next step.
+4. For molecules that passed step 3, run DiffDock docking against PGK2.
+5. Run plip_analyze_complex on the resulting DiffDock poses, using the official merge_protein_ligand_structure tool to build each protein-ligand complex before calling plip_analyze_complex. A molecule passes this gate only if PLIP detects an interaction (hydrogen bond, ideally via the phenolic hydroxyl; hydrophobic contact also acceptable) with residue TYR242 on PGK2.
+
+Do not run boltz2_predict, ADMET, ligand conformer generation for Boltz2, or any tool beyond pocketxmol_sample, structural/descriptor filtering, DiffDock, merge_protein_ligand_structure, and PLIP. Do not expand scope beyond the 25 generated molecules.
+
+After all steps complete, report: (1) how many of the 25 raw generated molecules passed the cheap filters (step 3), (2) how many of those passed DiffDock+PLIP TYR242 gate (step 5), (3) for each molecule that reached step 4, whether it passed or failed the TYR242 gate and via which interaction type, (4) the wall-clock time each major step (generation, filtering, DiffDock, PLIP) took, if you can determine it from timestamps.
+
+--- human message 2 @ 2026-08-26T18:22:22.704395Z ---
+
+Continue with Stage 2 for the 13 molecules that passed the Stage 1 TYR242 gate (ligand SMILES below). For each of these 13 molecules, against BOTH targets already set up in this chat (PGK2, target_id 1; PGK1, target_id 2):
+
+1. Run boltz2_predict to co-fold the ligand with the protein.
+2. Merge the resulting co-folded structure with merge_protein_ligand_structure if needed, then run plip_analyze_complex to confirm the ligand is still occupying the same pocket (interaction with TYR242 on PGK2 specifically) rather than drifting elsewhere.
+3. Run ADMET prediction for each of the 13 molecules (once each, not per target).
+
+The 13 molecules:
+1. OC(O)CCCN1C(O)c2ccccc2C1Cc1cnc2c(O)cccc2c1
+2. OC1CNN(c2ccccc2)c2nc3c(cnn3Cc3ccccc3)c(O)c21
+3. COc1ccc(Nc2cn(C)[nH+]c2-c2cccc3[nH]c(O)c(O)nc23)cc1
+4. Oc1cc[n+](CCCc2ccccc2)c2ccc(S(O)(O)O)ccc1-2
+5. CCOc1cccc(Nc2ccc3c(O)n(C)c(O)n(Cc4ccccc4)c3n2)c1
+6. Oc1nc(O)c2c(O)cccc2n1NCc1ccc2ncc3ccccc3c2c1
+7. Cc1[nH]c(O)c2c(O)nc3[nH+]c4ncccc4cc3c2c1-c1ccccc1
+8. Oc1ncnc2nc(-c3ccc4ccccc4c3)c3nc4ccccc4n3c12
+9. Cc1cc(C(O)Oc2ccc(C(O)O)c3cc(O)cnc23)nn1-c1ccccc1
+10. Cc1cc2c(ccc3[nH]c(O)c(N4CCC(N(C)C)C4)nc32)oc1O
+11. Oc1ccc(Nc2nc[nH]c3nnc(-c4ccc(F)cc4)c2-3)cc1
+12. OC1NCC(O)c2c1ncn2Cc1cccc2nc(-c3ccccc3)cnc12
+13. Oc1cccc2nc3c(OCCN4CCNCC4)cccc3nc12
+
+After all steps complete, report per molecule: Boltz2 confidence/pLDDT for PGK2 and for PGK1, whether the pocket occupancy check (PLIP TYR242 contact) still holds in the Boltz2-cofolded PGK2 structure, and the key ADMET properties. Also report which molecules show meaningful PGK2 selectivity over PGK1 based on the relative Boltz2 confidence/affinity scores.
+
+--- human message 3 @ 2026-08-26T20:20:28.583322Z ---
+
+Yes, please go ahead and produce the integrated final report: rank the 13 molecules into advance / rescue (re-dock) / drop, using the combined Stage 1 + Stage 2 evidence (Stage 1 TYR242 gate and DiffDock confidence, Stage 2 Boltz-2 PGK2/PGK1 confidence and pIC50, TYR242 retention after Boltz-2 cofolding, PGK2 selectivity, and ADMET risk flags).
+
+One additional note to fold in: on manual expert structural review, Ligand 07's Stage 1 TYR242 "hydrogen bond" call was found to be geometrically invalid independent of distance -- the acceptor oxygen's lone pairs do not point toward the donor, so no hydrogen bond is possible there regardless of the measured distance. This is a separate, independent finding from Boltz-2 also losing TYR242 contact for this ligand. Please treat ligand 7 as never having had a validated TYR242 interaction at any stage, and factor that into its ranking.
+
