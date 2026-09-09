@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage[font=small,labelfont=bf]{caption}
+% Commands
+\newcommand{\farm}{F\'armaco}
+% Figure directory
+\graphicspath{{figures/}}
+\begin{document}
+
+\section{Case studies}
+
+\subsection{TBXT (Brachyury) Ligand Design}
+\label{sec:tbxt}
+
+TBXT (brachyury) is a lineage-survival driver in chordoma and contains a
+shallow pocket~A$'$ that was only recently shown to be
+ligandable~\cite{newman2025}. Before the present study, our team had
+independently carried out a structure-based campaign against the
+same pocket, resulting in the purchase of 40 compounds for experimental
+evaluation. Because this campaign was completed independently of \farm{}, it
+provided a retrospective reference for evaluating the autonomous workflow.
+\\
+
+\farm{} received a single natural-language prompt specifying receptor
+preparation, definition of pocket~A$'$ from the centroid of the
+co-crystallized reference ligand, ligand generation, developability and ADMET
+filtering, scoring, clustering, and mapping of selected candidates to supplier
+catalogues (see \ref{sec:S1}). No code was written and no manual intervention occurred during
+execution. Starting from PDB~7ZKF~\cite{pdb7zkf}, the agent generated 705
+molecules, retained 59 compounds (8.4\%) after the filtering cascade, and
+selected 34 clustered representatives. Supplier searches identified ChemDiv
+and Enamine catalogue matches for 20 and 24 compounds, respectively.
+\\
+
+To compare the autonomous and expert-led campaigns consistently, all selected
+compounds were re-evaluated using identical computational protocols. The
+comparison included the 34 compounds selected by \farm{}, the 39 purchased compounds with retrievable structures
+purchased during the expert campaign, and five published reference compounds.
+All compounds were re-docked into the same TBXT structure using QVina~2.0, and
+Boltz-2 was independently used for affinity prediction.
+\\
+
+The two campaigns showed comparable predicted binding. Their docking-score
+distributions were not significantly different
+(Fig.~\ref{fig:tbxt}a; two-sided Mann--Whitney~$U$, $p=0.26$). The
+best-scoring \farm{} compound reached $-8.50$~kcal\,mol$^{-1}$ compared with
+$-8.40$~kcal\,mol$^{-1}$ for the expert-selected set, whereas the expert
+campaign achieved a slightly better median docking score. Boltz-2 predictions
+similarly placed both sets within the same predicted affinity range
+(Fig.~\ref{fig:tbxt}b). 
+%These values should primarily be interpreted as ranking signals, since docking and Boltz-2 scores showed essentially no correlation within the \farm{} set (Spearman $\rho=0.04$).
+\\
+
+The clearest difference between the campaigns was in developability. Compounds
+selected by \farm{} had a higher mean QED (0.69 versus 0.52), fewer Lipinski
+rule-of-five violations (0.06 versus 0.54), and a lower mean clogP
+(2.85 versus 4.87) (Fig.~\ref{fig:tbxt}c). This difference largely reflects
+the explicit ADMET and structural-alert filtering stages included in the
+autonomous workflow but not applied during the earlier expert campaign.
+\\
+
+The two approaches also explored distinct regions of chemical space. No
+molecules or Bemis--Murcko scaffolds were shared between the final sets, and
+the maximum cross-set Tanimoto similarity was only 0.30. Thus, despite
+achieving comparable predicted binding, the autonomous and expert-led
+approaches arrived at chemically distinct solutions, suggesting that they may
+be complementary in exploring ligandable chemical space.
+\\
+
+This comparison is limited to a single target and a single autonomous run, and several aspects of the two campaigns, including molecular generation, filtering, and supplier coverage, differed simultaneously. Moreover, experimental activity measurements are not yet available for the selected compounds. The results therefore demonstrate comparable computational prioritization and distinct chemical-space exploration rather than equivalent experimental potency.
+
+
+% Table
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{\farm{} versus an expert-led campaign on TBXT
+pocket~A$'$.} Docking values were obtained using a single docking protocol applied to both sets (kcal\,mol$^{-1}$ into 7ZKF; lower values indicate stronger predicted binding). Molecular descriptors were computed using identical methods for the 34 compounds selected by \farm{} and the 39 purchased compounds with retrievable structures
+purchased in the expert campaign. Bold values indicate the more favorable value where a direction is meaningful.}
+\label{tab:tbxt}
+
+\begin{tabular}{lrr}
+\toprule
+ & \textbf{\farm{}} & \textbf{Expert campaign} \\
+\midrule
+
+Input
+& one prompt
+& manual campaign \\
+
+Generated $\rightarrow$ selected
+& $705 \rightarrow 34$
+& $\sim600+ \rightarrow 40$ \\
+
+\addlinespace
+
+Best docking score
+& $\mathbf{-8.50}$
+& $-8.40$ \\
+
+Median docking score
+& $-7.30$
+& $\mathbf{-7.50}$ \\
+
+Mann--Whitney $U$
+& \multicolumn{2}{c}{$p=0.26$ (not significant)} \\
+
+\addlinespace
+
+Mean QED
+& \textbf{0.69}
+& 0.52 \\
+
+Mean Lipinski violations
+& \textbf{0.06}
+& 0.54 \\
+
+Mean clogP
+& \textbf{2.85}
+& 4.87 \\
+
+ADMET / structural-alert screening
+& \textbf{yes}
+& no \\
+
+\addlinespace
+
+Murcko scaffolds / compounds %It's a scaffold-diversity ratio: how many distinct molecular frameworks the set contains, out of how many compounds.
+& \textbf{34 / 34}
+& 30 / 39 \\
+
+\midrule
+
+\multicolumn{3}{l}{
+\footnotesize
+Cross-set overlap: 0 shared molecules, 0 shared scaffolds,
+maximum Tanimoto similarity = 0.30.
+} 
+\\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% Figure
+
+\begin{figure*}[t]
+\centering
+
+\includegraphics[width=\textwidth]{fig_elagente_comparison.png}
+
+\caption{
+\textbf{\farm{} achieves comparable predicted binding to an expert-led campaign while selecting more developable and chemically distinct compounds.} \textbf{(a)} Docking scores into PDB~7ZKF for the 34 compounds selected by \farm{}, the compounds purchased during the expert campaign, 39 of the 40 for which a structure could be retrieved in the expert campaign, and five reference compounds from published paper \cite{newman2025}. All compounds were docked using the same protocol. The \farm{} and expert-selected distributions were not significantly different (two-sided Mann--Whitney~$U$, $p=0.26$). \textbf{(b)} Boltz-2 predicted affinities for the corresponding compounds. \textbf{(c)} Drug-likeness and developability properties of the two selected sets, including QED, Lipinski violations, and clogP. Summary statistics are reported in Table~\ref{tab:tbxt}.}
+\label{fig:tbxt}
+
+\end{figure*}
+
+\clearpage
+\input{tbxt_S1}
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}
+
