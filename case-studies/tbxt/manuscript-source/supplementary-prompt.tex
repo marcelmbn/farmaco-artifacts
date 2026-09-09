@@ -1,0 +1,98 @@
+\section*{Supplementary Note S1: the complete instruction given to El~Agente~F\'armaco}
+\label{sec:S1}
+\addcontentsline{toc}{section}{Supplementary Note S1}
+
+The prompt below is the complete input to El~Agente~F\'armaco, reproduced verbatim
+and without edit. No code was written by the user, and no intervention occurred
+between submission of this prompt and the returned result set. All outputs
+described in the main text (the prepared receptor, the pocket definition, the
+705 molecules returned, the 59 that survived filtering, the 34 selected
+compounds and the vendor catalogue matches) follow from this single instruction.
+
+\definecolor{promptbg}{HTML}{F7FAFC}
+\definecolor{promptrule}{HTML}{6B4A96}
+
+\lstdefinestyle{promptstyle}{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{promptbg},
+  frame=leftline,
+  framerule=2pt,
+  rulecolor=\color{promptrule},
+  framesep=8pt,
+  xleftmargin=12pt,
+  breaklines=true,
+  breakindent=0pt,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  extendedchars=true,
+  literate={Å}{{\AA}}1 {á}{{\'a}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {—}{{---}}1 {’}{{'}}1
+}
+
+\begin{lstlisting}[style=promptstyle]
+Prepare the TBXT protein target for structure-based drug design. Find 7ZKf
+protein structure from rcsb database for TBXT and identify the most relevant
+druggable pocket for this protein.
+
+For this target, retrieve the FASTA sequence and prefer high-quality
+ligand-bound experimental structures when available. Use a justified predicted
+or homologous structure when needed. Prepare the receptor, identify the most
+relevant druggable pocket, and report the evidence used for sequence,
+structure, and pocket selection.
+
+Save the target-preparation outputs in their respective formats. The FASTA file
+should contain the TBXT protein sequence used for structure selection or
+prediction.
+
+Use the reference ligand co-crystallised in the target pocket is provided as
+`A1I1T_ref.sdf`. Compute the pocket center as the centroid of that ligand's
+heavy atoms and use it as `pocket_coord`.
+
+The pocket file should include the residues lining the pocket, the pocket center
+as XYZ coordinates in Angstrom, pocket volume and surface area when available, a
+druggability score with the method used to compute it, recommended docking box
+dimensions, and key interaction hotspots.
+
+Generate **100 novel ligands** inside the defined pocket. Save the generated
+molecules as csv file.
+
+Filter the generated ligands using these criteria:
+
+- Lipinski rule of five: allow at most one violation
+- SA score <= 4.5
+- QED >= 0.5
+- TPSA <= 140
+- RotBonds <= 10
+- PAINS: discard any class A, B, or C structural-alert hit
+- Brenk: discard any reactive or unstable group
+- hERG: discard high-risk predictions
+- AMES: discard positive predictions
+- Hepatotoxicity: soft flag positive predictions
+- CYP3A4 inhibition: soft flag strong inhibition predictions
+- BBB penetration: soft flag any positive prediction
+- Oral bioavailability: soft flag values below 0.3
+
+Save the ligands that pass the hard filters as `TBXT_filtered.csv`. Include the
+canonical SMILES, descriptor values, hard-filter pass/fail status, soft ADMET
+flags, and any generated ligand identifiers.
+
+After filtering, calculate binding affinity for the passing ligands. Cluster the
+passing ligands into 20 clusters, pick the two ligands with the best affinity
+score from each cluster, and save the selected compounds as csv.
+
+Map these selected compounds onto purchasable vendor ligands from ChemDiv and
+Enamine using a similarity cutoff of 0.7 and a cap of 50 hits per query. Keep
+Enamine and ChemDiv results in separate output files per vendor.
+\end{lstlisting}
+
+
+\textbf{Note on execution.} The agent interpreted the request for 100 novel
+ligands as a per-batch sampling target, running eight batches of 100 and
+returning 705 molecules, of which 693 were chemically valid (656 unique
+structures). The 12 that failed structure validation were malformed
+nucleotide-like species and were rejected by the filter cascade in any case. The
+clustering step specifies 20 clusters with two representatives each, a nominal 40
+compounds, whereas 34 were returned, because six of the 20 clusters contained
+only a single survivor of the filters. Neither point affects the comparison in
+the main text, which uses the compounds actually returned. The PDB identifier is
+given in the prompt as \texttt{7ZKf}; the agent resolved it correctly to 7ZKF.
