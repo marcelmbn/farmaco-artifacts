@@ -30,7 +30,7 @@ differ by roughly two log units. Anyone recomputing potency statistics from
 ## Funnel
 
 ```
- 8 x 100  requested sampling targets  (eight generation batches)
+10 x 100  sampling calls invoked (prompt requested 700-1,000 ligands)
      705  returned records
      693  descriptor-valid records     (656 unique valid SMILES)
       59  passed the hard filters   (8.4 %)
@@ -39,7 +39,10 @@ differ by roughly two log units. Anyone recomputing potency statistics from
       24  with Enamine matches
 ```
 
-The prompt's request for 100 ligands was applied per batch; the agent ran eight
-batches. The 34 selected fall short of the nominal 40 because six of the 20
-clusters contained only one compound that survived filtering. Both points are
-recorded in Supplementary Note S1.
+The prompt requested 700-1,000 novel ligands; the agent resolved this as 100
+ligands per sampling call and invoked ten such calls, of which eight registered
+ligands (one of the other two was a failed retry, the other produced structures
+that were never ingested). The 34 selected fall short of the nominal 40 because
+six of the 20 clusters contained only one compound that survived filtering. All
+three points are recorded in the archived execution trace and Supplementary
+Note S1.

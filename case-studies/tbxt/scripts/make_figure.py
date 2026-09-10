@@ -79,13 +79,15 @@ ax.set_title("a   Docking, one identical protocol", fontsize=12,
              fontweight="bold", color=NAVY, loc="left", pad=8)
 
 # ---- b: Boltz-2 on the conventional scale
-# The conventional side is the 37 representatives from the campaign's clustering
-# step (file 06), matching the published figure. The purchased set also carries
-# Boltz-2 values (column boltz_pIC50_conventional in file 02, 31 of 39 compounds,
-# median 5.43) if you would rather plot those.
+# All three panels describe the same two cohorts: the 34 agent-selected compounds
+# and the 39 purchased compounds with retrievable structures (file 02). Eight of
+# the 39 Boltz-2 values were scored later than the rest and are not strictly
+# calibrated against them; see the README section on the two runs.
+# The 37 cluster representatives (file 06) are the pre-purchase cohort and remain
+# available as `reps` if that comparison is wanted instead.
 ax = fig.add_axes([0.385, PY, PW, PH])
 de = agent.boltz_pIC50_conventional.dropna().values
-dh = reps.boltz_pIC50_conventional.dropna().values
+dh = human.boltz_pIC50_conventional.dropna().values
 for i, (d, c) in enumerate([(de, PLUM), (dh, TEAL)]):
     ax.scatter(np.full(len(d), i) + rng.uniform(-0.11, 0.11, len(d)), d,
                s=26, color=c, edgecolor="white", linewidth=0.5, alpha=0.95)
@@ -93,7 +95,7 @@ for i, (d, c) in enumerate([(de, PLUM), (dh, TEAL)]):
     ax.text(i, np.median(d) + 0.13, f"median {np.median(d):.2f}", ha="center",
             fontsize=9, color=NAVY, fontweight="bold")
 ax.set_xticks([0, 1])
-ax.set_xticklabels([f"El Agente\nn={len(de)}", f"Conventional\nn={len(dh)}"], fontsize=9.5)
+ax.set_xticklabels([f"El Agente\nn={len(de)}", f"Purchased\nn={len(dh)}"], fontsize=9.5)
 ax.set_xlim(-0.55, 1.55)
 ax.set_ylabel("Boltz-2 predicted pIC50", fontsize=10, fontweight="bold")
 ax.grid(axis="y", ls="--", alpha=0.3); ax.set_axisbelow(True)
@@ -125,7 +127,8 @@ fig.text(0.035, 0.077,
          f"{cross.max_tanimoto_to_human.max():.2f}; no shared molecules.",
          fontsize=9.6, color=NAVY, fontweight="bold")
 fig.text(0.035, 0.035,
-         "Neither set has experimental data. Docking is a ranking aid, not affinity.",
+         "Neither campaign set has experimental data. The five published ligands in panel a "
+         "have reported SPR affinities. Docking is a ranking aid, not affinity.",
          fontsize=9, color=GREY)
 
 fig.savefig(OUT, dpi=200, facecolor="white")
