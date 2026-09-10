@@ -15,11 +15,11 @@ The package supports a retrospective **computational** comparison. Neither the a
 
 ## Pipeline counts
 
-The supplied top-level instruction requested 100 generated ligands. The material records eight sampling batches and therefore should be described as one top-level instruction containing eight generation invocations, subject to confirmation from the archived execution trace.
+The supplied top-level instruction requested 700-1,000 generated ligands. The agent resolved this as 100 ligands per sampling call and invoked ten such calls; eight registered ligands, one was a failed retry, and one produced structures that were never ingested downstream.
 
 | Stage | Count | Qualification |
 |---|---:|---|
-| Returned generation records | 705 | Eight batches, `source_run_id` 2-9 |
+| Returned generation records | 705 | Eight productive batches, `source_run_id` 2-9 |
 | Descriptor-valid records | 693 | 12 records failed descriptor validation |
 | Unique descriptor-valid SMILES | 656 | 668 unique SMILES if invalid records are included |
 | Passed hard filters | 59 | 8.4% of all returned records |
@@ -45,7 +45,7 @@ The released comparison tables reproduce the principal descriptive results:
 - docking Mann-Whitney `U = 561.5`, two-sided `p = 0.26`;
 - mean QED 0.69 versus 0.52;
 - mean rule-of-five violations 0.06 versus 0.54;
-- mean calculated logP 2.85 versus 4.87;
+- mean calculated logP 2.84 versus 4.87;
 - 34 versus 30 scaffold groups; and
 - maximum cross-set Tanimoto similarity 0.302.
 
@@ -63,15 +63,15 @@ Because the structures are blinded, readers can recompute summaries from the rel
 
 - Docking and Boltz-2 outputs are computational ranking signals, not measured affinities.
 - The developability comparison reflects explicit filters in the agent instruction that were not applied in the earlier expert campaign; it is not evidence that agent selection is intrinsically superior.
-- The supplied figure's Boltz-2 panel compares 34 agent-selected compounds with 37 conventional cluster representatives. This is not the same cohort as the 39 structurally available purchased compounds used in the docking and descriptor panels.
-- `pipeline/stage3_selected_34.csv` contains both `binding_affinity` and a backend-native `predicted_pic50` field. The analysis tables use `pIC50 = 6 - affinity_pred_value`, based on interpreting `affinity_pred_value` as `log10(IC50 / micromolar)`. The exact Boltz-2/NIM version and backend field semantics should accompany the final release.
-- The standalone draft identifies QVina 2.0, while the supplied package documentation identifies AutoDock Vina. The exact common redocking executable and version must be confirmed from the archived run materials.
+- The supplied figure's Boltz-2 panel compares 34 agent-selected compounds with the 39 structurally available purchased compounds, the same cohort used in the docking and descriptor panels. `data/02_human_purchased_blinded.csv` mixes two scoring runs: 31 values are from the original campaign and 8 were scored later for this data availability. `data/06_conventional_representatives.csv` holds the 37 pre-purchase cluster representatives, kept here as a separate reference set.
+- `pipeline/stage3_selected_34.csv` contains both `binding_affinity` and a backend-native `predicted_pic50` field. The analysis tables use `pIC50 = 6 - affinity_pred_value`, based on interpreting `affinity_pred_value` as `log10(IC50 / micromolar)`. The exact Boltz-2/NIM version should accompany the final release.
+- The common redocking used AutoDock Vina 1.1.2, seed 42, exhaustiveness 16, on a 24 A box built from RDKit-embedded (ETKDGv3), MMFF94-minimized conformers.
 - The package contains the prepared 7ZKF receptor but not the prepared 7ZK2 receptor, so the complete two-receptor docking calculation cannot currently be rerun from these files alone.
-- The package does not currently contain a Fármaco Atlas run export, sanitized execution trace, execution timestamp, model/tool version manifest, or code commit. These should be added before describing the run as independently auditable autonomous execution.
+- Target preparation, pocket detection, and every downstream stage are timestamped to the second in the archived chat transcript and the Fármaco Atlas run table (`raw/`).
 
 ## Target and analysis files
 
-`target/pocket_definition.csv` records the 7ZKF and 7ZK2 comparison boxes. `target/agent_pocket_definition.json` preserves the agent's ligand-guided pocket assessment. The agent-recommended box is 22 A per side; the retrospective package documentation describes a 24 A box, which should be distinguished in the final methods.
+`target/pocket_definition.csv` records the 7ZKF and 7ZK2 comparison boxes. `target/agent_pocket_definition.json` preserves the agent's ligand-guided pocket assessment. The agent-recommended box is 22 A per side; because no docking was run inside Farmaco, that box was never used, and the retrospective package's docking used a 24 A box throughout.
 
 The normalized analysis tables are:
 
@@ -80,4 +80,4 @@ The normalized analysis tables are:
 3. `03_published_reference.csv` - five published structures, common docking scores, and reported SPR Kd values.
 4. `04_crossset_similarity.csv` - maximum and mean similarity from each agent compound to the purchased set.
 5. `05_within_set_tanimoto.csv` - within-set pairwise similarities.
-6. `06_conventional_representatives.csv` - Boltz-2 values for 37 conventional cluster representatives used only in the supplied Boltz-2 figure panel.
+6. `06_conventional_representatives.csv` - Boltz-2 values for 37 conventional cluster representatives, a separate reference set from the figure's purchased-compound panel.

@@ -1,0 +1,55 @@
+{
+  "target": "TBXT/T-box transcription factor T (human)",
+  "structure": "RCSB PDB 7ZKF prepared receptor 7ZKF_receptor.pdb",
+  "reference_ligand": "A1I1T_ref.sdf",
+  "pocket_coord_A": [
+    13.653,
+    -22.965,
+    -6.12
+  ],
+  "centroid_method": "centroid of A1I1T_ref.sdf non-hydrogen atom coordinates",
+  "selected_pocket": "A1I1T ligand-guided shallow/cryptic pocket; Pocketeer relaxed pocket 18, rank 9/29",
+  "lining_residues": [
+    "LEU91",
+    "ASP93",
+    "VAL123",
+    "HIS171",
+    "VAL173",
+    "ILE182"
+  ],
+  "nearby_residues_5A": [
+    "LEU91A",
+    "ASP93A",
+    "VAL123A",
+    "HIS171A",
+    "VAL173A",
+    "GLN179A",
+    "ARG180A",
+    "MET181A",
+    "ILE182A"
+  ],
+  "volume_A3": 536.5,
+  "surface_area_A2": null,
+  "druggability_score": {
+    "method": "Pocketeer alpha-sphere pocket score (not calibrated probability)",
+    "score": 3.573
+  },
+  "P2Rank_note": "P2Rank did not assign the A1I1T site as a default pocket; ligand-site residues had residue-level support only. P2Rank rank-1 pocket is distal (~28 A from A1I1T centroid) with probability 0.015.",
+  "recommended_docking_box": {
+    "center_A": [
+      13.653,
+      -22.965,
+      -6.12
+    ],
+    "size_A": [
+      22.0,
+      22.0,
+      22.0
+    ],
+    "rationale": "covers 536 A3 shallow ligand-guided pocket and residues within ~5 A of A1I1T with margin"
+  },
+  "key_hotspots": [
+    "Hydrophobic: LEU91, VAL123, VAL173, ILE182",
+    "Polar rim/anchors: ASP93, HIS171; target H-bonding to ligand OH/amide/carbonyl features"
+  ]
+}
