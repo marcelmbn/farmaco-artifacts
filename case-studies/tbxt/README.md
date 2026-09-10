@@ -67,7 +67,7 @@ Because the structures are blinded, readers can recompute summaries from the rel
 - `pipeline/stage3_selected_34.csv` contains both `binding_affinity` and a backend-native `predicted_pic50` field. The analysis tables use `pIC50 = 6 - affinity_pred_value`, based on interpreting `affinity_pred_value` as `log10(IC50 / micromolar)`. The exact Boltz-2/NIM version should accompany the final release.
 - The common redocking used AutoDock Vina 1.1.2, seed 42, exhaustiveness 16, on a 24 A box built from RDKit-embedded (ETKDGv3), MMFF94-minimized conformers.
 - The package contains the prepared 7ZKF receptor but not the prepared 7ZK2 receptor, so the complete two-receptor docking calculation cannot currently be rerun from these files alone.
-- Target preparation, pocket detection, and every downstream stage are timestamped to the second in the archived chat transcript and the Fármaco Atlas run table.
+- Target preparation, pocket detection, and every downstream stage are timestamped to the second in the archived chat transcript and the Fármaco Atlas run table (`raw/`).
 
 ## Target and analysis files
 
