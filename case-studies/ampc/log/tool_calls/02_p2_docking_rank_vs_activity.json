@@ -1,0 +1,129 @@
+[
+  {
+    "tool_name": "db_describe_schema",
+    "tool_args": {},
+    "tool_call_id": "call_ZaK8f5wiWpLjqQaKuMemjxSE",
+    "node_id": null,
+    "created_at": "2026-09-10T13:41:38.722013Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT metric_name, COUNT(*) AS n, COUNT(value_float) AS n_float, COUNT(value_str) AS n_str FROM metric WHERE metric_name IN ('dock_score_kcal_mol','global_rank','ki_um','selection_strategy','tc') GROUP BY metric_name ORDER BY metric_name",
+      "limit": 10
+    },
+    "tool_call_id": "call_TcQHsbqEcXi7hN15Gjk2rWhZ",
+    "node_id": null,
+    "created_at": "2026-09-10T13:41:43.544608Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT value_str AS ki_um, COUNT(*) AS n FROM metric WHERE metric_name='ki_um' GROUP BY value_str ORDER BY n DESC, value_str LIMIT 30",
+      "limit": 30
+    },
+    "tool_call_id": "call_exT3pAYgeKpWlDAh4Z0kRBMR",
+    "node_id": null,
+    "created_at": "2026-09-10T13:41:46.223869Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH vals AS (SELECT value_str AS ki FROM metric WHERE metric_name='ki_um') SELECT SUM(CASE WHEN ki IN ('NH','HB') THEN 1 ELSE 0 END) AS categorical, SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END) AS noncategorical, MIN(CASE WHEN ki NOT IN ('NH','HB') THEN CAST(ki AS REAL) END) AS min_ki, MAX(CASE WHEN ki NOT IN ('NH','HB') THEN CAST(ki AS REAL) END) AS max_ki FROM vals",
+      "limit": 10
+    },
+    "tool_call_id": "call_5F88oM0COFAf3KXDjgoRSr4q",
+    "node_id": null,
+    "created_at": "2026-09-10T13:41:56.385772Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH wide AS (SELECT l.id AS ligand_id, MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) AS score, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki FROM ligand l JOIN metric m ON m.ligand_id=l.id GROUP BY l.id HAVING score IS NOT NULL AND global_rank IS NOT NULL AND ki IS NOT NULL), ranked AS (SELECT *, NTILE(5) OVER (ORDER BY score ASC) AS score_quintile, NTILE(5) OVER (ORDER BY global_rank ASC) AS rank_quintile FROM wide) SELECT 'score' AS bin_type, score_quintile AS bin, COUNT(*) AS n, MIN(score) AS min_value, MAX(score) AS max_value, SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END) AS numeric_hits, ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/COUNT(*),1) AS numeric_hit_rate_pct, SUM(CASE WHEN ki='HB' THEN 1 ELSE 0 END) AS hb, SUM(CASE WHEN ki='NH' THEN 1 ELSE 0 END) AS nh FROM ranked GROUP BY score_quintile ORDER BY bin",
+      "limit": 10
+    },
+    "tool_call_id": "call_SjdrSRin2zeFGAZDhwXeRJ9V",
+    "node_id": null,
+    "created_at": "2026-09-10T13:42:12.667134Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH wide AS (SELECT l.id AS ligand_id, MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) AS score, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki FROM ligand l JOIN metric m ON m.ligand_id=l.id GROUP BY l.id HAVING score IS NOT NULL AND global_rank IS NOT NULL AND ki IS NOT NULL), ranked AS (SELECT *, NTILE(5) OVER (ORDER BY global_rank ASC) AS rank_quintile FROM wide) SELECT rank_quintile AS bin, COUNT(*) AS n, MIN(global_rank) AS min_rank, MAX(global_rank) AS max_rank, SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END) AS numeric_hits, ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/COUNT(*),1) AS numeric_hit_rate_pct, SUM(CASE WHEN ki='HB' THEN 1 ELSE 0 END) AS hb, SUM(CASE WHEN ki='NH' THEN 1 ELSE 0 END) AS nh FROM ranked GROUP BY rank_quintile ORDER BY bin",
+      "limit": 10
+    },
+    "tool_call_id": "call_EtLZ2GsephVJHCgwd5BinN99",
+    "node_id": null,
+    "created_at": "2026-09-10T13:42:16.394843Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH wide AS (SELECT l.id AS ligand_id, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki FROM ligand l JOIN metric m ON m.ligand_id=l.id GROUP BY l.id HAVING global_rank IS NOT NULL AND ki IS NOT NULL), bins AS (SELECT CASE WHEN global_rank <= 1000 THEN '<=1k' WHEN global_rank <= 10000 THEN '1k-10k' WHEN global_rank <= 100000 THEN '10k-100k' WHEN global_rank <= 1000000 THEN '100k-1M' WHEN global_rank <= 10000000 THEN '1M-10M' WHEN global_rank <= 100000000 THEN '10M-100M' ELSE '>100M' END AS rank_region, CASE WHEN global_rank <= 1000 THEN 1 WHEN global_rank <= 10000 THEN 2 WHEN global_rank <= 100000 THEN 3 WHEN global_rank <= 1000000 THEN 4 WHEN global_rank <= 10000000 THEN 5 WHEN global_rank <= 100000000 THEN 6 ELSE 7 END AS ord, ki FROM wide) SELECT rank_region, COUNT(*) AS n, SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END) AS numeric_hits, ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/COUNT(*),1) AS numeric_hit_rate_pct, SUM(CASE WHEN ki='HB' THEN 1 ELSE 0 END) AS hb, SUM(CASE WHEN ki='NH' THEN 1 ELSE 0 END) AS nh FROM bins GROUP BY rank_region, ord ORDER BY ord",
+      "limit": 20
+    },
+    "tool_call_id": "call_suI8nt2DyDasv2xHtcL8s3dX",
+    "node_id": null,
+    "created_at": "2026-09-10T13:42:22.355179Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH wide AS (SELECT l.id AS ligand_id, MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) AS score, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki FROM ligand l JOIN metric m ON m.ligand_id=l.id GROUP BY l.id HAVING score IS NOT NULL AND ki IS NOT NULL), bins AS (SELECT CASE WHEN score <= -90 THEN '<=-90' WHEN score <= -85 THEN '-90 to -85' WHEN score <= -80 THEN '-85 to -80' WHEN score <= -70 THEN '-80 to -70' ELSE '>-70' END AS score_region, CASE WHEN score <= -90 THEN 1 WHEN score <= -85 THEN 2 WHEN score <= -80 THEN 3 WHEN score <= -70 THEN 4 ELSE 5 END AS ord, ki FROM wide) SELECT score_region, COUNT(*) AS n, SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END) AS numeric_hits, ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/COUNT(*),1) AS numeric_hit_rate_pct, SUM(CASE WHEN ki='HB' THEN 1 ELSE 0 END) AS hb, SUM(CASE WHEN ki='NH' THEN 1 ELSE 0 END) AS nh FROM bins GROUP BY score_region, ord ORDER BY ord",
+      "limit": 10
+    },
+    "tool_call_id": "call_wKXd2Hb3AKVauKv6tTI88BIX",
+    "node_id": null,
+    "created_at": "2026-09-10T13:42:26.785109Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH wide AS (SELECT l.id AS ligand_id, MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) AS score, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki FROM ligand l JOIN metric m ON m.ligand_id=l.id GROUP BY l.id HAVING score IS NOT NULL AND global_rank IS NOT NULL AND ki IS NOT NULL) SELECT COUNT(*) AS n, SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END) AS numeric_hits, ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/COUNT(*),1) AS numeric_hit_rate_pct, SUM(CASE WHEN ki='HB' THEN 1 ELSE 0 END) AS hb, SUM(CASE WHEN ki='NH' THEN 1 ELSE 0 END) AS nh, MIN(score) AS best_score, MAX(score) AS worst_score, MIN(global_rank) AS best_rank, MAX(global_rank) AS worst_rank FROM wide",
+      "limit": 5
+    },
+    "tool_call_id": "call_BKfPWngUTpGDmvyIOc6Mp8nG",
+    "node_id": null,
+    "created_at": "2026-09-10T13:42:30.718393Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH wide AS (SELECT l.id AS ligand_id, MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) AS score, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki FROM ligand l JOIN metric m ON m.ligand_id=l.id GROUP BY l.id HAVING score IS NOT NULL AND global_rank IS NOT NULL AND ki IS NOT NULL), groups AS (SELECT CASE WHEN ki NOT IN ('NH','HB') THEN 'numeric Ki hit' WHEN ki='HB' THEN 'HB' ELSE 'NH' END AS activity_class, score, global_rank FROM wide) SELECT activity_class, COUNT(*) AS n, ROUND(AVG(score),2) AS mean_score, MIN(score) AS best_score, MAX(score) AS worst_score, ROUND(AVG(global_rank),0) AS mean_rank, MIN(global_rank) AS best_rank, MAX(global_rank) AS worst_rank FROM groups GROUP BY activity_class ORDER BY CASE activity_class WHEN 'numeric Ki hit' THEN 1 WHEN 'HB' THEN 2 ELSE 3 END",
+      "limit": 10
+    },
+    "tool_call_id": "call_Z4mkbsi8d7r3uxfU8nBXd3O5",
+    "node_id": null,
+    "created_at": "2026-09-10T13:42:38.840605Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH wide AS (SELECT l.id AS ligand_id, MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) AS score, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki FROM ligand l JOIN metric m ON m.ligand_id=l.id GROUP BY l.id HAVING score IS NOT NULL AND global_rank IS NOT NULL AND ki IS NOT NULL), g AS (SELECT CASE WHEN ki NOT IN ('NH','HB') THEN 'numeric Ki hit' ELSE 'not numeric Ki hit' END AS cls, score, global_rank FROM wide), rs AS (SELECT cls, score, ROW_NUMBER() OVER (PARTITION BY cls ORDER BY score) AS rn, COUNT(*) OVER (PARTITION BY cls) AS n FROM g), rr AS (SELECT cls, global_rank, ROW_NUMBER() OVER (PARTITION BY cls ORDER BY global_rank) AS rn, COUNT(*) OVER (PARTITION BY cls) AS n FROM g), med_score AS (SELECT cls, AVG(score) AS median_score FROM rs WHERE rn IN ((n+1)/2, (n+2)/2) GROUP BY cls), med_rank AS (SELECT cls, AVG(global_rank) AS median_rank FROM rr WHERE rn IN ((n+1)/2, (n+2)/2) GROUP BY cls) SELECT s.cls, ROUND(s.median_score,2) AS median_score, ROUND(r.median_rank,0) AS median_rank FROM med_score s JOIN med_rank r ON r.cls=s.cls ORDER BY s.cls",
+      "limit": 10
+    },
+    "tool_call_id": "call_LZSAlTJzFHIpTHKDYmGWGWTu",
+    "node_id": null,
+    "created_at": "2026-09-10T13:42:44.124518Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH wide AS (SELECT l.id AS ligand_id, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki FROM ligand l JOIN metric m ON m.ligand_id=l.id GROUP BY l.id HAVING global_rank IS NOT NULL AND ki IS NOT NULL) SELECT '<=1k' AS rank_cutoff, COUNT(*) AS tested_in_cutoff, SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END) AS numeric_hits, ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/COUNT(*),1) AS hit_rate_pct, ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/(SELECT SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END) FROM wide),1) AS pct_all_numeric_hits FROM wide WHERE global_rank <= 1000 UNION ALL SELECT '<=10k', COUNT(*), SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END), ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/COUNT(*),1), ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/(SELECT SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END) FROM wide),1) FROM wide WHERE global_rank <= 10000 UNION ALL SELECT '<=100k', COUNT(*), SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END), ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/COUNT(*),1), ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/(SELECT SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END) FROM wide),1) FROM wide WHERE global_rank <= 100000 UNION ALL SELECT '<=1M', COUNT(*), SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END), ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/COUNT(*),1), ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/(SELECT SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END) FROM wide),1) FROM wide WHERE global_rank <= 1000000",
+      "limit": 10
+    },
+    "tool_call_id": "call_xv0tJhzFcF5g7HlMSNjBDpWT",
+    "node_id": null,
+    "created_at": "2026-09-10T13:43:01.360700Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH wide AS (SELECT l.id AS ligand_id, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki FROM ligand l JOIN metric m ON m.ligand_id=l.id GROUP BY l.id HAVING global_rank IS NOT NULL AND ki IS NOT NULL), ranked AS (SELECT *, NTILE(5) OVER (ORDER BY global_rank ASC) AS q FROM wide) SELECT q AS rank_quintile, COUNT(*) AS n, SUM(CASE WHEN ki!='NH' THEN 1 ELSE 0 END) AS numeric_or_hb, ROUND(100.0*SUM(CASE WHEN ki!='NH' THEN 1 ELSE 0 END)/COUNT(*),1) AS incl_hb_rate_pct FROM ranked GROUP BY q ORDER BY q",
+      "limit": 10
+    },
+    "tool_call_id": "call_PD2lkFCUteRoJy1fTYUzIiKO",
+    "node_id": null,
+    "created_at": "2026-09-10T13:43:06.380743Z"
+  }
+]

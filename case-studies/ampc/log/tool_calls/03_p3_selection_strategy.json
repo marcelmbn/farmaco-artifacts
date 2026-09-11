@@ -1,0 +1,42 @@
+[
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH wide AS (SELECT l.id AS ligand_id, MAX(CASE WHEN m.metric_name='selection_strategy' THEN m.value_str END) AS strategy, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki, MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) AS score, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank FROM ligand l JOIN metric m ON m.ligand_id=l.id GROUP BY l.id HAVING ki IS NOT NULL) SELECT COALESCE(strategy,'missing') AS selection_strategy, COUNT(*) AS tested, SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END) AS numeric_ki_hits, ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/COUNT(*),1) AS numeric_hit_rate_pct, SUM(CASE WHEN ki='HB' THEN 1 ELSE 0 END) AS hb, SUM(CASE WHEN ki='NH' THEN 1 ELSE 0 END) AS nh, SUM(CASE WHEN ki!='NH' THEN 1 ELSE 0 END) AS non_nh, ROUND(100.0*SUM(CASE WHEN ki!='NH' THEN 1 ELSE 0 END)/COUNT(*),1) AS non_nh_rate_pct, ROUND(AVG(score),2) AS mean_score, ROUND(AVG(global_rank),0) AS mean_rank FROM wide GROUP BY COALESCE(strategy,'missing') ORDER BY tested DESC",
+      "limit": 10
+    },
+    "tool_call_id": "call_YvpFaP664zyZsMxckfbeP4ec",
+    "node_id": null,
+    "created_at": "2026-09-10T13:44:32.277648Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH wide AS (SELECT l.id AS ligand_id, MAX(CASE WHEN m.metric_name='selection_strategy' THEN m.value_str END) AS strategy, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki FROM ligand l JOIN metric m ON m.ligand_id=l.id GROUP BY l.id), hits AS (SELECT COALESCE(strategy,'missing') AS strategy, CAST(ki AS REAL) AS ki_val FROM wide WHERE ki NOT IN ('NH','HB') AND ki IS NOT NULL), ranked AS (SELECT strategy, ki_val, ROW_NUMBER() OVER (PARTITION BY strategy ORDER BY ki_val) AS rn, COUNT(*) OVER (PARTITION BY strategy) AS n FROM hits) SELECT strategy AS selection_strategy, COUNT(*) AS numeric_hits, ROUND(MIN(ki_val),2) AS best_ki_um, ROUND(AVG(ki_val),2) AS mean_ki_um, ROUND(AVG(CASE WHEN rn IN ((n+1)/2, (n+2)/2) THEN ki_val END),2) AS median_ki_um, ROUND(MAX(ki_val),2) AS worst_ki_um, SUM(CASE WHEN ki_val <= 10 THEN 1 ELSE 0 END) AS hits_le_10um, SUM(CASE WHEN ki_val <= 50 THEN 1 ELSE 0 END) AS hits_le_50um FROM ranked GROUP BY strategy ORDER BY numeric_hits DESC",
+      "limit": 10
+    },
+    "tool_call_id": "call_J7l9e1Zzm9wzfU70oD3g4Ipa",
+    "node_id": null,
+    "created_at": "2026-09-10T13:44:37.260397Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH wide AS (SELECT l.id AS ligand_id, MAX(CASE WHEN m.metric_name='selection_strategy' THEN m.value_str END) AS strategy, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki, MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) AS score, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank FROM ligand l JOIN metric m ON m.ligand_id=l.id GROUP BY l.id HAVING strategy IS NOT NULL), rs AS (SELECT strategy, score, ROW_NUMBER() OVER (PARTITION BY strategy ORDER BY score) AS rn_score, COUNT(*) OVER (PARTITION BY strategy) AS n FROM wide), rr AS (SELECT strategy, global_rank, ROW_NUMBER() OVER (PARTITION BY strategy ORDER BY global_rank) AS rn_rank, COUNT(*) OVER (PARTITION BY strategy) AS n FROM wide), med_s AS (SELECT strategy, AVG(score) AS median_score FROM rs WHERE rn_score IN ((n+1)/2, (n+2)/2) GROUP BY strategy), med_r AS (SELECT strategy, AVG(global_rank) AS median_rank FROM rr WHERE rn_rank IN ((n+1)/2, (n+2)/2) GROUP BY strategy) SELECT s.strategy, ROUND(s.median_score,2) AS median_score, ROUND(r.median_rank,0) AS median_rank FROM med_s s JOIN med_r r ON r.strategy=s.strategy ORDER BY s.strategy",
+      "limit": 10
+    },
+    "tool_call_id": "call_AjdXhVQtBqluXTEM5VCPemOq",
+    "node_id": null,
+    "created_at": "2026-09-10T13:44:42.413481Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH wide AS (SELECT l.id AS ligand_id, MAX(CASE WHEN m.metric_name='selection_strategy' THEN m.value_str END) AS strategy, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank FROM ligand l JOIN metric m ON m.ligand_id=l.id GROUP BY l.id HAVING strategy IS NOT NULL AND ki IS NOT NULL AND global_rank IS NOT NULL), bins AS (SELECT strategy, CASE WHEN global_rank <= 10000 THEN '<=10k' WHEN global_rank <= 100000 THEN '10k-100k' ELSE '>100k' END AS rank_bin, ki FROM wide) SELECT strategy, rank_bin, COUNT(*) AS n, SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END) AS numeric_hits, ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/COUNT(*),1) AS hit_rate_pct, SUM(CASE WHEN ki!='NH' THEN 1 ELSE 0 END) AS non_nh FROM bins GROUP BY strategy, rank_bin ORDER BY strategy, CASE rank_bin WHEN '<=10k' THEN 1 WHEN '10k-100k' THEN 2 ELSE 3 END",
+      "limit": 20
+    },
+    "tool_call_id": "call_iTUB2uugAU0FqRMnigogGe2Z",
+    "node_id": null,
+    "created_at": "2026-09-10T13:44:48.986301Z"
+  }
+]
