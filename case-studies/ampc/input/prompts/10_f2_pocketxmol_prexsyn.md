@@ -1,0 +1,1 @@
+Can you try other generative algorithms such as PocketXMol and PrexSyn to generate even more compounds and evaluate them in the same way?

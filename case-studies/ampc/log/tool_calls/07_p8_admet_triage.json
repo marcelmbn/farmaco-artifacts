@@ -1,0 +1,253 @@
+[
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_name": "admet_ai_predict"
+    },
+    "tool_call_id": "call_GFy1kAH0ojLLYHopp2KnX6vV",
+    "node_id": null,
+    "created_at": "2026-09-10T16:46:41.967164Z"
+  },
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_name": "rdkit_descriptors_calculate"
+    },
+    "tool_call_id": "call_DeDKVPRA0H0MDZSYsSvStPdI",
+    "node_id": null,
+    "created_at": "2026-09-10T16:46:43.260652Z"
+  },
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_name": "structural_alerts_screen"
+    },
+    "tool_call_id": "call_lnD6uVjz7HYCdqHe2szwS3Y3",
+    "node_id": null,
+    "created_at": "2026-09-10T16:46:44.447713Z"
+  },
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_name": "supplier_lookup"
+    },
+    "tool_call_id": "call_BeVKQVqYq5vzUXo9qvE5MbSC",
+    "node_id": null,
+    "created_at": "2026-09-10T16:46:45.746034Z"
+  },
+  {
+    "tool_name": "db_select_subset_by_description",
+    "tool_args": {
+      "subject_kind": "ligand",
+      "subset_description": "Select experimentally active AmpC benchmark ligands from the imported ampc_beta-lactamase.csv dataset: ligands whose ki_um metric is present and is numeric, excluding categorical Ki values NH and HB. Use experimental activity only for this hit-set definition."
+    },
+    "tool_call_id": "call_lLifgnZnCunSTJ33cV0vLiyv",
+    "node_id": null,
+    "created_at": "2026-09-10T16:46:51.799990Z"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "admet_ai_predict",
+      "subset_description": null,
+      "subset_id": "sub_7ecdd8bb",
+      "task_description": "Predict ADMET-AI endpoints for the 298 experimentally active AmpC hit ligands. Store a compact set of useful developability metrics: aqueous solubility/logS, Caco2/MDCK permeability if available, clearance/half-life/metabolic stability/CYP liability if available, hERG or cardiotoxicity, Ames/mutagenicity, hepatotoxicity/DILI, oral bioavailability/BBB if available, plus core physicochemical ADMET properties.",
+      "workflow_context": "Use experimental Ki only to define the hit set; ranking will use predicted ADMET and properties within hits."
+    },
+    "tool_call_id": "call_5Nysh7XuRjBgIoGQqjnuy9rI",
+    "node_id": null,
+    "created_at": "2026-09-10T16:48:05.833845Z"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "rdkit_descriptors_calculate",
+      "subset_description": null,
+      "subset_id": "sub_7ecdd8bb",
+      "task_description": "Calculate RDKit ligand property descriptors for AmpC active hits: molecular weight, logP, TPSA, HBD, HBA, rotatable bonds, ring counts, formal charge, fraction sp3, heavy atoms and QED if available.",
+      "workflow_context": "Need ligand properties for developability triage of experimentally active compounds."
+    },
+    "tool_call_id": "call_fntssjvdDMyMggM0BAbNAtfl",
+    "node_id": null,
+    "created_at": "2026-09-10T16:48:07.035355Z"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "structural_alerts_screen",
+      "subset_description": null,
+      "subset_id": "sub_7ecdd8bb",
+      "task_description": "Screen AmpC active hits for PAINS and medicinal-chemistry structural alerts. Include compact match summaries and alert counts.",
+      "workflow_context": "Need clean structural-alert profile for prioritizing follow-up candidates."
+    },
+    "tool_call_id": "call_ohWtMjm2mGzgQOvni7EQuzcc",
+    "node_id": null,
+    "created_at": "2026-09-10T16:48:08.666058Z"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "supplier_lookup",
+      "subset_description": null,
+      "subset_id": "sub_7ecdd8bb",
+      "task_description": "Search practical supplier availability for the AmpC experimentally active hit set using an exact/similarity purchasability mode if available; use Enamine make-on-demand/REAL or broad catalog settings with a small result limit per ligand.",
+      "workflow_context": "Need supplier availability as one triage feature within the experimentally active AmpC hit set. Prefer exact or high-similarity supplier matches rather than broad substructure matches."
+    },
+    "tool_call_id": "call_gjwqssJQ8reAFUUCE0zZOoRc",
+    "node_id": null,
+    "created_at": "2026-09-10T16:53:24.443193Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT id AS result_id, ligand_id, data FROM result WHERE run_id=16 ORDER BY id LIMIT 3",
+      "limit": 3
+    },
+    "tool_call_id": "call_v2ujFwNx4t5MBkauFViGvQgC",
+    "node_id": null,
+    "created_at": "2026-09-10T16:54:19.709484Z"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "supplier_lookup",
+      "subset_description": null,
+      "subset_id": "sub_7ecdd8bb",
+      "task_description": "Search supplier availability for AmpC experimentally active hits using the Enamine REAL database. Use database REALDB-25Q3-9.4B, similarity/exact-like mode if supported, and limit to 3 hits per ligand.",
+      "workflow_context": "Previous supplier lookup used an invalid Enamine database label. Correct database choices include REALDB-25Q3-9.4B and REAL-Database-22Q1-4.5B."
+    },
+    "tool_call_id": "call_MhaRs9CdBygqAXViIGC0YaaA",
+    "node_id": null,
+    "created_at": "2026-09-10T16:54:28.813242Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT run_id, metric_name, COUNT(*) AS n, MIN(value_float) AS min_float, MAX(value_float) AS max_float, SUM(CASE WHEN value_bool=1 THEN 1 ELSE 0 END) AS true_n FROM metric WHERE run_id IN (13,14,15,17) GROUP BY run_id, metric_name ORDER BY run_id, metric_name LIMIT 200",
+      "limit": 100
+    },
+    "tool_call_id": "call_OJqHCHZ25H5fj0vQzU6aRjFN",
+    "node_id": null,
+    "created_at": "2026-09-10T16:58:02.880919Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT data FROM result WHERE run_id=13 LIMIT 1",
+      "limit": 1
+    },
+    "tool_call_id": "call_gQf6PO1iRuyO7zRGG5yVQyiu",
+    "node_id": null,
+    "created_at": "2026-09-10T16:58:12.614876Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH hits AS (SELECT ligand_id, CAST(value_str AS REAL) AS ki_um FROM metric WHERE metric_name='ki_um' AND value_str NOT IN ('NH','HB')), base AS (SELECT h.ligand_id, h.ki_um, l.name AS zinc_id, MAX(CASE WHEN m.metric_name='catalog_id' THEN m.value_str END) AS catalog_id, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) AS dock_score, MAX(CASE WHEN m.metric_name='tc' THEN m.value_float END) AS tc FROM hits h JOIN ligand l ON l.id=h.ligand_id JOIN metric m ON m.ligand_id=h.ligand_id GROUP BY h.ligand_id,h.ki_um,l.name), ad AS (SELECT ligand_id, MAX(CASE WHEN metric_name='Solubility_AqSolDB' THEN value_float END) AS sol, MAX(CASE WHEN metric_name='Caco2_Wang' THEN value_float END) AS caco2, MAX(CASE WHEN metric_name='Clearance_Hepatocyte_AZ' THEN value_float END) AS cl_hep, MAX(CASE WHEN metric_name='Half_Life_Obach' THEN value_float END) AS half_life, MAX(CASE WHEN metric_name='CYP2C9_Veith' THEN value_float END) AS cyp2c9, MAX(CASE WHEN metric_name='CYP2D6_Veith' THEN value_float END) AS cyp2d6, MAX(CASE WHEN metric_name='CYP3A4_Veith' THEN value_float END) AS cyp3a4, MAX(CASE WHEN metric_name='hERG' THEN value_float END) AS herg, MAX(CASE WHEN metric_name='DILI' THEN value_float END) AS dili, MAX(CASE WHEN metric_name='Bioavailability_Ma' THEN value_float END) AS bioavail, MAX(CASE WHEN metric_name='QED' THEN value_float END) AS ad_qed FROM metric WHERE run_id=13 GROUP BY ligand_id), pred AS (SELECT ligand_id, CAST(json_extract(data,'$.prediction.AMES') AS REAL) AS ames, CAST(json_extract(data,'$.prediction.ClinTox') AS REAL) AS clintox, CAST(json_extract(data,'$.prediction.HIA_Hou') AS REAL) AS hia, CAST(json_extract(data,'$.prediction.PAMPA_NCATS') AS REAL) AS pampa, CAST(json_extract(data,'$.prediction.Pgp_Broccatelli') AS REAL) AS pgp FROM result WHERE run_id=13), rd AS (SELECT ligand_id, MAX(CASE WHEN metric_name='MolWt' THEN value_float END) AS mw, MAX(CASE WHEN metric_name='MolLogP' THEN value_float END) AS mol_logp, MAX(CASE WHEN metric_name='TPSA' THEN value_float END) AS tpsa, MAX(CASE WHEN metric_name='NumHDonors' THEN value_float END) AS hbd, MAX(CASE WHEN metric_name='NumHAcceptors' THEN value_float END) AS hba, MAX(CASE WHEN metric_name='NumRotatableBonds' THEN value_float END) AS rotb, MAX(CASE WHEN metric_name='FractionCSP3' THEN value_float END) AS fsp3, MAX(CASE WHEN metric_name='QED' THEN value_float END) AS qed FROM metric WHERE run_id=14 GROUP BY ligand_id), al AS (SELECT ligand_id, MAX(CASE WHEN metric_name='structural_alert_pass' THEN value_bool END) AS alert_pass, MAX(CASE WHEN metric_name='structural_alert_brenk_count' THEN value_float END) AS brenk, MAX(CASE WHEN metric_name='structural_alert_pains_a_count' THEN value_float END) AS pains_a, MAX(CASE WHEN metric_name='structural_alert_pains_b_count' THEN value_float END) AS pains_b FROM metric WHERE run_id=15 GROUP BY ligand_id), sup AS (SELECT ligand_id, MAX(CASE WHEN metric_name='enamine_exact_available' THEN value_bool END) AS enamine_available, MAX(CASE WHEN metric_name='enamine_hit_count' THEN value_float END) AS enamine_hits FROM metric WHERE run_id=17 GROUP BY ligand_id), wide AS (SELECT b.*, ad.*, pred.ames, pred.clintox, pred.hia, pred.pampa, pred.pgp, rd.mw,rd.mol_logp,rd.tpsa,rd.hbd,rd.hba,rd.rotb,rd.fsp3,rd.qed, al.alert_pass,al.brenk,al.pains_a,al.pains_b, sup.enamine_available,sup.enamine_hits FROM base b JOIN ad ON ad.ligand_id=b.ligand_id JOIN pred ON pred.ligand_id=b.ligand_id JOIN rd ON rd.ligand_id=b.ligand_id JOIN al ON al.ligand_id=b.ligand_id JOIN sup ON sup.ligand_id=b.ligand_id), scored AS (SELECT *, (CASE WHEN ki_um<=1 THEN 20 WHEN ki_um<=10 THEN 16 WHEN ki_um<=50 THEN 12 WHEN ki_um<=100 THEN 8 ELSE 4 END) + (CASE WHEN sol>=-3 THEN 10 WHEN sol>=-4 THEN 7 WHEN sol>=-5 THEN 3 ELSE 0 END) + (CASE WHEN caco2>=-5 THEN 8 WHEN caco2>=-5.5 THEN 5 ELSE 1 END) + (CASE WHEN bioavail>=0.75 THEN 6 WHEN bioavail>=0.6 THEN 3 ELSE 0 END) + (CASE WHEN half_life>=40 THEN 5 WHEN half_life>=15 THEN 3 ELSE 0 END) + (CASE WHEN herg<0.25 THEN 8 WHEN herg<0.5 THEN 4 ELSE 0 END) + (CASE WHEN dili<0.5 THEN 8 WHEN dili<0.7 THEN 4 ELSE 0 END) + (CASE WHEN ames<0.35 THEN 5 WHEN ames<0.5 THEN 3 ELSE 0 END) + (CASE WHEN clintox<0.1 THEN 5 WHEN clintox<0.25 THEN 3 ELSE 0 END) + (CASE WHEN cyp2c9<0.5 AND cyp2d6<0.5 AND cyp3a4<0.5 THEN 5 WHEN cyp2c9<0.7 AND cyp2d6<0.7 AND cyp3a4<0.7 THEN 3 ELSE 0 END) + (CASE WHEN qed>=0.65 THEN 7 WHEN qed>=0.5 THEN 4 ELSE 1 END) + (CASE WHEN mw<=450 AND mol_logp BETWEEN 0 AND 4 AND tpsa BETWEEN 50 AND 140 AND hbd<=4 AND hba<=8 AND rotb<=8 THEN 8 ELSE 2 END) + (CASE WHEN alert_pass=1 THEN 12 ELSE -10 END) + (CASE WHEN enamine_available=1 THEN 8 ELSE 0 END) + (CASE WHEN tc<=0.35 THEN 3 WHEN tc<=0.45 THEN 1 ELSE 0 END) AS developability_score FROM wide) SELECT ligand_id, zinc_id, catalog_id, ROUND(ki_um,2) AS ki_um, ROUND(developability_score,1) AS dev_score, ROUND(sol,2) AS logS, ROUND(caco2,2) AS caco2, ROUND(herg,2) AS herg, ROUND(dili,2) AS dili, ROUND(ames,2) AS ames, ROUND(clintox,2) AS clintox, ROUND(qed,2) AS qed, ROUND(mw,1) AS mw, ROUND(mol_logp,2) AS logp, ROUND(tpsa,1) AS tpsa, alert_pass, enamine_available, ROUND(tc,2) AS tc, global_rank FROM scored ORDER BY developability_score DESC, ki_um ASC LIMIT 15",
+      "limit": 15
+    },
+    "tool_call_id": "call_0MhIsK5HYrdBn2yluB80vfSX",
+    "node_id": null,
+    "created_at": "2026-09-10T16:58:40.009787Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH hits AS (SELECT ligand_id, CAST(value_str AS REAL) AS ki_um FROM metric WHERE metric_name='ki_um' AND value_str NOT IN ('NH','HB')), base AS (SELECT h.ligand_id, h.ki_um, l.name AS zinc_id, MAX(CASE WHEN m.metric_name='catalog_id' THEN m.value_str END) AS catalog_id, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='tc' THEN m.value_float END) AS tc FROM hits h JOIN ligand l ON l.id=h.ligand_id JOIN metric m ON m.ligand_id=h.ligand_id GROUP BY h.ligand_id,h.ki_um,l.name), ad AS (SELECT ligand_id, MAX(CASE WHEN metric_name='Solubility_AqSolDB' THEN value_float END) AS sol, MAX(CASE WHEN metric_name='Caco2_Wang' THEN value_float END) AS caco2, MAX(CASE WHEN metric_name='CYP2C9_Veith' THEN value_float END) AS cyp2c9, MAX(CASE WHEN metric_name='CYP2D6_Veith' THEN value_float END) AS cyp2d6, MAX(CASE WHEN metric_name='CYP3A4_Veith' THEN value_float END) AS cyp3a4, MAX(CASE WHEN metric_name='hERG' THEN value_float END) AS herg, MAX(CASE WHEN metric_name='DILI' THEN value_float END) AS dili, MAX(CASE WHEN metric_name='Bioavailability_Ma' THEN value_float END) AS bioavail FROM metric WHERE run_id=13 GROUP BY ligand_id), pred AS (SELECT ligand_id, CAST(json_extract(data,'$.prediction.AMES') AS REAL) AS ames, CAST(json_extract(data,'$.prediction.ClinTox') AS REAL) AS clintox, CAST(json_extract(data,'$.prediction.HIA_Hou') AS REAL) AS hia, CAST(json_extract(data,'$.prediction.PAMPA_NCATS') AS REAL) AS pampa FROM result WHERE run_id=13), rd AS (SELECT ligand_id, MAX(CASE WHEN metric_name='MolWt' THEN value_float END) AS mw, MAX(CASE WHEN metric_name='MolLogP' THEN value_float END) AS logp, MAX(CASE WHEN metric_name='TPSA' THEN value_float END) AS tpsa, MAX(CASE WHEN metric_name='NumRotatableBonds' THEN value_float END) AS rotb, MAX(CASE WHEN metric_name='QED' THEN value_float END) AS qed FROM metric WHERE run_id=14 GROUP BY ligand_id), al AS (SELECT ligand_id, MAX(CASE WHEN metric_name='structural_alert_pass' THEN value_bool END) AS alert_pass, MAX(CASE WHEN metric_name='structural_alert_brenk_count' THEN value_float END) AS brenk, MAX(CASE WHEN metric_name='structural_alert_pains_a_count' THEN value_float END)+MAX(CASE WHEN metric_name='structural_alert_pains_b_count' THEN value_float END)+MAX(CASE WHEN metric_name='structural_alert_pains_c_count' THEN value_float END) AS pains_total FROM metric WHERE run_id=15 GROUP BY ligand_id), sup AS (SELECT ligand_id, MAX(CASE WHEN metric_name='enamine_exact_available' THEN value_bool END) AS available FROM metric WHERE run_id=17 GROUP BY ligand_id), wide AS (SELECT b.*,ad.*,pred.*,rd.*,al.*,sup.available FROM base b JOIN ad ON ad.ligand_id=b.ligand_id JOIN pred ON pred.ligand_id=b.ligand_id JOIN rd ON rd.ligand_id=b.ligand_id JOIN al ON al.ligand_id=b.ligand_id JOIN sup ON sup.ligand_id=b.ligand_id), scored AS (SELECT *, (CASE WHEN ki_um<=1 THEN 25 WHEN ki_um<=10 THEN 21 WHEN ki_um<=50 THEN 15 WHEN ki_um<=100 THEN 9 ELSE 3 END) + (CASE WHEN sol>=-3 THEN 10 WHEN sol>=-4 THEN 7 WHEN sol>=-5 THEN 3 ELSE -3 END) + (CASE WHEN caco2>=-5 THEN 7 WHEN caco2>=-5.4 THEN 4 ELSE 1 END) + (CASE WHEN bioavail>=0.75 THEN 5 ELSE 2 END) + (CASE WHEN herg<0.25 THEN 8 WHEN herg<0.5 THEN 2 ELSE -8 END) + (CASE WHEN dili<0.5 THEN 12 WHEN dili<0.65 THEN 6 WHEN dili<0.8 THEN -2 ELSE -10 END) + (CASE WHEN ames<0.35 THEN 6 WHEN ames<0.5 THEN 2 ELSE -5 END) + (CASE WHEN clintox<0.1 THEN 5 WHEN clintox<0.25 THEN 3 ELSE -2 END) + (CASE WHEN cyp2c9<0.5 AND cyp2d6<0.5 AND cyp3a4<0.5 THEN 5 WHEN cyp2c9<0.7 AND cyp2d6<0.7 AND cyp3a4<0.7 THEN 2 ELSE -3 END) + (CASE WHEN qed>=0.65 THEN 7 WHEN qed>=0.5 THEN 4 ELSE -2 END) + (CASE WHEN mw<=450 AND logp BETWEEN 0 AND 4 AND tpsa BETWEEN 50 AND 140 AND rotb<=8 THEN 7 ELSE -3 END) + (CASE WHEN alert_pass=1 THEN 12 ELSE -15 END) + (CASE WHEN available=1 THEN 8 ELSE 0 END) + (CASE WHEN tc<=0.35 THEN 3 WHEN tc<=0.45 THEN 1 ELSE 0 END) AS score FROM wide) SELECT ligand_id,zinc_id,catalog_id,ROUND(ki_um,2) AS ki_um,ROUND(score,1) AS dev_score,ROUND(sol,2) AS logS,ROUND(caco2,2) AS caco2,ROUND(herg,2) AS herg,ROUND(dili,2) AS dili,ROUND(ames,2) AS ames,ROUND(clintox,2) AS clintox,ROUND(qed,2) AS qed,ROUND(mw,1) AS mw,ROUND(logp,2) AS logp,ROUND(tpsa,1) AS tpsa,alert_pass,available,ROUND(tc,2) AS tc,global_rank FROM scored ORDER BY score DESC, ki_um ASC LIMIT 20",
+      "limit": 20
+    },
+    "tool_call_id": "call_bgbScACxCuCzc26KimXgZwFC",
+    "node_id": null,
+    "created_at": "2026-09-10T16:59:00.016700Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH hits AS (SELECT ligand_id, CAST(value_str AS REAL) AS ki_um FROM metric WHERE metric_name='ki_um' AND value_str NOT IN ('NH','HB')), base AS (SELECT h.ligand_id, h.ki_um, l.name AS zinc_id, MAX(CASE WHEN m.metric_name='catalog_id' THEN m.value_str END) AS catalog_id, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='tc' THEN m.value_float END) AS tc FROM hits h JOIN ligand l ON l.id=h.ligand_id JOIN metric m ON m.ligand_id=h.ligand_id GROUP BY h.ligand_id,h.ki_um,l.name), ad AS (SELECT ligand_id, MAX(CASE WHEN metric_name='Solubility_AqSolDB' THEN value_float END) AS sol, MAX(CASE WHEN metric_name='Caco2_Wang' THEN value_float END) AS caco2, MAX(CASE WHEN metric_name='hERG' THEN value_float END) AS herg, MAX(CASE WHEN metric_name='DILI' THEN value_float END) AS dili, MAX(CASE WHEN metric_name='Bioavailability_Ma' THEN value_float END) AS bioavail FROM metric WHERE run_id=13 GROUP BY ligand_id), pred AS (SELECT ligand_id, CAST(json_extract(data,'$.prediction.AMES') AS REAL) AS ames, CAST(json_extract(data,'$.prediction.ClinTox') AS REAL) AS clintox FROM result WHERE run_id=13), rd AS (SELECT ligand_id, MAX(CASE WHEN metric_name='MolWt' THEN value_float END) AS mw, MAX(CASE WHEN metric_name='MolLogP' THEN value_float END) AS logp, MAX(CASE WHEN metric_name='TPSA' THEN value_float END) AS tpsa, MAX(CASE WHEN metric_name='NumRotatableBonds' THEN value_float END) AS rotb, MAX(CASE WHEN metric_name='QED' THEN value_float END) AS qed FROM metric WHERE run_id=14 GROUP BY ligand_id), al AS (SELECT ligand_id, MAX(CASE WHEN metric_name='structural_alert_pass' THEN value_bool END) AS alert_pass FROM metric WHERE run_id=15 GROUP BY ligand_id), sup AS (SELECT ligand_id, MAX(CASE WHEN metric_name='enamine_exact_available' THEN value_bool END) AS available FROM metric WHERE run_id=17 GROUP BY ligand_id), wide AS (SELECT b.*,ad.*,pred.*,rd.*,al.alert_pass,sup.available FROM base b JOIN ad ON ad.ligand_id=b.ligand_id JOIN pred ON pred.ligand_id=b.ligand_id JOIN rd ON rd.ligand_id=b.ligand_id JOIN al ON al.ligand_id=b.ligand_id JOIN sup ON sup.ligand_id=b.ligand_id) SELECT ligand_id,zinc_id,catalog_id,ROUND(ki_um,2) AS ki_um,ROUND(sol,2) AS logS,ROUND(caco2,2) AS caco2,ROUND(herg,2) AS herg,ROUND(dili,2) AS dili,ROUND(ames,2) AS ames,ROUND(clintox,2) AS clintox,ROUND(qed,2) AS qed,ROUND(mw,1) AS mw,ROUND(logp,2) AS logp,ROUND(tpsa,1) AS tpsa,alert_pass,available,ROUND(tc,2) AS tc,global_rank FROM wide WHERE alert_pass=1 AND herg<0.5 AND dili<0.65 AND ames<0.5 AND clintox<0.25 AND mw<=450 AND logp BETWEEN 0 AND 4 AND tpsa BETWEEN 50 AND 140 AND rotb<=8 ORDER BY available DESC, ki_um ASC LIMIT 20",
+      "limit": 20
+    },
+    "tool_call_id": "call_xUWqkAEO3kKrv9mwTZAOjCYV",
+    "node_id": null,
+    "created_at": "2026-09-10T16:59:12.003091Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH hits AS (SELECT ligand_id, CAST(value_str AS REAL) AS ki_um FROM metric WHERE metric_name='ki_um' AND value_str NOT IN ('NH','HB')), ad AS (SELECT ligand_id, MAX(CASE WHEN metric_name='Solubility_AqSolDB' THEN value_float END) AS sol, MAX(CASE WHEN metric_name='Caco2_Wang' THEN value_float END) AS caco2, MAX(CASE WHEN metric_name='hERG' THEN value_float END) AS herg, MAX(CASE WHEN metric_name='DILI' THEN value_float END) AS dili FROM metric WHERE run_id=13 GROUP BY ligand_id), pred AS (SELECT ligand_id, CAST(json_extract(data,'$.prediction.AMES') AS REAL) AS ames, CAST(json_extract(data,'$.prediction.ClinTox') AS REAL) AS clintox FROM result WHERE run_id=13), rd AS (SELECT ligand_id, MAX(CASE WHEN metric_name='MolWt' THEN value_float END) AS mw, MAX(CASE WHEN metric_name='MolLogP' THEN value_float END) AS logp, MAX(CASE WHEN metric_name='TPSA' THEN value_float END) AS tpsa, MAX(CASE WHEN metric_name='QED' THEN value_float END) AS qed FROM metric WHERE run_id=14 GROUP BY ligand_id), al AS (SELECT ligand_id, MAX(CASE WHEN metric_name='structural_alert_pass' THEN value_bool END) AS alert_pass, MAX(CASE WHEN metric_name='structural_alert_brenk_count' THEN value_float END) AS brenk, MAX(CASE WHEN metric_name='structural_alert_pains_a_count' THEN value_float END)+MAX(CASE WHEN metric_name='structural_alert_pains_b_count' THEN value_float END)+MAX(CASE WHEN metric_name='structural_alert_pains_c_count' THEN value_float END) AS pains FROM metric WHERE run_id=15 GROUP BY ligand_id), sup AS (SELECT ligand_id, MAX(CASE WHEN metric_name='enamine_exact_available' THEN value_bool END) AS available FROM metric WHERE run_id=17 GROUP BY ligand_id), wide AS (SELECT h.*,ad.*,pred.*,rd.*,al.*,sup.available FROM hits h JOIN ad ON ad.ligand_id=h.ligand_id JOIN pred ON pred.ligand_id=h.ligand_id JOIN rd ON rd.ligand_id=h.ligand_id JOIN al ON al.ligand_id=h.ligand_id JOIN sup ON sup.ligand_id=h.ligand_id) SELECT COUNT(*) AS hits, SUM(CASE WHEN ki_um<=1 THEN 1 ELSE 0 END) AS le_1um, SUM(CASE WHEN ki_um<=10 THEN 1 ELSE 0 END) AS le_10um, SUM(CASE WHEN ki_um<=50 THEN 1 ELSE 0 END) AS le_50um, SUM(CASE WHEN sol>=-3 THEN 1 ELSE 0 END) AS good_sol, SUM(CASE WHEN caco2>=-5 THEN 1 ELSE 0 END) AS good_caco2, SUM(CASE WHEN herg<0.3 THEN 1 ELSE 0 END) AS low_herg, SUM(CASE WHEN dili<0.5 THEN 1 ELSE 0 END) AS low_dili, SUM(CASE WHEN ames<0.5 THEN 1 ELSE 0 END) AS low_ames, SUM(CASE WHEN clintox<0.25 THEN 1 ELSE 0 END) AS low_clintox, SUM(CASE WHEN qed>=0.65 THEN 1 ELSE 0 END) AS good_qed, SUM(CASE WHEN mw<=450 AND logp BETWEEN 0 AND 4 AND tpsa BETWEEN 50 AND 140 THEN 1 ELSE 0 END) AS property_ok, SUM(CASE WHEN alert_pass=1 THEN 1 ELSE 0 END) AS alert_clean, SUM(CASE WHEN available=1 THEN 1 ELSE 0 END) AS exact_available, SUM(CASE WHEN alert_pass=1 AND herg<0.5 AND dili<0.65 AND ames<0.5 AND clintox<0.25 AND mw<=450 AND logp BETWEEN 0 AND 4 AND tpsa BETWEEN 50 AND 140 THEN 1 ELSE 0 END) AS strict_balanced FROM wide",
+      "limit": 5
+    },
+    "tool_call_id": "call_t5LQgOGkRmWeCzYyy4cetxmE",
+    "node_id": null,
+    "created_at": "2026-09-10T16:59:24.802155Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH hits AS (SELECT ligand_id FROM metric WHERE metric_name='ki_um' AND value_str NOT IN ('NH','HB')), al AS (SELECT ligand_id, MAX(CASE WHEN metric_name='structural_alert_pass' THEN value_bool END) AS alert_pass, MAX(CASE WHEN metric_name='structural_alert_brenk_count' THEN value_float END) AS brenk, MAX(CASE WHEN metric_name='structural_alert_pains_a_count' THEN value_float END) AS pains_a, MAX(CASE WHEN metric_name='structural_alert_pains_b_count' THEN value_float END) AS pains_b FROM metric WHERE run_id=15 GROUP BY ligand_id) SELECT alert_pass, brenk, pains_a, pains_b, COUNT(*) AS n FROM hits JOIN al ON al.ligand_id=hits.ligand_id GROUP BY alert_pass,brenk,pains_a,pains_b ORDER BY alert_pass, n DESC LIMIT 20",
+      "limit": 20
+    },
+    "tool_call_id": "call_nL8B5Bh7L6M9N0sXGAJz7LS5",
+    "node_id": null,
+    "created_at": "2026-09-10T16:59:32.245149Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH hits AS (SELECT ligand_id, CAST(value_str AS REAL) AS ki_um FROM metric WHERE metric_name='ki_um' AND value_str NOT IN ('NH','HB')), base AS (SELECT h.ligand_id, h.ki_um, l.name AS zinc_id, MAX(CASE WHEN m.metric_name='catalog_id' THEN m.value_str END) AS catalog_id FROM hits h JOIN ligand l ON l.id=h.ligand_id JOIN metric m ON m.ligand_id=h.ligand_id GROUP BY h.ligand_id,h.ki_um,l.name), ad AS (SELECT ligand_id, MAX(CASE WHEN metric_name='Solubility_AqSolDB' THEN value_float END) AS sol, MAX(CASE WHEN metric_name='Caco2_Wang' THEN value_float END) AS caco2, MAX(CASE WHEN metric_name='hERG' THEN value_float END) AS herg, MAX(CASE WHEN metric_name='DILI' THEN value_float END) AS dili FROM metric WHERE run_id=13 GROUP BY ligand_id), pred AS (SELECT ligand_id, CAST(json_extract(data,'$.prediction.AMES') AS REAL) AS ames, CAST(json_extract(data,'$.prediction.ClinTox') AS REAL) AS clintox FROM result WHERE run_id=13), rd AS (SELECT ligand_id, MAX(CASE WHEN metric_name='QED' THEN value_float END) AS qed, MAX(CASE WHEN metric_name='MolLogP' THEN value_float END) AS logp, MAX(CASE WHEN metric_name='TPSA' THEN value_float END) AS tpsa, MAX(CASE WHEN metric_name='MolWt' THEN value_float END) AS mw FROM metric WHERE run_id=14 GROUP BY ligand_id), al AS (SELECT ligand_id, MAX(CASE WHEN metric_name='structural_alert_pass' THEN value_bool END) AS alert_pass FROM metric WHERE run_id=15 GROUP BY ligand_id), sup AS (SELECT ligand_id, MAX(CASE WHEN metric_name='enamine_exact_available' THEN value_bool END) AS available FROM metric WHERE run_id=17 GROUP BY ligand_id) SELECT b.zinc_id,b.catalog_id,ROUND(b.ki_um,2) AS ki_um,ROUND(ad.sol,2) AS logS,ROUND(ad.caco2,2) AS caco2,ROUND(ad.herg,2) AS herg,ROUND(ad.dili,2) AS dili,ROUND(pred.ames,2) AS ames,ROUND(pred.clintox,2) AS clintox,ROUND(rd.qed,2) AS qed,ROUND(rd.mw,1) AS mw,ROUND(rd.logp,2) AS logp,ROUND(rd.tpsa,1) AS tpsa,al.alert_pass,sup.available FROM base b JOIN ad ON ad.ligand_id=b.ligand_id JOIN pred ON pred.ligand_id=b.ligand_id JOIN rd ON rd.ligand_id=b.ligand_id JOIN al ON al.ligand_id=b.ligand_id JOIN sup ON sup.ligand_id=b.ligand_id ORDER BY b.ki_um ASC LIMIT 16",
+      "limit": 16
+    },
+    "tool_call_id": "call_SgiOWBfhaX6Tu34iq7y0zwSZ",
+    "node_id": null,
+    "created_at": "2026-09-10T16:59:41.273345Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH hits AS (SELECT ligand_id, CAST(value_str AS REAL) AS ki_um FROM metric WHERE metric_name='ki_um' AND value_str NOT IN ('NH','HB')), sup AS (SELECT ligand_id, MAX(CASE WHEN metric_name='enamine_exact_available' THEN value_bool END) AS available FROM metric WHERE run_id=17 GROUP BY ligand_id), al AS (SELECT ligand_id, MAX(CASE WHEN metric_name='structural_alert_pass' THEN value_bool END) AS alert_pass FROM metric WHERE run_id=15 GROUP BY ligand_id), ad AS (SELECT ligand_id, MAX(CASE WHEN metric_name='DILI' THEN value_float END) AS dili, MAX(CASE WHEN metric_name='hERG' THEN value_float END) AS herg, MAX(CASE WHEN metric_name='Solubility_AqSolDB' THEN value_float END) AS sol FROM metric WHERE run_id=13 GROUP BY ligand_id) SELECT CASE WHEN ki_um<=10 THEN '<=10 uM' WHEN ki_um<=50 THEN '10-50 uM' WHEN ki_um<=100 THEN '50-100 uM' ELSE '>100 uM' END AS potency_bin, COUNT(*) AS n, SUM(CASE WHEN available=1 THEN 1 ELSE 0 END) AS available_n, SUM(CASE WHEN alert_pass=1 THEN 1 ELSE 0 END) AS clean_alert_n, SUM(CASE WHEN dili<0.65 THEN 1 ELSE 0 END) AS dili_lt_065_n, SUM(CASE WHEN herg<0.5 THEN 1 ELSE 0 END) AS herg_lt_05_n, SUM(CASE WHEN sol>=-4 THEN 1 ELSE 0 END) AS logs_ge_neg4_n FROM hits JOIN sup ON sup.ligand_id=hits.ligand_id JOIN al ON al.ligand_id=hits.ligand_id JOIN ad ON ad.ligand_id=hits.ligand_id GROUP BY potency_bin ORDER BY MIN(ki_um)",
+      "limit": 10
+    },
+    "tool_call_id": "call_izwDPuwrXNBk6aIt52HNwTQq",
+    "node_id": null,
+    "created_at": "2026-09-10T16:59:52.058911Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH hits AS (SELECT ligand_id FROM metric WHERE metric_name='ki_um' AND value_str NOT IN ('NH','HB')), ad AS (SELECT ligand_id, MAX(CASE WHEN metric_name='Solubility_AqSolDB' THEN value_float END) AS sol, MAX(CASE WHEN metric_name='hERG' THEN value_float END) AS herg, MAX(CASE WHEN metric_name='DILI' THEN value_float END) AS dili, MAX(CASE WHEN metric_name='Caco2_Wang' THEN value_float END) AS caco2 FROM metric WHERE run_id=13 GROUP BY ligand_id), rd AS (SELECT ligand_id, MAX(CASE WHEN metric_name='MolLogP' THEN value_float END) AS logp, MAX(CASE WHEN metric_name='QED' THEN value_float END) AS qed FROM metric WHERE run_id=14 GROUP BY ligand_id) SELECT SUM(CASE WHEN sol>=-3 THEN 1 ELSE 0 END) AS logS_ge_neg3, SUM(CASE WHEN sol>=-4 THEN 1 ELSE 0 END) AS logS_ge_neg4, SUM(CASE WHEN caco2>=-5 THEN 1 ELSE 0 END) AS caco2_ge_neg5, SUM(CASE WHEN herg>=0.5 THEN 1 ELSE 0 END) AS herg_risk_ge_05, SUM(CASE WHEN dili>=0.8 THEN 1 ELSE 0 END) AS dili_high_ge_08, SUM(CASE WHEN logp>4 THEN 1 ELSE 0 END) AS logp_gt_4, SUM(CASE WHEN qed<0.5 THEN 1 ELSE 0 END) AS qed_lt_05 FROM hits JOIN ad ON ad.ligand_id=hits.ligand_id JOIN rd ON rd.ligand_id=hits.ligand_id",
+      "limit": 5
+    },
+    "tool_call_id": "call_5XSxbAddpkSY4GiuTCUGEzYp",
+    "node_id": null,
+    "created_at": "2026-09-10T17:00:14.874550Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH hits AS (SELECT ligand_id, CAST(value_str AS REAL) AS ki_um FROM metric WHERE metric_name='ki_um' AND value_str NOT IN ('NH','HB')), base AS (SELECT h.ligand_id, h.ki_um, l.name AS zinc_id, MAX(CASE WHEN m.metric_name='catalog_id' THEN m.value_str END) AS catalog_id, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='tc' THEN m.value_float END) AS tc FROM hits h JOIN ligand l ON l.id=h.ligand_id JOIN metric m ON m.ligand_id=h.ligand_id GROUP BY h.ligand_id,h.ki_um,l.name), ad AS (SELECT ligand_id, MAX(CASE WHEN metric_name='Solubility_AqSolDB' THEN value_float END) AS sol, MAX(CASE WHEN metric_name='Caco2_Wang' THEN value_float END) AS caco2, MAX(CASE WHEN metric_name='CYP2C9_Veith' THEN value_float END) AS cyp2c9, MAX(CASE WHEN metric_name='CYP2D6_Veith' THEN value_float END) AS cyp2d6, MAX(CASE WHEN metric_name='CYP3A4_Veith' THEN value_float END) AS cyp3a4, MAX(CASE WHEN metric_name='hERG' THEN value_float END) AS herg, MAX(CASE WHEN metric_name='DILI' THEN value_float END) AS dili, MAX(CASE WHEN metric_name='Bioavailability_Ma' THEN value_float END) AS bioavail FROM metric WHERE run_id=13 GROUP BY ligand_id), pred AS (SELECT ligand_id, CAST(json_extract(data,'$.prediction.AMES') AS REAL) AS ames, CAST(json_extract(data,'$.prediction.ClinTox') AS REAL) AS clintox, CAST(json_extract(data,'$.prediction.HIA_Hou') AS REAL) AS hia, CAST(json_extract(data,'$.prediction.PAMPA_NCATS') AS REAL) AS pampa FROM result WHERE run_id=13), rd AS (SELECT ligand_id, MAX(CASE WHEN metric_name='MolWt' THEN value_float END) AS mw, MAX(CASE WHEN metric_name='MolLogP' THEN value_float END) AS logp, MAX(CASE WHEN metric_name='TPSA' THEN value_float END) AS tpsa, MAX(CASE WHEN metric_name='NumRotatableBonds' THEN value_float END) AS rotb, MAX(CASE WHEN metric_name='QED' THEN value_float END) AS qed FROM metric WHERE run_id=14 GROUP BY ligand_id), al AS (SELECT ligand_id, MAX(CASE WHEN metric_name='structural_alert_pass' THEN value_bool END) AS alert_pass FROM metric WHERE run_id=15 GROUP BY ligand_id), sup AS (SELECT ligand_id, MAX(CASE WHEN metric_name='enamine_exact_available' THEN value_bool END) AS available FROM metric WHERE run_id=17 GROUP BY ligand_id), wide AS (SELECT b.*,ad.*,pred.*,rd.*,al.alert_pass,sup.available FROM base b JOIN ad ON ad.ligand_id=b.ligand_id JOIN pred ON pred.ligand_id=b.ligand_id JOIN rd ON rd.ligand_id=b.ligand_id JOIN al ON al.ligand_id=b.ligand_id JOIN sup ON sup.ligand_id=b.ligand_id), scored AS (SELECT *, (CASE WHEN sol>=-3 THEN 12 WHEN sol>=-4 THEN 8 WHEN sol>=-5 THEN 3 ELSE -3 END) + (CASE WHEN caco2>=-5 THEN 9 WHEN caco2>=-5.4 THEN 5 ELSE 1 END) + (CASE WHEN bioavail>=0.75 THEN 6 ELSE 3 END) + (CASE WHEN herg<0.25 THEN 10 WHEN herg<0.5 THEN 4 ELSE -10 END) + (CASE WHEN dili<0.5 THEN 16 WHEN dili<0.65 THEN 8 WHEN dili<0.8 THEN -2 ELSE -14 END) + (CASE WHEN ames<0.35 THEN 7 WHEN ames<0.5 THEN 3 ELSE -6 END) + (CASE WHEN clintox<0.1 THEN 6 WHEN clintox<0.25 THEN 3 ELSE -3 END) + (CASE WHEN cyp2c9<0.5 AND cyp2d6<0.5 AND cyp3a4<0.5 THEN 6 WHEN cyp2c9<0.7 AND cyp2d6<0.7 AND cyp3a4<0.7 THEN 3 ELSE -3 END) + (CASE WHEN qed>=0.65 THEN 8 WHEN qed>=0.5 THEN 4 ELSE -3 END) + (CASE WHEN mw<=450 AND logp BETWEEN 0 AND 4 AND tpsa BETWEEN 50 AND 140 AND rotb<=8 THEN 8 ELSE -4 END) + (CASE WHEN alert_pass=1 THEN 14 ELSE -18 END) + (CASE WHEN available=1 THEN 10 ELSE 0 END) + (CASE WHEN tc<=0.35 THEN 4 WHEN tc<=0.45 THEN 2 ELSE 0 END) AS admet_dev_score FROM wide) SELECT ligand_id,zinc_id,catalog_id,ROUND(ki_um,2) AS ki_um,ROUND(admet_dev_score,1) AS dev_score,ROUND(sol,2) AS logS,ROUND(caco2,2) AS caco2,ROUND(herg,2) AS herg,ROUND(dili,2) AS dili,ROUND(ames,2) AS ames,ROUND(clintox,2) AS clintox,ROUND(qed,2) AS qed,ROUND(mw,1) AS mw,ROUND(logp,2) AS logp,ROUND(tpsa,1) AS tpsa,alert_pass,available,ROUND(tc,2) AS tc,global_rank FROM scored ORDER BY admet_dev_score DESC, ki_um ASC LIMIT 15",
+      "limit": 15
+    },
+    "tool_call_id": "call_d5Ohmm8JsIzNzQChUCoON7Mi",
+    "node_id": null,
+    "created_at": "2026-09-10T17:00:35.080250Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH hits AS (SELECT ligand_id, CAST(value_str AS REAL) AS ki_um FROM metric WHERE metric_name='ki_um' AND value_str NOT IN ('NH','HB')), al AS (SELECT ligand_id, MAX(CASE WHEN metric_name='structural_alert_pass' THEN value_bool END) AS alert_pass FROM metric WHERE run_id=15 GROUP BY ligand_id), sup AS (SELECT ligand_id, MAX(CASE WHEN metric_name='enamine_exact_available' THEN value_bool END) AS available FROM metric WHERE run_id=17 GROUP BY ligand_id), ad AS (SELECT ligand_id, MAX(CASE WHEN metric_name='DILI' THEN value_float END) AS dili, MAX(CASE WHEN metric_name='hERG' THEN value_float END) AS herg, MAX(CASE WHEN metric_name='Solubility_AqSolDB' THEN value_float END) AS sol FROM metric WHERE run_id=13 GROUP BY ligand_id) SELECT COUNT(*) AS active_hits, SUM(CASE WHEN ki_um<=50 AND alert_pass=1 AND available=1 THEN 1 ELSE 0 END) AS potent_clean_available, SUM(CASE WHEN ki_um<=50 AND alert_pass=1 AND available=1 AND dili<0.8 THEN 1 ELSE 0 END) AS potent_clean_available_lower_dili, SUM(CASE WHEN ki_um<=50 AND alert_pass=1 AND available=1 AND sol>=-4 THEN 1 ELSE 0 END) AS potent_clean_available_soluble, SUM(CASE WHEN ki_um<=50 AND alert_pass=1 AND available=1 AND herg<0.5 THEN 1 ELSE 0 END) AS potent_clean_available_low_herg FROM hits JOIN al ON al.ligand_id=hits.ligand_id JOIN sup ON sup.ligand_id=hits.ligand_id JOIN ad ON ad.ligand_id=hits.ligand_id",
+      "limit": 5
+    },
+    "tool_call_id": "call_7l7tnp04EdsmzZwjd3nVPvRU",
+    "node_id": null,
+    "created_at": "2026-09-10T17:00:45.416596Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH hits AS (SELECT ligand_id, CAST(value_str AS REAL) AS ki_um FROM metric WHERE metric_name='ki_um' AND value_str NOT IN ('NH','HB')), base AS (SELECT h.ligand_id,h.ki_um,l.name AS zinc_id,MAX(CASE WHEN m.metric_name='catalog_id' THEN m.value_str END) AS catalog_id FROM hits h JOIN ligand l ON l.id=h.ligand_id JOIN metric m ON m.ligand_id=h.ligand_id GROUP BY h.ligand_id,h.ki_um,l.name), al AS (SELECT ligand_id, MAX(CASE WHEN metric_name='structural_alert_pass' THEN value_bool END) AS alert_pass FROM metric WHERE run_id=15 GROUP BY ligand_id), sup AS (SELECT ligand_id, MAX(CASE WHEN metric_name='enamine_exact_available' THEN value_bool END) AS available FROM metric WHERE run_id=17 GROUP BY ligand_id), ad AS (SELECT ligand_id, MAX(CASE WHEN metric_name='DILI' THEN value_float END) AS dili, MAX(CASE WHEN metric_name='hERG' THEN value_float END) AS herg, MAX(CASE WHEN metric_name='Solubility_AqSolDB' THEN value_float END) AS sol, MAX(CASE WHEN metric_name='Caco2_Wang' THEN value_float END) AS caco2 FROM metric WHERE run_id=13 GROUP BY ligand_id), rd AS (SELECT ligand_id, MAX(CASE WHEN metric_name='QED' THEN value_float END) AS qed, MAX(CASE WHEN metric_name='MolLogP' THEN value_float END) AS logp FROM metric WHERE run_id=14 GROUP BY ligand_id) SELECT b.zinc_id,b.catalog_id,ROUND(b.ki_um,2) AS ki_um,ROUND(ad.sol,2) AS logS,ROUND(ad.caco2,2) AS caco2,ROUND(ad.herg,2) AS herg,ROUND(ad.dili,2) AS dili,ROUND(rd.qed,2) AS qed,ROUND(rd.logp,2) AS logp FROM base b JOIN al ON al.ligand_id=b.ligand_id JOIN sup ON sup.ligand_id=b.ligand_id JOIN ad ON ad.ligand_id=b.ligand_id JOIN rd ON rd.ligand_id=b.ligand_id WHERE b.ki_um<=50 AND al.alert_pass=1 AND sup.available=1 ORDER BY b.ki_um ASC",
+      "limit": 20
+    },
+    "tool_call_id": "call_YRob4SXG47TEBESkS5TKAzJa",
+    "node_id": null,
+    "created_at": "2026-09-10T17:00:53.946943Z"
+  }
+]

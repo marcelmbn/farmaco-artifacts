@@ -1,0 +1,74 @@
+{
+  "health": {
+    "device": "cuda",
+    "status": "ok"
+  },
+  "request": {
+    "max_length": 16,
+    "num_samples": 64,
+    "smiles": "CC(=O)N1CCC=2C1=CC=CC2NS(=O)(=O)C=3C=CC=C(Cl)C3O",
+    "top": 10
+  },
+  "response": {
+    "device": "cuda",
+    "max_length": 16,
+    "molecule_count": 1,
+    "num_samples": 64,
+    "predictions": [
+      {
+        "input_smiles": "CC(=O)N1CCC=2C1=CC=CC2NS(=O)(=O)C=3C=CC=C(Cl)C3O",
+        "results": [
+          {
+            "similarity": 1.0,
+            "smiles": "CC(=O)N1CCc2c(NS(=O)(=O)c3cccc(Cl)c3O)cccc21",
+            "synthesis": "- Reaction Index: 11\n  Possible Products:\n  - CC(=O)N1CCc2c(NS(=O)(=O)c3cccc(Cl)c3O)cccc21\n  Reactants:\n  - SMILES: CC(=O)N1CCc2c(N)cccc21\n    Building Block Index: 146128\n    ID: EN300-138715\n  - SMILES: O=S(=O)(Cl)c1cccc(Cl)c1O\n    Building Block Index: 173065\n    ID: EN300-197764"
+          },
+          {
+            "similarity": 0.877193,
+            "smiles": "CC(=O)N1CCc2c(Nc3cccc(NS(=O)(=O)c4cccc(Cl)c4O)c3O)cccc21",
+            "synthesis": "- Reaction Index: 11\n  Possible Products:\n  - CC(=O)N1CCc2c(Nc3cccc(NS(=O)(=O)c4cccc(Cl)c4O)c3O)cccc21\n  - CC(=O)N1CCc2c1cccc2N(c1cccc(N)c1O)S(=O)(=O)c1cccc(Cl)c1O\n  Reactants:\n  - Reaction Index: 103\n    Possible Products:\n    - CC(=O)N1CCc2c(Nc3cccc(N)c3O)cccc21\n    Reactants:\n    - SMILES: Nc1cccc(Cl)c1O\n      Building Block Index: 14629\n      ID: EN300-74934\n    - SMILES: CC(=O)N1CCc2c(N)cccc21\n      Building Block Index: 146128\n      ID: EN300-138715\n  - SMILES: O=S(=O)(Cl)c1cccc(Cl)c1O\n    Building Block Index: 173065\n    ID: EN300-197764"
+          },
+          {
+            "similarity": 0.854545,
+            "smiles": "CC(=O)N1CCc2c1cccc2S(=O)(=O)Nc1cccc(Cl)c1O",
+            "synthesis": "- Reaction Index: 8\n  Possible Products:\n  - CC(=O)N(c1cccc(Cl)c1O)S(=O)(=O)c1cccc2c1CCN2\n  - CC(=O)N1CCc2c1cccc2S(=O)(=O)Nc1cccc(Cl)c1O\n  Reactants:\n  - Reaction Index: 11\n    Possible Products:\n    - O=S(=O)(Nc1cccc(Cl)c1O)c1cccc2c1CCN2\n    Reactants:\n    - SMILES: Nc1cccc(Cl)c1O\n      Building Block Index: 14629\n      ID: EN300-74934\n    - Reaction Index: 84\n      Possible Products:\n      - O=S(=O)(Cl)c1cccc2c1CCN2\n      Reactants:\n      - SMILES: CC(C)(C)OC(=O)N1CCc2c1cccc2S(=O)(=O)Cl\n        Building Block Index: 91170\n        ID: EN300-1719217\n  - Reaction Index: 85\n    Possible Products:\n    - CC(=O)O\n    Reactants:\n    - SMILES: CC(=O)OC=CCBr\n      Building Block Index: 99254\n      ID: EN300-7596086"
+          },
+          {
+            "similarity": 0.677419,
+            "smiles": "CC(=O)N1CCc2cc(S(=O)(=O)Nc3cccc(Cl)c3O)c(Cl)cc21",
+            "synthesis": "- Reaction Index: 11\n  Possible Products:\n  - CC(=O)N1CCc2cc(S(=O)(=O)Nc3cccc(Cl)c3O)c(Cl)cc21\n  Reactants:\n  - SMILES: Nc1cccc(Cl)c1O\n    Building Block Index: 14629\n    ID: EN300-74934\n  - SMILES: CC(=O)N1CCc2cc(S(=O)(=O)Cl)c(Cl)cc21\n    Building Block Index: 167953\n    ID: EN300-98776"
+          },
+          {
+            "similarity": 0.625,
+            "smiles": "CC(=O)N1CCc2cc(S(=O)(=O)Nc3cccc(Cl)c3O)ccc21",
+            "synthesis": "- Reaction Index: 11\n  Possible Products:\n  - CC(=O)N1CCc2cc(S(=O)(=O)Nc3cccc(Cl)c3O)ccc21\n  Reactants:\n  - SMILES: Nc1cccc(Cl)c1O\n    Building Block Index: 14629\n    ID: EN300-74934\n  - SMILES: CC(=O)N1CCc2cc(S(=O)(=O)Cl)ccc21\n    Building Block Index: 168719\n    ID: EN300-15270"
+          },
+          {
+            "similarity": 0.571429,
+            "smiles": "CC(=O)N1CCc2c1cccc2N(c1cccc(N)c1O)S(=O)(=O)c1cccc(Cl)c1O",
+            "synthesis": "- Reaction Index: 11\n  Possible Products:\n  - CC(=O)N1CCc2c(Nc3cccc(NS(=O)(=O)c4cccc(Cl)c4O)c3O)cccc21\n  - CC(=O)N1CCc2c1cccc2N(c1cccc(N)c1O)S(=O)(=O)c1cccc(Cl)c1O\n  Reactants:\n  - Reaction Index: 103\n    Possible Products:\n    - CC(=O)N1CCc2c(Nc3cccc(N)c3O)cccc21\n    Reactants:\n    - SMILES: Nc1cccc(Cl)c1O\n      Building Block Index: 14629\n      ID: EN300-74934\n    - SMILES: CC(=O)N1CCc2c(N)cccc21\n      Building Block Index: 146128\n      ID: EN300-138715\n  - SMILES: O=S(=O)(Cl)c1cccc(Cl)c1O\n    Building Block Index: 173065\n    ID: EN300-197764"
+          },
+          {
+            "similarity": 0.541667,
+            "smiles": "CC(=O)N1CCc2c(Nc3ncnc4c3ncn4-c3cccc(Cl)c3O)cccc21",
+            "synthesis": "- Reaction Index: 66\n  Possible Products:\n  - CC(=O)N1CCc2c(Nc3ncnc4c3ncn4-c3cccc(Cl)c3O)cccc21\n  - CC(=O)N1CCc2c1cccc2-n1cnc2c(Nc3cccc(Cl)c3O)ncnc21\n  Reactants:\n  - SMILES: Nc1cccc(Cl)c1O\n    Building Block Index: 14629\n    ID: EN300-74934\n  - SMILES: CC(=O)N1CCc2c(N)cccc21\n    Building Block Index: 146128\n    ID: EN300-138715"
+          },
+          {
+            "similarity": 0.520548,
+            "smiles": "CC(=O)N1CCc2c1cccc2-n1cnc2c(Nc3cccc(Cl)c3O)ncnc21",
+            "synthesis": "- Reaction Index: 66\n  Possible Products:\n  - CC(=O)N1CCc2c(Nc3ncnc4c3ncn4-c3cccc(Cl)c3O)cccc21\n  - CC(=O)N1CCc2c1cccc2-n1cnc2c(Nc3cccc(Cl)c3O)ncnc21\n  Reactants:\n  - SMILES: Nc1cccc(Cl)c1O\n    Building Block Index: 14629\n    ID: EN300-74934\n  - SMILES: CC(=O)N1CCc2c(N)cccc21\n    Building Block Index: 146128\n    ID: EN300-138715"
+          },
+          {
+            "similarity": 0.378378,
+            "smiles": "CC(=O)N(c1cccc(Cl)c1O)S(=O)(=O)c1cccc2c1CCN2",
+            "synthesis": "- Reaction Index: 8\n  Possible Products:\n  - CC(=O)N(c1cccc(Cl)c1O)S(=O)(=O)c1cccc2c1CCN2\n  - CC(=O)N1CCc2c1cccc2S(=O)(=O)Nc1cccc(Cl)c1O\n  Reactants:\n  - Reaction Index: 11\n    Possible Products:\n    - O=S(=O)(Nc1cccc(Cl)c1O)c1cccc2c1CCN2\n    Reactants:\n    - SMILES: Nc1cccc(Cl)c1O\n      Building Block Index: 14629\n      ID: EN300-74934\n    - Reaction Index: 84\n      Possible Products:\n      - O=S(=O)(Cl)c1cccc2c1CCN2\n      Reactants:\n      - SMILES: CC(C)(C)OC(=O)N1CCc2c1cccc2S(=O)(=O)Cl\n        Building Block Index: 91170\n        ID: EN300-1719217\n  - Reaction Index: 85\n    Possible Products:\n    - CC(=O)O\n    Reactants:\n    - SMILES: CC(=O)OC=CCBr\n      Building Block Index: 99254\n      ID: EN300-7596086"
+          }
+        ],
+        "target_canonical_smiles": "CC(=O)N1CCc2c(NS(=O)(=O)c3cccc(Cl)c3O)cccc21"
+      }
+    ],
+    "runtime_seconds": 0.181,
+    "top": 10
+  },
+  "status_code": 200
+}

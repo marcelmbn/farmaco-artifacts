@@ -1,0 +1,523 @@
+#!/usr/bin/env python3
+"""Rebuild the normalized AmpC analysis tables and re-derive every manuscript number.
+
+Standard library only. Reads ../data/farmaco.db and ../input/ampc_beta-lactamase.csv,
+writes ../analysis/*.csv, and prints each recomputed quantity next to the value the
+agent reported in ../log/responses/. Any mismatch is printed as "MISMATCH".
+
+Pose RMSDs are not reproduced here; they need RDKit. See recompute_pose_rmsd.py.
+"""
+
+from __future__ import annotations
+
+import collections
+import csv
+import json
+import sqlite3
+import statistics
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DB = ROOT / "data" / "farmaco.db"
+CSV = ROOT / "input" / "ampc_beta-lactamase.csv"
+OUT = ROOT / "analysis"
+
+# Run ids in data/farmaco.db, keyed by what they computed.
+RUN_CSV_IMPORT = 1
+RUN_DIFFDOCK_TOP50 = 5
+RUN_DIFFDOCK_COCRYSTAL = 8
+RUN_POSEBUSTERS = 9
+RUN_PLIP_CRYSTAL = 10
+RUN_PLIP_DOCKED = 12
+RUN_ADMET_HITS, RUN_RDKIT_HITS, RUN_ALERTS_HITS, RUN_ENAMINE_HITS = 13, 14, 15, 17
+GENERATED = {
+    # label: (ligand subset id, admet run, rdkit run, alerts run, enamine run or None)
+    "MolMIM": (14, 19, 21, 20, None),
+    "GenMol": (15, 25, 24, 26, None),
+    "PrexSyn": (17, 30, 29, 31, 39),
+    "PocketXMol": (18, 32, 34, 33, 38),
+}
+# Catalog id -> cocrystal PDB, from the p7 turn.
+COCRYSTAL = {
+    "Z6615017509": "9C6P",
+    "Z6615020275": "9C84",
+    "Z6615017782": "9DHL",
+    "Z4462773688": "9C81",
+}
+
+failures = 0
+
+
+def check(label, got, expected, fmt="{}"):
+    """Print a recomputed value beside the value the agent reported."""
+    global failures
+    ok = got == expected
+    failures += not ok
+    print(f"  {'ok      ' if ok else 'MISMATCH'} {label}: {fmt.format(got)} (reported {fmt.format(expected)})")
+
+
+def ki_class(raw):
+    if raw == "NH":
+        return "NH"
+    if raw == "HB":
+        return "HB"
+    try:
+        float(raw)
+    except (TypeError, ValueError):
+        return "missing"
+    return "numeric"
+
+
+def ki_value(raw):
+    try:
+        return float(raw)
+    except (TypeError, ValueError):
+        return None
+
+
+def load_tested(conn):
+    """One row per CSV compound, as imported by csv_import run 1."""
+    rows = conn.execute(
+        """
+        SELECT l.id, l.name,
+               MAX(CASE WHEN m.metric_name='catalog_id' THEN m.value_str END),
+               MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END),
+               MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END),
+               MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END),
+               MAX(CASE WHEN m.metric_name='tc' THEN m.value_float END),
+               MAX(CASE WHEN m.metric_name='selection_strategy' THEN m.value_str END),
+               l.smiles
+        FROM ligand l JOIN metric m ON m.ligand_id = l.id AND m.run_id = ?
+        GROUP BY l.id
+        """,
+        (RUN_CSV_IMPORT,),
+    ).fetchall()
+    out = []
+    for lid, name, catalog, score, rank, ki, tc, strategy, smiles in rows:
+        out.append(
+            dict(
+                ligand_id=lid,
+                zinc_id=name,
+                catalog_id=catalog,
+                dock_score_kcal_mol=score,
+                global_rank=int(rank),
+                ki_raw=ki,
+                ki_um=ki_value(ki),
+                outcome=ki_class(ki),
+                tc=tc,
+                selection_strategy=strategy or "",
+                smiles=smiles,
+                cocrystal_pdb=COCRYSTAL.get(catalog, ""),
+            )
+        )
+    return sorted(out, key=lambda r: r["global_rank"])
+
+
+def metrics_for(conn, run_ids):
+    """{ligand_id: {metric_name: value}} for the given runs."""
+    out = collections.defaultdict(dict)
+    placeholders = ",".join("?" * len(run_ids))
+    q = f"""SELECT ligand_id, metric_name, value_float, value_bool, value_str
+            FROM metric WHERE run_id IN ({placeholders}) AND ligand_id IS NOT NULL"""
+    for lid, name, vf, vb, vs in conn.execute(q, run_ids):
+        out[lid][name] = vf if vf is not None else (vb if vb is not None else vs)
+    return out
+
+
+def predictions_for(conn, run_id):
+    """ADMET-AI's full prediction payload, which is richer than the persisted metrics."""
+    out = {}
+    for lid, data in conn.execute(
+        "SELECT ligand_id, data FROM result WHERE run_id = ? AND ligand_id IS NOT NULL", (run_id,)
+    ):
+        out[lid] = json.loads(data).get("prediction", {}) or {}
+    return out
+
+
+def subset_members(conn, subset_id):
+    return [
+        r[0]
+        for r in conn.execute(
+            "SELECT ligand_id FROM ligandsubsetmember WHERE subset_id = ? ORDER BY position", (subset_id,)
+        )
+    ]
+
+
+def write_csv(name, rows, fields):
+    path = OUT / name
+    with path.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+    print(f"  wrote {path.relative_to(ROOT)} ({len(rows)} rows)")
+
+
+# --------------------------------------------------------------------------- p1
+
+def stage_ingestion(conn, tested):
+    print("\np1 dataset ingestion")
+    with CSV.open(newline="", encoding="utf-8-sig") as fh:
+        csv_rows = list(csv.DictReader(fh))
+    check("compounds in CSV", len(csv_rows), 1521)
+    check("ligands imported", len(tested), 1521)
+    check(
+        "metrics stored by csv_import",
+        conn.execute("SELECT COUNT(*) FROM metric WHERE run_id = ?", (RUN_CSV_IMPORT,)).fetchone()[0],
+        9115,
+    )
+    counts = collections.Counter(r["outcome"] for r in tested)
+    check("NH", counts["NH"], 1149)
+    check("HB", counts["HB"], 74)
+    check("numeric Ki", counts["numeric"], 298)
+    check("selection_strategy labels", sum(1 for r in tested if r["selection_strategy"]), 1510)
+    write_csv(
+        "ampc_tested_compounds.csv",
+        tested,
+        [
+            "ligand_id", "zinc_id", "catalog_id", "smiles", "dock_score_kcal_mol", "global_rank",
+            "tc", "selection_strategy", "ki_raw", "ki_um", "outcome", "cocrystal_pdb",
+        ],
+    )
+    return counts
+
+
+# ------------------------------------------------------------------------ p2/p3
+
+SCORE_BANDS = [("<= -90", -1e9, -90.0), ("-90 to -85", -90.0, -85.0), ("-85 to -80", -85.0, -80.0),
+               ("-80 to -70", -80.0, -70.0), ("> -70", -70.0, 1e9)]
+RANK_BANDS = [("<= 1k", 0, 1e3), ("1k-10k", 1e3, 1e4), ("10k-100k", 1e4, 1e5), ("100k-1M", 1e5, 1e6),
+              ("1M-10M", 1e6, 1e7), ("10M-100M", 1e7, 1e8), ("> 100M", 1e8, 1e12)]
+
+
+def band_rows(tested, bands, key, band_type):
+    """Upper-inclusive bands, matching the agent's SQL."""
+    rows = []
+    for label, lo, hi in bands:
+        sel = [r for r in tested if lo < r[key] <= hi]
+        c = collections.Counter(r["outcome"] for r in sel)
+        rows.append(
+            dict(band_type=band_type, band=label, tested=len(sel), numeric_ki_hits=c["numeric"],
+                 hb=c["HB"], nh=c["NH"],
+                 numeric_hit_rate=round(c["numeric"] / len(sel), 4) if sel else "")
+        )
+    return rows
+
+
+def stage_enrichment(conn, tested):
+    print("\np2 docking rank versus activity")
+    score = band_rows(tested, SCORE_BANDS, "dock_score_kcal_mol", "dock_score")
+    rank = band_rows(tested, RANK_BANDS, "global_rank", "global_rank")
+    for row, expected in zip(score, [(55, 29), (417, 149), (553, 102), (191, 11), (305, 7)]):
+        check(f"score {row['band']}", (row["tested"], row["numeric_ki_hits"]), expected)
+    for row, expected in zip(rank, [(75, 37), (375, 139), (628, 110), (66, 4), (143, 4), (154, 3), (80, 1)]):
+        check(f"rank {row['band']}", (row["tested"], row["numeric_ki_hits"]), expected)
+
+    total_hits = sum(1 for r in tested if r["outcome"] == "numeric")
+    cumulative = []
+    for label, cutoff in (("<= 1k", 1e3), ("<= 10k", 1e4), ("<= 100k", 1e5), ("<= 1M", 1e6)):
+        sel = [r for r in tested if r["global_rank"] <= cutoff]
+        hits = sum(1 for r in sel if r["outcome"] == "numeric")
+        cumulative.append(
+            dict(band_type="cumulative_global_rank", band=label, tested=len(sel), numeric_ki_hits=hits, hb="", nh="",
+                 numeric_hit_rate=round(hits / len(sel), 4),
+                 fraction_of_all_numeric_hits=round(hits / total_hits, 4))
+        )
+    check("top 10k recovers of all numeric hits", round(cumulative[1]["fraction_of_all_numeric_hits"], 3), 0.591)
+    check("top 100k recovers of all numeric hits", round(cumulative[2]["fraction_of_all_numeric_hits"], 3), 0.960)
+    write_csv("docking_enrichment.csv", score + rank + cumulative,
+              ["band_type", "band", "tested", "numeric_ki_hits", "hb", "nh", "numeric_hit_rate",
+               "fraction_of_all_numeric_hits"])
+
+
+def stage_strategy(tested):
+    print("\np3 selection strategy")
+    rows = []
+    for strategy in ("auto", "auto/manual", "manual"):
+        sel = [r for r in tested if r["selection_strategy"] == strategy]
+        c = collections.Counter(r["outcome"] for r in sel)
+        kis = sorted(r["ki_um"] for r in sel if r["outcome"] == "numeric")
+        ranks = sorted(r["global_rank"] for r in sel)
+        scores = sorted(r["dock_score_kcal_mol"] for r in sel)
+        rows.append(
+            dict(selection_strategy=strategy, tested=len(sel), numeric_ki_hits=c["numeric"], hb=c["HB"], nh=c["NH"],
+                 numeric_hit_rate=round(c["numeric"] / len(sel), 4),
+                 non_nh_rate=round((c["numeric"] + c["HB"]) / len(sel), 4),
+                 best_ki_um=kis[0], median_ki_um=round(statistics.median(kis), 2),
+                 mean_ki_um=round(statistics.mean(kis), 2),
+                 hits_le_10um=sum(1 for k in kis if k <= 10), hits_le_50um=sum(1 for k in kis if k <= 50),
+                 median_dock_score=round(statistics.median(scores), 2),
+                 median_global_rank=int(statistics.median(ranks)))
+        )
+    for row, expected in zip(rows, [(776, 149, 3), (560, 104, 3), (174, 45, 10)]):
+        check(f"{row['selection_strategy']}", (row["tested"], row["numeric_ki_hits"], row["hits_le_10um"]), expected)
+    check("manual median Ki (uM)", rows[2]["median_ki_um"], 61.01)
+    write_csv("selection_strategy.csv", rows, list(rows[0].keys()))
+
+
+# --------------------------------------------------------------------------- p5
+
+def stage_blinded_top50(conn, tested):
+    print("\np5 blinded top-50 follow-up selection")
+    persisted = subset_members(conn, 2)  # sub_11dc41bb
+    top50 = tested[:50]
+    check("subset sub_11dc41bb size", len(persisted), 50)
+    check("subset matches top-50 by global rank", set(persisted) == {r["ligand_id"] for r in top50}, True)
+    c = collections.Counter(r["outcome"] for r in top50)
+    check("numeric Ki hits", c["numeric"], 26)
+    check("HB", c["HB"], 2)
+    check("NH", c["NH"], 22)
+    kis = sorted(r["ki_um"] for r in top50 if r["outcome"] == "numeric")
+    check("best Ki (uM)", kis[0], 0.98)
+    check("median Ki (uM)", round(statistics.median(kis), 2), 92.09)
+    check("hits <= 10 uM", sum(1 for k in kis if k <= 10), 3)
+    check("hits <= 50 uM", sum(1 for k in kis if k <= 50), 7)
+    check("global rank range", (top50[0]["global_rank"], top50[-1]["global_rank"]), (36, 658))
+
+    conf = {
+        lid: v
+        for lid, v in conn.execute(
+            "SELECT ligand_id, value_float FROM metric WHERE run_id = ? AND metric_name='best_position_confidence'",
+            (RUN_DIFFDOCK_TOP50,),
+        )
+    }
+    poses = conn.execute("SELECT COUNT(*) FROM structure WHERE source_run_id = ?", (RUN_DIFFDOCK_TOP50,)).fetchone()[0]
+    check("DiffDock poses generated", poses, 250)
+    check("ligands docked", len(conf), 50)
+    check("best-position confidence range",
+          (round(min(conf.values()), 2), round(max(conf.values()), 2)), (-1.10, 0.48))
+    rows = [dict(r, diffdock_best_position_confidence=conf.get(r["ligand_id"], "")) for r in top50]
+    write_csv("blinded_top50.csv", rows,
+              ["ligand_id", "zinc_id", "catalog_id", "smiles", "dock_score_kcal_mol", "global_rank", "tc",
+               "selection_strategy", "ki_raw", "ki_um", "outcome", "diffdock_best_position_confidence"])
+
+
+# --------------------------------------------------------------------------- p7
+
+def interaction_fingerprints(conn, run_id, structures):
+    """{key: {(residue, interaction_type)}} for one PLIP run."""
+    out = collections.defaultdict(set)
+    for (data,) in conn.execute("SELECT data FROM result WHERE run_id = ?", (run_id,)):
+        d = json.loads(data)
+        key = structures[d["source_structure_id"]]
+        out[key].update((i["RESTYPE"] + str(i["RESNR"]), i["interaction_type"]) for i in d["interactions"])
+    return out
+
+
+def stage_pose_recovery(conn, tested):
+    print("\np7 interaction profiles and pose recovery")
+    struct = {r[0]: (r[1], r[2]) for r in conn.execute("SELECT id, target_id, ligand_id FROM structure")}
+    target_pdb = {r[0]: r[1] for r in conn.execute("SELECT id, pdb FROM target")}
+    lig_to_pdb = {r["ligand_id"]: r["cocrystal_pdb"] for r in tested if r["cocrystal_pdb"]}
+    crystal_key = {sid: target_pdb[t] for sid, (t, _) in struct.items() if t in target_pdb}
+    docked_key = {sid: lig_to_pdb.get(l, "") for sid, (_, l) in struct.items()}
+
+    crystal = interaction_fingerprints(conn, RUN_PLIP_CRYSTAL, crystal_key)
+    docked = interaction_fingerprints(conn, RUN_PLIP_DOCKED, docked_key)
+
+    recurrence = collections.Counter()
+    for fp in crystal.values():
+        recurrence.update({res for res, _ in fp})
+    for residue, expected in (("ALA318", 4), ("ASN152", 4), ("SER64", 3), ("LYS67", 3), ("THR316", 3),
+                              ("GLY320", 3), ("TYR221", 3), ("LEU119", 3), ("TYR150", 2), ("LEU293", 2)):
+        check(f"crystal {residue} seen in n/4", recurrence[residue], expected)
+
+    rows = []
+    for pdb, reported in (("9C84", (0.56, 0.56)), ("9C6P", (0.42, 0.50)),
+                          ("9DHL", (0.36, 0.64)), ("9C81", (0.21, 0.23))):
+        cry, doc = crystal[pdb], docked[pdb]
+        cry_res, doc_res = {r for r, _ in cry}, {r for r, _ in doc}
+        j_type = len(cry & doc) / len(cry | doc)
+        j_res = len(cry_res & doc_res) / len(cry_res | doc_res)
+        check(f"{pdb} Jaccard (type, residue)", (round(j_type, 2), round(j_res, 2)), reported)
+        hit = next(r for r in tested if r["cocrystal_pdb"] == pdb)
+        rows.append(
+            dict(cocrystal_pdb=pdb, catalog_id=hit["catalog_id"], zinc_id=hit["zinc_id"], ki_um=hit["ki_um"],
+                 global_rank=hit["global_rank"], dock_score_kcal_mol=hit["dock_score_kcal_mol"],
+                 interaction_type_jaccard=round(j_type, 4), residue_only_jaccard=round(j_res, 4),
+                 crystal_residues=" ".join(sorted(cry_res)), docked_rank1_residues=" ".join(sorted(doc_res)))
+        )
+
+    pb = collections.defaultdict(list)
+    for (data,) in conn.execute("SELECT data FROM result WHERE run_id = ?", (RUN_POSEBUSTERS,)):
+        d = json.loads(data)
+        sid = d["source_structure_id"]
+        pb[lig_to_pdb[struct[sid][1]]].append((sid, d["pass_fraction"]))
+    for row in rows:
+        fracs = [f for _, f in sorted(pb[row["cocrystal_pdb"]])]
+        row["posebusters_poses"] = len(fracs)
+        row["posebusters_rank1_pass_fraction"] = round(fracs[0], 3)
+        row["posebusters_mean_pass_fraction"] = round(statistics.mean(fracs), 3)
+    check("PoseBusters poses checked", sum(r["posebusters_poses"] for r in rows), 40)
+    check("PoseBusters rank-1 pass fraction (all four)",
+          {r["posebusters_rank1_pass_fraction"] for r in rows}, {0.833})
+    write_csv("interaction_fingerprints.csv", rows, list(rows[0].keys()))
+
+
+# --------------------------------------------------------------------------- p8
+
+def stage_admet_triage(conn, tested):
+    print("\np8 ADMET triage of the active hit set")
+    active = subset_members(conn, 12)  # sub_7ecdd8bb
+    by_id = {r["ligand_id"]: r for r in tested}
+    check("active numeric-Ki hit set", len(active), 298)
+    check("Ki <= 1 uM", sum(1 for l in active if by_id[l]["ki_um"] <= 1), 6)
+    check("Ki <= 10 uM", sum(1 for l in active if by_id[l]["ki_um"] <= 10), 16)
+    check("Ki <= 50 uM", sum(1 for l in active if by_id[l]["ki_um"] <= 50), 57)
+
+    met = metrics_for(conn, (RUN_ADMET_HITS, RUN_RDKIT_HITS, RUN_ALERTS_HITS, RUN_ENAMINE_HITS))
+    pred = predictions_for(conn, RUN_ADMET_HITS)
+
+    def count(fn):
+        return sum(1 for l in active if fn(met[l], pred[l]))
+
+    check("clean structural-alert profile", count(lambda m, p: m.get("structural_alert_pass") == 1), 215)
+    check("Enamine exact available", count(lambda m, p: m.get("enamine_exact_available") == 1), 71)
+    check("logS >= -3", count(lambda m, p: m["Solubility_AqSolDB"] >= -3), 84)
+    check("logS >= -4", count(lambda m, p: m["Solubility_AqSolDB"] >= -4), 208)
+    check("Caco2 >= -5", count(lambda m, p: m["Caco2_Wang"] >= -5), 147)
+    check("hERG < 0.3", count(lambda m, p: m["hERG"] < 0.3), 173)
+    check("Ames < 0.5", count(lambda m, p: p["AMES"] < 0.5), 289)
+    check("ClinTox < 0.25", count(lambda m, p: p["ClinTox"] < 0.25), 285)
+    check("DILI < 0.5", count(lambda m, p: m["DILI"] < 0.5), 4)
+    check("DILI >= 0.8", count(lambda m, p: m["DILI"] >= 0.8), 241)
+    check("failed PAINS/BRENK", 298 - count(lambda m, p: m.get("structural_alert_pass") == 1), 83)
+
+    practical = [
+        l for l in active
+        if by_id[l]["ki_um"] <= 50 and met[l].get("structural_alert_pass") == 1
+        and met[l].get("enamine_exact_available") == 1
+    ]
+    check("potent + clean + exact-available", len(practical), 9)
+    check("of those, low predicted DILI (< 0.5)", sum(1 for l in practical if met[l]["DILI"] < 0.5), 0)
+
+    rows = []
+    for lid in active:
+        m, p, t = met[lid], pred[lid], by_id[lid]
+        rows.append(
+            dict(t, logS=round(m["Solubility_AqSolDB"], 3), caco2=round(m["Caco2_Wang"], 3),
+                 hERG=round(m["hERG"], 3), DILI=round(m["DILI"], 3), AMES=round(p["AMES"], 3),
+                 ClinTox=round(p["ClinTox"], 3), QED=round(m["QED"], 3), MolWt=round(m["MolWt"], 2),
+                 MolLogP=round(m["MolLogP"], 3), TPSA=round(m["TPSA"], 2),
+                 structural_alert_pass=int(m.get("structural_alert_pass") or 0),
+                 enamine_exact_available=int(m.get("enamine_exact_available") or 0),
+                 practical_followup=int(lid in practical))
+        )
+    rows.sort(key=lambda r: r["ki_um"])
+    write_csv("admet_triage_active_hits.csv", rows,
+              ["ligand_id", "zinc_id", "catalog_id", "smiles", "ki_um", "global_rank", "dock_score_kcal_mol",
+               "cocrystal_pdb", "logS", "caco2", "hERG", "DILI", "AMES", "ClinTox", "QED", "MolWt", "MolLogP",
+               "TPSA", "structural_alert_pass", "enamine_exact_available", "practical_followup"])
+
+
+# ------------------------------------------------------------------------ p9/f2
+
+def stage_generated(conn):
+    print("\np9 and f2 generated follow-up candidates")
+    reported = {
+        # label: (n, alert-clean, property window, logS >= -4, hERG < 0.5, DILI < 0.75, Ames < 0.5, Enamine exact)
+        "MolMIM": (80, 39, 58, 61, 69, 56, 49, None),
+        "GenMol": (25, 19, 0, 21, 25, 24, 21, None),
+        "PocketXMol": (87, 36, 54, 45, 61, 23, 68, 1),
+        "PrexSyn": (20, 9, 8, 4, 14, 0, 20, 2),
+    }
+    rows, summary = [], []
+    for label, (subset, admet_run, rdkit_run, alert_run, enamine_run) in GENERATED.items():
+        ids = subset_members(conn, subset)
+        met = metrics_for(conn, (rdkit_run, alert_run) + ((enamine_run,) if enamine_run else ()))
+        pred = predictions_for(conn, admet_run)
+        names = {r[0]: r[1] for r in conn.execute("SELECT id, name FROM ligand")}
+        smiles = {r[0]: r[1] for r in conn.execute("SELECT id, smiles FROM ligand")}
+
+        def prop(lid, *keys):
+            for k in keys:
+                for src in (met[lid], pred.get(lid, {})):
+                    if src.get(k) is not None:
+                        return src[k]
+            return None
+
+        clean = window = logs = herg = dili = ames = enamine = 0
+        for lid in ids:
+            mw, logp, tpsa = prop(lid, "MolWt", "molecular_weight"), prop(lid, "MolLogP", "logP"), prop(lid, "TPSA", "tpsa")
+            in_window = 250 <= mw <= 450 and 0 <= logp <= 4 and 50 <= tpsa <= 140
+            p = pred.get(lid, {})
+            clean += met[lid].get("structural_alert_pass") == 1
+            window += in_window
+            logs += p["Solubility_AqSolDB"] >= -4
+            herg += p["hERG"] < 0.5
+            dili += p["DILI"] < 0.75
+            ames += p["AMES"] < 0.5
+            enamine += met[lid].get("enamine_exact_available") == 1
+            rows.append(
+                dict(generator=label, ligand_id=lid, name=names[lid] or "", smiles=smiles[lid],
+                     MolWt=round(mw, 2), MolLogP=round(logp, 3), TPSA=round(tpsa, 2),
+                     logS=round(p["Solubility_AqSolDB"], 3), hERG=round(p["hERG"], 3), DILI=round(p["DILI"], 3),
+                     AMES=round(p["AMES"], 3), ClinTox=round(p["ClinTox"], 3),
+                     QED=round(prop(lid, "QED"), 3),
+                     structural_alert_pass=int(met[lid].get("structural_alert_pass") or 0),
+                     enamine_exact_available=int(met[lid].get("enamine_exact_available") or 0),
+                     in_property_window=int(in_window))
+            )
+        got = (len(ids), clean, window, logs, herg, dili, ames, enamine if enamine_run else None)
+        check(label, got, reported[label])
+        summary.append(dict(generator=label, generated=len(ids), alert_clean=clean, property_window=window,
+                            logS_ge_minus4=logs, hERG_lt_0p5=herg, DILI_lt_0p75=dili, AMES_lt_0p5=ames,
+                            enamine_exact=enamine if enamine_run else ""))
+
+    shortlist = set(subset_members(conn, 21))  # sub_cb4151d8, the Boltz-2 follow-up shortlist
+    for r in rows:
+        r["boltz2_shortlist"] = int(r["ligand_id"] in shortlist)
+    check("Boltz-2 shortlist size", len(shortlist), 10)
+    write_csv("generated_candidates.csv", rows, list(rows[0].keys()))
+    write_csv("generation_summary.csv", summary, list(summary[0].keys()))
+
+
+# --------------------------------------------------------------- known caveats
+
+def stage_caveats(conn):
+    """Facts the reported summaries understate; see the README's discrepancies section."""
+    print("\nrecorded caveats")
+    pxm = json.loads(conn.execute("SELECT data FROM result WHERE run_id = 27").fetchone()[0])
+    check("PocketXMol samples requested", pxm["molecule_count"], 100)
+    check("PocketXMol succ/incomp/bad", (pxm["summary"]["succ"], pxm["summary"]["incomp"], pxm["summary"]["bad"]),
+          (85, 2, 13))
+    check("PocketXMol ligands persisted (succ + incomp)", len(subset_members(conn, 18)), 87)
+
+    g22 = json.loads(conn.execute("SELECT data FROM result WHERE run_id = 22").fetchone()[0])
+    check("GenMol run 22 succeeded", g22["ok"], False)
+    check("GenMol run 22 molecules", g22["generated_count"], 0)
+
+    check("'Ames' metric rows persisted by ADMET run 13",
+          conn.execute("SELECT COUNT(*) FROM metric WHERE run_id = 13 AND metric_name = 'Ames'").fetchone()[0], 0)
+    check("'ClinTox' metric rows anywhere",
+          conn.execute("SELECT COUNT(*) FROM metric WHERE metric_name = 'ClinTox'").fetchone()[0], 0)
+
+    boltz = [json.loads(d) for (d,) in conn.execute("SELECT data FROM result WHERE run_id = 41")]
+    check("Boltz-2 predictions attempted", len(boltz), 4)
+    check("Boltz-2 predictions that succeeded", sum(1 for b in boltz if b["ok"]), 0)
+    check("Boltz-2 failure type", {b["error_type"] for b in boltz}, {"TimeoutError"})
+
+    prexsyn = [v for (v,) in conn.execute("SELECT value_float FROM metric WHERE metric_name='prexsyn_hit_count'")]
+    check("PrexSyn seeds searched", len(prexsyn), 9)
+    check("PrexSyn analog hits returned", int(sum(prexsyn)), 79)
+    check("PrexSyn analogs persisted", len(subset_members(conn, 17)), 20)
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    conn = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    tested = load_tested(conn)
+    stage_ingestion(conn, tested)
+    stage_enrichment(conn, tested)
+    stage_strategy(tested)
+    stage_blinded_top50(conn, tested)
+    stage_pose_recovery(conn, tested)
+    stage_admet_triage(conn, tested)
+    stage_generated(conn)
+    stage_caveats(conn)
+    print(f"\n{'all reported values reproduced' if not failures else f'{failures} MISMATCHES'}")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

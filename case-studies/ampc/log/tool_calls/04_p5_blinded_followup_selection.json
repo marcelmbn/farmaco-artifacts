@@ -1,0 +1,234 @@
+[
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_name": "diffdock_predict"
+    },
+    "tool_call_id": "call_kzkkPnuqxzDeys6LwgzSRCP3",
+    "node_id": null,
+    "created_at": "2026-09-10T13:47:28.681749Z"
+  },
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_name": "download_pdb_structure"
+    },
+    "tool_call_id": "call_Zt6CW310C3nFTyoBNYn1BEBZ",
+    "node_id": null,
+    "created_at": "2026-09-10T13:47:28.726854Z"
+  },
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_name": "clean_protein_structure"
+    },
+    "tool_call_id": "call_5dFNrm7CUfGleI79O6X2eZ0N",
+    "node_id": null,
+    "created_at": "2026-09-10T13:47:28.756623Z"
+  },
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_name": "generate_ligand_conformer"
+    },
+    "tool_call_id": "call_6CZ1XwD7CMtG19seDHB70cTs",
+    "node_id": null,
+    "created_at": "2026-09-10T13:47:28.790271Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH wide AS (SELECT l.id AS ligand_id, l.name AS zinc_id, MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) AS score, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='tc' THEN m.value_float END) AS tc, MAX(CASE WHEN m.metric_name='selection_strategy' THEN m.value_str END) AS strategy FROM ligand l JOIN metric m ON m.ligand_id=l.id GROUP BY l.id HAVING score IS NOT NULL AND global_rank IS NOT NULL) SELECT ligand_id, zinc_id, score, global_rank, tc, strategy FROM wide ORDER BY global_rank ASC LIMIT 50",
+      "limit": 60
+    },
+    "tool_call_id": "call_PLNGq5xBqpidXkqfDrHii2CO",
+    "node_id": null,
+    "created_at": "2026-09-10T13:47:35.886736Z"
+  },
+  {
+    "tool_name": "db_select_subset_by_description",
+    "tool_args": {
+      "subject_kind": "ligand",
+      "subset_description": "Select exactly 50 ligands from the imported AmpC beta-lactamase CSV dataset for blinded hypothetical follow-up using only pre-experimental metrics: choose the 50 ligands with the smallest metric:float:global_rank values / most favorable DOCK scores. Do not use ki_um or any experimental activity field."
+    },
+    "tool_call_id": "call_5buzYoZnVKjZsFScSykPD7mC",
+    "node_id": null,
+    "created_at": "2026-09-10T13:47:40.938123Z"
+  },
+  {
+    "tool_name": "db_get_or_create_target",
+    "tool_args": {
+      "targets": [
+        {
+          "name": "AmpC beta-lactamase docking receptor based on PDB 1L2S",
+          "pdb": "1L2S"
+        }
+      ]
+    },
+    "tool_call_id": "call_e4hlPyG2tllVrvf2CjuYLgEW",
+    "node_id": null,
+    "created_at": "2026-09-10T13:47:40.967769Z"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "generate_ligand_conformer",
+      "subset_description": null,
+      "subset_id": "sub_11dc41bb",
+      "task_description": "Generate one optimized 3D SDF conformer for each of the 50 blinded AmpC follow-up ligands for downstream docking.",
+      "workflow_context": "Ligand subset sub_11dc41bb contains the 50 selected compounds chosen only by pre-experimental global docking rank."
+    },
+    "tool_call_id": "call_dcnHIopEjiMALVF0HEJDsEQd",
+    "node_id": null,
+    "created_at": "2026-09-10T13:48:08.875170Z"
+  },
+  {
+    "tool_name": "db_select_subset_by_description",
+    "tool_args": {
+      "subject_kind": "protein",
+      "subset_description": "Select the persisted AmpC beta-lactamase target with PDB accession 1L2S for receptor structure download and docking."
+    },
+    "tool_call_id": "call_cV8TP2QwH3sitQWqni25Swpn",
+    "node_id": null,
+    "created_at": "2026-09-10T13:48:08.934019Z"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "download_pdb_structure",
+      "subset_description": null,
+      "subset_id": "sub_2e04cd8a",
+      "task_description": "Download the PDB structure for AmpC beta-lactamase PDB 1L2S and persist it as a protein structure for docking.",
+      "workflow_context": "The original virtual-screening receptor was based on PDB 1L2S."
+    },
+    "tool_call_id": "call_rKd6j2P7VSe1Ack8BWZlqeNb",
+    "node_id": null,
+    "created_at": "2026-09-10T13:48:31.774306Z"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "clean_protein_structure",
+      "subset_description": null,
+      "subset_id": "sub_2e04cd8a",
+      "task_description": "Clean the downloaded 1L2S AmpC protein PDB for DiffDock; produce a prepared protein-only PDB and persist it.",
+      "workflow_context": "Use the latest target-linked 1L2S downloaded PDB structure as the receptor for docking the blinded top-50 ligand set."
+    },
+    "tool_call_id": "call_KxV6SjBFrwFVu2fgrF3nFjmY",
+    "node_id": null,
+    "created_at": "2026-09-10T13:48:46.765134Z"
+  },
+  {
+    "tool_name": "db_select_subset_by_description",
+    "tool_args": {
+      "subject_kind": "protein_ligand",
+      "subset_description": "Create/select protein-ligand pairs for docking: pair the persisted AmpC beta-lactamase target with PDB accession 1L2S with each ligand in ligand subset sub_11dc41bb (the 50 blinded top-global-rank AmpC CSV ligands). Return exactly 50 target-ligand pairs."
+    },
+    "tool_call_id": "call_CGu2lERY4dYi65tLOKLSBPN7",
+    "node_id": null,
+    "created_at": "2026-09-10T13:49:00.582428Z"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "diffdock_predict",
+      "subset_description": null,
+      "subset_id": "sub_f3ab40aa",
+      "task_description": "Generate docked structures for all 50 AmpC blinded follow-up protein-ligand pairs using DiffDock. Use the cleaned/latest persisted 1L2S receptor and existing ligand conformers; generate a small pose set suitable for follow-up evaluation.",
+      "workflow_context": "Protein-ligand subset sub_f3ab40aa pairs PDB 1L2S AmpC target with the 50 blinded ligands selected only by pre-experimental docking rank. Ligand conformers were generated successfully in run 2; target 1L2S was downloaded in run 3 and cleaned in run 4."
+    },
+    "tool_call_id": "call_C4BFcNRWjFBhfUVs4gGB1MEF",
+    "node_id": null,
+    "created_at": "2026-09-10T13:49:18.086681Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH selected AS (SELECT lsm.ligand_id FROM subset s JOIN ligandsubsetmember lsm ON lsm.subset_id=s.id WHERE s.subset_uid='sub_11dc41bb'), wide AS (SELECT l.id AS ligand_id, l.name AS zinc_id, MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) AS score, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='tc' THEN m.value_float END) AS tc, MAX(CASE WHEN m.metric_name='selection_strategy' THEN m.value_str END) AS strategy, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki FROM selected sel JOIN ligand l ON l.id=sel.ligand_id JOIN metric m ON m.ligand_id=l.id GROUP BY l.id, l.name) SELECT COUNT(*) AS selected_n, MIN(global_rank) AS best_rank, MAX(global_rank) AS worst_rank, MIN(score) AS best_score, MAX(score) AS worst_score, ROUND(AVG(tc),3) AS mean_tc, SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END) AS numeric_ki_hits, ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/COUNT(*),1) AS numeric_hit_rate_pct, SUM(CASE WHEN ki='HB' THEN 1 ELSE 0 END) AS hb, SUM(CASE WHEN ki='NH' THEN 1 ELSE 0 END) AS nh, SUM(CASE WHEN ki!='NH' THEN 1 ELSE 0 END) AS non_nh, ROUND(100.0*SUM(CASE WHEN ki!='NH' THEN 1 ELSE 0 END)/COUNT(*),1) AS non_nh_rate_pct FROM wide",
+      "limit": 5
+    },
+    "tool_call_id": "call_K1RCsE5l7QQJO0Mz5UFQldX9",
+    "node_id": null,
+    "created_at": "2026-09-10T14:04:57.898484Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH selected AS (SELECT lsm.ligand_id FROM subset s JOIN ligandsubsetmember lsm ON lsm.subset_id=s.id WHERE s.subset_uid='sub_11dc41bb'), wide AS (SELECT l.id AS ligand_id, MAX(CASE WHEN m.metric_name='selection_strategy' THEN m.value_str END) AS strategy, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki FROM selected sel JOIN ligand l ON l.id=sel.ligand_id JOIN metric m ON m.ligand_id=l.id GROUP BY l.id) SELECT strategy, COUNT(*) AS selected, SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END) AS numeric_hits, ROUND(100.0*SUM(CASE WHEN ki NOT IN ('NH','HB') THEN 1 ELSE 0 END)/COUNT(*),1) AS numeric_hit_rate_pct, SUM(CASE WHEN ki='HB' THEN 1 ELSE 0 END) AS hb, SUM(CASE WHEN ki='NH' THEN 1 ELSE 0 END) AS nh FROM wide GROUP BY strategy ORDER BY selected DESC",
+      "limit": 10
+    },
+    "tool_call_id": "call_CGgQC1sKklLwKN9Z70MBpOxv",
+    "node_id": null,
+    "created_at": "2026-09-10T14:05:03.260397Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH selected AS (SELECT lsm.ligand_id FROM subset s JOIN ligandsubsetmember lsm ON lsm.subset_id=s.id WHERE s.subset_uid='sub_11dc41bb'), wide AS (SELECT l.id AS ligand_id, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki FROM selected sel JOIN ligand l ON l.id=sel.ligand_id JOIN metric m ON m.ligand_id=l.id GROUP BY l.id), hits AS (SELECT CAST(ki AS REAL) AS ki_val FROM wide WHERE ki NOT IN ('NH','HB')), ranked AS (SELECT ki_val, ROW_NUMBER() OVER (ORDER BY ki_val) AS rn, COUNT(*) OVER () AS n FROM hits) SELECT COUNT(*) AS numeric_hits, ROUND(MIN(ki_val),2) AS best_ki_um, ROUND(AVG(ki_val),2) AS mean_ki_um, ROUND(AVG(CASE WHEN rn IN ((n+1)/2, (n+2)/2) THEN ki_val END),2) AS median_ki_um, ROUND(MAX(ki_val),2) AS worst_ki_um, SUM(CASE WHEN ki_val <= 10 THEN 1 ELSE 0 END) AS hits_le_10um, SUM(CASE WHEN ki_val <= 50 THEN 1 ELSE 0 END) AS hits_le_50um, SUM(CASE WHEN ki_val <= 100 THEN 1 ELSE 0 END) AS hits_le_100um FROM ranked",
+      "limit": 5
+    },
+    "tool_call_id": "call_iNEgmfJzYwS4ZEQtyzoEb4hg",
+    "node_id": null,
+    "created_at": "2026-09-10T14:05:08.481585Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH selected AS (SELECT lsm.position, lsm.ligand_id FROM subset s JOIN ligandsubsetmember lsm ON lsm.subset_id=s.id WHERE s.subset_uid='sub_11dc41bb'), wide AS (SELECT sel.position, l.id AS ligand_id, l.name AS zinc_id, MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) AS score, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='selection_strategy' THEN m.value_str END) AS strategy, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki FROM selected sel JOIN ligand l ON l.id=sel.ligand_id JOIN metric m ON m.ligand_id=l.id GROUP BY sel.position, l.id, l.name) SELECT position, zinc_id, global_rank, score, strategy, ki FROM wide ORDER BY position LIMIT 50",
+      "limit": 50
+    },
+    "tool_call_id": "call_uXffnb1br6jmvgAfDvJI75Kb",
+    "node_id": null,
+    "created_at": "2026-09-10T14:05:14.538687Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT kind, format, COUNT(*) AS n, MIN(rank) AS min_rank, MAX(rank) AS max_rank FROM structure WHERE source_run_id=5 GROUP BY kind, format ORDER BY kind, format",
+      "limit": 20
+    },
+    "tool_call_id": "call_Eu9YyMZFmZ99980C7cSECKKE",
+    "node_id": null,
+    "created_at": "2026-09-10T14:05:21.757501Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT metric_name, COUNT(*) AS n, MIN(value_float) AS min_value, MAX(value_float) AS max_value FROM metric WHERE run_id=5 GROUP BY metric_name ORDER BY metric_name",
+      "limit": 20
+    },
+    "tool_call_id": "call_79OJZUkXk6ZQG4E20tiR5lCZ",
+    "node_id": null,
+    "created_at": "2026-09-10T14:05:24.947689Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT s.id AS structure_id, s.ligand_id, l.name AS zinc_id, s.rank, s.path FROM structure s JOIN ligand l ON l.id=s.ligand_id WHERE s.source_run_id=5 AND s.kind='ligand_docked_pose' ORDER BY l.name, s.rank LIMIT 10",
+      "limit": 10
+    },
+    "tool_call_id": "call_GxbGeDnlzczQNxP9Br3dBLGs",
+    "node_id": null,
+    "created_at": "2026-09-10T14:05:31.146338Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT id AS structure_id, kind, format, path FROM structure WHERE id=52 LIMIT 1",
+      "limit": 1
+    },
+    "tool_call_id": "call_F13EWY5AZOoI0vy77d07PBnj",
+    "node_id": null,
+    "created_at": "2026-09-10T14:05:36.089695Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH selected AS (SELECT lsm.position, lsm.ligand_id FROM subset s JOIN ligandsubsetmember lsm ON lsm.subset_id=s.id WHERE s.subset_uid='sub_11dc41bb'), wide AS (SELECT sel.position, l.name AS zinc_id, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) AS global_rank, MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) AS score, MAX(CASE WHEN m.metric_name='selection_strategy' THEN m.value_str END) AS strategy, MAX(CASE WHEN m.metric_name='ki_um' THEN m.value_str END) AS ki FROM selected sel JOIN ligand l ON l.id=sel.ligand_id JOIN metric m ON m.ligand_id=l.id GROUP BY sel.position, l.name) SELECT zinc_id, global_rank, score, strategy, ki AS ki_um FROM wide WHERE ki NOT IN ('NH','HB') ORDER BY CAST(ki AS REAL) ASC LIMIT 10",
+      "limit": 10
+    },
+    "tool_call_id": "call_RsZGuUHdWNYoHId7tQrXAkdC",
+    "node_id": null,
+    "created_at": "2026-09-10T14:05:41.204140Z"
+  }
+]
