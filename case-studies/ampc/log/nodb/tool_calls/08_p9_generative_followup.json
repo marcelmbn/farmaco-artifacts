@@ -1,0 +1,389 @@
+[
+  {
+    "tool_name": "raw_molmim_generate",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc2c(cc1NS(=O)(=O)c1cccc(Cl)c1O)c(C)nn2C",
+      "timeout": 300,
+      "num_molecules": 20,
+      "iterations": 30,
+      "property_name": "QED",
+      "minimize": false,
+      "min_similarity": 0.65,
+      "scaled_radius": 1.0,
+      "particles": 20
+    },
+    "tool_call_id": "call_UqaWkFbAZRvX3Erl1kyf4gyQ",
+    "node_id": null,
+    "created_at": "2026-09-18T18:52:11.964698Z"
+  },
+  {
+    "tool_name": "raw_molmim_generate",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCc2c(NS(=O)(=O)c3cccc(Cl)c3O)cccc21",
+      "timeout": 300,
+      "num_molecules": 20,
+      "iterations": 30,
+      "property_name": "QED",
+      "minimize": false,
+      "min_similarity": 0.65,
+      "scaled_radius": 1.0,
+      "particles": 20
+    },
+    "tool_call_id": "call_0aVDjNswavpu8kGqPQc189eb",
+    "node_id": null,
+    "created_at": "2026-09-18T18:52:12.600929Z"
+  },
+  {
+    "tool_name": "raw_molmim_generate",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)CC=1C=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1C",
+      "timeout": 300,
+      "num_molecules": 20,
+      "iterations": 30,
+      "property_name": "QED",
+      "minimize": false,
+      "min_similarity": 0.65,
+      "scaled_radius": 1.0,
+      "particles": 20
+    },
+    "tool_call_id": "call_ENf8cLT59Fnk6ACQRlB1QsHX",
+    "node_id": null,
+    "created_at": "2026-09-18T18:52:13.270694Z"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc2c(cc1NS(=O)(=O)c1cccc(Cl)c1O)c(C)nn2C",
+      "top": 10,
+      "num_samples": 64,
+      "max_length": 16,
+      "timeout": 300
+    },
+    "tool_call_id": "call_abcNSo85CCYUnjTxhxhyDXgC",
+    "node_id": null,
+    "created_at": "2026-09-18T18:52:14.276533Z"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCc2c(NS(=O)(=O)c3cccc(Cl)c3O)cccc21",
+      "top": 10,
+      "num_samples": 64,
+      "max_length": 16,
+      "timeout": 300
+    },
+    "tool_call_id": "call_vejmlv3NqRSJCiym2H60dZ87",
+    "node_id": null,
+    "created_at": "2026-09-18T18:52:15.017905Z"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cc1nn(C)c(C)c1NS(=O)(=O)c1cccc(Cl)c1O",
+      "metric_names": [
+        "all"
+      ]
+    },
+    "tool_call_id": "call_zToSHjZra94LWemBng51vzmx",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:27.426986Z"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cc1nn(C)cc1S(=O)(=O)Nc1cccc(Cl)c1O",
+      "metric_names": [
+        "all"
+      ]
+    },
+    "tool_call_id": "call_69jTxUEpoGIiDuK2j9ocdXjV",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:29.035635Z"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cc1nn(C)c2ncc(S(=O)(=O)Nc3cccc(Cl)c3O)cc12",
+      "metric_names": [
+        "all"
+      ]
+    },
+    "tool_call_id": "call_WuIchmoCQQQWMusj17U7C3qD",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:29.754396Z"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCc2cc(S(=O)(=O)Nc3cccc(Cl)c3O)ccc21",
+      "metric_names": [
+        "all"
+      ]
+    },
+    "tool_call_id": "call_4QZJsHTPtxxuXj9nqCO9s3Qe",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:30.415213Z"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCc2c1cccc2S(=O)(=O)Nc1cccc(Cl)c1O",
+      "metric_names": [
+        "all"
+      ]
+    },
+    "tool_call_id": "call_FHDevf5dqPWKNOn39lovHSY9",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:31.087639Z"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=S(=O)(NCc1ccccc1)c1cccc(Cl)c1O",
+      "metric_names": [
+        "all"
+      ]
+    },
+    "tool_call_id": "call_9JBJVrmwT5wwHLKKUWp9FvzF",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:31.738444Z"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "Cc1nn(C)c(C)c1NS(=O)(=O)c1cccc(Cl)c1O",
+      "filters": [
+        "all"
+      ],
+      "include_matches": true,
+      "max_matches": 10
+    },
+    "tool_call_id": "call_zmDpScbNlKZBdZ4gF3ZE4Oh1",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:37.598717Z"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "Cc1nn(C)cc1S(=O)(=O)Nc1cccc(Cl)c1O",
+      "filters": [
+        "all"
+      ],
+      "include_matches": true,
+      "max_matches": 10
+    },
+    "tool_call_id": "call_dloVhsoYuhrG4MwoyDs3O2JV",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:39.077261Z"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "Cc1nn(C)c2ncc(S(=O)(=O)Nc3cccc(Cl)c3O)cc12",
+      "filters": [
+        "all"
+      ],
+      "include_matches": true,
+      "max_matches": 10
+    },
+    "tool_call_id": "call_nVFHX2w5o0apdohq8EJAH4x0",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:40.073813Z"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCc2cc(S(=O)(=O)Nc3cccc(Cl)c3O)ccc21",
+      "filters": [
+        "all"
+      ],
+      "include_matches": true,
+      "max_matches": 10
+    },
+    "tool_call_id": "call_TXe3RMeOoxt2nI8POCWwZgu3",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:40.794798Z"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCc2c1cccc2S(=O)(=O)Nc1cccc(Cl)c1O",
+      "filters": [
+        "all"
+      ],
+      "include_matches": true,
+      "max_matches": 10
+    },
+    "tool_call_id": "call_VvlglBPm2RcRyCXnwKawcgjS",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:41.442960Z"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "O=S(=O)(NCc1ccccc1)c1cccc(Cl)c1O",
+      "filters": [
+        "all"
+      ],
+      "include_matches": true,
+      "max_matches": 10
+    },
+    "tool_call_id": "call_CZ5dvYwDG7XL2dnBng2bFuOh",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:42.161878Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1nn(C)c(C)c1NS(=O)(=O)c1cccc(Cl)c1O",
+      "timeout": 300
+    },
+    "tool_call_id": "call_yONXxg2A4w6wAkczJSsV9xkJ",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:48.813509Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1nn(C)cc1S(=O)(=O)Nc1cccc(Cl)c1O",
+      "timeout": 300
+    },
+    "tool_call_id": "call_58XPjLZUI5ELtWlpjpTUj6t1",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:50.421326Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1nn(C)c2ncc(S(=O)(=O)Nc3cccc(Cl)c3O)cc12",
+      "timeout": 300
+    },
+    "tool_call_id": "call_eZPpU1oE8zZKm0xfAvhXr99V",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:51.528916Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCc2cc(S(=O)(=O)Nc3cccc(Cl)c3O)ccc21",
+      "timeout": 300
+    },
+    "tool_call_id": "call_TGYCRGcMPoszWpd2euZ6wfNS",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:52.192706Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCc2c1cccc2S(=O)(=O)Nc1cccc(Cl)c1O",
+      "timeout": 300
+    },
+    "tool_call_id": "call_C1NKMqRz1KfmoOv83I9DmktH",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:52.868329Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "O=S(=O)(NCc1ccccc1)c1cccc(Cl)c1O",
+      "timeout": 300
+    },
+    "tool_call_id": "call_BweVeNEJobEagAKoUnVuCUTB",
+    "node_id": null,
+    "created_at": "2026-09-18T18:54:53.523550Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "Cc1nn(C)c(C)c1NS(=O)(=O)c1cccc(Cl)c1O",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_TVuV1ze5i6r7abrIkcVfgqMM",
+    "node_id": null,
+    "created_at": "2026-09-18T18:55:08.610751Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "Cc1nn(C)cc1S(=O)(=O)Nc1cccc(Cl)c1O",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_kF3zLUlnoNvrL1WloFYbUvMx",
+    "node_id": null,
+    "created_at": "2026-09-18T18:55:10.029393Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "Cc1nn(C)c2ncc(S(=O)(=O)Nc3cccc(Cl)c3O)cc12",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_RF3qrzhNTNRsEsXWEFG2wQjf",
+    "node_id": null,
+    "created_at": "2026-09-18T18:55:10.666249Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCc2cc(S(=O)(=O)Nc3cccc(Cl)c3O)ccc21",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_KbVZi3hnSyk43J7XTLLSRldl",
+    "node_id": null,
+    "created_at": "2026-09-18T18:55:11.311953Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "O=S(=O)(NCc1ccccc1)c1cccc(Cl)c1O",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_UeR5hvzYk4SddfjUGOdgISJZ",
+    "node_id": null,
+    "created_at": "2026-09-18T18:55:11.966117Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem, DataStructs\nfrom rdkit.Chem import AllChem\nseeds={\n'ZINCox000008HLjQ Ki0.46':'Cc1nc2c(cc1NS(=O)(=O)c1cccc(Cl)c1O)c(C)nn2C',\n'ZINCox0000081DUA Ki0.95':'CC(=O)N1CCc2c(NS(=O)(=O)c3cccc(Cl)c3O)cccc21',\n'ZINCnA000006ySao Ki0.98':'CS(=O)CC=1C=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1C',\n'ZINCnO00000dMi90 Ki0.86':'Cc1nc2cc(Cl)c(NS(=O)(=O)c3cccc(Cl)c3O)cc2s1'}\ncands={\n'A_MolMIM_pyrazole_trunc':'Cc1nn(C)c(C)c1NS(=O)(=O)c1cccc(Cl)c1O',\n'B_Prexsyn_pyrazole_sulfonamide':'Cc1nn(C)cc1S(=O)(=O)Nc1cccc(Cl)c1O',\n'C_Prexsyn_fused_pyrazolopyridine':'Cc1nn(C)c2ncc(S(=O)(=O)Nc3cccc(Cl)c3O)cc12',\n'D_9DHL_regioisomer':'CC(=O)N1CCc2cc(S(=O)(=O)Nc3cccc(Cl)c3O)ccc21',\n'E_9DHL_sulfonamide_swap':'CC(=O)N1CCc2c1cccc2S(=O)(=O)Nc1cccc(Cl)c1O',\n'F_benzyl_sulfonamide':'O=S(=O)(NCc1ccccc1)c1cccc(Cl)c1O'}\nseedfps={k:AllChem.GetMorganFingerprintAsBitVect(Chem.MolFromSmiles(s),2,2048) for k,s in seeds.items()}\nfor name,s in cands.items():\n    fp=AllChem.GetMorganFingerprintAsBitVect(Chem.MolFromSmiles(s),2,2048)\n    sims=[(k,DataStructs.TanimotoSimilarity(fp,v)) for k,v in seedfps.items()]\n    best=max(sims,key=lambda x:x[1])\n    print(name, 'best_seed', best[0], 'Tc', round(best[1],3), 'all', [(k.split()[0],round(v,3)) for k,v in sims])"
+    },
+    "tool_call_id": "call_S4E2y2mZ3GWV7LccFcQk3lPl",
+    "node_id": null,
+    "created_at": "2026-09-18T18:55:19.174823Z"
+  }
+]

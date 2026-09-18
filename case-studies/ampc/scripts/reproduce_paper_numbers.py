@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "data" / "farmaco.db"
 RERUN = ROOT / "data" / "boltz2_rerun"
+NODB = ROOT / "analysis" / "nodb_cost_comparison.csv"
 CSV = ROOT / "input" / "ampc_beta-lactamase.csv"
 OUT = ROOT / "analysis"
 
@@ -633,6 +634,70 @@ def stage_boltz2_rerun(cascade):
                "complex_ipde", "complex_pde", "msa_status", "http_status", "structure"])
 
 
+# The per-turn ablation table as the manuscript prints it:
+# turn, calls/cost/latency with the database, then the same without it.
+NODB_REPORTED = [
+    (1,  11, 0.25, 84,   5,  0.14, 48),
+    (2,  14, 0.37, 112,  5,  0.27, 77),
+    (3,  5,  0.19, 42,   2,  0.13, 38),
+    (4,  34, 0.78, 1153, 35, 2.03, 1128),
+    (5,  15, 1.07, 501,  5,  1.22, 218),
+    (6,  82, 5.55, 3897, 22, 4.76, 907),
+    (7,  30, 2.42, 1100, 16, 2.62, 627),
+    (8,  48, 2.55, 1049, 7,  1.46, 422),
+    (9,  1,  0.21, 190,  1,  0.25, 119),
+    (10, 63, 3.76, 2258, 5,  1.09, 368),
+]
+
+
+def stage_nodb_ablation():
+    """The no-database ablation table, re-derived from the recorded per-turn costs."""
+    print("\nNo-database ablation (2026-09-18, analysis/nodb_cost_comparison.csv)")
+    with open(NODB, newline="") as handle:
+        rows = list(csv.DictReader(handle))
+
+    check("turns compared", len(rows), 10)
+    for turn, a_calls, a_cost, a_lat, b_calls, b_cost, b_lat in NODB_REPORTED:
+        row = rows[turn - 1]
+        check(f"turn {turn} model calls (db, no-db)",
+              (int(row["db_llm_calls"]), int(row["nodb_llm_calls"])), (a_calls, b_calls))
+        # The table rounds cost to cents and latency to whole seconds.
+        check(f"turn {turn} cost USD (db, no-db)",
+              (round(float(row["db_cost_usd"]), 2), round(float(row["nodb_cost_usd"]), 2)),
+              (a_cost, b_cost))
+        check(f"turn {turn} latency s (db, no-db)",
+              (round(float(row["db_latency_seconds"])), round(float(row["nodb_latency_seconds"]))),
+              (a_lat, b_lat))
+
+    totals = lambda key: sum(float(r[key]) for r in rows)
+    check("total model calls (db, no-db)",
+          (int(totals("db_llm_calls")), int(totals("nodb_llm_calls"))), (303, 103))
+    check("total cost USD (db, no-db)",
+          (round(totals("db_cost_usd"), 2), round(totals("nodb_cost_usd"), 2)), (17.16, 13.97))
+    check("total latency s (db, no-db)",
+          (round(totals("db_latency_seconds")), round(totals("nodb_latency_seconds"))), (10387, 3952))
+
+    # Four turns are cheaper with the database. Three are the bulk-data turns the
+    # manuscript names; the fourth is turn 9, which calls no tool at all and answers
+    # from context, and where the gap is USD 0.04.
+    cheaper_with_db = [int(r["turn"]) for r in rows
+                       if float(r["db_cost_usd"]) < float(r["nodb_cost_usd"])]
+    check("turns cheaper with the database", cheaper_with_db, [4, 5, 7, 9])
+    check("of those, the bulk-data turns",
+          [t for t in cheaper_with_db if int(rows[t - 1]["db_tool_calls"]) > 0], [4, 5, 7])
+    check("turn 9 makes no tool call in either configuration",
+          (int(rows[8]["db_tool_calls"]), int(rows[8]["nodb_tool_calls"])), (0, 0))
+
+    # The no-database run indexes eleven turns; the eleventh has no mode A counterpart.
+    with open(ROOT / "log" / "nodb" / "run_index.csv", newline="") as handle:
+        index = list(csv.DictReader(handle))
+    check("no-database turns recorded", len(index), 11)
+    check("no-database turns completed",
+          sorted({r["turn_status"] for r in index}), ["completed"])
+    check("eleventh turn is the Boltz-2 one that failed with the database",
+          index[10]["prompt"], "f3_boltz2_affinity_incomplete")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     conn = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
@@ -646,6 +711,7 @@ def main():
     stage_generated(conn)
     stage_caveats(conn)
     stage_boltz2_rerun(conn)
+    stage_nodb_ablation()
     print(f"\n{'all reported values reproduced' if not failures else f'{failures} MISMATCHES'}")
     return 1 if failures else 0
 

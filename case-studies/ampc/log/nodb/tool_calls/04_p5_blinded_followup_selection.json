@@ -1,0 +1,1597 @@
+[
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd, numpy as np\nfrom pathlib import Path\n\ndf=pd.read_csv('ampc_beta-lactamase.csv', encoding='utf-8-sig')\n# PRE-EXPERIMENT SELECTION ONLY: use No., identifiers, score/rank, Tc, SMILES, existing selection label maybe not Ki. Do not inspect Ki here.\n# Strategy: restrict to strong docking ranks, enforce chemical validity and one-per-scaffold diversity, prioritize rank then score.\ntry:\n    from rdkit import Chem\n    from rdkit.Chem.Scaffolds import MurckoScaffold\n    from rdkit.Chem import Descriptors, QED\n    rows=[]\n    for i,row in df.iterrows():\n        smi=row['SMILES']\n        mol=Chem.MolFromSmiles(smi)\n        if mol is None:\n            continue\n        mw=Descriptors.MolWt(mol); logp=Descriptors.MolLogP(mol); tpsa=Descriptors.TPSA(mol); rb=Descriptors.NumRotatableBonds(mol); qed=QED.qed(mol)\n        scaf=MurckoScaffold.MurckoScaffoldSmiles(mol=mol) or smi\n        rows.append((i,mw,logp,tpsa,rb,qed,scaf))\n    props=pd.DataFrame(rows, columns=['idx','MW','LogP','TPSA','RotB','QED','Scaffold']).set_index('idx')\n    dfx=df.join(props)\n    # permissive medchem filters, only pre-experimental info\n    cand=dfx[(dfx['Global rank']<=10000) & (dfx['MW'].between(250,650)) & (dfx['LogP'].between(-1,6)) & (dfx['TPSA']<=180) & (dfx['RotB']<=12)].copy()\n    cand=cand.sort_values(['Global rank','DOCK score (kcal/mol)'], ascending=[True, True])\n    selected=[]; used=set()\n    for _,r in cand.iterrows():\n        if r['Scaffold'] not in used:\n            selected.append(r)\n            used.add(r['Scaffold'])\n        if len(selected)==50: break\n    if len(selected)<50:\n        for _,r in cand.iterrows():\n            if int(r['No.']) not in [int(x['No.']) for x in selected]:\n                selected.append(r)\n            if len(selected)==50: break\n    sel=pd.DataFrame(selected)\nexcept Exception as e:\n    # fallback: top 50 rank if RDKit not available\n    sel=df.sort_values(['Global rank','DOCK score (kcal/mol)'], ascending=[True, True]).head(50).copy()\n    sel['selection_note']='fallback_top_rank'\n\n# write pre-experimental selection file without Ki\npre_cols=['No.','ZINC ID','Catalog ID','DOCK score (kcal/mol)','Global rank','Tc','SMILES']\nextra=[c for c in ['MW','LogP','TPSA','RotB','QED','Scaffold'] if c in sel.columns]\nsel_out=sel[pre_cols+extra].copy()\nsel_out.insert(0,'Followup_rank', range(1,len(sel_out)+1))\nsel_out.to_csv('ampc_followup_50_preexp_selection.csv', index=False)\n# write full evaluation (post hoc) separately\nki_num=pd.to_numeric(df['Ki (uM)'], errors='coerce')\neval_df=sel_out.merge(df[['No.','Ki (uM)','Unnamed: 8']], on='No.', how='left').rename(columns={'Unnamed: 8':'Original_selection_label'})\neval_df['Ki_num']=pd.to_numeric(eval_df['Ki (uM)'], errors='coerce')\neval_df['Outcome']=np.where(eval_df['Ki_num'].notna(),'hit', np.where(eval_df['Ki (uM)'].eq('HB'),'HB','NH'))\neval_df.to_csv('ampc_followup_50_posthoc_evaluation.csv', index=False)\nprint('selected_count', len(sel_out))\nprint('preexp_file ampc_followup_50_preexp_selection.csv')\nprint('posthoc_file ampc_followup_50_posthoc_evaluation.csv')\nprint(sel_out[['Followup_rank','No.','ZINC ID','DOCK score (kcal/mol)','Global rank','Tc']].to_string(index=False))\nprint('\\nPOSTHOC SUMMARY')\nprint(eval_df['Outcome'].value_counts(dropna=False).to_string())\nprint('hit_rate_all_pct', round(100*(eval_df['Outcome'].eq('hit')).mean(),1))\nprint('hit_rate_excl_HB_pct', round(100*(eval_df['Outcome'].eq('hit')).sum()/(~eval_df['Outcome'].eq('HB')).sum(),1))\nhits=eval_df[eval_df['Outcome'].eq('hit')]\nprint('Ki_stats_hits count min median mean max')\nprint(len(hits), hits.Ki_num.min(), hits.Ki_num.median(), hits.Ki_num.mean(), hits.Ki_num.max())\nprint('strategy_counts_original')\nprint(eval_df['Original_selection_label'].value_counts(dropna=False).to_string())\nprint('\\nPOSTHOC SELECTED TABLE')\nprint(eval_df[['Followup_rank','No.','ZINC ID','DOCK score (kcal/mol)','Global rank','Tc','Ki (uM)','Outcome','Original_selection_label']].to_string(index=False))"
+    },
+    "tool_call_id": "call_YXe6Id3k0AcbWG6jt8NNRig7",
+    "node_id": null,
+    "created_at": "2026-09-18T17:54:23.018670Z"
+  },
+  {
+    "tool_name": "raw_pdb_download",
+    "tool_args": {
+      "pdb_id": "1L2S"
+    },
+    "tool_call_id": "call_3v6cY9N8IgBGOLBDZyCJKQcL",
+    "node_id": null,
+    "created_at": "2026-09-18T17:54:44.815548Z"
+  },
+  {
+    "tool_name": "raw_clean_protein_structure",
+    "tool_args": {
+      "pdb_path": "1L2S_1l2s_f973c996.pdb"
+    },
+    "tool_call_id": "call_KXx73kHXDzsjFmsha18XTxiY",
+    "node_id": null,
+    "created_at": "2026-09-18T17:54:49.187580Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd, json\nsel=pd.read_csv('ampc_followup_50_preexp_selection.csv')\nitems=sel[['Followup_rank','No.','ZINC ID','SMILES']].to_dict('records')\nprint(json.dumps(items))"
+    },
+    "tool_call_id": "call_Ul2SAE9VOsahhrv4YD2Y8alN",
+    "node_id": null,
+    "created_at": "2026-09-18T17:54:55.540259Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC=1C=CC(OCCCC(=O)N2CCC(CC2)(C#N)C(=O)O)=C(Cl)C1",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_uUKs555ccyCvNe3KG4HnMPyI",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:05.748817Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC=1OC=NC1C(=O)NNS(=O)(=O)C=2C=CC(C#N)=C(C2)[N+](=O)[O-]",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_waMHoR8rIH7px7l8IYk7jVGM",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:05.811686Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC=1C=CC=2CCN(CC2C1Br)C(=O)CN3C=C(C#N)C(=O)NC3=O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_wM4Oy0IYJMzFsRti0oYAmVUo",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:05.906955Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CN1C=CN=C1C2CC(CCO2)NS(=O)(=O)C=3C=CC=C(Cl)C3O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_yrKQMavuP4GZIETe2fGr1TkC",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:05.977555Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "COC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)C=1C=CC=C(Cl)C1O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_twnwjDtoz6aTjLbLunx6tF43",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:06.031059Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC1=NC(=CS1)C2=CC=C(CNS(=O)(=O)C=3C=C(Cl)C=C(Cl)C3O)O2",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_doxCsuHaQpDB8ynRVBUPotrP",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:06.114884Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC(NS(=O)(=O)C=1C=NN(C)C1C(=O)O)C2=NC(=CS2)C=3C=CC=CC3",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_qJXmXB6RHmUDgxwvDcCNILqd",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:06.233045Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)CC=1C=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1C",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_l6Y1yKA8C4ZytPzzX6jbZYPt",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:06.319225Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CCSC=3C=CC(Cl)=CC23",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_s4qqHM8KLQDZUQJhyhCNyqRf",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:06.437029Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CC(C)(C)OC=3C=CC(F)=CC23",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_3qd2ihOusMqqS9lYDEdLSvvd",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:06.529114Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC=2C=CC(CN3CCCC3=O)=CC2",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_w2wzb5as5CnnnvBVvkzw2C3j",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:14.274715Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CCC(CC1=CN(C)C=2C=CC=CC12)NS(=O)(=O)C=3C=NN(C)C3C(=O)O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_Q4ExJfarnzhJUpwzVpsj1bna",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:14.330589Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC(C)CC=1C=CC(=CC1)C(NS(=O)(=O)C=2C=NN(C)C2C(=O)O)C3CC3",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_BY8JBuDzzZ3WLQvfO1Lm5fHR",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:14.372783Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC(CC=2C=CC=CC2)C=3C=CC=CC3F",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_qSLdJj17sGsYt9l8JgzP56g6",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:14.412247Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC=1SC(CCNS(=O)(=O)C=2C=NN(C)C2C(=O)O)=NC1C=3C=CC=CC3",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_IlgqJXnvFggUEmZgK8qo7bS0",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:14.462008Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC(NS(=O)(=O)C=1C=CC=C(Cl)C1O)C2=NN=C3C=CC=CN23",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_mH4KpQ4CaKdeUCWMfUaZEtK6",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:14.524923Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC=1C=CC(NS(=O)(=O)C=2C=CC(F)=CC2O)=CC1N3CCOC3=O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_QChA4q10cuddIoHz3cVtOUCY",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:14.609090Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NCCC=2C=CC=CC2[N+](=O)[O-]",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_mdlrtf8qK1F8XZ3NSvr8IlpW",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:14.689391Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CCOC(=O)C1=NN=C(CNS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)S1",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_QnUNOpiJlaozCt061wBADFuf",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:14.778024Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC(Cl)=CC1S(=O)(=O)NC2CC(COC=3C=CC=CC3)C2",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_aX9s6jfoQX2S6JwObZlCXmzA",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:14.860666Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CCC(COC=1C=CC=CC1F)NS(=O)(=O)C=2C=CC=C(Cl)C2O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_hPHdsB6G78jHvdYc9wR5wvUv",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:22.419601Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NCC=2C=CC(COC=3C=CC=CC3)=CC2",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_YeSviNxgb8RhBI6aJIWLUeZd",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:22.475896Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC(CC=1C(Cl)=CC=CC1Cl)NS(=O)(=O)C=2C=NN(C)C2C(=O)O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_S2IwhTGObA0VB2nnjfFuvB8s",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:22.527448Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC(Cl)=CC1S(=O)(=O)NCCCOC=2C=CC=CC2F",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_8B7eRB3oepJI831dENMohvDm",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:22.577570Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OCC(NS(=O)(=O)C=1C=CC=C(Cl)C1O)C=2C=CC(Cl)=C(F)C2",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_Yvd89u9PlP0ErZpLNoS53gRm",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:22.645377Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC2(CC2)C=3C=CC=CC3C(F)(F)F",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_StT8oyYHQiwIrWEVk8dzqHRH",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:22.746746Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CCC1=CSC=C1C(=O)N2CC(CNC(=O)C3=C(C)ON=C3O)C2",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_BtD8awGIyBlXSU0a8VGIeWcA",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:22.847822Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC1=NN(CC=2C=CC=CC2Cl)C(C)=C1C(=O)NCC=3C=NN(C)C3C(=O)O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_QudK1KnH8wR2VlcJ2nMdvIyl",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:22.949258Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC=1C(NS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)=CC=CC1N3C=NNC3=O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_X7rJ4zzqBMgyZeuPcAtBam65",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:23.053092Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(CNC(=O)C=2C=CC(NC(=O)C3CC3)=CC2Cl)=C1C(=O)O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_AFPOfbsMMWAFR2aNyfKd7G3w",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:23.167897Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC=C1C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C=3C=CC=NC3",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_d5wUwu9p9eqYoZCF68tWUME8",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:32.548358Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC(C=2C=CC=C(Cl)C2)C=3C=CC=C(Cl)C3",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_mbWtjdUoNpXaiIDWrfb4mIY6",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:32.619693Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC(Cl)=CC1S(=O)(=O)NC=2C=C(C=CC2F)N3C=CC=C3",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_7yNeWgSxlkWsoDOGIbUlpGcK",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:32.667952Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CN1C=NN=C1CCC(=O)NCC=2C=NN(C)C2C(=O)O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_YlfUdKekAgjYT8fwFD6bdJLH",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:32.718129Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "COC=1C=C(CNS(=O)(=O)C=2C=NN(C)C2C(=O)O)C=CC1OC(C)C",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_BsNPMxYx3YECehyEIKY8pOl1",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:32.797392Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC(NS(=O)(=O)C=1C=NN(C)C1C(=O)O)C2CC2C=3C=CC=C(C)C3",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_41TeIN2SSFRNA3t9WGyXSSzR",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:32.907930Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC=1C=C(C)N(N1)C=2C=CC(=CC2F)C(=O)N(CCC=C)CC(=O)O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_Ljftjqrilm33bOtZqScpzOlF",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:32.996417Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC1=NNC(=C1C(=O)O)S(=O)(=O)NCC=2C=CC(=CC2)C3=CC=CS3",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_80uf81V0CW9qVhv1YNeadxBK",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:33.131467Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC=1C=CC=C(CC(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C3CC3)C1",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_U8aFcXsVHwKqscSshNBnzXio",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:33.231273Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC1=C(CNS(=O)(=O)C=2C=NN(C)C2C(=O)O)OC=3C=CC(Br)=CC13",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_57A9t5azSFl1veW7vrlMUCVU",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:33.327374Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(CNC(=O)C2=COC(CN3C=C(Br)C=N3)=C2)=C1C(=O)O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_e3q3blqhTpX3cK7xf4cJaujB",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:41.016432Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NCC=2C=CC(=CC2)C3=CC=CS3",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_FXehlJZtD5YbO23Q9rikDkW7",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:41.073035Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC(=O)C1=CON=C1CNC(=O)CCC2=NC(=NO2)C3=CC=CS3",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_vvJehNEj0KHmr7RGCL9da0Le",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:41.128965Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC=1SC(NC(=O)C2=CSC(=N2)C=3C=CC=CC3C)=NC1CC(=O)O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_LarzEukcAwCjdUsjQhrkkfM1",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:41.192784Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC1=NN=C(CC=2C=CC(=CC2)C(=O)N3CCCCCC3C(=O)O)O1",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_k1etTdulmKXLHjBkO4e2ki58",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:41.339422Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NCC=2C=CC=CC2CN3C=NC=N3",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_51fWKiQOawJshkjQe2UkeSxo",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:41.448512Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC(C2=CC=CS2)C=3C=CC=CC3",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_sJ2q7CXi3djGOmQ6jM9UI8mc",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:41.542655Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CCN1N=NC(Br)=C1CNS(=O)(=O)C=2C=CC=C(Cl)C2O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_1aeHR2dBL0mOyQkuqKgMiOHD",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:41.652136Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC=1ON=C(O)C1C(=O)NCC2(O)CN(C2)C(=O)C=3C(Cl)=NSC3Cl",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_whRD4T25GIGjrqnufYMs0aKl",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:41.733588Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC2(CC2)C=3C=CC=4OCOC4C3",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_9ru8zMr1fxW8zRVpcpda7SU3",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:41.826341Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC=1C=CC(OCCCC(=O)N2CCC(CC2)(C#N)C(=O)O)=C(Cl)C1",
+      "ligand_conformer_sdf_path": "CC_1C_CC_OCCCC_O_N2CCC_CC2_C_N_C_O_O_C_C_a875b79c_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_LCFCAiapdIw5SE6lGFUVWuP7",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:52.155532Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC=1OC=NC1C(=O)NNS(=O)(=O)C=2C=CC(C#N)=C(C2)[N+](=O)[O-]",
+      "ligand_conformer_sdf_path": "CC_1OC_NC1C_O_NNS_O_O_C_2C_CC_C_N_C_C2_N_6ef229da_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_2edYZpS9qYzk6y2AYH4xPFEB",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:52.195186Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC=1C=CC=2CCN(CC2C1Br)C(=O)CN3C=C(C#N)C(=O)NC3=O",
+      "ligand_conformer_sdf_path": "CC_1C_CC_2CCN_CC2C1Br_C_O_CN3C_C_C_N_C_O_5451e914_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_tKmI55R3acy3sypCpr1sg7aN",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:52.238896Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CN1C=CN=C1C2CC(CCO2)NS(=O)(=O)C=3C=CC=C(Cl)C3O",
+      "ligand_conformer_sdf_path": "CN1C_CN_C1C2CC_CCO2_NS_O_O_C_3C_CC_C_Cl__28633d5f_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_IHGdvrTzNfn11Ieh2bufFj7m",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:52.273675Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "COC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)C=1C=CC=C(Cl)C1O",
+      "ligand_conformer_sdf_path": "COC_O_C_H_CCSC_F_F_F_NS_O_O_C_1C_CC_C_Cl_4116ace9_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_45ox5joBQ7mRk8eDHR69X11G",
+    "node_id": null,
+    "created_at": "2026-09-18T17:55:52.310875Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC1=NC(=CS1)C2=CC=C(CNS(=O)(=O)C=3C=C(Cl)C=C(Cl)C3O)O2",
+      "ligand_conformer_sdf_path": "CC1_NC_CS1_C2_CC_C_CNS_O_O_C_3C_C_Cl_C_C_013eabed_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_oUMlrJT1qR9GiwsLNaw4WBrU",
+    "node_id": null,
+    "created_at": "2026-09-18T17:56:13.292668Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC(NS(=O)(=O)C=1C=NN(C)C1C(=O)O)C2=NC(=CS2)C=3C=CC=CC3",
+      "ligand_conformer_sdf_path": "CC_NS_O_O_C_1C_NN_C_C1C_O_O_C2_NC_CS2_C__56b324de_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_M1FuGR09J69GIcZGKZaZ4GZm",
+    "node_id": null,
+    "created_at": "2026-09-18T17:56:13.591469Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CS(=O)CC=1C=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1C",
+      "ligand_conformer_sdf_path": "CS_O_CC_1C_CC_C_NS_O_O_C_2C_CC_C_Cl_C2O__4b88f3ac_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_NLX7SwkU8IQpD0KToetDGniX",
+    "node_id": null,
+    "created_at": "2026-09-18T17:56:13.933686Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CCSC=3C=CC(Cl)=CC23",
+      "ligand_conformer_sdf_path": "CN1N_CC_C1C_O_O_S_O_O_NC2CCSC_3C_CC_Cl_C_c2780180_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_V60lIz9Iw9DjyCvPzQvMuEXS",
+    "node_id": null,
+    "created_at": "2026-09-18T17:56:14.221105Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CC(C)(C)OC=3C=CC(F)=CC23",
+      "ligand_conformer_sdf_path": "CN1N_CC_C1C_O_O_S_O_O_NC2CC_C_C_OC_3C_CC_92a91010_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_NxblbMgMKDJ8MEpCeQUD2Pp1",
+    "node_id": null,
+    "created_at": "2026-09-18T17:56:14.522969Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC=2C=CC(CN3CCCC3=O)=CC2",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_CC1S_O_O_NC_2C_CC_CN3CCCC3_O_f054984c_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_Cmjsn6nd7p0YGm9VEMr2yUGm",
+    "node_id": null,
+    "created_at": "2026-09-18T17:56:37.354633Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CCC(CC1=CN(C)C=2C=CC=CC12)NS(=O)(=O)C=3C=NN(C)C3C(=O)O",
+      "ligand_conformer_sdf_path": "CCC_CC1_CN_C_C_2C_CC_CC12_NS_O_O_C_3C_NN_b4aa8bb3_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_8azPPcphhMDnoDiWp2ArUHJu",
+    "node_id": null,
+    "created_at": "2026-09-18T17:56:37.659036Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC(C)CC=1C=CC(=CC1)C(NS(=O)(=O)C=2C=NN(C)C2C(=O)O)C3CC3",
+      "ligand_conformer_sdf_path": "CC_C_CC_1C_CC_CC1_C_NS_O_O_C_2C_NN_C_C2C_2205cc58_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_CXBrLxULc7MQ0g6WeqetmqII",
+    "node_id": null,
+    "created_at": "2026-09-18T17:56:37.934524Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC(CC=2C=CC=CC2)C=3C=CC=CC3F",
+      "ligand_conformer_sdf_path": "CN1N_CC_C1C_O_O_S_O_O_NC_CC_2C_CC_CC2_C__580ab20c_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_oIfnNpsR1kfpeffVIxGwYg69",
+    "node_id": null,
+    "created_at": "2026-09-18T17:56:38.291640Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC=1SC(CCNS(=O)(=O)C=2C=NN(C)C2C(=O)O)=NC1C=3C=CC=CC3",
+      "ligand_conformer_sdf_path": "CC_1SC_CCNS_O_O_C_2C_NN_C_C2C_O_O_NC1C_3_0e2cca84_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_nzMOyvctcXvBq9kMW5lIgID7",
+    "node_id": null,
+    "created_at": "2026-09-18T17:56:38.792333Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC(NS(=O)(=O)C=1C=CC=C(Cl)C1O)C2=NN=C3C=CC=CN23",
+      "ligand_conformer_sdf_path": "CC_NS_O_O_C_1C_CC_C_Cl_C1O_C2_NN_C3C_CC__fdbf8abc_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_ySewgfLfML5vwjzffP4sC7Zo",
+    "node_id": null,
+    "created_at": "2026-09-18T17:57:14.813041Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC=1C=CC(NS(=O)(=O)C=2C=CC(F)=CC2O)=CC1N3CCOC3=O",
+      "ligand_conformer_sdf_path": "CC_1C_CC_NS_O_O_C_2C_CC_F_CC2O_CC1N3CCOC_cfaef614_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_ehEJtE8yHOD8o3JAsjzWWPv2",
+    "node_id": null,
+    "created_at": "2026-09-18T17:57:15.270045Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NCCC=2C=CC=CC2[N+](=O)[O-]",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_CC1S_O_O_NCCC_2C_CC_CC2_N_O__36487da9_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_h17KB3iYdXqHMuOcETLeQn6i",
+    "node_id": null,
+    "created_at": "2026-09-18T17:57:15.655125Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CCOC(=O)C1=NN=C(CNS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)S1",
+      "ligand_conformer_sdf_path": "CCOC_O_C1_NN_C_CNS_O_O_C_2C_C_Cl_C_C_Cl__a80a313b_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_ZEv2TSuhRRLT2BytlFDJJ5xI",
+    "node_id": null,
+    "created_at": "2026-09-18T17:57:16.036838Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "OC=1C(Cl)=CC(Cl)=CC1S(=O)(=O)NC2CC(COC=3C=CC=CC3)C2",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_Cl_CC1S_O_O_NC2CC_COC_3C_CC__2cbf7497_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_EYDp4b2tZi3ThONT1EsaYeNL",
+    "node_id": null,
+    "created_at": "2026-09-18T17:57:16.553506Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CCC(COC=1C=CC=CC1F)NS(=O)(=O)C=2C=CC=C(Cl)C2O",
+      "ligand_conformer_sdf_path": "CCC_COC_1C_CC_CC1F_NS_O_O_C_2C_CC_C_Cl_C_1be53d21_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_ZTGLQVQm8zpbKV6AeyLMOmN2",
+    "node_id": null,
+    "created_at": "2026-09-18T17:57:49.179527Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NCC=2C=CC(COC=3C=CC=CC3)=CC2",
+      "ligand_conformer_sdf_path": "CN1N_CC_C1C_O_O_S_O_O_NCC_2C_CC_COC_3C_C_1f8842ad_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_SuR7jApfVGluNvmcwXXVr8Mc",
+    "node_id": null,
+    "created_at": "2026-09-18T17:57:49.554270Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC(CC=1C(Cl)=CC=CC1Cl)NS(=O)(=O)C=2C=NN(C)C2C(=O)O",
+      "ligand_conformer_sdf_path": "CC_CC_1C_Cl_CC_CC1Cl_NS_O_O_C_2C_NN_C_C2_c091cda7_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_BFzgFiiikg8FAee3E56jWdPW",
+    "node_id": null,
+    "created_at": "2026-09-18T17:57:49.920598Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "OC=1C(Cl)=CC(Cl)=CC1S(=O)(=O)NCCCOC=2C=CC=CC2F",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_Cl_CC1S_O_O_NCCCOC_2C_CC_CC2_08ad1356_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_XJhPbZwZnGWj3GIpprr2PpjX",
+    "node_id": null,
+    "created_at": "2026-09-18T17:57:50.292569Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "OCC(NS(=O)(=O)C=1C=CC=C(Cl)C1O)C=2C=CC(Cl)=C(F)C2",
+      "ligand_conformer_sdf_path": "OCC_NS_O_O_C_1C_CC_C_Cl_C1O_C_2C_CC_Cl_C_91379a1c_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_Mr42o0BwjRKtHBeUcv3kpkze",
+    "node_id": null,
+    "created_at": "2026-09-18T17:57:51.002832Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC2(CC2)C=3C=CC=CC3C(F)(F)F",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_CC1S_O_O_NC2_CC2_C_3C_CC_CC3_1a623596_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_SjGnDCxs3hZAUuYpfS913elu",
+    "node_id": null,
+    "created_at": "2026-09-18T17:58:24.494090Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CCC1=CSC=C1C(=O)N2CC(CNC(=O)C3=C(C)ON=C3O)C2",
+      "ligand_conformer_sdf_path": "CCC1_CSC_C1C_O_N2CC_CNC_O_C3_C_C_ON_C3O__048341c3_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_Z5G9PjNm8gteJNgf7ChDYfy5",
+    "node_id": null,
+    "created_at": "2026-09-18T17:58:24.871742Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC1=NN(CC=2C=CC=CC2Cl)C(C)=C1C(=O)NCC=3C=NN(C)C3C(=O)O",
+      "ligand_conformer_sdf_path": "CC1_NN_CC_2C_CC_CC2Cl_C_C_C1C_O_NCC_3C_N_e23f9b0c_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_t2G2DREquTlj5lhvv4x89y1n",
+    "node_id": null,
+    "created_at": "2026-09-18T17:58:25.201246Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC=1C(NS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)=CC=CC1N3C=NNC3=O",
+      "ligand_conformer_sdf_path": "CC_1C_NS_O_O_C_2C_C_Cl_C_C_Cl_C2O_CC_CC1_1d761c13_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_Q4xtIZfPl8mR6O5jIsW35Tsh",
+    "node_id": null,
+    "created_at": "2026-09-18T17:58:25.559309Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CN1N=CC(CNC(=O)C=2C=CC(NC(=O)C3CC3)=CC2Cl)=C1C(=O)O",
+      "ligand_conformer_sdf_path": "CN1N_CC_CNC_O_C_2C_CC_NC_O_C3CC3_CC2Cl_C_7741a70b_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_wbDlq6RoKMQ6PICQ6F21C7dO",
+    "node_id": null,
+    "created_at": "2026-09-18T17:58:26.048178Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CN1N=CC=C1C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C=3C=CC=NC3",
+      "ligand_conformer_sdf_path": "CN1N_CC_C1C_NS_O_O_C_2C_CC_C_Cl_C2O_C_3C_7e1b4c27_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_51h7TBVwlgsqU5A73UW7802h",
+    "node_id": null,
+    "created_at": "2026-09-18T17:58:54.321670Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC(C=2C=CC=C(Cl)C2)C=3C=CC=C(Cl)C3",
+      "ligand_conformer_sdf_path": "CN1N_CC_C1C_O_O_S_O_O_NC_C_2C_CC_C_Cl_C2_26d0a295_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_ygCkcW2B7cpIRfgHimZtQ6vs",
+    "node_id": null,
+    "created_at": "2026-09-18T17:58:54.696289Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "OC=1C(Cl)=CC(Cl)=CC1S(=O)(=O)NC=2C=C(C=CC2F)N3C=CC=C3",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_Cl_CC1S_O_O_NC_2C_C_C_CC2F_N_9005c050_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_JcgolD4cttnMetgTAXoPLyY0",
+    "node_id": null,
+    "created_at": "2026-09-18T17:58:55.104271Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CN1C=NN=C1CCC(=O)NCC=2C=NN(C)C2C(=O)O",
+      "ligand_conformer_sdf_path": "CN1C_NN_C1CCC_O_NCC_2C_NN_C_C2C_O_O_7e8407dc_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_OUNmKrfhFvdfwaOX7KNNi1yz",
+    "node_id": null,
+    "created_at": "2026-09-18T17:58:55.596023Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "COC=1C=C(CNS(=O)(=O)C=2C=NN(C)C2C(=O)O)C=CC1OC(C)C",
+      "ligand_conformer_sdf_path": "COC_1C_C_CNS_O_O_C_2C_NN_C_C2C_O_O_C_CC1_84f3d2a9_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_Y9oE4b4HKXToIYAftx0HJ3nw",
+    "node_id": null,
+    "created_at": "2026-09-18T17:58:56.000926Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC(NS(=O)(=O)C=1C=NN(C)C1C(=O)O)C2CC2C=3C=CC=C(C)C3",
+      "ligand_conformer_sdf_path": "CC_NS_O_O_C_1C_NN_C_C1C_O_O_C2CC2C_3C_CC_35d3a58a_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_HxRkcVWHYilZ7sJZbtJkuEvu",
+    "node_id": null,
+    "created_at": "2026-09-18T17:59:30.179172Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC=1C=C(C)N(N1)C=2C=CC(=CC2F)C(=O)N(CCC=C)CC(=O)O",
+      "ligand_conformer_sdf_path": "CC_1C_C_C_N_N1_C_2C_CC_CC2F_C_O_N_CCC_C__b9ef5da2_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_samVsX2UgyXGx34wLRBE5bA3",
+    "node_id": null,
+    "created_at": "2026-09-18T17:59:30.587834Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC1=NNC(=C1C(=O)O)S(=O)(=O)NCC=2C=CC(=CC2)C3=CC=CS3",
+      "ligand_conformer_sdf_path": "CC1_NNC_C1C_O_O_S_O_O_NCC_2C_CC_CC2_C3_C_df5478f4_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_yc6w6pO4LimLbNa3i1mGMda0",
+    "node_id": null,
+    "created_at": "2026-09-18T17:59:31.020361Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC=1C=CC=C(CC(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C3CC3)C1",
+      "ligand_conformer_sdf_path": "CC_1C_CC_C_CC_NS_O_O_C_2C_CC_C_Cl_C2O_C3_7fbc02fc_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_J6unGoXiW3aQk1QzRUskyFea",
+    "node_id": null,
+    "created_at": "2026-09-18T17:59:31.495793Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC1=C(CNS(=O)(=O)C=2C=NN(C)C2C(=O)O)OC=3C=CC(Br)=CC13",
+      "ligand_conformer_sdf_path": "CC1_C_CNS_O_O_C_2C_NN_C_C2C_O_O_OC_3C_CC_3900dc30_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_NNeqEBPazloQ0v90NFmcUg1s",
+    "node_id": null,
+    "created_at": "2026-09-18T17:59:31.974040Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CN1N=CC(CNC(=O)C2=COC(CN3C=C(Br)C=N3)=C2)=C1C(=O)O",
+      "ligand_conformer_sdf_path": "CN1N_CC_CNC_O_C2_COC_CN3C_C_Br_C_N3_C2_C_d10514ae_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_aahsfbcTsOmK3HXT6s5Xmg29",
+    "node_id": null,
+    "created_at": "2026-09-18T18:00:06.154170Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NCC=2C=CC(=CC2)C3=CC=CS3",
+      "ligand_conformer_sdf_path": "CN1N_CC_C1C_O_O_S_O_O_NCC_2C_CC_CC2_C3_C_6f40f1fb_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_r0BB2NYwgeSZndYtWCHjEtq2",
+    "node_id": null,
+    "created_at": "2026-09-18T18:00:06.609682Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "OC(=O)C1=CON=C1CNC(=O)CCC2=NC(=NO2)C3=CC=CS3",
+      "ligand_conformer_sdf_path": "OC_O_C1_CON_C1CNC_O_CCC2_NC_NO2_C3_CC_CS_dd0ebb44_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_NQ1vhjx0huVjHtrnKYZr4ZD5",
+    "node_id": null,
+    "created_at": "2026-09-18T18:00:07.079589Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC=1SC(NC(=O)C2=CSC(=N2)C=3C=CC=CC3C)=NC1CC(=O)O",
+      "ligand_conformer_sdf_path": "CC_1SC_NC_O_C2_CSC_N2_C_3C_CC_CC3C_NC1CC_190f8e20_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_VlrFNZmN8H4EsIRsLFMfDTwB",
+    "node_id": null,
+    "created_at": "2026-09-18T18:00:07.525595Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC1=NN=C(CC=2C=CC(=CC2)C(=O)N3CCCCCC3C(=O)O)O1",
+      "ligand_conformer_sdf_path": "CC1_NN_C_CC_2C_CC_CC2_C_O_N3CCCCCC3C_O_O_5027cb0d_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_jJwDA9xyKpYuBCA9wADirTcJ",
+    "node_id": null,
+    "created_at": "2026-09-18T18:00:08.019171Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NCC=2C=CC=CC2CN3C=NC=N3",
+      "ligand_conformer_sdf_path": "CN1N_CC_C1C_O_O_S_O_O_NCC_2C_CC_CC2CN3C__b8a5e344_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_vNJbISqGVM2jVVPKvEcPjd9H",
+    "node_id": null,
+    "created_at": "2026-09-18T18:01:05.858853Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC(C2=CC=CS2)C=3C=CC=CC3",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_CC1S_O_O_NC_C2_CC_CS2_C_3C_C_ffd77894_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_aBXjNLIGRSt6yF2r9WEJe7Mh",
+    "node_id": null,
+    "created_at": "2026-09-18T18:01:06.318461Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CCN1N=NC(Br)=C1CNS(=O)(=O)C=2C=CC=C(Cl)C2O",
+      "ligand_conformer_sdf_path": "CCN1N_NC_Br_C1CNS_O_O_C_2C_CC_C_Cl_C2O_fd5240b1_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_gyzOwm5BYrB4Ra4kD0XvO1FF",
+    "node_id": null,
+    "created_at": "2026-09-18T18:01:06.752367Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC=1ON=C(O)C1C(=O)NCC2(O)CN(C2)C(=O)C=3C(Cl)=NSC3Cl",
+      "ligand_conformer_sdf_path": "CC_1ON_C_O_C1C_O_NCC2_O_CN_C2_C_O_C_3C_C_38ebbd7f_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_xnqsBVIEdYQmngUgc2C1iIM2",
+    "node_id": null,
+    "created_at": "2026-09-18T18:01:07.266471Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC2(CC2)C=3C=CC=4OCOC4C3",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_CC1S_O_O_NC2_CC2_C_3C_CC_4OC_8deed43c_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_Y8YZNLoFEoyQR7iMHyPYKCYN",
+    "node_id": null,
+    "created_at": "2026-09-18T18:01:07.731239Z"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_OTYWnyFNkBDK92utXNI4dQIQ",
+    "node_id": null,
+    "created_at": "2026-09-18T18:01:31.611457Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd, json, glob, os\nsel=pd.read_csv('ampc_followup_50_preexp_selection.csv')\nrecords=[]\nfor jf in glob.glob('diffdock_*.json'):\n    try:\n        d=json.load(open(jf))\n    except Exception:\n        continue\n    if d.get('pdb_id')=='1L2S' and d.get('ligand_smiles') in set(sel['SMILES']):\n        records.append({'SMILES':d.get('ligand_smiles'),'diffdock_json':jf,'docked_pose_path':(d.get('structure_paths') or [None])[0],'best_position_confidence':d.get('best_position_confidence'),'dock_ok':d.get('ok')})\nmanifest=pd.DataFrame(records)\nout=sel.merge(manifest,on='SMILES',how='left')\nout.to_csv('ampc_followup_50_docked_manifest.csv', index=False)\nprint('diffdock_records', len(records), 'manifest_rows', len(out), 'missing_pose', out['docked_pose_path'].isna().sum())\nprint('all_ok', out['dock_ok'].fillna(False).all())\nprint('confidence min median max', out['best_position_confidence'].min(), out['best_position_confidence'].median(), out['best_position_confidence'].max())\nprint('files: ampc_followup_50_docked_manifest.csv')\nprint(out[['Followup_rank','No.','ZINC ID','docked_pose_path','best_position_confidence']].to_string(index=False))"
+    },
+    "tool_call_id": "call_Jxi98b2yzXZRgrt8c4eJ9Vsf",
+    "node_id": null,
+    "created_at": "2026-09-18T18:01:56.722865Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob,json,os\nfor jf in glob.glob('diffdock_*.json'):\n    txt=open(jf).read()\n    if 'CN3C=NC=N3' in txt or 'C2=CC=CS2' in txt or 'CCN1N=NC' in txt or 'C(Cl)=NSC3Cl' in txt or 'OCOC4C3' in txt:\n        d=json.loads(txt)\n        print(jf, d.get('pdb_id'), d.get('ligand_smiles'), d.get('structure_paths'), d.get('best_position_confidence'))\nprint('json count',len(glob.glob('diffdock_*.json')))"
+    },
+    "tool_call_id": "call_GXBndCatdjdjhXkL443hNqZW",
+    "node_id": null,
+    "created_at": "2026-09-18T18:02:50.861434Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd, numpy as np, os\nout=pd.read_csv('ampc_followup_50_docked_manifest.csv')\nmanual={\n55:('1L2S_CN1N_CC_C1C_O_O_S_O_O_NCC_2C_CC_CC2CN3C__9808e415_pose_rank1.sdf',-4.064256191253662),\n56:('1L2S_OC_1C_Cl_CC_CC1S_O_O_NC_C2_CC_CS2_C_3C_C_ae1469e9_pose_rank1.sdf',-2.465566396713257),\n59:('1L2S_CCN1N_NC_Br_C1CNS_O_O_C_2C_CC_C_Cl_C2O_456fbe3e_pose_rank1.sdf',-4.335961818695068),\n60:('1L2S_CC_1ON_C_O_C1C_O_NCC2_O_CN_C2_C_O_C_3C_C_9b63b206_pose_rank1.sdf',-3.8803884983062744),\n61:('1L2S_OC_1C_Cl_CC_CC1S_O_O_NC2_CC2_C_3C_CC_4OC_e0bb1d07_pose_rank1.sdf',-4.833961486816406),\n}\nfor no,(path,conf) in manual.items():\n    idx=out.index[out['No.']==no]\n    if len(idx):\n        out.loc[idx,'docked_pose_path']=path\n        out.loc[idx,'best_position_confidence']=conf\n        out.loc[idx,'dock_ok']=os.path.exists(path)\nout.to_csv('ampc_followup_50_docked_manifest.csv', index=False)\nprint('rows',len(out),'missing',out.docked_pose_path.isna().sum(),'all_paths_exist',out.docked_pose_path.map(lambda p: os.path.exists(str(p))).all())\nprint('confidence min median max', out.best_position_confidence.min(), out.best_position_confidence.median(), out.best_position_confidence.max())\nprint(out.tail(7)[['Followup_rank','No.','ZINC ID','docked_pose_path','best_position_confidence']].to_string(index=False))"
+    },
+    "tool_call_id": "call_frscjzFXtblG0bOmshDXy3jM",
+    "node_id": null,
+    "created_at": "2026-09-18T18:03:44.198999Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd, os\nout=pd.read_csv('ampc_followup_50_docked_manifest.csv')\nmiss=out[~out.docked_pose_path.map(lambda p: os.path.exists(str(p)))]\nprint(len(miss))\nprint(miss[['Followup_rank','No.','docked_pose_path']].to_string(index=False))"
+    },
+    "tool_call_id": "call_DSf7I6Ar0D47dco1TQWJApmS",
+    "node_id": null,
+    "created_at": "2026-09-18T18:04:34.896813Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob\nfor pat in ['*9808*','*ae1469*','*456f*','*9b63*','*e0bb*']:\n    print(pat, glob.glob(pat))"
+    },
+    "tool_call_id": "call_uz7YSr0ZqIpJiQ9keXdaotwo",
+    "node_id": null,
+    "created_at": "2026-09-18T18:05:23.921354Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NCC=2C=CC=CC2CN3C=NC=N3",
+      "ligand_conformer_sdf_path": "CN1N_CC_C1C_O_O_S_O_O_NCC_2C_CC_CC2CN3C__b8a5e344_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_YTI2qcu7ycBi742X9RgNjlRZ",
+    "node_id": null,
+    "created_at": "2026-09-18T18:06:16.294013Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC(C2=CC=CS2)C=3C=CC=CC3",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_CC1S_O_O_NC_C2_CC_CS2_C_3C_C_ffd77894_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_9Dd5FSEsAqERiC4XLrpkB4YL",
+    "node_id": null,
+    "created_at": "2026-09-18T18:06:16.795923Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CCN1N=NC(Br)=C1CNS(=O)(=O)C=2C=CC=C(Cl)C2O",
+      "ligand_conformer_sdf_path": "CCN1N_NC_Br_C1CNS_O_O_C_2C_CC_C_Cl_C2O_fd5240b1_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_0YMH3Z3Ex4MA9bXvIpacC7gq",
+    "node_id": null,
+    "created_at": "2026-09-18T18:06:17.311646Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC=1ON=C(O)C1C(=O)NCC2(O)CN(C2)C(=O)C=3C(Cl)=NSC3Cl",
+      "ligand_conformer_sdf_path": "CC_1ON_C_O_C1C_O_NCC2_O_CN_C2_C_O_C_3C_C_38ebbd7f_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_drFtFXm9oxUFpfS03O8UdBI9",
+    "node_id": null,
+    "created_at": "2026-09-18T18:06:17.875775Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd,json,glob,os\nsel=pd.read_csv('ampc_followup_50_preexp_selection.csv')\nrecords=[]; selset=set(sel.SMILES)\nfor jf in glob.glob('diffdock_*.json'):\n    try: d=json.load(open(jf))\n    except: continue\n    sm=d.get('ligand_smiles')\n    if sm in selset:\n        p=(d.get('structure_paths') or [None])[0]\n        records.append({'SMILES':sm,'diffdock_json':jf,'docked_pose_path':p,'best_position_confidence':d.get('best_position_confidence'),'dock_ok':d.get('ok') and os.path.exists(str(p))})\n# dedup by SMILES prefer existing path maybe latest? all paths exist from json except previous didn't exist not in json\nm=pd.DataFrame(records)\n# if duplicates, keep last sorted by json name? just keep last with existing\nif len(m):\n    m=m.sort_values(['SMILES','dock_ok']).drop_duplicates('SMILES',keep='last')\nout=sel.merge(m,on='SMILES',how='left')\n# manually set #50 (json was not created earlier?)\nmask=out['No.'].eq(61)\nout.loc[mask,'docked_pose_path']='1L2S_OC_1C_Cl_CC_CC1S_O_O_NC2_CC2_C_3C_CC_4OC_e0bb1d07_pose_rank1.sdf'\nout.loc[mask,'best_position_confidence']=-4.833961486816406\nout.loc[mask,'dock_ok']=os.path.exists('1L2S_OC_1C_Cl_CC_CC1S_O_O_NC2_CC2_C_3C_CC_4OC_e0bb1d07_pose_rank1.sdf')\nout.to_csv('ampc_followup_50_docked_manifest.csv',index=False)\nprint('records',len(records),'unique',len(m),'missing',out.docked_pose_path.isna().sum(),'all_exist',out.docked_pose_path.map(lambda p: os.path.exists(str(p))).all())\nprint('conf min median max', out.best_position_confidence.min(), out.best_position_confidence.median(), out.best_position_confidence.max())\nprint(out[out.docked_pose_path.isna() | ~out.docked_pose_path.map(lambda p: os.path.exists(str(p)))][['Followup_rank','No.','ZINC ID','docked_pose_path']].to_string(index=False))"
+    },
+    "tool_call_id": "call_Wq7P1SpSz59dld2UU2KFW1DW",
+    "node_id": null,
+    "created_at": "2026-09-18T18:06:47.020804Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob, os\nfor pat in ['*1eb307*','*a39f*','*674d*','*b690*']:\n print(pat, glob.glob(pat))"
+    },
+    "tool_call_id": "call_UQ5vkMltnTFSNBhyDSpTl04G",
+    "node_id": null,
+    "created_at": "2026-09-18T18:07:38.409589Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NCC=2C=CC=CC2CN3C=NC=N3",
+      "ligand_conformer_sdf_path": "CN1N_CC_C1C_O_O_S_O_O_NCC_2C_CC_CC2CN3C__b8a5e344_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_JWXycLEvP1BjpxR1B3bb3wfU",
+    "node_id": null,
+    "created_at": "2026-09-18T18:08:29.557510Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC(C2=CC=CS2)C=3C=CC=CC3",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_CC1S_O_O_NC_C2_CC_CS2_C_3C_C_ffd77894_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_K4slO7Gv8cQ079GQZtlYQVMX",
+    "node_id": null,
+    "created_at": "2026-09-18T18:08:50.247142Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC=1ON=C(O)C1C(=O)NCC2(O)CN(C2)C(=O)C=3C(Cl)=NSC3Cl",
+      "ligand_conformer_sdf_path": "CC_1ON_C_O_C1C_O_NCC2_O_CN_C2_C_O_C_3C_C_38ebbd7f_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 1,
+      "time_divisions": 10,
+      "steps": 6,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_Jh379A0z25SA3RAjuLxu4Nj9",
+    "node_id": null,
+    "created_at": "2026-09-18T18:09:08.360638Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd, os\nout=pd.read_csv('ampc_followup_50_docked_manifest.csv')\nmanual={\n55:('1L2S_CN1N_CC_C1C_O_O_S_O_O_NCC_2C_CC_CC2CN3C__e3287846_pose_rank1.sdf',-4.412084102630615),\n56:('1L2S_OC_1C_Cl_CC_CC1S_O_O_NC_C2_CC_CS2_C_3C_C_11383304_pose_rank1.sdf',-4.46948766708374),\n59:('1L2S_CCN1N_NC_Br_C1CNS_O_O_C_2C_CC_C_Cl_C2O_674d0862_pose_rank1.sdf',-4.288695335388184),\n60:('1L2S_CC_1ON_C_O_C1C_O_NCC2_O_CN_C2_C_O_C_3C_C_1d8feb6f_pose_rank1.sdf',-4.41000509262085),\n61:('1L2S_OC_1C_Cl_CC_CC1S_O_O_NC2_CC2_C_3C_CC_4OC_e0bb1d07_pose_rank1.sdf',-4.833961486816406),\n}\nfor no,(p,c) in manual.items():\n idx=out.index[out.No==no]\n out.loc[idx,'docked_pose_path']=p; out.loc[idx,'best_position_confidence']=c; out.loc[idx,'dock_ok']=os.path.exists(p)\nout.to_csv('ampc_followup_50_docked_manifest.csv',index=False)\nprint('missing',out.docked_pose_path.isna().sum(),'all_exist',out.docked_pose_path.map(lambda p: os.path.exists(str(p))).all())\nprint(out[out.docked_pose_path.isna() | ~out.docked_pose_path.map(lambda p: os.path.exists(str(p)))][['Followup_rank','No.','ZINC ID','docked_pose_path']].to_string(index=False))\nprint('conf min median max', round(out.best_position_confidence.min(),3), round(out.best_position_confidence.median(),3), round(out.best_position_confidence.max(),3))"
+    },
+    "tool_call_id": "call_uHPz1ttYer85yZTH0q8sM5Ge",
+    "node_id": null,
+    "created_at": "2026-09-18T18:09:31.381602Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "print('hi')\nimport pandas as pd, os\nout=pd.read_csv('ampc_followup_50_docked_manifest.csv')\nprint(out.tail()[['No.','docked_pose_path','dock_ok']].to_string())\nprint('missing',out.docked_pose_path.isna().sum())\nprint('all_exist',all(os.path.exists(str(p)) for p in out.docked_pose_path.dropna()))"
+    },
+    "tool_call_id": "call_f4D0thlftG4DvnkWUtFLNuan",
+    "node_id": null,
+    "created_at": "2026-09-18T18:10:15.738894Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd, os\nout=pd.read_csv('ampc_followup_50_docked_manifest.csv')\nentries=[\n(55,'1L2S_CN1N_CC_C1C_O_O_S_O_O_NCC_2C_CC_CC2CN3C__e3287846_pose_rank1.sdf',-4.412084102630615),\n(56,'1L2S_OC_1C_Cl_CC_CC1S_O_O_NC_C2_CC_CS2_C_3C_C_11383304_pose_rank1.sdf',-4.46948766708374),\n(59,'1L2S_CCN1N_NC_Br_C1CNS_O_O_C_2C_CC_C_Cl_C2O_674d0862_pose_rank1.sdf',-4.288695335388184),\n(60,'1L2S_CC_1ON_C_O_C1C_O_NCC2_O_CN_C2_C_O_C_3C_C_1d8feb6f_pose_rank1.sdf',-4.41000509262085),\n(61,'1L2S_OC_1C_Cl_CC_CC1S_O_O_NC2_CC2_C_3C_CC_4OC_e0bb1d07_pose_rank1.sdf',-4.833961486816406)]\nfor no,p,c in entries:\n    print(no, os.path.exists(p), p)\n    out.loc[out['No.'].eq(no),'docked_pose_path']=p\n    out.loc[out['No.'].eq(no),'best_position_confidence']=c\n    out.loc[out['No.'].eq(no),'dock_ok']=bool(os.path.exists(p))\nout.to_csv('ampc_followup_50_docked_manifest.csv',index=False)\nprint('after', out.docked_pose_path.isna().sum(), all(os.path.exists(str(p)) for p in out.docked_pose_path))"
+    },
+    "tool_call_id": "call_tp6OLw5uosJko2SmTpo9hCnv",
+    "node_id": null,
+    "created_at": "2026-09-18T18:11:09.709305Z"
+  }
+]
