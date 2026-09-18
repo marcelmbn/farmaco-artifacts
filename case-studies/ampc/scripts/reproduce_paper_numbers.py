@@ -5,6 +5,8 @@ Standard library only. Reads ../data/farmaco.db and ../input/ampc_beta-lactamase
 writes ../analysis/*.csv, and prints each recomputed quantity next to the value the
 agent reported in ../log/responses/. Any mismatch is printed as "MISMATCH".
 
+The Boltz-2 affinity re-run has its own database, ../data/boltz2_rerun/farmaco.db.
+
 Pose RMSDs are not reproduced here; they need RDKit. See recompute_pose_rmsd.py.
 """
 
@@ -20,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "data" / "farmaco.db"
+RERUN = ROOT / "data" / "boltz2_rerun"
 CSV = ROOT / "input" / "ampc_beta-lactamase.csv"
 OUT = ROOT / "analysis"
 
@@ -503,6 +506,133 @@ def stage_caveats(conn):
     check("PrexSyn analogs persisted", len(subset_members(conn, 17)), 20)
 
 
+# ------------------------------------------------------ Boltz-2 affinity re-run
+
+# The reported table, ranked by predicted pIC50, from
+# log/responses/12_f4_boltz2_affinity_rerun.md.
+BOLTZ2_REPORTED = [
+    # ligand, pIC50, affinity value, binder prob, confidence, ipTM, pLDDT, ipLDDT, ipDE
+    ("1718", 7.443, 0.543, 0.213, 0.915, 0.761, 0.953, 0.727, 3.595),
+    ("1721", 7.124, 0.777, 0.410, 0.966, 0.898, 0.983, 0.960, 1.554),
+    ("1663", 7.118, 0.781, 0.363, 0.958, 0.921, 0.968, 0.870, 1.031),
+    ("1572", 6.959, 0.898, 0.160, 0.885, 0.648, 0.944, 0.640, 4.777),
+    ("1527", 6.857, 0.973, 0.248, 0.948, 0.831, 0.978, 0.916, 2.182),
+    ("1522", 6.223, 1.438, 0.277, 0.972, 0.938, 0.981, 0.944, 0.822),
+    ("1543", 6.223, 1.438, 0.217, 0.908, 0.700, 0.960, 0.776, 4.183),
+    ("1568", 5.946, 1.641, 0.328, 0.936, 0.796, 0.971, 0.862, 2.767),
+    ("1664", 5.499, 1.969, 0.201, 0.927, 0.803, 0.958, 0.803, 2.490),
+    ("1582", 5.072, 2.281, 0.215, 0.964, 0.897, 0.980, 0.937, 1.495),
+]
+
+
+def stage_boltz2_rerun(cascade):
+    """Turn 12: the Boltz-2 affinity run the cascade's turn 11 failed to produce.
+
+    A separate chat and a separate database, so it gets its own connection; `cascade`
+    is the turn-1-to-10 connection, used only to confirm the ten ligands are the ones
+    the cascade shortlisted. Every reported number is read back out of the raw NIM
+    output JSON, not the metric rows, and the metric rows are then checked against it.
+    """
+    print("\nBoltz-2 affinity re-run (2026-09-18, data/boltz2_rerun/)")
+    conn = sqlite3.connect(f"file:{RERUN / 'farmaco.db'}?mode=ro", uri=True)
+    check("workflow runs recorded", conn.execute("SELECT tool FROM run").fetchall(), [("boltz2_predict",)])
+    check("database contents (targets, ligands, results, metrics)",
+          tuple(conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+                for t in ("target", "ligand", "result", "metric")), (1, 10, 10, 40))
+
+    # The prompt supplied the ten SMILES literally; they must be the cascade's shortlist.
+    shortlist = {r[0] for r in cascade.execute(
+        "SELECT smiles FROM ligand WHERE id IN (SELECT ligand_id FROM ligandsubsetmember WHERE subset_id = 21)")}
+    check("ligands are exactly the cascade's sub_cb4151d8 shortlist",
+          {r[0] for r in conn.execute("SELECT smiles FROM ligand")}, shortlist)
+
+    rows = []
+    for lid, name in conn.execute("SELECT id, name FROM ligand ORDER BY id"):
+        stored = json.loads(conn.execute("SELECT data FROM result WHERE ligand_id = ?", (lid,)).fetchone()[0])
+        raw = json.loads((RERUN / stored["output_json_path"]).read_text())
+        resp = raw["response"]
+        aff = resp["affinities"]["B1"]
+        # Every scalar the NIM returns is a one-element list, one entry per diffusion sample.
+        pick = lambda v: v[0] if isinstance(v, list) else v
+        rows.append(
+            dict(
+                ligand=name,
+                smiles=conn.execute("SELECT smiles FROM ligand WHERE id = ?", (lid,)).fetchone()[0],
+                http_status=raw["status_code"],
+                ok=stored["ok"],
+                msa_status=stored["msa_status"],
+                predicted_pic50=pick(aff["affinity_pic50"]),
+                affinity_pred_value=pick(aff["affinity_pred_value"]),
+                binder_probability=pick(aff["affinity_probability_binary"]),
+                confidence=pick(resp["confidence_scores"]),
+                ptm=pick(resp["ptm_scores"]),
+                iptm=pick(resp["iptm_scores"]),
+                ligand_iptm=pick(resp["ligand_iptm_scores"]),
+                complex_plddt=pick(resp["complex_plddt_scores"]),
+                complex_iplddt=pick(resp["complex_iplddt_scores"]),
+                complex_ipde=pick(resp["complex_ipde_scores"]),
+                complex_pde=pick(resp["complex_pde_scores"]),
+                structure=stored["structure_paths"][0],
+                # The manuscript's cross-case-study scale; see the README.
+                pic50_6_minus_value=round(6.0 - pick(aff["affinity_pred_value"]), 4),
+            )
+        )
+
+    check("ligands submitted", len(rows), 10)
+    payload = json.loads((RERUN / json.loads(
+        conn.execute("SELECT data FROM result WHERE ligand_id = 1").fetchone()[0])["output_json_path"]).read_text())["payload"]
+    check("sampling parameters (diffusion, affinity, MW correction)",
+          (payload["diffusion_samples"], payload["diffusion_samples_affinity"], payload["affinity_mw_correction"]),
+          (1, 1, False))
+    check("predictions that succeeded", sum(r["ok"] for r in rows), 10)
+    check("HTTP statuses", sorted({r["http_status"] for r in rows}), [200])
+    check("MSA statuses", sorted({r["msa_status"] for r in rows}), ["hit"])
+    check("structures written", sum((RERUN / r["structure"]).exists() for r in rows), 10)
+    check("cached MSA alignments", conn.execute("SELECT COUNT(*), MAX(n_sequences) FROM msacache").fetchone(), (1, 200))
+
+    # predicted_pic50 is not 6 - affinity_pred_value; the backend scales it by 1.364.
+    check("predicted_pic50 == 1.364 * (6 - affinity_pred_value)",
+          all(abs(r["predicted_pic50"] - 1.364 * (6 - r["affinity_pred_value"])) < 1e-9 for r in rows), True)
+
+    by_name = {r["ligand"]: r for r in rows}
+    fields = ("predicted_pic50", "affinity_pred_value", "binder_probability", "confidence",
+              "iptm", "complex_plddt", "complex_iplddt", "complex_ipde")
+    double_rounded = []
+    for name, *reported in BOLTZ2_REPORTED:
+        r = by_name[name]
+        # The reported table is rounded to three decimals, so allow one unit in that place.
+        check(f"ligand {name} within 0.001 of the reported row",
+              all(abs(r[f] - v) <= 1.01e-3 for f, v in zip(fields, reported)), True)
+        double_rounded += [f"{name}.{f}" for f, v in zip(fields, reported) if round(r[f], 3) != v]
+        # The metric rows must agree with the JSON they were derived from.
+        stored = {n: v for n, v in conn.execute(
+            "SELECT metric_name, value_float FROM metric m JOIN ligand l ON l.id = m.ligand_id WHERE l.name = ?", (name,))}
+        check(f"ligand {name} metric rows match the raw output",
+              (stored["predicted_pic50"], stored["binding_affinity"], stored["binding_probability"], stored["confidence"]),
+              (r["predicted_pic50"], r["affinity_pred_value"], r["binder_probability"], r["confidence"]))
+
+    # Three of the eighty reported cells sit one unit high in the last decimal: the agent
+    # rounded a four-decimal intermediate a second time (2.1815 -> 2.182, 0.9375 -> 0.938,
+    # 0.9435 -> 0.944), where the stored values are 2.18145, 0.937450 and 0.943475.
+    check("cells the agent double-rounded", sorted(double_rounded),
+          ["1522.complex_iplddt", "1522.iptm", "1527.complex_ipde"])
+
+    ranked = sorted(rows, key=lambda r: -r["predicted_pic50"])
+    check("rank order by predicted pIC50", [r["ligand"] for r in ranked], [n for n, *_ in BOLTZ2_REPORTED])
+    # bfloat16-quantized regression output: 1522 and 1543 land on the same value.
+    check("distinct affinity values among 10 ligands", len({r["affinity_pred_value"] for r in rows}), 9)
+    # Affinity rank and binder-probability rank disagree at the top.
+    check("highest binder probability", max(rows, key=lambda r: r["binder_probability"])["ligand"], "1721")
+    check("ipTM equals ligand ipTM for every complex", all(r["iptm"] == r["ligand_iptm"] for r in rows), True)
+
+    for i, r in enumerate(ranked, 1):
+        r["rank"] = i
+    write_csv("boltz2_affinity.csv", ranked,
+              ["rank", "ligand", "smiles", "predicted_pic50", "pic50_6_minus_value", "affinity_pred_value",
+               "binder_probability", "confidence", "ptm", "iptm", "ligand_iptm", "complex_plddt", "complex_iplddt",
+               "complex_ipde", "complex_pde", "msa_status", "http_status", "structure"])
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     conn = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
@@ -515,6 +645,7 @@ def main():
     stage_admet_triage(conn, tested)
     stage_generated(conn)
     stage_caveats(conn)
+    stage_boltz2_rerun(conn)
     print(f"\n{'all reported values reproduced' if not failures else f'{failures} MISMATCHES'}")
     return 1 if failures else 0
 
