@@ -2,7 +2,9 @@
 
 This directory supports the AmpC case study in the El Agente Farmaco manuscript. It preserves one
 complete, uninterrupted ten-turn agent conversation run on 2026-09-10, the working directory that
-conversation produced, and independent scripts that re-derive every number the agent reported.
+conversation produced, a separate 2026-09-18 re-run that completed the Boltz-2 affinity step the
+original conversation failed to finish, and independent scripts that re-derive every number the
+agent reported.
 
 This is a **retrospective computational benchmark** against a published campaign, not new
 experimental work. The experimental Ki values and the four cocrystal structures come from Liu et al.
@@ -34,10 +36,13 @@ before public release of this package.
   call, and tool result. `responses/` holds each turn's final answer as delivered, `tool_calls/`
   holds the per-turn tool-call arguments (arguments only; results are in `history.json`), and
   `run_index.csv` indexes the turns with timings, token counts, cost, and LangSmith trace ids.
+  `boltz2_rerun_history.json` is the lossless record of the separate 2026-09-18 Boltz-2 turn.
 - `data/`: `farmaco.db` is the Fármaco Atlas SQLite database exactly as the conversation left it.
   `sqltools/` holds every file the tools wrote — downloaded and cleaned structures, DiffDock poses,
   merged complexes, PoseBusters reports, PocketXMol and PrexSyn outputs, ligand conformers.
-  `pockets/` holds the six Pocketeer output directories.
+  `pockets/` holds the six Pocketeer output directories. `boltz2_rerun/` is the whole working
+  directory of the 2026-09-18 Boltz-2 turn: its own `farmaco.db`, the ten raw NIM response JSONs,
+  the ten predicted complex structures, and the cached MSA alignment.
 - `analysis/`: normalized CSV tables rebuilt from `data/` by the scripts.
 - `scripts/`: independent re-derivations of the reported numbers and the manuscript figure.
 - `figures/`: the manuscript summary figure.
@@ -65,6 +70,14 @@ prompt 4.
 
 Turns 1–10: 2.9 h of wall clock, 16.2 M tokens, USD 17.16 total. Forty-one tool runs are recorded in
 the database's `run` table.
+
+Two later turns finished the Boltz-2 step. They are not part of the cascade and are indexed
+separately in `log/run_index.csv`:
+
+| Turn | Prompt | What ran | Wall clock | Cost (USD) |
+|---:|---|---|---:|---:|
+| 11r | turn 11 retried in the same chat | nothing — zero tool calls, empty answer | 389 s | not recorded |
+| 12 | Boltz-2 affinity, 10 ligands given explicitly | `boltz2_predict` (10/10 succeeded) | 309 s | 0.50 |
 
 ## Results reproduced from the archived data
 
@@ -115,6 +128,27 @@ exact Enamine REAL match, but 241 carry a predicted DILI probability ≥ 0.8 and
 low predicted DILI. The triage's conclusion — that the most potent hits are not the most developable
 — follows from that distribution.
 
+**Boltz-2 affinity of the generated shortlist (turn 12).** All ten shortlisted ligands co-folded
+and scored against 1L2S, with no failures and an MSA hit for every prediction. Ranked by the
+backend's `predicted_pic50` field:
+
+| Rank | Ligand | Generator | pIC50 | Affinity value | Binder prob. | Confidence | ipTM | Complex pLDDT |
+|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | 1718 | PrexSyn | 7.443 | 0.543 | 0.213 | 0.915 | 0.761 | 0.953 |
+| 2 | 1721 | PrexSyn | 7.124 | 0.777 | 0.410 | 0.966 | 0.898 | 0.983 |
+| 3 | 1663 | PocketXMol | 7.118 | 0.781 | 0.363 | 0.958 | 0.921 | 0.968 |
+| 4 | 1572 | MolMIM | 6.959 | 0.898 | 0.160 | 0.885 | 0.648 | 0.944 |
+| 5 | 1527 | MolMIM | 6.857 | 0.973 | 0.248 | 0.948 | 0.831 | 0.978 |
+| 6 | 1522 | MolMIM | 6.223 | 1.438 | 0.277 | 0.972 | 0.937 | 0.981 |
+| 7 | 1543 | MolMIM | 6.223 | 1.438 | 0.217 | 0.908 | 0.700 | 0.960 |
+| 8 | 1568 | MolMIM | 5.946 | 1.641 | 0.328 | 0.936 | 0.796 | 0.971 |
+| 9 | 1664 | PocketXMol | 5.499 | 1.969 | 0.201 | 0.927 | 0.803 | 0.958 |
+| 10 | 1582 | MolMIM | 5.072 | 2.281 | 0.215 | 0.964 | 0.897 | 0.980 |
+
+The generator column is not from the re-run; it is the origin of each ligand in the cascade, from
+`analysis/generated_candidates.csv`. See the Boltz-2 caveats below before reading this ranking as a
+result.
+
 **Generative follow-up (p9, turn 10).** Four generators were run and filtered identically:
 
 | Generator | Generated | Alert-clean | Property window | logS ≥ −4 | hERG < 0.5 | DILI < 0.75 | Ames < 0.5 | Enamine exact |
@@ -131,14 +165,45 @@ and building-block identifiers, preserved in `data/sqltools/prexsyn/`.
 
 None of the reported numbers failed to reproduce. The following qualify how they should be read.
 
-**The eleventh turn failed and produced no answer.** The Boltz-2 affinity request was sent at
-18:33:03 and did reach the tools: run 40 fetched the 1L2S FASTA, subsets 21 and 22 persisted the
-10-ligand shortlist and its pairing with the target, and run 41 attempted Boltz-2. Only 4 of the 10
-shortlisted ligands were attempted, and all four failed with `TimeoutError` after three attempts
-each. No response, history, or cost artifact was written for that turn, so `log/run_index.csv` marks
-it `no_artifacts_written` and the archived conversation ends at turn 10. The shortlist itself is
-preserved (subset `sub_cb4151d8`; the `boltz2_shortlist` column in
-`analysis/generated_candidates.csv`) and no predicted affinity exists for any of those ligands.
+**The eleventh turn failed and produced no answer; the Boltz-2 numbers come from a separate
+re-run.** The original Boltz-2 affinity request was sent at 18:33:03 on 2026-09-10 and did reach the
+tools: run 40 fetched the 1L2S FASTA, subsets 21 and 22 persisted the 10-ligand shortlist and its
+pairing with the target, and run 41 attempted Boltz-2. Only 4 of the 10 shortlisted ligands were
+attempted, and all four failed with `TimeoutError` after three attempts each. No response, history,
+or cost artifact was written for that turn, so `log/run_index.csv` marks it `no_artifacts_written`
+and the archived cascade ends at turn 10. Retrying the same prompt in the same chat on 2026-09-18
+(turn 11r) produced no tool calls and an empty answer; only the prompt event was recorded.
+
+The affinities reported above therefore come from turn 12, a **separate chat in a fresh working
+directory** run on 2026-09-18 after the upstream MSA-search service was fixed. The ten ligands were
+pasted into the prompt as explicit SMILES rather than read from the cascade's shortlist subset, and
+the script asserts that they are exactly the ten members of subset `sub_cb4151d8` (the
+`boltz2_shortlist` column in `analysis/generated_candidates.csv`). Nothing else from the cascade was
+in scope: `data/boltz2_rerun/farmaco.db` starts empty and ends with one target, ten ligands, one
+`boltz2_predict` run, ten results and forty metric rows. The cascade's own `data/farmaco.db` is
+unchanged and still records the failure.
+
+**Boltz-2 caveats.** Three qualifications apply to the turn-12 table:
+
+- `predicted_pic50` is a backend-derived field, not the documented conversion. Across all ten
+  ligands it is exactly `1.364 * (6 - affinity_pred_value)`. The PGK2 package and the manuscript use
+  `pIC50 = 6 - affinity_pred_value` instead, so the two scales are not interchangeable; the
+  `pic50_6_minus_value` column in `analysis/boltz2_affinity.csv` carries the manuscript scale.
+- `affinity_pred_value` is returned bfloat16-quantized. Ligands 1522 and 1543 receive the identical
+  value 1.4375 and therefore the identical pIC50, so ranks 6 and 7 are a tie, not an ordering.
+- The affinity ranking and the binder-probability ranking disagree. Ligand 1718 ranks first on
+  affinity with the second-*lowest* binder probability (0.213), while 1721 has the highest
+  probability (0.410). Every probability in the set is below 0.5.
+
+Three of the eighty numeric cells the agent reported are one unit high in the last decimal
+(1522 ipTM 0.938, 1522 ipLDDT 0.944, 1527 ipDE 2.182) because a four-decimal intermediate was
+rounded a second time; the stored values are 0.937450, 0.943475 and 2.181450. The script checks for
+exactly these three cells.
+
+Each prediction used one diffusion sample and one affinity sample, with no MW correction and no
+pocket conditioning; every returned metric is the single value of that one sample. One MSA alignment
+of 200 sequences was computed and reused for all ten pairs. No compound in this shortlist was
+synthesized or assayed, and a Boltz-2 affinity prediction is not a measured potency.
 
 **Two p7 numbers per row have no tool provenance.** The docked-vs-crystal RMSDs were computed by the
 agent inline with `repl_tool` — RDKit MCS mapping plus a Kabsch superposition it wrote itself — not
@@ -229,8 +294,8 @@ python3 scripts/make_figure.py                 # needs matplotlib
 
 The first script writes `analysis/ampc_tested_compounds.csv`, `docking_enrichment.csv`,
 `selection_strategy.csv`, `blinded_top50.csv`, `interaction_fingerprints.csv`,
-`admet_triage_active_hits.csv`, `generated_candidates.csv`, and `generation_summary.csv`, and exits
-non-zero if any reported value fails to reproduce. The second writes `analysis/pose_rmsd.csv`. The
+`admet_triage_active_hits.csv`, `generated_candidates.csv`, `generation_summary.csv`, and
+`boltz2_affinity.csv`, and exits non-zero if any reported value fails to reproduce. The second writes `analysis/pose_rmsd.csv`. The
 third writes `figures/ampc_case_study.png` and `.svg`.
 
 All three are read-only with respect to `data/`.
