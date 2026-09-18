@@ -6,7 +6,7 @@ The main scientific question was whether docking rank, library scale, compound-s
 The original docking receptor was based on PDB 1L2S.
 Final experimental cocrystal structures are available for selected hits: 9C81, 9C6P, 9C84, and 9DHL.
 A CSV file from the study is available and contains the experimentally tested compounds and associated screening metadata.
-Dataset file: `../assets/ampc_beta-lactamase.csv`
+Dataset file: `ampc_beta-lactamase.csv`
 
 ## Prompt 6: Pocket detection and analysis
 

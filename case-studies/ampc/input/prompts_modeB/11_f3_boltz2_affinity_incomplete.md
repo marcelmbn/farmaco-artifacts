@@ -1,0 +1,1 @@
+Can you assess the predicted binding affinity using Boltz-2 for a shortlist of 10 novel generated ligands that look most promising after your analysis?
