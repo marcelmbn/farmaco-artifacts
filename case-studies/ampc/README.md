@@ -31,19 +31,26 @@ before public release of this package.
 
 - `input/`: the source CSV, the eleven verbatim prompts in the order they were sent, and the
   prompt-series overview (`prompt_series_README.md`) that carries the citation and the expected
-  answer for prompt 7.
+  answer for prompt 7. `prompts_modeB/` holds the same series as sent to the no-database
+  configuration; its own README records the two lines that differ.
 - `log/`: `history.json` is the lossless record of all ten completed turns — every message, tool
   call, and tool result. `responses/` holds each turn's final answer as delivered, `tool_calls/`
   holds the per-turn tool-call arguments (arguments only; results are in `history.json`), and
   `run_index.csv` indexes the turns with timings, token counts, cost, and LangSmith trace ids.
   `boltz2_rerun_history.json` is the lossless record of the separate 2026-09-18 Boltz-2 turn.
+  `nodb/` mirrors this layout for the no-database ablation: `history.json`, `responses/`,
+  `tool_calls/`, and a `run_index.csv` that additionally carries the per-turn model-call count.
 - `data/`: `farmaco.db` is the Fármaco Atlas SQLite database exactly as the conversation left it.
   `sqltools/` holds every file the tools wrote — downloaded and cleaned structures, DiffDock poses,
   merged complexes, PoseBusters reports, PocketXMol and PrexSyn outputs, ligand conformers.
   `pockets/` holds the six Pocketeer output directories. `boltz2_rerun/` is the whole working
   directory of the 2026-09-18 Boltz-2 turn: its own `farmaco.db`, the ten raw NIM response JSONs,
-  the ten predicted complex structures, and the cached MSA alignment.
+  the ten predicted complex structures, and the cached MSA alignment. `nodb_workspace/` is the
+  working directory of the no-database run, which has no database: it holds every file that run
+  produced, including its per-tool result JSONs.
 - `analysis/`: normalized CSV tables rebuilt from `data/` by the scripts.
+  `nodb_cost_comparison.csv` is the per-turn cost, latency, token, and call-count comparison
+  between the two configurations.
 - `scripts/`: independent re-derivations of the reported numbers and the manuscript figure.
 - `figures/`: the manuscript summary figure.
 
@@ -78,6 +85,51 @@ separately in `log/run_index.csv`:
 |---:|---|---|---:|---:|
 | 11r | turn 11 retried in the same chat | nothing — zero tool calls, empty answer | 389 s | not recorded |
 | 12 | Boltz-2 affinity, 10 ligands given explicitly | `boltz2_predict` (10/10 succeeded) | 309 s | 0.50 |
+
+## The no-database ablation
+
+The same ten turns were replayed on 2026-09-18 against a configuration with no SQL tools, in which
+the agent keeps every intermediate result in its context and writes files to its working directory.
+The prompts are identical except for one line (see `input/prompts_modeB/README.md`), and the dataset
+CSV was attached to the first prompt rather than referenced by path. The run used one continuous
+chat (`a3901d01-d78f-4d0f-b49e-ebdf778d39e6`), and is indexed in `log/nodb/run_index.csv`.
+
+| Turn | Prompt | Calls (db) | USD (db) | s (db) | Calls (no db) | USD (no db) | s (no db) |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 1 | p1 dataset ingestion | 11 | 0.25 | 84 | 5 | 0.14 | 48 |
+| 2 | p2 docking rank vs activity | 14 | 0.37 | 112 | 5 | 0.27 | 77 |
+| 3 | p3 selection strategy | 5 | 0.19 | 42 | 2 | 0.13 | 38 |
+| 4 | p5 retrospective selection | 34 | **0.78** | 1,153 | 35 | 2.03 | 1,128 |
+| 5 | p6 pocket detection | 15 | **1.07** | 501 | 5 | 1.22 | 218 |
+| 6 | p7 interaction profiles | 82 | 5.55 | 3,897 | 22 | **4.76** | 907 |
+| 7 | p8 ADMET triage | 30 | **2.42** | 1,100 | 16 | 2.62 | 627 |
+| 8 | p9 generative follow-up | 48 | 2.55 | 1,049 | 7 | **1.46** | 422 |
+| 9 | f1 which algorithm | 1 | **0.21** | 190 | 1 | 0.25 | 119 |
+| 10 | f2 PocketXMol and PrexSyn | 63 | 3.76 | 2,258 | 5 | **1.09** | 368 |
+| | **total** | **303** | **17.16** | **10,387** | **103** | **13.97** | **3,952** |
+
+In aggregate the no-database run was cheaper and faster, because it made a third as many model
+calls: 186 of the database run's 230 tool calls address the database (106 read-only queries, 38
+workflow invocations, 23 workflow-tool descriptions, 19 subset selections by description), and each
+is a separate round trip that re-sends the accumulated conversation. Input volumes are comparable —
+16.1 M tokens against 15.4 M, 92.2 % and 93.8 % of them served from cache — so the difference rests
+on fresh input (1.25 M against 0.95 M) and output (129 k against 93 k).
+
+The database is cheaper on the turns that reason over a large record set: retrospective selection
+over 1,521 compounds, pocket detection, and ADMET triage over 298 hits. Turn 9 is also cheaper with
+the database, but it calls no tool in either configuration and the gap is USD 0.04. The database is
+more expensive wherever a turn is a long sequence of individually small operations.
+
+Two caveats. Each configuration was run once, so there is no estimate of run-to-run variation. The
+agent also chose different DiffDock sampling parameters in the two runs without being asked to — five
+poses at the service defaults with the database, one pose at ten time divisions and six diffusion
+steps without it — which lowers both runtime and returned JSON volume on the turns that dock or
+analyse poses. That flatters the no-database run on turns 6 and 10. It does not affect turn 4, where
+the no-database run was more expensive despite the cheaper sampling.
+
+The no-database run also completed the Boltz-2 affinity turn (an eleventh turn, indexed in
+`log/nodb/run_index.csv`) that the recorded workflow failed to produce. That failure was a remote
+service timeout rather than a consequence of the database, so the two outcomes are not comparable.
 
 ## Results reproduced from the archived data
 

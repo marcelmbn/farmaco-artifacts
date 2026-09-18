@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "error_message": null,
+  "status_code": 200,
+  "request_payload": {
+    "ligand_file_type": "sdf",
+    "num_poses": 1,
+    "time_divisions": 10,
+    "steps": 6,
+    "save_trajectory": false,
+    "ligand_smiles": "CN1N=CC(CNC(=O)C2=COC(CN3C=C(Br)C=N3)=C2)=C1C(=O)O"
+  },
+  "response_payload": {
+    "position_confidence": [
+      -3.6190357208251953
+    ],
+    "status": "success",
+    "details": "success without retry"
+  },
+  "pdb_id": "1L2S",
+  "ligand_smiles": "CN1N=CC(CNC(=O)C2=COC(CN3C=C(Br)C=N3)=C2)=C1C(=O)O",
+  "structure_paths": [
+    "1L2S_CN1N_CC_CNC_O_C2_COC_CN3C_C_Br_C_N3_C2_C_c00d5f7f_pose_rank1.sdf"
+  ],
+  "best_position_confidence": -3.6190357208251953
+}

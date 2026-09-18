@@ -1,0 +1,448 @@
+[
+  {
+    "tool_name": "search_by_keywords",
+    "tool_args": {
+      "file_path_str": "9C81_9c81_a6137281.pdb",
+      "keywords": [
+        "A1AU0",
+        "SMILES",
+        "FORMUL",
+        "HETNAM",
+        "HET   "
+      ],
+      "max_chars": 8000
+    },
+    "tool_call_id": "call_e9EqCVsZGSsdch30R8SEqi0D",
+    "node_id": null,
+    "created_at": "2026-09-18T18:22:38.067396Z"
+  },
+  {
+    "tool_name": "search_by_keywords",
+    "tool_args": {
+      "file_path_str": "9C6P_9c6p_a1b7bbf2.pdb",
+      "keywords": [
+        "A1AUT",
+        "SMILES",
+        "FORMUL",
+        "HET ",
+        "HETNAM",
+        "~"
+      ],
+      "max_chars": 6000
+    },
+    "tool_call_id": "call_bl8CSsF0NpgrFPP3Tb1PLPQG",
+    "node_id": null,
+    "created_at": "2026-09-18T18:22:43.705125Z"
+  },
+  {
+    "tool_name": "search_by_keywords",
+    "tool_args": {
+      "file_path_str": "9C6P_9c6p_a1b7bbf2.pdb",
+      "keywords": [
+        "CONECT"
+      ],
+      "max_chars": 6000
+    },
+    "tool_call_id": "call_g8Su9voB2C80AjumYx6VvK8c",
+    "node_id": null,
+    "created_at": "2026-09-18T18:22:53.660138Z"
+  },
+  {
+    "tool_name": "ai_web_search",
+    "tool_args": {
+      "query": "9C81 AmpC beta-lactamase A1AU0 ligand ZINC"
+    },
+    "tool_call_id": "call_FnBkbltvQSgaejohFprDF220",
+    "node_id": null,
+    "created_at": "2026-09-18T18:23:02.990545Z"
+  },
+  {
+    "tool_name": "ai_web_search",
+    "tool_args": {
+      "query": "9C6P AmpC ligand A1AUT ZINC Ki RMSD"
+    },
+    "tool_call_id": "call_SPkzvsfwaHJpJeumR7TtQl2R",
+    "node_id": null,
+    "created_at": "2026-09-18T18:24:51.998812Z"
+  },
+  {
+    "tool_name": "ai_web_search",
+    "tool_args": {
+      "query": "9C84 AmpC ligand A1AU1 ZINC Ki RMSD"
+    },
+    "tool_call_id": "call_e1Bmu8UutHgOg1lxtGzInFA2",
+    "node_id": null,
+    "created_at": "2026-09-18T18:24:52.549454Z"
+  },
+  {
+    "tool_name": "ai_web_search",
+    "tool_args": {
+      "query": "9DHL AmpC ligand A1AU5 ZINC Ki RMSD"
+    },
+    "tool_call_id": "call_33sR9YMxBgxAfPTtt8XiHsmY",
+    "node_id": null,
+    "created_at": "2026-09-18T18:24:53.159123Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd\nids=['Z4462773688','Z6615017509','Z6615020275','Z6615017782']\ndf=pd.read_csv('ampc_beta-lactamase.csv',encoding='utf-8-sig')\nprint(df[df['Catalog ID'].isin(ids)][['No.','ZINC ID','Catalog ID','DOCK score (kcal/mol)','Global rank','Tc','Ki (uM)','SMILES','Unnamed: 8']].to_string(index=False))"
+    },
+    "tool_call_id": "call_gUkqgWDG3bQvHoXeKnY7cyIG",
+    "node_id": null,
+    "created_at": "2026-09-18T18:26:56.525815Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC(=O)[C@@H](CNC(=O)[C@@H]1C[C@@H]2CC[C@H]1C32CC3)OC=4C=CC=CC4",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_nkTgEvuNDdBbHAey6R10ENY6",
+    "node_id": null,
+    "created_at": "2026-09-18T18:28:03.300474Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC1=NC=2C=C(Cl)C(NS(=O)(=O)C=3C=CC=C(Cl)C3O)=CC2S1",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_V2KGWHHwyXsCQgxeJVsMajf1",
+    "node_id": null,
+    "created_at": "2026-09-18T18:28:04.113497Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC(Cl)=CC1S(=O)(=O)NC=2C=CC(F)=C3C=NC=CC23",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_geezNGIR1Akvt9XYH2oBu9zW",
+    "node_id": null,
+    "created_at": "2026-09-18T18:28:04.739720Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCC=2C1=CC=CC2NS(=O)(=O)C=3C=CC=C(Cl)C3O",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_jikhZxqmJ5b905LnUJMHY5Qi",
+    "node_id": null,
+    "created_at": "2026-09-18T18:28:05.289647Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "OC(=O)[C@@H](CNC(=O)[C@@H]1C[C@@H]2CC[C@H]1C32CC3)OC=4C=CC=CC4",
+      "ligand_conformer_sdf_path": "OC_O_C_H_CNC_O_C_H_1C_C_H_2CC_C_H_1C32CC_45ec8f1c_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 5,
+      "time_divisions": 20,
+      "steps": 18,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_zKj3NpjMjtUdH6hzc42BsCrU",
+    "node_id": null,
+    "created_at": "2026-09-18T18:28:11.376413Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC1=NC=2C=C(Cl)C(NS(=O)(=O)C=3C=CC=C(Cl)C3O)=CC2S1",
+      "ligand_conformer_sdf_path": "CC1_NC_2C_C_Cl_C_NS_O_O_C_3C_CC_C_Cl_C3O_9a332e55_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 5,
+      "time_divisions": 20,
+      "steps": 18,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_fnIVA54nAbVcJJOYcM1ftmog",
+    "node_id": null,
+    "created_at": "2026-09-18T18:28:11.958528Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "OC=1C(Cl)=CC(Cl)=CC1S(=O)(=O)NC=2C=CC(F)=C3C=NC=CC23",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_Cl_CC1S_O_O_NC_2C_CC_F_C3C_N_aa9322fb_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 5,
+      "time_divisions": 20,
+      "steps": 18,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_5MVoV1IYK6AIrFHfeeouyxWd",
+    "node_id": null,
+    "created_at": "2026-09-18T18:28:12.522081Z"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "pdb_id": "1L2S",
+      "ligand_smiles": "CC(=O)N1CCC=2C1=CC=CC2NS(=O)(=O)C=3C=CC=C(Cl)C3O",
+      "ligand_conformer_sdf_path": "CC_O_N1CCC_2C1_CC_CC2NS_O_O_C_3C_CC_C_Cl_a0a72089_conf_001.sdf",
+      "timeout": 300,
+      "num_poses": 5,
+      "time_divisions": 20,
+      "steps": 18,
+      "save_trajectory": false
+    },
+    "tool_call_id": "call_DxB7FcbAliQ23apsr6LobEdZ",
+    "node_id": null,
+    "created_at": "2026-09-18T18:28:13.089745Z"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "1L2S_OC_O_C_H_CNC_O_C_H_1C_C_H_2CC_C_H_1C32CC_c28262b9_pose_rank1.sdf",
+      "conditioning_pdb_path": "1L2S_1l2s_f973c996_clean_64dcdc33.pdb",
+      "config": "dock",
+      "full_report": false,
+      "store_report_csv": false
+    },
+    "tool_call_id": "call_9YtZCtjX7WBRhBw20dr7KkqR",
+    "node_id": null,
+    "created_at": "2026-09-18T18:28:44.882116Z"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "1L2S_CC1_NC_2C_C_Cl_C_NS_O_O_C_3C_CC_C_Cl_C3O_f8dbd8cd_pose_rank1.sdf",
+      "conditioning_pdb_path": "1L2S_1l2s_f973c996_clean_64dcdc33.pdb",
+      "config": "dock",
+      "full_report": false,
+      "store_report_csv": false
+    },
+    "tool_call_id": "call_FgshTxLeYGDBwdrmzkpv2yzR",
+    "node_id": null,
+    "created_at": "2026-09-18T18:28:47.243940Z"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "1L2S_OC_1C_Cl_CC_Cl_CC1S_O_O_NC_2C_CC_F_C3C_N_a3ef20f7_pose_rank1.sdf",
+      "conditioning_pdb_path": "1L2S_1l2s_f973c996_clean_64dcdc33.pdb",
+      "config": "dock",
+      "full_report": false,
+      "store_report_csv": false
+    },
+    "tool_call_id": "call_4FGW6cnJM8wx6V1R03ktB7V3",
+    "node_id": null,
+    "created_at": "2026-09-18T18:28:48.737805Z"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "1L2S_CC_O_N1CCC_2C1_CC_CC2NS_O_O_C_3C_CC_C_Cl_5aabf94d_pose_rank1.sdf",
+      "conditioning_pdb_path": "1L2S_1l2s_f973c996_clean_64dcdc33.pdb",
+      "config": "dock",
+      "full_report": false,
+      "store_report_csv": false
+    },
+    "tool_call_id": "call_yLFExetAb10TSMIZ5In9pg6x",
+    "node_id": null,
+    "created_at": "2026-09-18T18:28:50.033692Z"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "1L2S_OC_1C_Cl_CC_Cl_CC1S_O_O_NC_2C_CC_F_C3C_N_a3ef20f7_pose_rank1.sdf",
+      "conditioning_pdb_path": "1L2S_1l2s_f973c996_clean_64dcdc33.pdb",
+      "config": "dock",
+      "full_report": true,
+      "store_report_csv": true
+    },
+    "tool_call_id": "call_C68BJm84jKwnhw2UfD8kndSM",
+    "node_id": null,
+    "created_at": "2026-09-18T18:28:57.477212Z"
+  },
+  {
+    "tool_name": "raw_complex_merge",
+    "tool_args": {
+      "protein_pdb_path": "1L2S_1l2s_f973c996_clean_64dcdc33.pdb",
+      "ligand_sdf_path": "1L2S_OC_O_C_H_CNC_O_C_H_1C_C_H_2CC_C_H_1C32CC_c28262b9_pose_rank1.sdf",
+      "target_name": "1L2S",
+      "ligand_name": "Z4462773688"
+    },
+    "tool_call_id": "call_uvEtmHHqGxSRBLwpJnWQBNTJ",
+    "node_id": null,
+    "created_at": "2026-09-18T18:29:27.026664Z"
+  },
+  {
+    "tool_name": "raw_complex_merge",
+    "tool_args": {
+      "protein_pdb_path": "1L2S_1l2s_f973c996_clean_64dcdc33.pdb",
+      "ligand_sdf_path": "1L2S_CC1_NC_2C_C_Cl_C_NS_O_O_C_3C_CC_C_Cl_C3O_f8dbd8cd_pose_rank1.sdf",
+      "target_name": "1L2S",
+      "ligand_name": "Z6615017509"
+    },
+    "tool_call_id": "call_NNVphIczHUWWvpQZSQM1Z2rT",
+    "node_id": null,
+    "created_at": "2026-09-18T18:29:27.909319Z"
+  },
+  {
+    "tool_name": "raw_complex_merge",
+    "tool_args": {
+      "protein_pdb_path": "1L2S_1l2s_f973c996_clean_64dcdc33.pdb",
+      "ligand_sdf_path": "1L2S_OC_1C_Cl_CC_Cl_CC1S_O_O_NC_2C_CC_F_C3C_N_a3ef20f7_pose_rank1.sdf",
+      "target_name": "1L2S",
+      "ligand_name": "Z6615020275"
+    },
+    "tool_call_id": "call_8fjGnhe63sQ6U0qzCMDu4mY3",
+    "node_id": null,
+    "created_at": "2026-09-18T18:29:28.781587Z"
+  },
+  {
+    "tool_name": "raw_complex_merge",
+    "tool_args": {
+      "protein_pdb_path": "1L2S_1l2s_f973c996_clean_64dcdc33.pdb",
+      "ligand_sdf_path": "1L2S_CC_O_N1CCC_2C1_CC_CC2NS_O_O_C_3C_CC_C_Cl_5aabf94d_pose_rank1.sdf",
+      "target_name": "1L2S",
+      "ligand_name": "Z6615017782"
+    },
+    "tool_call_id": "call_gjj3fyIiubBUy5vYZ0yoXKOz",
+    "node_id": null,
+    "created_at": "2026-09-18T18:29:29.754890Z"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "1L2S_Z4462773688_complex_b8244b09.pdb",
+      "ligand_residue_name": "LIG",
+      "include_interactions": true,
+      "max_interactions": 100
+    },
+    "tool_call_id": "call_Vci5SHxqsSSXSqY9DxysCRKj",
+    "node_id": null,
+    "created_at": "2026-09-18T18:29:57.813885Z"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "1L2S_Z6615017509_complex_ceb5db6d.pdb",
+      "ligand_residue_name": "LIG",
+      "include_interactions": true,
+      "max_interactions": 100
+    },
+    "tool_call_id": "call_aprEuvcls0FXrndGoqF10hum",
+    "node_id": null,
+    "created_at": "2026-09-18T18:29:59.372778Z"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "1L2S_Z6615020275_complex_605bd1a0.pdb",
+      "ligand_residue_name": "LIG",
+      "include_interactions": true,
+      "max_interactions": 100
+    },
+    "tool_call_id": "call_RThSKf36xTcVPr6sPJRAhNfF",
+    "node_id": null,
+    "created_at": "2026-09-18T18:30:00.730604Z"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "1L2S_Z6615017782_complex_f4c01ec5.pdb",
+      "ligand_residue_name": "LIG",
+      "include_interactions": true,
+      "max_interactions": 100
+    },
+    "tool_call_id": "call_tFx0wHkHtNJyuEMMtF5pdyxz",
+    "node_id": null,
+    "created_at": "2026-09-18T18:30:01.407779Z"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "1L2S_Z4462773688_complex_b8244b09.pdb",
+      "ligand_residue_name": "UNL",
+      "include_interactions": true,
+      "max_interactions": 100
+    },
+    "tool_call_id": "call_42Qwy54Wf5wKMBwqyW6Asqun",
+    "node_id": null,
+    "created_at": "2026-09-18T18:30:08.409128Z"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "1L2S_Z6615017509_complex_ceb5db6d.pdb",
+      "ligand_residue_name": "UNL",
+      "include_interactions": true,
+      "max_interactions": 100
+    },
+    "tool_call_id": "call_NfEsdpZHOkiwX8WZ20yjmKc0",
+    "node_id": null,
+    "created_at": "2026-09-18T18:30:09.989220Z"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "1L2S_Z6615020275_complex_605bd1a0.pdb",
+      "ligand_residue_name": "UNL",
+      "include_interactions": true,
+      "max_interactions": 100
+    },
+    "tool_call_id": "call_uCqtdvwW1TS7dMNYUbhTzJpd",
+    "node_id": null,
+    "created_at": "2026-09-18T18:30:11.343090Z"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "1L2S_Z6615017782_complex_f4c01ec5.pdb",
+      "ligand_residue_name": "UNL",
+      "include_interactions": true,
+      "max_interactions": 100
+    },
+    "tool_call_id": "call_AqBKhkrAeKu2UTi1PJYq71BZ",
+    "node_id": null,
+    "created_at": "2026-09-18T18:30:11.984852Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom rdkit.Chem import AllChem, rdMolAlign\nfrom rdkit.Chem.rdchem import Mol\nimport pandas as pd, numpy as np, os, re\ncases={\n'9C81': {'pdb':'9C81_9c81_a6137281.pdb','res':'~U0','smiles':'OC(=O)[C@@H](CNC(=O)[C@@H]1C[C@@H]2CC[C@H]1C32CC3)OC=4C=CC=CC4','dock':'1L2S_OC_O_C_H_CNC_O_C_H_1C_C_H_2CC_C_H_1C32CC_c28262b9_pose_rank1.sdf'},\n'9C6P': {'pdb':'9C6P_9c6p_a1b7bbf2.pdb','res':'~UT','smiles':'CC1=NC=2C=C(Cl)C(NS(=O)(=O)C=3C=CC=C(Cl)C3O)=CC2S1','dock':'1L2S_CC1_NC_2C_C_Cl_C_NS_O_O_C_3C_CC_C_Cl_C3O_f8dbd8cd_pose_rank1.sdf'},\n'9C84': {'pdb':'9C84_9c84_2f3555a1.pdb','res':'~U1','smiles':'OC=1C(Cl)=CC(Cl)=CC1S(=O)(=O)NC=2C=CC(F)=C3C=NC=CC23','dock':'1L2S_OC_1C_Cl_CC_Cl_CC1S_O_O_NC_2C_CC_F_C3C_N_a3ef20f7_pose_rank1.sdf'},\n'9DHL': {'pdb':'9DHL_9dhl_0023c60d.pdb','res':'~U5','smiles':'CC(=O)N1CCC=2C1=CC=CC2NS(=O)(=O)C=3C=CC=C(Cl)C3O','dock':'1L2S_CC_O_N1CCC_2C1_CC_CC2NS_O_O_C_3C_CC_C_Cl_5aabf94d_pose_rank1.sdf'}\n}\n# Need actual het resnames from file search. detect HETATM unique resnames at 401.\ndef get_het_resnames(pdb):\n    s=set()\n    for line in open(pdb):\n        if line.startswith('HETATM') and line[17:20].strip() not in ('HOH','WAT'):\n            s.add(line[17:20])\n    return s\nfor k,v in cases.items(): print(k,get_het_resnames(v['pdb']))\n# Update resnames based on pdb 3-letter anonymized\nfor k,v in cases.items():\n    non=[x for x in get_het_resnames(v['pdb']) if x!='HOH']\n    if non: v['res']=non[0]\n\ndef extract_lig_block(pdb, resname, chain):\n    lines=[]\n    for line in open(pdb):\n        if line.startswith('HETATM') and line[17:20].strip()==resname and line[21].strip()==chain:\n            lines.append(line)\n    return ''.join(lines)+'END\\n'\n\ndef crystal_mol_from_pdb(pdb,resname,chain,smiles):\n    block=extract_lig_block(pdb,resname,chain)\n    mol=Chem.MolFromPDBBlock(block, sanitize=False, removeHs=False, proximityBonding=True)\n    if mol is None: return None, 'mol none'\n    try:\n        Chem.SanitizeMol(mol)\n    except Exception as e:\n        pass\n    templ=Chem.MolFromSmiles(smiles)\n    try:\n        mol2=AllChem.AssignBondOrdersFromTemplate(templ,mol)\n        Chem.SanitizeMol(mol2)\n        return mol2, 'assigned'\n    except Exception as e:\n        # return unsanitized no template\n        return mol, 'assign_fail '+str(e)\n\ndef load_dock(path):\n    return Chem.SDMolSupplier(path, removeHs=False)[0]\n\nfor name,v in cases.items():\n    dock=load_dock(v['dock'])\n    print('\\n',name,'dock atoms',dock.GetNumAtoms(),'res',v['res'])\n    for ch in ['A','B']:\n        cm,status=crystal_mol_from_pdb(v['pdb'],v['res'],ch,v['smiles'])\n        if cm is None:\n            print(ch,'none',status); continue\n        print(ch,'cr atoms',cm.GetNumAtoms(),status)\n        try:\n            # Use best RMS; both have same connectivity from SMILES ideally\n            rms=rdMolAlign.GetBestRMS(dock,cm) # prb, ref, uses symm\n            print(ch,'GetBestRMS',rms)\n        except Exception as e:\n            print(ch,'rms_err',e)\n        try:\n            # mcs map heavy atoms via substructure from template\n            pass\n        except Exception as e: pass\n"
+    },
+    "tool_call_id": "call_kDUtXYLZ3B1Xx8MPps6q16FD",
+    "node_id": null,
+    "created_at": "2026-09-18T18:30:33.464026Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import math, re, os\ncomplexes={'9C81/Z4462773688':'1L2S_Z4462773688_complex_b8244b09.pdb','9C6P/Z6615017509':'1L2S_Z6615017509_complex_ceb5db6d.pdb','9C84/Z6615020275':'1L2S_Z6615020275_complex_605bd1a0.pdb','9DHL/Z6615017782':'1L2S_Z6615017782_complex_f4c01ec5.pdb'}\nfor name,path in complexes.items():\n    prot=[]; lig=[]\n    for line in open(path):\n        if not (line.startswith('ATOM') or line.startswith('HETATM')): continue\n        elem=line[76:78].strip() or line[12:16].strip()[0]\n        if elem=='H': continue\n        xyz=(float(line[30:38]),float(line[38:46]),float(line[46:54]))\n        if line.startswith('HETATM') and line[17:20].strip()=='UNL': lig.append((xyz,line[12:16].strip()))\n        elif line.startswith('ATOM'): prot.append((xyz,line[17:20].strip(),int(line[22:26]),line[21].strip(),line[12:16].strip()))\n    mind=999; minrec=None\n    for lx,la in lig:\n        for px,res,rn,ch,pa in prot:\n            d=sum((lx[i]-px[i])**2 for i in range(3))**0.5\n            if d<mind:\n                mind=d; minrec=(la,res,rn,ch,pa,d)\n    close=sum(1 for lx,la in lig for px,res,rn,ch,pa in prot if sum((lx[i]-px[i])**2 for i in range(3))**0.5<2.2)\n    print(name, 'min_heavy_distance', round(mind,2), 'close<2.2', close, 'minrec', minrec)"
+    },
+    "tool_call_id": "call_z5M5Q1oejLVf1fFebhvF8bzC",
+    "node_id": null,
+    "created_at": "2026-09-18T18:32:04.996219Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "print('start')\nimport os, math\npath='1L2S_Z6615020275_complex_605bd1a0.pdb'\nprint(os.path.exists(path))\nprot=[]; lig=[]\nfor line in open(path):\n    if line.startswith('HETATM') and line[17:20].strip()=='UNL':\n        lig.append(line)\n    if line.startswith('ATOM'):\n        prot.append(line)\nprint(len(prot), len(lig), lig[:1])"
+    },
+    "tool_call_id": "call_Tn6z9OGA81hTNwKHfTQ5rBkA",
+    "node_id": null,
+    "created_at": "2026-09-18T18:33:04.518320Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom rdkit.Chem import AllChem, rdMolAlign\nimport glob, os\ncases=[\n('9C81','~U0','OC(=O)[C@@H](CNC(=O)[C@@H]1C[C@@H]2CC[C@H]1C32CC3)OC=4C=CC=CC4','1L2S_OC_O_C_H_CNC_O_C_H_1C_C_H_2CC_C_H_1C32CC_c28262b9_pose_rank*.sdf','9C81_9c81_a6137281.pdb'),\n('9C6P','~UT','CC1=NC=2C=C(Cl)C(NS(=O)(=O)C=3C=CC=C(Cl)C3O)=CC2S1','1L2S_CC1_NC_2C_C_Cl_C_NS_O_O_C_3C_CC_C_Cl_C3O_f8dbd8cd_pose_rank*.sdf','9C6P_9c6p_a1b7bbf2.pdb'),\n('9C84','~U1','OC=1C(Cl)=CC(Cl)=CC1S(=O)(=O)NC=2C=CC(F)=C3C=NC=CC23','1L2S_OC_1C_Cl_CC_Cl_CC1S_O_O_NC_2C_CC_F_C3C_N_a3ef20f7_pose_rank*.sdf','9C84_9c84_2f3555a1.pdb'),\n('9DHL','~U5','CC(=O)N1CCC=2C1=CC=CC2NS(=O)(=O)C=3C=CC=C(Cl)C3O','1L2S_CC_O_N1CCC_2C1_CC_CC2NS_O_O_C_3C_CC_C_Cl_5aabf94d_pose_rank*.sdf','9DHL_9dhl_0023c60d.pdb')]\ndef extract(pdb,res,ch):\n    return ''.join(l for l in open(pdb) if l.startswith('HETATM') and l[17:20].strip()==res and l[21].strip()==ch)+'END\\n'\ndef cmol(pdb,res,ch,smi):\n    m=Chem.MolFromPDBBlock(extract(pdb,res,ch),sanitize=False,removeHs=False,proximityBonding=True)\n    return AllChem.AssignBondOrdersFromTemplate(Chem.MolFromSmiles(smi),m)\nfor name,res,smi,pat,pdb in cases:\n    refs=[]\n    for ch in 'AB':\n        try: refs.append((ch,cmol(pdb,res,ch,smi)))\n        except Exception as e: print(name,ch,'referr',e)\n    vals=[]\n    for f in sorted(glob.glob(pat)):\n        dm=Chem.SDMolSupplier(f,removeHs=False)[0]\n        best=999; bestch='?'\n        for ch,ref in refs:\n            try:\n                r=rdMolAlign.GetBestRMS(dm,ref)\n                if r<best: best=r; bestch=ch\n            except Exception as e: pass\n        vals.append((os.path.basename(f).split('_pose_')[-1].replace('.sdf',''),round(best,2),bestch))\n    print(name, vals)\n"
+    },
+    "tool_call_id": "call_L6TeFHa9wSk4KGxBm0wRV7Cl",
+    "node_id": null,
+    "created_at": "2026-09-18T18:34:12.683741Z"
+  }
+]

@@ -1,0 +1,485 @@
+{
+  "ok": true,
+  "error_message": null,
+  "source_structure_id": -1,
+  "binding_site_count": 2,
+  "interaction_count": 15,
+  "interaction_type_counts": {
+    "hbond": 12,
+    "hydrophobic": 0,
+    "waterbridge": 0,
+    "saltbridge": 0,
+    "pistacking": 2,
+    "pication": 0,
+    "halogen": 1,
+    "metal": 0
+  },
+  "binding_sites": [
+    {
+      "binding_site_key": "A1AU1:A:401",
+      "ligand_residue_name": "A1AU1",
+      "ligand_chain": "A",
+      "ligand_residue_number": 401,
+      "interaction_count": 6,
+      "interaction_type_counts": {
+        "hbond": 5,
+        "hydrophobic": 0,
+        "waterbridge": 0,
+        "saltbridge": 0,
+        "pistacking": 1,
+        "pication": 0,
+        "halogen": 0,
+        "metal": 0
+      }
+    },
+    {
+      "binding_site_key": "A1AU1:B:401",
+      "ligand_residue_name": "A1AU1",
+      "ligand_chain": "B",
+      "ligand_residue_number": 401,
+      "interaction_count": 9,
+      "interaction_type_counts": {
+        "hbond": 7,
+        "hydrophobic": 0,
+        "waterbridge": 0,
+        "saltbridge": 0,
+        "pistacking": 1,
+        "pication": 0,
+        "halogen": 1,
+        "metal": 0
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "binding_site_key": "A1AU1:A:401",
+      "interaction_type": "hbond",
+      "RESNR": 152,
+      "RESTYPE": "ASN",
+      "RESCHAIN": "A",
+      "RESNR_LIG": 401,
+      "RESTYPE_LIG": "A1AU1",
+      "RESCHAIN_LIG": "A",
+      "SIDECHAIN": true,
+      "DIST_H-A": "1.76",
+      "DIST_D-A": "2.74",
+      "DON_ANGLE": "171.63",
+      "PROTISDON": true,
+      "DONORIDX": 1173,
+      "DONORTYPE": "Nam",
+      "ACCEPTORIDX": 2794,
+      "ACCEPTORTYPE": "O2",
+      "LIGCOO": [
+        25.854,
+        6.576,
+        13.339
+      ],
+      "PROTCOO": [
+        27.856,
+        7.467,
+        11.696
+      ]
+    },
+    {
+      "binding_site_key": "A1AU1:A:401",
+      "interaction_type": "hbond",
+      "RESNR": 64,
+      "RESTYPE": "SER",
+      "RESCHAIN": "A",
+      "RESNR_LIG": 401,
+      "RESTYPE_LIG": "A1AU1",
+      "RESCHAIN_LIG": "A",
+      "SIDECHAIN": false,
+      "DIST_H-A": "2.19",
+      "DIST_D-A": "2.99",
+      "DON_ANGLE": "136.33",
+      "PROTISDON": true,
+      "DONORIDX": 475,
+      "DONORTYPE": "Nam",
+      "ACCEPTORIDX": 2809,
+      "ACCEPTORTYPE": "O-",
+      "LIGCOO": [
+        25.558,
+        4.088,
+        16.936
+      ],
+      "PROTCOO": [
+        27.069,
+        1.579,
+        16.359
+      ]
+    },
+    {
+      "binding_site_key": "A1AU1:A:401",
+      "interaction_type": "hbond",
+      "RESNR": 318,
+      "RESTYPE": "ALA",
+      "RESCHAIN": "A",
+      "RESNR_LIG": 401,
+      "RESTYPE_LIG": "A1AU1",
+      "RESCHAIN_LIG": "A",
+      "SIDECHAIN": false,
+      "DIST_H-A": "1.90",
+      "DIST_D-A": "2.83",
+      "DON_ANGLE": "156.25",
+      "PROTISDON": true,
+      "DONORIDX": 2448,
+      "DONORTYPE": "Nam",
+      "ACCEPTORIDX": 2809,
+      "ACCEPTORTYPE": "O-",
+      "LIGCOO": [
+        25.558,
+        4.088,
+        16.936
+      ],
+      "PROTCOO": [
+        23.797,
+        2.291,
+        18.221
+      ]
+    },
+    {
+      "binding_site_key": "A1AU1:A:401",
+      "interaction_type": "hbond",
+      "RESNR": 67,
+      "RESTYPE": "LYS",
+      "RESCHAIN": "A",
+      "RESNR_LIG": 401,
+      "RESTYPE_LIG": "A1AU1",
+      "RESCHAIN_LIG": "A",
+      "SIDECHAIN": true,
+      "DIST_H-A": "2.74",
+      "DIST_D-A": "3.10",
+      "DON_ANGLE": "100.67",
+      "PROTISDON": true,
+      "DONORIDX": 502,
+      "DONORTYPE": "N3",
+      "ACCEPTORIDX": 2810,
+      "ACCEPTORTYPE": "O2",
+      "LIGCOO": [
+        27.02,
+        4.839,
+        14.372
+      ],
+      "PROTCOO": [
+        30.081,
+        4.88,
+        14.828
+      ]
+    },
+    {
+      "binding_site_key": "A1AU1:A:401",
+      "interaction_type": "hbond",
+      "RESNR": 318,
+      "RESTYPE": "ALA",
+      "RESCHAIN": "A",
+      "RESNR_LIG": 401,
+      "RESTYPE_LIG": "A1AU1",
+      "RESCHAIN_LIG": "A",
+      "SIDECHAIN": false,
+      "DIST_H-A": "1.79",
+      "DIST_D-A": "2.65",
+      "DON_ANGLE": "143.22",
+      "PROTISDON": false,
+      "DONORIDX": 2808,
+      "DONORTYPE": "Npl",
+      "ACCEPTORIDX": 2451,
+      "ACCEPTORTYPE": "O2",
+      "LIGCOO": [
+        24.459,
+        4.561,
+        14.127
+      ],
+      "PROTCOO": [
+        23.229,
+        2.729,
+        15.589
+      ]
+    },
+    {
+      "binding_site_key": "A1AU1:A:401",
+      "interaction_type": "pistacking",
+      "RESNR": 221,
+      "RESTYPE": "TYR",
+      "RESCHAIN": "A",
+      "RESNR_LIG": 401,
+      "RESTYPE_LIG": "A1AU1",
+      "RESCHAIN_LIG": "A",
+      "PROT_IDX_LIST": "1723,1724,1725,1726,1727,1728",
+      "CENTDIST": "5.04",
+      "ANGLE": "79.69",
+      "OFFSET": "1.06",
+      "TYPE": "T",
+      "LIG_IDX_LIST": "2791,2792,2793,2801,2802,2806",
+      "LIGCOO": [
+        22.462333333333333,
+        5.250666666666667,
+        12.243166666666667
+      ],
+      "PROTCOO": [
+        26.354833333333335,
+        3.5576666666666665,
+        9.523666666666669
+      ]
+    },
+    {
+      "binding_site_key": "A1AU1:B:401",
+      "interaction_type": "hbond",
+      "RESNR": 320,
+      "RESTYPE": "GLY",
+      "RESCHAIN": "B",
+      "RESNR_LIG": 401,
+      "RESTYPE_LIG": "A1AU1",
+      "RESCHAIN_LIG": "B",
+      "SIDECHAIN": false,
+      "DIST_H-A": "3.13",
+      "DIST_D-A": "3.88",
+      "DON_ANGLE": "132.01",
+      "PROTISDON": true,
+      "DONORIDX": 5712,
+      "DONORTYPE": "N3",
+      "ACCEPTORIDX": 6079,
+      "ACCEPTORTYPE": "Nar",
+      "LIGCOO": [
+        85.229,
+        5.784,
+        30.335
+      ],
+      "PROTCOO": [
+        85.772,
+        2.45,
+        32.251
+      ]
+    },
+    {
+      "binding_site_key": "A1AU1:B:401",
+      "interaction_type": "hbond",
+      "RESNR": 343,
+      "RESTYPE": "ASN",
+      "RESCHAIN": "B",
+      "RESNR_LIG": 401,
+      "RESTYPE_LIG": "A1AU1",
+      "RESCHAIN_LIG": "B",
+      "SIDECHAIN": true,
+      "DIST_H-A": "3.39",
+      "DIST_D-A": "3.95",
+      "DON_ANGLE": "118.16",
+      "PROTISDON": true,
+      "DONORIDX": 5933,
+      "DONORTYPE": "Nam",
+      "ACCEPTORIDX": 6079,
+      "ACCEPTORTYPE": "Nar",
+      "LIGCOO": [
+        85.229,
+        5.784,
+        30.335
+      ],
+      "PROTCOO": [
+        86.298,
+        3.651,
+        27.187
+      ]
+    },
+    {
+      "binding_site_key": "A1AU1:B:401",
+      "interaction_type": "hbond",
+      "RESNR": 152,
+      "RESTYPE": "ASN",
+      "RESCHAIN": "B",
+      "RESNR_LIG": 401,
+      "RESTYPE_LIG": "A1AU1",
+      "RESCHAIN_LIG": "B",
+      "SIDECHAIN": true,
+      "DIST_H-A": "2.53",
+      "DIST_D-A": "3.41",
+      "DON_ANGLE": "149.24",
+      "PROTISDON": true,
+      "DONORIDX": 4413,
+      "DONORTYPE": "Nam",
+      "ACCEPTORIDX": 6083,
+      "ACCEPTORTYPE": "O2",
+      "LIGCOO": [
+        79.899,
+        6.966,
+        31.228
+      ],
+      "PROTCOO": [
+        77.026,
+        7.802,
+        32.871
+      ]
+    },
+    {
+      "binding_site_key": "A1AU1:B:401",
+      "interaction_type": "hbond",
+      "RESNR": 64,
+      "RESTYPE": "SER",
+      "RESCHAIN": "B",
+      "RESNR_LIG": 401,
+      "RESTYPE_LIG": "A1AU1",
+      "RESCHAIN_LIG": "B",
+      "SIDECHAIN": false,
+      "DIST_H-A": "3.23",
+      "DIST_D-A": "3.94",
+      "DON_ANGLE": "130.53",
+      "PROTISDON": true,
+      "DONORIDX": 3680,
+      "DONORTYPE": "Nam",
+      "ACCEPTORIDX": 6098,
+      "ACCEPTORTYPE": "O-",
+      "LIGCOO": [
+        78.946,
+        4.212,
+        27.755
+      ],
+      "PROTCOO": [
+        77.421,
+        1.044,
+        29.533
+      ]
+    },
+    {
+      "binding_site_key": "A1AU1:B:401",
+      "interaction_type": "hbond",
+      "RESNR": 318,
+      "RESTYPE": "ALA",
+      "RESCHAIN": "B",
+      "RESNR_LIG": 401,
+      "RESTYPE_LIG": "A1AU1",
+      "RESCHAIN_LIG": "B",
+      "SIDECHAIN": false,
+      "DIST_H-A": "2.63",
+      "DIST_D-A": "3.42",
+      "DON_ANGLE": "137.96",
+      "PROTISDON": true,
+      "DONORIDX": 5700,
+      "DONORTYPE": "Nam",
+      "ACCEPTORIDX": 6098,
+      "ACCEPTORTYPE": "O-",
+      "LIGCOO": [
+        78.946,
+        4.212,
+        27.755
+      ],
+      "PROTCOO": [
+        80.596,
+        1.221,
+        27.579
+      ]
+    },
+    {
+      "binding_site_key": "A1AU1:B:401",
+      "interaction_type": "hbond",
+      "RESNR": 67,
+      "RESTYPE": "LYS",
+      "RESCHAIN": "B",
+      "RESNR_LIG": 401,
+      "RESTYPE_LIG": "A1AU1",
+      "RESCHAIN_LIG": "B",
+      "SIDECHAIN": true,
+      "DIST_H-A": "3.22",
+      "DIST_D-A": "3.73",
+      "DON_ANGLE": "111.91",
+      "PROTISDON": true,
+      "DONORIDX": 3707,
+      "DONORTYPE": "N3",
+      "ACCEPTORIDX": 6099,
+      "ACCEPTORTYPE": "O2",
+      "LIGCOO": [
+        78.145,
+        5.706,
+        30.588
+      ],
+      "PROTCOO": [
+        74.507,
+        5.024,
+        30.16
+      ]
+    },
+    {
+      "binding_site_key": "A1AU1:B:401",
+      "interaction_type": "hbond",
+      "RESNR": 318,
+      "RESTYPE": "ALA",
+      "RESCHAIN": "B",
+      "RESNR_LIG": 401,
+      "RESTYPE_LIG": "A1AU1",
+      "RESCHAIN_LIG": "B",
+      "SIDECHAIN": false,
+      "DIST_H-A": "1.77",
+      "DIST_D-A": "2.50",
+      "DON_ANGLE": "127.66",
+      "PROTISDON": false,
+      "DONORIDX": 6097,
+      "DONORTYPE": "Npl",
+      "ACCEPTORIDX": 5703,
+      "ACCEPTORTYPE": "O2",
+      "LIGCOO": [
+        80.412,
+        4.448,
+        30.985
+      ],
+      "PROTCOO": [
+        81.197,
+        2.272,
+        30.046
+      ]
+    },
+    {
+      "binding_site_key": "A1AU1:B:401",
+      "interaction_type": "pistacking",
+      "RESNR": 221,
+      "RESTYPE": "TYR",
+      "RESCHAIN": "B",
+      "RESNR_LIG": 401,
+      "RESTYPE_LIG": "A1AU1",
+      "RESCHAIN_LIG": "B",
+      "PROT_IDX_LIST": "4948,4949,4950,4951,4952,4953",
+      "CENTDIST": "5.31",
+      "ANGLE": "84.75",
+      "OFFSET": "1.30",
+      "TYPE": "T",
+      "LIG_IDX_LIST": "6080,6081,6082,6090,6091,6095",
+      "LIGCOO": [
+        82.57066666666668,
+        4.899333333333334,
+        32.7635
+      ],
+      "PROTCOO": [
+        78.12633333333333,
+        4.345,
+        35.61366666666667
+      ]
+    },
+    {
+      "binding_site_key": "A1AU1:B:401",
+      "interaction_type": "halogen",
+      "RESNR": 316,
+      "RESTYPE": "THR",
+      "RESCHAIN": "B",
+      "RESNR_LIG": 401,
+      "RESTYPE_LIG": "A1AU1",
+      "RESCHAIN_LIG": "B",
+      "SIDECHAIN": true,
+      "DIST": "3.89",
+      "DON_ANGLE": "164.45",
+      "ACC_ANGLE": "110.91",
+      "DON_IDX": 6102,
+      "DONORTYPE": "Cl",
+      "ACC_IDX": 5694,
+      "ACCEPTORTYPE": "O3",
+      "LIGCOO": [
+        79.494,
+        4.73,
+        24.946
+      ],
+      "PROTCOO": [
+        77.49,
+        2.7,
+        22.297
+      ]
+    }
+  ],
+  "truncated_interactions": false,
+  "pdb_path": "9C84_9c84_2f3555a1.pdb"
+}

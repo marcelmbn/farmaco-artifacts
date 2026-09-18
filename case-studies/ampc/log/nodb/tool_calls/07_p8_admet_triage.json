@@ -1,0 +1,677 @@
+[
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd, numpy as np\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors, QED, rdMolDescriptors\nfrom rdkit.Chem.Scaffolds import MurckoScaffold\nfrom rdkit.Chem import FilterCatalog\n\ndf=pd.read_csv('ampc_beta-lactamase.csv',encoding='utf-8-sig')\ndf['Ki_num']=pd.to_numeric(df['Ki (uM)'], errors='coerce')\nhits=df[df.Ki_num.notna()].copy()\n# descriptors\nrows=[]\nfor idx,r in hits.iterrows():\n    m=Chem.MolFromSmiles(r.SMILES)\n    scaf=MurckoScaffold.MurckoScaffoldSmiles(mol=m) if m else None\n    rows.append({\n        'idx':idx,'MolWt':Descriptors.MolWt(m),'MolLogP':Descriptors.MolLogP(m),'TPSA':Descriptors.TPSA(m),'HBD':rdMolDescriptors.CalcNumHBD(m),'HBA':rdMolDescriptors.CalcNumHBA(m),'RotB':rdMolDescriptors.CalcNumRotatableBonds(m),'QED':QED.qed(m),'Heavy':m.GetNumHeavyAtoms(),'Rings':rdMolDescriptors.CalcNumRings(m),'AromRings':rdMolDescriptors.CalcNumAromaticRings(m),'Fsp3':rdMolDescriptors.CalcFractionCSP3(m),'Charge':Chem.GetFormalCharge(m),'Scaffold':scaf})\nprops=pd.DataFrame(rows).set_index('idx')\nhits=hits.join(props)\n# alerts via RDKit PAINS+BRENK+NIH basic\nparams=[('PAINS',FilterCatalog.FilterCatalogParams.FilterCatalogs.PAINS),('BRENK',FilterCatalog.FilterCatalogParams.FilterCatalogs.BRENK),('NIH',FilterCatalog.FilterCatalogParams.FilterCatalogs.NIH)]\nfor name,catid in params:\n    p=FilterCatalog.FilterCatalogParams(); p.AddCatalog(catid); cat=FilterCatalog.FilterCatalog(p)\n    counts=[]; descs=[]\n    for smi in hits.SMILES:\n        m=Chem.MolFromSmiles(smi)\n        ms=cat.GetMatches(m)\n        counts.append(len(ms)); descs.append('|'.join([x.GetDescription() for x in ms[:3]]))\n    hits[name+'_alerts']=counts; hits[name+'_desc']=descs\nhits['alert_total']=hits[['PAINS_alerts','BRENK_alerts','NIH_alerts']].sum(axis=1)\n# rough developability scoring without ADMET NIM: potency score + property score + alert score\n# property desired: MW 250-500, logP 0-4, TPSA 40-120, HBD<=3,HBA<=8, RotB<=8,QED high, no alerts\ndef prop_score(r):\n    s=0\n    s += max(0,min(1,(500-r.MolWt)/150)) if r.MolWt>350 else 1\n    if 0<=r.MolLogP<=4: s+=1\n    elif -1<=r.MolLogP<=5: s+=0.5\n    if 40<=r.TPSA<=120: s+=1\n    elif r.TPSA<150: s+=0.5\n    s += 1 if r.HBD<=3 else 0.3\n    s += 1 if r.HBA<=8 else 0.3\n    s += 1 if r.RotB<=8 else 0.3\n    s += r.QED\n    s += 1 if r.alert_total==0 else max(0, 1-0.35*r.alert_total)\n    return s\nhits['prop_score']=hits.apply(prop_score,axis=1)\nhits['pot_score']=-np.log10(hits.Ki_num*1e-6) # pKi\nhits['triage_score']=hits['pot_score']+0.8*hits['prop_score']\n# top potent & prop, scaffold diverse greedy from top 80 by triage or Ki<=50\ncand=hits.sort_values(['triage_score','Ki_num'],ascending=[False,True]).copy()\nsel=[]; scaff=set()\nfor _,r in cand.iterrows():\n    if r.Scaffold not in scaff:\n        sel.append(r); scaff.add(r.Scaffold)\n    if len(sel)>=20: break\nout=pd.DataFrame(sel)\nprint('hits',len(hits),'Ki<=1', (hits.Ki_num<=1).sum(),'<=10',(hits.Ki_num<=10).sum(),'<=50',(hits.Ki_num<=50).sum(),'alert-free', (hits.alert_total==0).sum())\nprint('\\nTop 30 by preliminary triage')\ncols=['No.','ZINC ID','Catalog ID','Ki_num','DOCK score (kcal/mol)','Global rank','SMILES','MolWt','MolLogP','TPSA','HBD','HBA','RotB','QED','alert_total','PAINS_alerts','BRENK_alerts','NIH_alerts','Scaffold','triage_score']\nprint(cand.head(30)[cols].to_string(index=False))\n# save hits descriptor table and selected for tool ADMET/supplier follow-up\nhits.to_csv('ampc_active_hits_rdkit_alerts.csv',index=False)\ncand.head(30)[cols].to_csv('ampc_hit_triage_prelim_top30.csv',index=False)\nprint('\\nfiles ampc_active_hits_rdkit_alerts.csv ampc_hit_triage_prelim_top30.csv')"
+    },
+    "tool_call_id": "call_OOX4EqYKkMK6SGMeqMWpRuZv",
+    "node_id": null,
+    "created_at": "2026-09-18T18:40:27.592438Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "CC1=NN(C)C=2N=C(C)C(NS(=O)(=O)C=3C=CC=C(Cl)C3O)=CC12",
+      "timeout": 120
+    },
+    "tool_call_id": "call_V1Zi4gXkq8PeqXTdeOMfNabW",
+    "node_id": null,
+    "created_at": "2026-09-18T18:41:52.838038Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCC=2C1=CC=CC2NS(=O)(=O)C=3C=CC=C(Cl)C3O",
+      "timeout": 120
+    },
+    "tool_call_id": "call_bi8GF2U29Qzg0z2eBjqI5Qc1",
+    "node_id": null,
+    "created_at": "2026-09-18T18:41:54.706622Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)CC=1C=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1C",
+      "timeout": 120
+    },
+    "tool_call_id": "call_dKUsbqjS4ApShgzMbPegQo8E",
+    "node_id": null,
+    "created_at": "2026-09-18T18:41:56.143424Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "CC=1C=CC=2N=CC=CC2C1NS(=O)(=O)C=3C=CC=C(Cl)C3O",
+      "timeout": 120
+    },
+    "tool_call_id": "call_DxIiSbFNPiHdH9hTE04cVLxB",
+    "node_id": null,
+    "created_at": "2026-09-18T18:41:56.878944Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "CC=1C=CC=2C=CC=CC2C1NS(=O)(=O)C=3C=CC=C(Cl)C3O",
+      "timeout": 120
+    },
+    "tool_call_id": "call_02j5972OnaKBNap7CI5ZnTjh",
+    "node_id": null,
+    "created_at": "2026-09-18T18:41:57.546935Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "CC1=NC=2C=C(Cl)C(NS(=O)(=O)C=3C=CC=C(Cl)C3O)=CC2S1",
+      "timeout": 120
+    },
+    "tool_call_id": "call_rNqWtWsSCPoJfVscjzyx3rSa",
+    "node_id": null,
+    "created_at": "2026-09-18T18:41:58.182382Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nsmis=['CC1=NN(C)C=2N=C(C)C(NS(=O)(=O)C=3C=CC=C(Cl)C3O)=CC12','CC(=O)N1CCC=2C1=CC=CC2NS(=O)(=O)C=3C=CC=C(Cl)C3O','CC=1C=CC=2N=CC=CC2C1NS(=O)(=O)C=3C=CC=C(Cl)C3O','CC=1C=CC=2C=CC=CC2C1NS(=O)(=O)C=3C=CC=C(Cl)C3O','CC1=NC=2C=C(Cl)C(NS(=O)(=O)C=3C=CC=C(Cl)C3O)=CC2S1','CC1(C)CC(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C=3C=CC(F)=CC3O1','OC(=O)C1(CNC(=O)NC=2C=C(ON2)C=3C=CC=CC3)CCC1','CC=1C=CC(NS(=O)(=O)C=2C=CC(F)=CC2O)=CC1N3CCOC3=O','OC=1C(Cl)=CC=CC1S(=O)(=O)NC=2C=CC(=CC2F)C3=CC=CO3','OC=1C(Cl)=CC=CC1S(=O)(=O)NC=2C=CC(=CC2)C3=CN=CO3']\nfor s in smis:\n m=Chem.MolFromSmiles(s); print(Chem.MolToSmiles(m))"
+    },
+    "tool_call_id": "call_dvGbuCynxz531dNEW3ccNn7I",
+    "node_id": null,
+    "created_at": "2026-09-18T18:42:07.335359Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc2c(cc1NS(=O)(=O)c1cccc(Cl)c1O)c(C)nn2C",
+      "timeout": 120
+    },
+    "tool_call_id": "call_sar1sVIzfCvaMhfIFItBxEia",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:19.201059Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCc2c(NS(=O)(=O)c3cccc(Cl)c3O)cccc21",
+      "timeout": 120
+    },
+    "tool_call_id": "call_So1OYV9rC2LxiBzpq7Z01Uqp",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:20.671902Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc2ncccc2c1NS(=O)(=O)c1cccc(Cl)c1O",
+      "timeout": 120
+    },
+    "tool_call_id": "call_dt89XZis3ujCBxNPhosrW5r3",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:22.097511Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc2ccccc2c1NS(=O)(=O)c1cccc(Cl)c1O",
+      "timeout": 120
+    },
+    "tool_call_id": "call_SfDekPxwUVxVekNwiMdipAOZ",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:22.841654Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc2cc(Cl)c(NS(=O)(=O)c3cccc(Cl)c3O)cc2s1",
+      "timeout": 120
+    },
+    "tool_call_id": "call_hrtO8Z2EAHp41DODJ5GD1cqT",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:23.553964Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "CC1(C)CC(NS(=O)(=O)c2cccc(Cl)c2O)c2ccc(F)cc2O1",
+      "timeout": 120
+    },
+    "tool_call_id": "call_RDrRtDdSqLzIR1Dnhbi6J2bE",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:24.265352Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "O=C(NCC1(C(=O)O)CCC1)Nc1cc(-c2ccccc2)on1",
+      "timeout": 120
+    },
+    "tool_call_id": "call_y9PYt6STiVN0OkOdqAp7wdaF",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:31.731818Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(NS(=O)(=O)c2ccc(F)cc2O)cc1N1CCOC1=O",
+      "timeout": 120
+    },
+    "tool_call_id": "call_g7vHJHCRsT8gsktQ9MzDripk",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:33.231991Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "O=S(=O)(Nc1ccc(-c2ccco2)cc1F)c1cccc(Cl)c1O",
+      "timeout": 120
+    },
+    "tool_call_id": "call_24tm8G1QHRYKrF1rei4jrEtt",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:33.867770Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "O=S(=O)(Nc1ccc(-c2cnco2)cc1)c1cccc(Cl)c1O",
+      "timeout": 120
+    },
+    "tool_call_id": "call_ciwT0voc3avfmgNtyVaCVBtp",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:34.598967Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "O=S(=O)(NC1CCCC12OCCO2)c1cccc(Cl)c1O",
+      "timeout": 120
+    },
+    "tool_call_id": "call_h2cAv36f7fIpsmkcbK5twdMD",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:35.253989Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "CC1(CC1NC(=O)NCC2(CCCC2)C(=O)O)C=3C=C(F)C=CC3F",
+      "timeout": 120
+    },
+    "tool_call_id": "call_XtpmlXqHllXHG2k2mBGupJO5",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:35.927329Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc2c(cc1NS(=O)(=O)c1cccc(Cl)c1O)c(C)nn2C",
+      "backend": "chemdiv",
+      "limit": 5,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "Enamine-SC-Stock-22Q1-346K",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_xymbHMSMiYWmNlwjeUgexEL8",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:43.302752Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCc2c(NS(=O)(=O)c3cccc(Cl)c3O)cccc21",
+      "backend": "chemdiv",
+      "limit": 5,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "Enamine-SC-Stock-22Q1-346K",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_Llb3hBQQ9uJTlacB6t3O8C6Q",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:44.805858Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)CC=1C=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1C",
+      "backend": "chemdiv",
+      "limit": 5,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "Enamine-SC-Stock-22Q1-346K",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_7V5lGtKeYjbTh2sMMG1dEitz",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:45.668347Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "O=S(=O)(NC1CCCC12OCCO2)c1cccc(Cl)c1O",
+      "backend": "chemdiv",
+      "limit": 5,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "Enamine-SC-Stock-22Q1-346K",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_QWpw5SkmEruY0Ro3v1fLXYxS",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:46.352954Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "O=C(NCC1(C(=O)O)CCC1)Nc1cc(-c2ccccc2)on1",
+      "backend": "chemdiv",
+      "limit": 5,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "Enamine-SC-Stock-22Q1-346K",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_zGXDXE9aka77aYB7Hv1v3dFb",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:47.011242Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc2c(cc1NS(=O)(=O)c1cccc(Cl)c1O)c(C)nn2C",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_ZWRypDyitRJyczdXCEe2Kyfh",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:52.254718Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCc2c(NS(=O)(=O)c3cccc(Cl)c3O)cccc21",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_ef5JlSJkpBXczWt2kqzcvx8C",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:52.966112Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)CC=1C=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1C",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_h5YcpSITkZG1LUX6B48osRzI",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:54.793746Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "O=S(=O)(NC1CCCC12OCCO2)c1cccc(Cl)c1O",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_XNMy7ZyHeRv9aHvF0LfXO8kd",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:56.284521Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "O=C(NCC1(C(=O)O)CCC1)Nc1cc(-c2ccccc2)on1",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_4Lfxf7dDSbJlP2G29MyAgLzm",
+    "node_id": null,
+    "created_at": "2026-09-18T18:43:56.944784Z"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc2c(cc1NS(=O)(=O)c1cccc(Cl)c1O)c(C)nn2C",
+      "filters": [
+        "all"
+      ],
+      "include_matches": true,
+      "max_matches": 10
+    },
+    "tool_call_id": "call_OnTQitQDPs75PdroUxdedZd0",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:09.331369Z"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCc2c(NS(=O)(=O)c3cccc(Cl)c3O)cccc21",
+      "filters": [
+        "all"
+      ],
+      "include_matches": true,
+      "max_matches": 10
+    },
+    "tool_call_id": "call_M5CaqpgEEvJVLuiwHZe8c3Vr",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:10.162661Z"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)CC=1C=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1C",
+      "filters": [
+        "all"
+      ],
+      "include_matches": true,
+      "max_matches": 10
+    },
+    "tool_call_id": "call_HvV0mGf6t57kPiFqbfinnxnO",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:10.907055Z"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "O=S(=O)(NC1CCCC12OCCO2)c1cccc(Cl)c1O",
+      "filters": [
+        "all"
+      ],
+      "include_matches": true,
+      "max_matches": 10
+    },
+    "tool_call_id": "call_8YE2w2OF4an6aQLEFM4bxyZi",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:11.697983Z"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "O=C(NCC1(C(=O)O)CCC1)Nc1cc(-c2ccccc2)on1",
+      "filters": [
+        "all"
+      ],
+      "include_matches": true,
+      "max_matches": 10
+    },
+    "tool_call_id": "call_DD8S8QJklaNls6eNz7G2EVFM",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:12.425257Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCc2c(NS(=O)(=O)c3cccc(Cl)c3O)cccc21",
+      "timeout": 300
+    },
+    "tool_call_id": "call_JNYvVSeQH2nQQVGFSpr2KWi8",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:20.541898Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc2ncccc2c1NS(=O)(=O)c1cccc(Cl)c1O",
+      "timeout": 300
+    },
+    "tool_call_id": "call_Ba0jRS9qZANU4HJsqF37YFE2",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:28.673061Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc2ccccc2c1NS(=O)(=O)c1cccc(Cl)c1O",
+      "timeout": 300
+    },
+    "tool_call_id": "call_hRPnWxiV9VZSIplmDYVG6n56",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:30.225013Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc2cc(Cl)c(NS(=O)(=O)c3cccc(Cl)c3O)cc2s1",
+      "timeout": 300
+    },
+    "tool_call_id": "call_7AlGULyirYFyuQZFAaUQ3dcU",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:31.677254Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "CC1(C)CC(NS(=O)(=O)c2cccc(Cl)c2O)c2ccc(F)cc2O1",
+      "timeout": 300
+    },
+    "tool_call_id": "call_gHa8UbOYJDHe2yCcvJpNhDvy",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:32.375795Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "O=C(NCC1(C(=O)O)CCC1)Nc1cc(-c2ccccc2)on1",
+      "timeout": 300
+    },
+    "tool_call_id": "call_tsEJyfzNaG1AzsBbF3uDDKhz",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:33.051595Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(NS(=O)(=O)c2ccc(F)cc2O)cc1N1CCOC1=O",
+      "timeout": 300
+    },
+    "tool_call_id": "call_VtlxcMeUBqw0vNq6zzysCBve",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:38.433047Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "O=S(=O)(Nc1ccc(-c2ccco2)cc1F)c1cccc(Cl)c1O",
+      "timeout": 300
+    },
+    "tool_call_id": "call_1cXtaex9e7Kf5GZbg7AYStMI",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:40.149975Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "O=S(=O)(Nc1ccc(-c2cnco2)cc1)c1cccc(Cl)c1O",
+      "timeout": 300
+    },
+    "tool_call_id": "call_yOB7zQJZQaCVi8cUmBuZY3gD",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:41.765859Z"
+  },
+  {
+    "tool_name": "raw_admet_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(NS(=O)(=O)c2cccc(Cl)c2O)cc1N1CCOC1=O",
+      "timeout": 300
+    },
+    "tool_call_id": "call_lz4uM01spJlu0z4X6Q2IcDSP",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:42.617819Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "CC1(C)CC(NS(=O)(=O)c2cccc(Cl)c2O)c2ccc(F)cc2O1",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_hu7Y6Hbj8zqyEyTOL2ILaoPI",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:54.003589Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "O=S(=O)(Nc1ccc(-c2ccco2)cc1F)c1cccc(Cl)c1O",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_SBU1BepJBvYzOpBukRzVSCBn",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:54.994392Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(NS(=O)(=O)c2ccc(F)cc2O)cc1N1CCOC1=O",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_vKFWZjgwv1RRbHgRLDYf2QVV",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:56.505048Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "O=S(=O)(Nc1ccc(-c2cnco2)cc1)c1cccc(Cl)c1O",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "exact",
+      "timeout": 120
+    },
+    "tool_call_id": "call_nrpvsxWhzAjwWZB1awZCnfIi",
+    "node_id": null,
+    "created_at": "2026-09-18T18:44:58.140405Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc2c(cc1NS(=O)(=O)c1cccc(Cl)c1O)c(C)nn2C",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "sim",
+      "timeout": 120
+    },
+    "tool_call_id": "call_cMQ5udZHO4IlGEKaLVHzsRmo",
+    "node_id": null,
+    "created_at": "2026-09-18T18:45:08.163124Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCc2c(NS(=O)(=O)c3cccc(Cl)c3O)cccc21",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "sim",
+      "timeout": 120
+    },
+    "tool_call_id": "call_BmqPIwH9OqWTQy7E9h3vgrdH",
+    "node_id": null,
+    "created_at": "2026-09-18T18:45:08.863762Z"
+  },
+  {
+    "tool_name": "raw_supplier_lookup",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)CC=1C=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1C",
+      "backend": "enamine",
+      "limit": 3,
+      "chemdiv_s_type": "ess",
+      "chemdiv_collection_source": 2,
+      "chemdiv_similarity": 0.7,
+      "enamine_db": "REALDB-25Q3-9.4B",
+      "enamine_mode": "sim",
+      "timeout": 120
+    },
+    "tool_call_id": "call_w7EiQWBjwNh3ycJjbHwYbNiH",
+    "node_id": null,
+    "created_at": "2026-09-18T18:45:09.515077Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd\nhits=pd.read_csv('ampc_active_hits_rdkit_alerts.csv')\n# define developability rank ignoring Ki: prop_score (computed without Ki)\ncols=['No.','ZINC ID','Catalog ID','Ki_num','SMILES','MolWt','MolLogP','TPSA','HBD','HBA','RotB','QED','alert_total','PAINS_alerts','BRENK_alerts','NIH_alerts','Scaffold','prop_score']\nprint(hits.sort_values(['prop_score','QED'],ascending=[False,False]).head(25)[cols].to_string(index=False))"
+    },
+    "tool_call_id": "call_joKO4sMAqVSujthczTR3OaNJ",
+    "node_id": null,
+    "created_at": "2026-09-18T18:45:31.566279Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd\nhits=pd.read_csv('ampc_active_hits_rdkit_alerts.csv')\nprint('hits',len(hits))\nfor c in ['PAINS_alerts','BRENK_alerts','NIH_alerts','alert_total']:\n print(c, (hits[c]>0).sum())\n# Ro5, property liability counts\nprint('MW>500',(hits.MolWt>500).sum(),'logP>4',(hits.MolLogP>4).sum(),'logP>5',(hits.MolLogP>5).sum(),'TPSA>140',(hits.TPSA>140).sum(),'RotB>8',(hits.RotB>8).sum(),'HBD>5',(hits.HBD>5).sum(),'HBA>10',(hits.HBA>10).sum(),'QED<0.5',(hits.QED<0.5).sum())\nprint('top recurrent BRENK desc')\nprint(hits.loc[hits.BRENK_alerts>0,'BRENK_desc'].value_counts().head(10).to_string())\n# unique scaffolds\nprint('unique_scaffolds',hits.Scaffold.nunique())\nprint('median props', hits[['MolWt','MolLogP','TPSA','QED','RotB']].median().to_dict())"
+    },
+    "tool_call_id": "call_pA4O1SASwDaUlVhmB9Mm9rRJ",
+    "node_id": null,
+    "created_at": "2026-09-18T18:46:56.200329Z"
+  }
+]
