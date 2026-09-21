@@ -1,0 +1,124 @@
+{
+  "payload": {
+    "affinity_mw_correction": false,
+    "concatenate_msas": false,
+    "diffusion_samples": 1,
+    "diffusion_samples_affinity": 1,
+    "ligands": [
+      {
+        "predict_affinity": true,
+        "smiles": "COc1cc(CNc2cc3ccccc3oc2=O)ccc1OCC(N)=O"
+      }
+    ],
+    "output_format": "mmcif",
+    "polymers": [
+      {
+        "cyclic": false,
+        "molecule_type": "protein",
+        "msa": {
+          "colabfold": {
+            "a3m": {
+              "alignment_path": "sqltools/msa_search/9c9b9481b8bedbe006322291608c0322a3a536cd7b6e9401ce0c082dcb506728-088c0624a84e9b3ae0fd78424516a1f425ca2214cd4d3f31e7e0b32647fe82b6.a3m",
+              "format": "a3m",
+              "rank": 0
+            }
+          }
+        },
+        "sequence": "MHHHHHHSSGVDLGTENLYFQSMENFNNFYILTSKELGRGKFAVVRQCISKSTGQEYAAKFLKKRRRGQDCRAEILHEIAVLELAKSCPRVINLHEVYENTSEIILILEYAAGGEIFSLCLPELAEMVSENDVIRLIKQILEGVYYLHQNNIVHLDLKPQNILLSSIYPLGDIKIVDFGMSRKIGHACELREIMGTPEYLAPEILNYDPITTATDMWNIGIIAYMLLTHTSPFVGEDNQETYLNISQVNVDYSEETFSSVSQLATDFIQSLLVKNPEKRPTAEICLSHSWLQQWDFENLFHPEETSSSSQTQDHSVRSSEDKTSKSS"
+      }
+    ],
+    "recycling_steps": 3,
+    "sampling_steps": 50,
+    "sampling_steps_affinity": 50,
+    "step_scale": 1.638,
+    "without_potentials": false
+  },
+  "response": {
+    "affinities": {
+      "B1": {
+        "affinity_embedding": null,
+        "affinity_pic50": [
+          7.19296875
+        ],
+        "affinity_pred_value": [
+          0.7265625
+        ],
+        "affinity_probability_binary": [
+          0.18359375
+        ],
+        "model_1_affinity_embedding": null,
+        "model_1_affinity_pred_value": [
+          0.7265625
+        ],
+        "model_1_affinity_probability_binary": [
+          0.18359375
+        ],
+        "model_2_affinity_embedding": null,
+        "model_2_affinity_pred_value": [
+          0.7265625
+        ],
+        "model_2_affinity_probability_binary": [
+          0.18359375
+        ]
+      }
+    },
+    "chains_ptm_scores": [
+      0.9232248663902283,
+      0.9250150322914124
+    ],
+    "complex_ipde_scores": [
+      0.6556061506271362
+    ],
+    "complex_iplddt_scores": [
+      0.8923022150993347
+    ],
+    "complex_pde_scores": [
+      0.4077666401863098
+    ],
+    "complex_plddt_scores": [
+      0.9001206159591675
+    ],
+    "confidence_scores": [
+      0.9128021597862244
+    ],
+    "iptm_scores": [
+      0.963528037071228
+    ],
+    "ligand_iptm_scores": [
+      0.963528037071228
+    ],
+    "metrics": {
+      "affinity_prediction_time_seconds": 2.246481977403164,
+      "dataloader_setup_time_seconds": 0.020069973543286324,
+      "input_preparation_time_seconds": 0.12332237511873245,
+      "model_inference_time_seconds": 2.3743957839906216,
+      "postprocessing_time_seconds": 0.000800715759396553,
+      "response_construction_time_seconds": 0.0,
+      "total_time_seconds": 4.767120383679867
+    },
+    "pae": null,
+    "pair_chains_iptm_scores": [
+      {
+        "0": {
+          "0": 0.9232248663902283,
+          "1": 0.7151167988777161
+        },
+        "1": {
+          "0": 0.963528037071228,
+          "1": 0.9250150322914124
+        }
+      }
+    ],
+    "pde": null,
+    "protein_iptm_scores": [
+      0.0
+    ],
+    "ptm_scores": [
+      0.925745964050293
+    ]
+  },
+  "status_code": 200,
+  "structure_paths": [
+    "sqltools/boltz2/6ZJF_COc1cc_CNc2cc3ccccc3oc2_O_ccc1OCC_N_O_085387b2_model_1.cif"
+  ]
+}
