@@ -1,0 +1,49 @@
+{
+  "session_id": "6a809620-81f6-4966-afb3-ec83d34373bd",
+  "chat_uuid": "ab5eb52e-7133-4d8d-9fbd-8cac3aadc7af",
+  "agent_uuid": "c60f1ec9-fce2-4c18-b6ca-2ce7900ffd97",
+  "user_uuid": "a2b64df8-29b6-414f-8616-5362cd2582d3",
+  "mode": "A",
+  "node_id": "drug_discovery_expert",
+  "working_dir": "/home/mueller/source/elagente-demo/local-dir/9a8402d4c49e146fca1c60d212402080/1a33a901738ef0d86fd04059d1b80121/8eeb8dae15afbf3510d7f35be8db3a4c",
+  "input_files": [
+    {
+      "source_path": "ElAgenteFarmaco/prompts/difficult/assets/Reductive_Amination_Ligands.csv",
+      "artifact_path": "input_files/Reductive_Amination_Ligands.csv",
+      "filename": "Reductive_Amination_Ligands.csv",
+      "size_bytes": 10893
+    }
+  ],
+  "latency_seconds": 7397.18,
+  "error": null,
+  "history_error": null,
+  "turn_id": "c0961742-8e23-42a3-bff5-fab07d9e40c2",
+  "turn_status": "completed",
+  "total_cost_usd": 1.232395,
+  "total_tokens": 467408,
+  "traces": {
+    "langsmith": {
+      "trace_id": "01a0bfc7-9501-70e2-912d-e197009f3733",
+      "url": "https://smith.langchain.com/o/27fdbc2f-224e-4c16-b8d1-f52adab5935a/projects/p/28905472-3cfe-4c94-8cf3-a5c656dcebb0/r/01a0bfc7-9501-70e2-912d-e197009f3733?trace_id=01a0bfc7-9501-70e2-912d-e197009f3733&start_time=2026-09-20T17:05:23.201821"
+    },
+    "logfire": [
+      {
+        "trace_id": "01a0bfc794d8b680d1d993f496812acb",
+        "url": null
+      }
+    ]
+  },
+  "run_dir": "ElAgenteFarmaco/eval/prompt_outputs/2026-09-20/17-05-21",
+  "artifact_files": [
+    "metadata.json",
+    "prompt.md",
+    "input_files",
+    "history.json",
+    "latest_turn.json",
+    "tool_calls.json",
+    "final_response.md",
+    "working_dir",
+    "working_dir.txt",
+    "costs.json"
+  ]
+}
