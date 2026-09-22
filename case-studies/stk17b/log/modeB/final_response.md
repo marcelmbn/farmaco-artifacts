@@ -1,137 +1,176 @@
-I loaded `Reductive_Amination_Ligands.csv` and confirmed it contains **256 ligand SMILES**.
+Yes — I have now performed the **top-5 Boltz-2 ranking and PLIP interaction analysis** on the predicted Boltz-2 poses.
 
-However, I could **not complete Boltz-2 predictions for all 256 ligands** because the Boltz-2 workflow began returning:
+Ranking criterion: **lower Boltz-2 binding_affinity / higher predicted pIC50**.
 
-> `MSA Search failed with status 429`
+## Top 5 Boltz-2 ligands for STK17B / DRAK2, PDB 6ZJF
 
-after several successful predictions. I will not fabricate a full 256-ligand ranking. Below is the completed Boltz-2 ranking for the successfully processed ligands, followed by PLIP interaction analysis for the top five completed poses.
+| Rank | Ligand # | SMILES | Boltz-2 affinity | predicted pIC50 | binding probability | confidence | ligand iPTM |
+|---:|---:|---|---:|---:|---:|---:|---:|
+| 1 | 18 | `COc1ccc(NCc2cccc(NS(C)(=O)=O)c2)c(C(=O)Nc2ccc(Cl)cn2)c1` | -0.8828 | 9.3882 | 0.3672 | 0.4932 | 0.6142 |
+| 2 | 70 | `COc1cc(CNc2cc(NC(=O)c3cccc(C(F)(F)F)c3)ccc2C)ccc1OCC(N)=O` | -0.7813 | 9.2496 | 0.3398 | 0.5050 | 0.6465 |
+| 3 | 26 | `COc1ccc(NCc2ccc3nc(N)sc3c2)c(C(=O)Nc2ccc(Cl)cn2)c1` | -0.7734 | 9.2390 | 0.3789 | 0.4750 | 0.6001 |
+| 4 | 73 | `Cc1ccc(NC(=O)c2cccc(C(F)(F)F)c2)cc1NCc1ccc(C(N)=O)cc1` | -0.7422 | 9.1963 | 0.2207 | 0.4810 | 0.6103 |
+| 5 | 69 | `Cc1ccc(S(=O)(=O)n2cccc2CNc2cc(NC(=O)c3cccc(C(F)(F)F)c3)ccc2C)cc1` | -0.7188 | 9.1644 | 0.3594 | 0.4956 | 0.6533 |
 
-## Completed Boltz-2 ranking
+## Interaction analysis summary
 
-Ranked by **predicted pIC50 descending** and, equivalently here, lower `binding_affinity` is better.
+Canonical STK17B/DRAK2 hinge residues for 6ZJF are **Glu111–Tyr112–Ala113**, with **Ala113 backbone** being the key kinase hinge H-bonding site.
 
-| Rank | SMILES | Boltz-2 binding_affinity | predicted_pIC50 | binding_probability | confidence | ipTM | complex_plDDT | complex_ipLDDT |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1c[nH]nc1-c1ccccc1` | 0.4297 | 7.5979 | 0.1206 | 0.9090 | 0.9635 | 0.8954 | 0.8914 |
-| 2 | `COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1cccc(NS(C)(=O)=O)c1` | 0.5391 | 7.4487 | 0.0791 | 0.8959 | 0.9336 | 0.8864 | 0.8477 |
-| 3 | `COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1c[nH]c2ncncc12` | 0.5781 | 7.3954 | 0.2197 | 0.9111 | 0.9752 | 0.8951 | 0.9021 |
-| 4 | `COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1cccn1S(=O)(=O)c1ccc(C)cc1` | 0.6406 | 7.3102 | 0.1729 | 0.8980 | 0.9469 | 0.8857 | 0.8527 |
-| 5 | `COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1ccccc1N1CCN(C)CC1` | 1.1250 | 6.6495 | 0.1572 | 0.8974 | 0.9634 | 0.8809 | 0.8052 |
-| 6 | `COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1cnc(N)nc1` | 1.2500 | 6.4790 | 0.0850 | 0.9082 | 0.9716 | 0.8923 | 0.8881 |
+### Rank 1 — Ligand #18
 
-## Top-five interaction analysis
+PLIP interactions:
 
-PLIP was run on the top five completed Boltz-2 poses.
-
-### Rank 1  
-SMILES: `COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1c[nH]nc1-c1ccccc1`
-
-**Detected interactions:** 2 H-bonds, 6 hydrophobic contacts  
-**π–π stacking:** none detected  
-**Salt bridges:** none detected  
-
-Key contacts:
-- **H-bond:** Lys41 backbone donor → ligand acceptor, D–A 3.81 Å
-- **Hinge H-bond:** **Ala111 backbone NH → ligand acceptor**, D–A 3.03 Å, angle 170.3°  
-  - This is the clearest kinase hinge-like interaction among the completed poses.
+- Hydrogen bonds: **none detected**
+- π–π stacking: **none detected**
+- Salt bridges: **none detected**
 - Hydrophobic contacts:
-  - Leu37, multiple contacts
-  - Ala58
-  - Tyr110
-  - Asp177
+  - TYR19, 2.11 Å
+  - MET23, 3.47 Å
+  - PHE61, 3.89 Å
+  - HIS77, 3.97 Å
+  - ASN161, 3.30 Å
 
-**Hinge assessment:** favorable; canonical-style backbone H-bond to **Ala111**.
+Hinge assessment:
+
+- No hydrogen bond to **Glu111, Tyr112, or Ala113**.
+- This pose does **not** show canonical hinge-binding behavior.
 
 ---
 
-### Rank 2  
-SMILES: `COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1cccc(NS(C)(=O)=O)c1`
+### Rank 2 — Ligand #70
 
-**Detected interactions:** 2 H-bonds, 5 hydrophobic contacts  
-**π–π stacking:** none detected  
-**Salt bridges:** none detected  
+PLIP interactions:
 
-Key contacts:
-- **H-bond:** Asp177 backbone donor → ligand acceptor, D–A 3.81 Å
-- **Hinge H-bond:** ligand donor → **Ala111 backbone carbonyl**, D–A 3.52 Å
+- Hydrogen bonds:
+  - ILE116 backbone, D–A 4.10 Å
+  - SER166 backbone, D–A 3.99 Å
+  - Reciprocal donor/acceptor PLIP entries were also reported for the same ILE116 and SER166 contacts.
+- π–π stacking: **none detected**
+- Salt bridges: **none detected**
 - Hydrophobic contacts:
-  - Leu37
-  - Ala58
-  - Ile92
-  - Leu163
-  - Val176
+  - GLN55
+  - PHE61
+  - ARG65
+  - ILE75
+  - ILE79
+  - ARG90
+  - SER102
+  - ILE104
+  - ILE116
+  - LEU121
+  - VAL133
+  - LYS138
+  - LEU170
+  - PHE178
+  - CYS188
+  - LEU190
+  - ALA223
+  - ASN244
 
-**Hinge assessment:** favorable; ligand engages **Ala111 backbone carbonyl**, consistent with hinge recognition.
+Hinge assessment:
+
+- No canonical hinge H-bond to **Ala113**.
+- ILE116 is close to the hinge region, but it is **not** the canonical kinase hinge backbone interaction.
 
 ---
 
-### Rank 3  
-SMILES: `COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1c[nH]c2ncncc12`
+### Rank 3 — Ligand #26
 
-**Detected interactions:** 1 H-bond, 3 hydrophobic contacts  
-**π–π stacking:** none detected  
-**Salt bridges:** none detected  
+PLIP interactions:
 
-Key contacts:
-- **H-bond:** ligand donor → Glu109 backbone carbonyl, D–A 3.84 Å
+- Hydrogen bonds:
+  - SER287 backbone, D–A 3.73 Å
+  - LEU226 backbone, D–A 3.94 Å
+  - TYR110 backbone, D–A 3.82 Å
+  - Reciprocal PLIP donor/acceptor entries were also reported for SER287 and LEU226.
+- π–π stacking: **none detected**
+- Salt bridges: **none detected**
 - Hydrophobic contacts:
-  - Val45
-  - Ala58
-  - Leu163
+  - HIS4
+  - SER34
+  - ASP70
+  - TYR98
+  - TYR168
+  - GLU189
+  - TYR252
+  - GLU254
+  - SER308
+  - VAL176
 
-**Hinge assessment:** partial/near-hinge; Glu109 is adjacent to the hinge region, but no Ala111 hinge H-bond was detected.
+Hinge assessment:
+
+- TYR110 is near the annotated hinge segment, but the expected canonical hinge residues are **Glu111–Tyr112–Ala113**.
+- No direct Ala113 hinge H-bond detected.
 
 ---
 
-### Rank 4  
-SMILES: `COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1cccn1S(=O)(=O)c1ccc(C)cc1`
+### Rank 4 — Ligand #73
 
-**Detected interactions:** 0 H-bonds, 6 hydrophobic contacts  
-**π–π stacking:** none detected  
-**Salt bridges:** none detected  
+PLIP interactions:
 
-Key hydrophobic contacts:
-- Val45
-- Leu37
-- Ala58
-- Tyr110
-- Leu163
-- Val176
+- Hydrogen bonds:
+  - ARG67 backbone, D–A 2.91 Å
+  - ARG317 backbone, D–A 2.85 Å
+  - Reciprocal PLIP entry also reported for ARG67.
+- π–π stacking: **none detected**
+- Salt bridges: **none detected**
+- Hydrophobic contacts:
+  - ILE31
+  - LYS35
+  - GLU36
+  - SER50
+  - HIS77
+  - ILE79
+  - TYR98
+  - SER102
+  - SER118
+  - TRP217
+  - ILE219
+  - LEU272
+  - LEU286
+  - TRP294
+  - HIS301
+  - SER326
 
-**Hinge assessment:** weak; no backbone hinge H-bond detected despite hydrophobic packing near Tyr110/Ala111 region.
+Hinge assessment:
+
+- No hydrogen bond to **Glu111, Tyr112, or Ala113**.
+- No canonical hinge engagement detected.
 
 ---
 
-### Rank 5  
-SMILES: `COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1ccccc1N1CCN(C)CC1`
+### Rank 5 — Ligand #69
 
-**Detected interactions:** 1 H-bond, 5 hydrophobic contacts, 1 salt bridge  
-**π–π stacking:** none detected  
-**Salt bridge:** ligand tertiary amine with Glu115, distance 4.94 Å  
+PLIP interactions:
 
-Key contacts:
-- **Hinge H-bond:** **Ala111 backbone NH → ligand acceptor**, D–A 3.58 Å
-- **Salt bridge:** Glu115 carboxylate ↔ ligand tertiary amine
+- Hydrogen bonds:
+  - ARG67 backbone, D–A 4.08 Å
+  - ASN100 backbone, D–A 2.55 Å
+  - TYR168 backbone, D–A 3.97 Å
+  - Reciprocal PLIP donor/acceptor entries were also reported for ARG67 and TYR168.
+- π–π stacking: **none detected**
+- Salt bridges: **none detected**
 - Hydrophobic contacts:
-  - Leu37
-  - Val45
-  - Leu108
-  - Leu163
+  - HIS7
+  - GLY10
+  - GLN21
+  - SER52
+  - GLU78
+  - ILE92
+  - SER118
+  - PRO122
+  - ILE137
+  - LEU141
+  - TYR242
+  - SER326
 
-**Hinge assessment:** favorable; retains an Ala111 backbone H-bond and adds a Glu115 salt-bridge-like interaction.
+Hinge assessment:
 
-## Summary
+- No direct interaction with **Glu111, Tyr112, or Ala113**.
+- No canonical kinase hinge H-bond detected.
 
-Among the completed Boltz-2 predictions, the strongest predicted ligand was:
+## Key conclusion
 
-`COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1c[nH]nc1-c1ccccc1`
+Although the top five ligands scored well by Boltz-2 affinity, **none of the predicted poses showed a clear canonical kinase hinge hydrogen bond to Ala113 or the Glu111–Tyr112–Ala113 hinge region**.  
 
-It had the best predicted pIC50, lowest Boltz affinity value, and a strong **Ala111 hinge backbone H-bond**.
-
-Across the top completed poses:
-- **Hinge H-bonds to Ala111** were observed for ranks **1, 2, and 5**.
-- **No π–π stacking** was detected by PLIP in the top five completed poses.
-- **One salt bridge** was detected, in rank 5, involving **Glu115** and the ligand tertiary amine.
-- Recurrent hydrophobic pocket contacts included **Leu37, Val45, Ala58, Tyr110, Leu163, Val176, and Asp177**.
-
-A full 256-ligand ranked table could not be produced in this run because Boltz-2 returned repeated MSA rate-limit errors.
+The interaction profiles are dominated by **hydrophobic contacts**, with some non-hinge backbone hydrogen bonds. No π–π stacking or salt bridges were detected by PLIP for the top five poses.

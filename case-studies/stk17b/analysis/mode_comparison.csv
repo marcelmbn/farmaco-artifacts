@@ -1,14 +1,22 @@
 quantity,modeA,modeB
 ligands requested,256,256
-Boltz-2 predictions completed,256,6
-Boltz-2 calls rate-limited (HTTP 429),0,6
-MSA searches issued,1,12
-Boltz-2 step wall clock (s),6893.4,n/a (aborted)
-seconds per completed prediction,26.9,n/a
-turn wall clock (s),7397.18,581.8
-LLM calls,51,26
-tool calls,29,38
-tokens,467408,667759
-cost (USD),1.232395,1.018604
-ligands in delivered ranking,256,6
+turns (operator prompts),1,6
+Boltz-2 predictions completed,256,256
+Boltz-2 calls rate-limited (HTTP 429),0,0
+MSA searches issued,1,1
+predictions recording an MSA cache hit,256,256
+Boltz-2 recycling_steps,3,1
+Boltz-2 sampling_steps,50,10
+Boltz-2 sampling_steps_affinity,50,10
+Boltz-2 step wall clock (s),6893.4,9651.4
+seconds per completed prediction,26.9,37.7
+"turn wall clock, summed (s)",7397.18,11537.03
+LLM calls,51,40
+tool calls,29,284
+tokens,467408,4426821
+cost (USD),1.232395,6.60567
+ligands in delivered ranking,256,256
+mean Boltz-2 confidence,0.908,0.499
+mean complex pLDDT,0.892,0.468
+Spearman rho of the two rankings,0.581,0.581
 poses interaction-profiled,5,5
