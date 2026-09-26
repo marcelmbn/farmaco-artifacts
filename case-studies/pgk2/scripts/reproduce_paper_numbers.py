@@ -1,205 +1,291 @@
 #!/usr/bin/env python3
-"""Reconstruct the normalized PGK2 case-study tables and headline counts."""
+"""Reconstruct the PGK2 manuscript counts and Table 2 from Farmaco Atlas."""
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import sqlite3
+from dataclasses import dataclass
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
-ANALYSIS = ROOT / "analysis"
-
-TRIAGE = {
-    1: "rescue",
-    3: "drop",
-    4: "drop",
-    6: "advance",
-    7: "drop",
-    8: "rescue",
-    13: "drop",
-    14: "rescue",
-    15: "rescue",
-    19: "advance",
-    20: "advance",
-    23: "drop",
-    24: "rescue",
-}
+THRESHOLD = 0.477
+EXPECTED_SELECTED_IDS = {26, 78, 160, 351, 369}
 
 
-def load_json(name: str):
-    with (DATA / name).open() as handle:
-        return json.load(handle)
+@dataclass(frozen=True)
+class Stage2Record:
+    """Paired Boltz-2 NIM outputs for one Stage 1-passing ligand."""
+
+    ligand_id: int
+    pgk2_pic50: float
+    pgk1_pic50: float
+
+    @property
+    def delta_pic50(self) -> float:
+        """Return the PGK2-minus-PGK1 model-output difference."""
+
+        return self.pgk2_pic50 - self.pgk1_pic50
+
+    @property
+    def selected(self) -> bool:
+        """Return whether the prespecified NIM score criterion is met."""
+
+        return self.delta_pic50 >= THRESHOLD
 
 
-def interaction_types(payload: dict, ligand_id: int) -> list[str]:
-    record = payload.get(str(ligand_id), {})
-    return sorted(
-        {
-            item["type"]
-            for item in record.get("interactions", [])
-            if item.get("resnr") == 242 and item.get("restype") == "TYR"
-        }
+def tyr242_interaction(data: dict) -> str | None:
+    """Return the manuscript interaction label for a PGK2 PLIP result."""
+
+    interaction_types = {
+        str(item.get("interaction_type", "")).lower()
+        for item in data.get("interactions", [])
+        if str(item.get("RESTYPE", "")).upper() == "TYR"
+        and int(item.get("RESNR", -1)) == 242
+    }
+    if "hbond" in interaction_types:
+        return "Hydrogen bond"
+    if "hydrophobic" in interaction_types:
+        return "Hydrophobic"
+    return None
+
+
+def load_stage1_evidence(
+    connection: sqlite3.Connection,
+) -> tuple[set[int], dict[int, str]]:
+    """Load the 76 evaluated ligands and the 58 TYR242 gate passers."""
+
+    rows = connection.execute(
+        """
+        SELECT result.ligand_id, result.data
+        FROM result
+        JOIN run ON run.id = result.run_id
+        WHERE run.tool = 'plip_analyze_complex'
+          AND result.ligand_id IS NOT NULL
+        ORDER BY result.ligand_id
+        """
+    ).fetchall()
+
+    evaluated: set[int] = set()
+    interactions: dict[int, str] = {}
+    for row in rows:
+        ligand_id = int(row["ligand_id"])
+        data = json.loads(row["data"])
+        if not data.get("ok", False):
+            continue
+        evaluated.add(ligand_id)
+        interaction = tyr242_interaction(data)
+        if interaction is not None:
+            interactions[ligand_id] = interaction
+    return evaluated, interactions
+
+
+def load_stage2_scores(
+    connection: sqlite3.Connection, stage1_ids: set[int]
+) -> list[Stage2Record]:
+    """Load paired PGK2 and PGK1 Boltz-2 NIM outputs for Stage 1 passers."""
+
+    rows = connection.execute(
+        """
+        SELECT result.ligand_id, result.data, target.name AS target_name
+        FROM result
+        JOIN run ON run.id = result.run_id
+        JOIN target ON target.id = result.target_id
+        WHERE run.tool = 'boltz2_predict'
+          AND result.ligand_id IS NOT NULL
+        ORDER BY result.ligand_id
+        """
+    ).fetchall()
+
+    by_ligand: dict[int, dict[str, float]] = {}
+    for row in rows:
+        ligand_id = int(row["ligand_id"])
+        if ligand_id not in stage1_ids:
+            continue
+        data = json.loads(row["data"])
+        if not data.get("ok", False) or data.get("predicted_pic50") is None:
+            continue
+        target_name = str(row["target_name"]).upper()
+        if "PGK2" in target_name:
+            target_key = "PGK2"
+        elif "PGK1" in target_name:
+            target_key = "PGK1"
+        else:
+            continue
+        by_ligand.setdefault(ligand_id, {})[target_key] = float(
+            data["predicted_pic50"]
+        )
+
+    return [
+        Stage2Record(
+            ligand_id=ligand_id,
+            pgk2_pic50=values["PGK2"],
+            pgk1_pic50=values["PGK1"],
+        )
+        for ligand_id, values in sorted(by_ligand.items())
+        if {"PGK2", "PGK1"}.issubset(values)
+    ]
+
+
+def write_stage_counts(
+    output_dir: Path,
+    atlas_records: int,
+    property_passers: int,
+    stage1_passers: int,
+    selected_count: int,
+) -> None:
+    """Write the four successive counts reported in Fig. 4a."""
+
+    rows = [
+        ("atlas_records", atlas_records, "Registered ligand records"),
+        (
+            "property_and_alert_filters",
+            property_passers,
+            "Ligands submitted to PGK2 PLIP analysis after recorded hard filters",
+        ),
+        (
+            "tyr242_interaction",
+            stage1_passers,
+            "PGK2 TYR242 hydrogen-bond or hydrophobic interaction",
+        ),
+        (
+            "boltz2_nim_criterion",
+            selected_count,
+            "PGK2 minus PGK1 predicted_pic50 at least 0.477",
+        ),
+    ]
+    with (output_dir / "stage_counts.csv").open("w", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["stage", "count", "qualification"])
+        writer.writerows(rows)
+
+
+def write_stage2_scores(output_dir: Path, rows: list[Stage2Record]) -> None:
+    """Write all paired target--counter-target scores used in Fig. 4b."""
+
+    with (output_dir / "stage2_scores.csv").open("w", newline="") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=[
+                "ligand_id",
+                "pgk2_pic50",
+                "pgk1_pic50",
+                "delta_pic50",
+                "selected",
+            ],
+        )
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(
+                {
+                    "ligand_id": row.ligand_id,
+                    "pgk2_pic50": row.pgk2_pic50,
+                    "pgk1_pic50": row.pgk1_pic50,
+                    "delta_pic50": row.delta_pic50,
+                    "selected": row.selected,
+                }
+            )
+
+
+def write_table2(
+    output_dir: Path,
+    rows: list[Stage2Record],
+    interactions: dict[int, str],
+) -> None:
+    """Write the five rows and rounded values reported in manuscript Table 2."""
+
+    with (output_dir / "table2_candidates.csv").open("w", newline="") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=[
+                "ligand_id",
+                "tyr242_interaction",
+                "pgk2_pic50",
+                "pgk1_pic50",
+                "delta_pic50",
+            ],
+        )
+        writer.writeheader()
+        for row in rows:
+            if not row.selected:
+                continue
+            writer.writerow(
+                {
+                    "ligand_id": row.ligand_id,
+                    "tyr242_interaction": interactions[row.ligand_id],
+                    "pgk2_pic50": f"{row.pgk2_pic50:.3f}",
+                    "pgk1_pic50": f"{row.pgk1_pic50:.3f}",
+                    "delta_pic50": f"{row.delta_pic50:.3f}",
+                }
+            )
+
+
+def reconstruct(db_path: Path, output_dir: Path) -> None:
+    """Reconstruct and validate the released manuscript tables."""
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    connection = sqlite3.connect(db_path)
+    connection.row_factory = sqlite3.Row
+    try:
+        atlas_records = int(
+            connection.execute("SELECT COUNT(*) FROM ligand").fetchone()[0]
+        )
+        property_ids, interactions = load_stage1_evidence(connection)
+        stage2_rows = load_stage2_scores(connection, set(interactions))
+    finally:
+        connection.close()
+
+    selected_ids = {row.ligand_id for row in stage2_rows if row.selected}
+    observed_counts = (
+        atlas_records,
+        len(property_ids),
+        len(interactions),
+        len(selected_ids),
     )
+    if observed_counts != (369, 76, 58, 5):
+        raise ValueError(
+            "Released database does not reproduce the manuscript counts: "
+            f"observed {observed_counts}, expected (369, 76, 58, 5)"
+        )
+    if len(stage2_rows) != 58:
+        raise ValueError(f"Expected 58 paired Stage 2 scores, found {len(stage2_rows)}")
+    if selected_ids != EXPECTED_SELECTED_IDS:
+        raise ValueError(
+            f"Selected ligand IDs differ: {sorted(selected_ids)} != "
+            f"{sorted(EXPECTED_SELECTED_IDS)}"
+        )
+
+    write_stage_counts(output_dir, *observed_counts)
+    write_stage2_scores(output_dir, stage2_rows)
+    write_table2(output_dir, stage2_rows, interactions)
+
+    print("Reconstructed PGK2 manuscript outputs")
+    print("stage counts:", " -> ".join(str(value) for value in observed_counts))
+    print("selected ligand IDs:", ", ".join(map(str, sorted(selected_ids))))
+    print("output directory:", output_dir)
 
 
 def main() -> None:
-    ANALYSIS.mkdir(exist_ok=True)
-    stage1 = load_json("full_interaction_detail.json")
-    stage2 = load_json("stage2_full_data.json")
-    diffdock = load_json("diffdock_scores.json")
-    admet = load_json("admet_compact.json")
-    sa_scores = load_json("sa_scores.json")
-    pose_rmsd = load_json("ligand_pose_rmsd.json")
+    """Parse command-line arguments and run the reconstruction."""
 
-    connection = sqlite3.connect(DATA / "farmaco.db")
-    connection.row_factory = sqlite3.Row
-    ligand_rows = connection.execute(
-        """
-        SELECT l.id, l.name, l.smiles,
-          MAX(CASE WHEN m.metric_name='MolWt' THEN m.value_float END) AS mw,
-          MAX(CASE WHEN m.metric_name='MolLogP' THEN m.value_float END) AS clogp,
-          MAX(CASE WHEN m.metric_name='TPSA' THEN m.value_float END) AS tpsa,
-          MAX(CASE WHEN m.metric_name='NumHDonors' THEN m.value_float END) AS hbd,
-          MAX(CASE WHEN m.metric_name='NumHAcceptors' THEN m.value_float END) AS hba,
-          MAX(CASE WHEN m.metric_name='NumRotatableBonds' THEN m.value_float END) AS rotb,
-          MAX(CASE WHEN m.metric_name='FormalCharge' THEN m.value_float END) AS charge,
-          MAX(CASE WHEN m.metric_name='QED' THEN m.value_float END) AS qed,
-          MAX(CASE WHEN m.metric_name='structural_alert_pass' THEN m.value_bool END) AS alert_pass
-        FROM ligand AS l
-        LEFT JOIN metric AS m ON m.ligand_id=l.id
-        GROUP BY l.id, l.name, l.smiles
-        ORDER BY l.id
-        """
-    ).fetchall()
-    recorded_filter = {
-        row[0]
-        for row in connection.execute(
-            "SELECT ligand_id FROM ligandsubsetmember WHERE subset_id=3"
-        )
-    }
-    stage2_set = {
-        row[0]
-        for row in connection.execute(
-            "SELECT ligand_id FROM ligandsubsetmember WHERE subset_id=7"
-        )
-    }
-    connection.close()
-
-    rows = []
-    strict_filter = set()
-    for ligand in ligand_rows:
-        ligand_id = ligand["id"]
-        literal = bool(
-            ligand["alert_pass"]
-            and 250 <= ligand["mw"] <= 450
-            and 1 <= ligand["clogp"] <= 5.5
-            and 40 <= ligand["tpsa"] <= 120
-            and ligand["hbd"] < 3
-            and ligand["hba"] < 8
-            and ligand["rotb"] < 8
-            and abs(ligand["charge"]) < 1
-        )
-        if literal:
-            strict_filter.add(ligand_id)
-
-        stage1_types = interaction_types(stage1, ligand_id)
-        stage1_gate_as_prompted = bool(
-            ligand_id != 7
-            and set(stage1_types).intersection({"hbond", "hydrophobic"})
-        )
-        pgk2 = stage2.get("boltz_pgk2", {}).get(str(ligand_id), {})
-        pgk1 = stage2.get("boltz_pgk1", {}).get(str(ligand_id), {})
-        retained = stage2.get("tyr_retention", {}).get(str(ligand_id), [])
-        delta = (
-            pgk2.get("pic50") - pgk1.get("pic50")
-            if pgk2 and pgk1
-            else None
-        )
-        admet_row = admet.get(str(ligand_id), {})
-        rows.append(
-            {
-                "ligand_id": ligand_id,
-                "name": ligand["name"],
-                "smiles": ligand["smiles"],
-                "persisted_from_generation": True,
-                "in_recorded_filter_subset": ligand_id in recorded_filter,
-                "passes_prompt_literal_filters": literal,
-                "mw": ligand["mw"],
-                "clogp": ligand["clogp"],
-                "tpsa": ligand["tpsa"],
-                "hbd": ligand["hbd"],
-                "hba": ligand["hba"],
-                "rotatable_bonds": ligand["rotb"],
-                "formal_charge": ligand["charge"],
-                "qed": ligand["qed"],
-                "sa_score": sa_scores.get(str(ligand_id)),
-                "structural_alert_pass": bool(ligand["alert_pass"]),
-                "diffdock_confidence": diffdock.get(str(ligand_id), {}).get(
-                    "rank1_confidence"
-                ),
-                "stage1_tyr242_types": "+".join(stage1_types),
-                "stage1_gate_after_manual_review": stage1_gate_as_prompted,
-                "included_in_stage2": ligand_id in stage2_set,
-                "pgk2_confidence": pgk2.get("confidence"),
-                "pgk2_plddt": pgk2.get("plddt"),
-                "pgk2_predicted_pic50": pgk2.get("pic50"),
-                "pgk1_confidence": pgk1.get("confidence"),
-                "pgk1_plddt": pgk1.get("plddt"),
-                "pgk1_predicted_pic50": pgk1.get("pic50"),
-                "delta_predicted_pic50_pgk2_minus_pgk1": delta,
-                "stage2_pgk2_tyr242_types": "+".join(retained),
-                "stage2_pgk2_tyr242_retained": bool(retained),
-                "ligand_pose_rmsd_angstrom": pose_rmsd.get(str(ligand_id)),
-                "triage_label_from_supplied_report": TRIAGE.get(ligand_id),
-                "admet_solubility_aqsol_db": admet_row.get("Solubility_AqSolDB"),
-                "admet_hia_hou": admet_row.get("HIA_Hou"),
-                "admet_pgp_broccatelli": admet_row.get("Pgp_Broccatelli"),
-                "admet_herg": admet_row.get("hERG"),
-                "admet_ames": admet_row.get("AMES"),
-                "admet_dili": admet_row.get("DILI"),
-                "admet_clintox": admet_row.get("ClinTox"),
-            }
-        )
-
-    with (ANALYSIS / "pgk2_candidates.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-
-    stage2_literal = stage2_set & strict_filter
-    retained = {
-        ligand_id
-        for ligand_id in stage2_set
-        if stage2["tyr_retention"].get(str(ligand_id))
-    }
-    counts = [
-        ("generation_requested", 25, "Prompt requested exactly 25 samples"),
-        ("generation_persisted", len(ligand_rows), "One of 25 was not persisted"),
-        ("recorded_filter_subset", len(recorded_filter), "Inclusive boundary implementation"),
-        ("prompt_literal_filter", len(strict_filter), "Strict HBD/HBA/RotB/charge cutoffs"),
-        ("reported_stage1_gate", len(stage2_set), "Set manually supplied to Stage 2"),
-        ("stage2_set_meeting_literal_filter", len(stage2_literal), "Intersection of preceding two sets"),
-        ("stage2_tyr242_retained", len(retained), "Any reported Stage-2 TYR242 interaction"),
-    ]
-    with (ANALYSIS / "stage_counts.csv").open("w", newline="") as handle:
-        writer = csv.writer(handle)
-        writer.writerow(["stage", "count", "qualification"])
-        writer.writerows(counts)
-
-    print("PGK2 case-study reconstruction")
-    for stage, count, qualification in counts:
-        print(f"{stage}: {count} ({qualification})")
-    print("recorded filter ligand IDs:", sorted(recorded_filter))
-    print("prompt-literal filter ligand IDs:", sorted(strict_filter))
-    print("reported Stage-2 ligand IDs:", sorted(stage2_set))
-    print("Stage-2 IDs meeting literal filter:", sorted(stage2_literal))
-    print("Stage-2 TYR242 retained IDs:", sorted(retained))
-    print("manual structural override: ligand 7 Stage-1 H-bond invalid")
-    print("Stage-1 ligand 20 TYR242 types:", interaction_types(stage1, 20))
+    root = Path(__file__).resolve().parents[1]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--db",
+        type=Path,
+        default=root / "data" / "farmaco.db",
+        help="Released Farmaco Atlas SQLite database",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=root / "analysis",
+        help="Directory for reconstructed CSV tables",
+    )
+    args = parser.parse_args()
+    reconstruct(args.db, args.output_dir)
 
 
 if __name__ == "__main__":
