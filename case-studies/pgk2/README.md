@@ -35,7 +35,7 @@ The prompt also requested PGK2 and PGK1 pose-agreement RMSD gates. A post-run au
 
 The experimental structural inputs came from [CACHE Challenge #7](https://cache-challenge.org/challenges/finding-selective-inhibitors-of-phosphoglycerate-kinase-2), which provides unpublished human PGK2 bound to compound 47 and human PGK1 bound to compound 45. The challenge page does not assign PDB accessions, so the manuscript uses the working identifiers `PGK2_cmp47` and `PGK1_cmp45`.
 
-The CACHE coordinate files and receptor structures derived from them are not redistributed here. The supplied FASTA sequences are included, and the manuscript Supporting Information records the receptor-preparation procedure and structural provenance. The released DiffDock files are ligand-only SDF poses. The Boltz-2 structures are sequence-based predictions generated without a template, pocket coordinate, or TYR242 constraint.
+Standalone CACHE receptor coordinate files are omitted from this package. However, the archived `report.html` embeds CACHE-derived PGK2 receptor coordinates in the five Stage 1 protein–ligand complexes used by its interactive viewer. The report is retained as supplied, so the package does include those embedded receptor coordinates. The supplied FASTA sequences are included, and the manuscript Supporting Information records the receptor-preparation procedure and structural provenance. The released DiffDock files are ligand-only SDF poses. The Boltz-2 structures are sequence-based predictions generated without a template, pocket coordinate, or TYR242 constraint.
 
 ## Software and execution provenance
 
