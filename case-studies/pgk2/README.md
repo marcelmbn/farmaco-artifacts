@@ -1,88 +1,80 @@
-# PGK2 co-crystal-pocket computational pilot
+# Adaptive PGK2 candidate selection using PGK1 as a counter-target
 
-This directory supports the PGK2 case study in the El Agente Farmaco manuscript. It preserves Yoshi Ogura's complete v10 handoff package (apart from macOS/OneDrive metadata files), adds normalized analysis tables, and provides scripts that reconstruct the manuscript numbers and figure.
+This directory supports the PGK2/PGK1 case study in the El Agente Farmaco manuscript. It contains the single adaptive execution reported in the paper: 369 generated ligand records were reduced to five computational candidates through property and structural-alert filtering, a PGK2 TYR242 interaction gate, and a Boltz-2 NIM target--counter-target score criterion.
 
-This is a **computational pilot**, not an experimental validation study. DiffDock poses, PLIP contacts, Boltz-2 outputs, ADMET-AI predictions, and agent-generated `advance`/`rescue`/`drop` labels are hypotheses or prioritization signals. No binding, selectivity, pharmacokinetic, or toxicity measurement is included.
+The package supersedes the earlier PGK2 pilot previously stored at this path. That pilot remains available through the Git history; it is not combined with the execution reported here.
 
 ## Directory layout
 
-- `input/`: the archived three-message prompt sequence (with the SMILES transport corruption noted below), supplied PGK1/PGK2 FASTA files, and supplied receptor PDB files.
-- `log/`: the human-readable and lossless raw execution records for the completed retry.
-- `data/`: the supplied Fármaco Atlas SQLite database, DiffDock and Boltz-2 structures, interaction/ADMET/SA/RMSD JSON files, report assets, and original report-generation scripts.
-- `pgk2_docking_hits.html`: the supplied self-contained interactive report.
-- `README.original.md`: the supplied handoff README, retained verbatim.
-- `analysis/`: normalized CSV files reconstructed from the database and JSON outputs.
-- `scripts/`: independent scripts that reproduce the normalized tables, counts, and manuscript figure.
-- `figures/`: the manuscript summary figure.
+- `input/`: the supplied PGK1 and PGK2 sequences and the verbatim adaptive-run instruction.
+- `log/`: the human-readable transcript and lossless raw-message export.
+- `data/`: the Farmaco Atlas SQLite database and normalized machine-readable exports.
+- `structures/boltz2/`: predicted PGK1 and PGK2 complexes for the five selected ligands.
+- `structures/diffdock/`: ligand-only rank-1 SDF poses for PGK1 and PGK2.
+- `analysis/`: tables reconstructed from the released database.
+- `scripts/`: scripts that reconstruct the reported counts, Table 2, and Fig. 4.
+- `figures/`: the released Fig. 4 in PNG, SVG, and PDF formats.
+- `report.html`: the archived post-run audit report. Internal run labels are retained inside raw provenance files but are not manuscript identifiers.
 
-## Recorded workflow and corrected counts
+## Recorded workflow
 
-The completed retry began on 2026-08-26 and spans three user messages: Stage 1 generation/filtering/docking, Stage 2 PGK2/PGK1 co-folding and ADMET, and final triage. The handoff notes that an earlier attempt was killed and restarted; that attempt is not included and contributed no reported data.
-
-| Quantity | Count | Qualification |
+| Stage | Count | Definition |
 |---|---:|---|
-| PocketXMol samples requested | 25 | One generation invocation, pocket center `[52.42, 43.78, 25.95]`, radius 8 A |
-| Ligands persisted | 24 | Run result reports 23 successful, one incomplete, and one bad sample |
-| Recorded cheap-filter subset | 17 | Uses inclusive boundary tests in the transcript calculation |
-| Ligands satisfying the prompt's literal strict cutoffs | 11 | Recomputed from the database |
-| Ligands supplied to Stage 2 as Stage-1 passers | 13 | IDs 1, 3, 4, 6, 7, 8, 13, 14, 15, 19, 20, 23, 24 |
-| Stage-2 ligands satisfying the prompt's literal filters | 8 | IDs 1, 7, 8, 14, 15, 19, 23, 24 |
-| Stage-2 ligands retaining any reported PGK2 TYR242 contact after Boltz-2 | 6 | IDs 4, 6, 14, 19, 20, 23 |
-| Supplied triage labels | 3 / 5 / 5 | Advance / rescue / drop |
+| Atlas ligand records | 369 | Four PocketXMol calls across two adaptive search cycles |
+| Property and structural-alert filters | 76 | Sum of the four recorded hard-filter subsets |
+| PGK2 TYR242 interaction gate | 58 | PLIP hydrogen-bond or hydrophobic interaction in the PGK2 DiffDock rank-1 complex |
+| Boltz-2 NIM score criterion | 5 | PGK2 minus PGK1 `predicted_pic50` at least 0.477 |
 
-## Important protocol discrepancies
+Cycle 1 registered 181 ligands and yielded three final candidates; cycle 2 registered 188 ligands and yielded two. The workflow stopped after reaching five candidates. The selected ligand IDs are 26, 78, 160, 351, and 369.
 
-The exact Stage-1 prompt specified `HBD < 3`, `HBA < 8`, rotatable bonds `< 8`, and `|formal charge| < 1`. The transcript's explicit local calculation instead used `<=` for these four criteria, and database subset 3 contains the resulting 17 ligands. Literal application of the requested inequalities retains only 11 of the 24 persisted structures. The boundary cases that entered the recorded subset but fail one or more requested strict criteria are ligands 3, 4, 6, 13, 20, and 22.
+The threshold is applied directly to the two `predicted_pic50` fields returned by the Boltz-2 NIM service. These values are model outputs used for computational prioritization, not experimental binding or selectivity measurements.
 
-The 13 Stage-2 compounds were provided explicitly in the second user message rather than selected automatically from a recorded gate subset. Only eight of those 13 satisfy the literal Stage-1 cheap filters. In addition:
+The prompt also requested PGK2 and PGK1 pose-agreement RMSD gates. A post-run audit found that the recorded RMSD calculation did not constitute an independent comparison between the DiffDock and Boltz-2 poses. The manuscript therefore does not use those RMSD values to define the five candidates, and the reproduction script excludes them from the reported stage counts and Table 2.
 
-- Ligand 7's Stage-1 PLIP hydrogen-bond call was invalidated by subsequent manual expert structural review because the acceptor geometry was incompatible with the proposed interaction. The package therefore treats ligand 7 as lacking a validated TYR242 interaction.
-- The supplied Stage-1 interaction summary records only a halogen contact between ligand 20 and TYR242. The original gate allowed a hydrogen bond or hydrophobic contact, so the archived data do not substantiate ligand 20's passage through that gate.
-- The archived prompt text has lost every `=` character in transport. Consequently, 10 of the 13 displayed Stage-2 SMILES decode to different molecules than the structures actually evaluated (for example, carbonyls become gem-diols). The workflow used the chemically distinct SMILES stored in `data/farmaco.db`; `analysis/pgk2_candidates.csv` reports those database structures. The original uncorrupted message is needed before the prompt can be reproduced as chemically faithful verbatim input.
-- The prompt requested normalization without tautomer enumeration, but the package does not provide a standalone normalization audit table linking each raw sample to its normalized representation.
-- The 13 SMILES strings listed in `input/prompt.txt` have had every `=` character stripped in transport, so ten of the thirteen decode to different molecules than were evaluated (carboxylic acids as gem-diols, a sulfonate as sulfurous acid). The authoritative structures are the `ligand.smiles` values in `data/farmaco.db`; the archived Boltz-2 `output_json_path` values confirm the co-folding runs used those stored SMILES. Do not parse the prompt SMILES.
+## Structural inputs and redistribution
 
-These discrepancies mean that `17 passed filters` and `13 passed the TYR242 gate` describe the recorded run/report, not literal compliance with the supplied protocol.
+The experimental structural inputs came from [CACHE Challenge #7](https://cache-challenge.org/challenges/finding-selective-inhibitors-of-phosphoglycerate-kinase-2), which provides unpublished human PGK2 bound to compound 47 and human PGK1 bound to compound 45. The challenge page does not assign PDB accessions, so the manuscript uses the working identifiers `PGK2_cmp47` and `PGK1_cmp45`.
 
-## Stage-2 interpretation
+Standalone CACHE receptor coordinate files are omitted from this package. However, the archived `report.html` embeds CACHE-derived PGK2 receptor coordinates in the five Stage 1 protein–ligand complexes used by its interactive viewer. The report is retained as supplied, so the package does include those embedded receptor coordinates. The supplied FASTA sequences are included, and the manuscript Supporting Information records the receptor-preparation procedure and structural provenance. The released DiffDock files are ligand-only SDF poses. The Boltz-2 structures are sequence-based predictions generated without a template, pocket coordinate, or TYR242 constraint.
 
-The Stage-2 comparison used Boltz-2 independently against supplied PGK2 and PGK1 sequences. The values named `predicted_pic50` are model outputs; they are not measured potencies. Their within-model difference is calculated here as:
+## Software and execution provenance
 
-`delta predicted pIC50 = PGK2 predicted_pic50 - PGK1 predicted_pic50`
+- Farmaco Atlas: 369 ligands, 39 run records, and 32 recorded subsets.
+- RDKit: 2025.09.5 in Python 3.11.15.
+- PLIP: 3.0.0; OpenBabel: 3.1.1.
+- PocketXMol: commit `69e53681`, PyTorch 2.0.0+cu117, RDKit 2023.9.3, weights from Zenodo record 17801271.
+- ADMET-AI: 2.0.1 with Chemprop 2.2.4. Its inference path has no seed setting and produced deterministic repeated output in the recorded environment.
+- DiffDock, Boltz-2, and MSA search: NVIDIA-hosted NIM services. Exact service versions were not recorded by the client. DiffDock and Boltz-2 requests did not expose user-configurable seeds.
+- PocketXMol effective seeds recorded for the four productive calls: 8849, 8690, 8796, and 8758.
+- Boltz-2 defaults recorded in raw responses: three recycling steps, 50 sampling steps, one diffusion sample, step scale 1.638, 50 affinity sampling steps, and one affinity diffusion sample.
+- MSA search returned 217 sequences for each target using the recorded ColabFold databases.
 
-The largest positive differences were recorded for ligands 24 (+0.887) and 8 (+0.550), but neither retained a reported TYR242 contact in the PGK2 co-folded structure. Among the six structures with a reported Stage-2 TYR242 contact, ligand 19 had the largest positive difference (+0.229). No compound combined a difference of at least +0.5 with retained TYR242 contact. Because the two proteins are modeled independently and no uncertainty, replicate sampling, calibration, or experimental control is supplied, these differences should not be interpreted as established PGK2 selectivity.
-
-The report's action buckets are agent-generated judgments: advance (19, 20, 6), rescue (24, 8, 1, 15, 14), and drop (4, 23, 3, 13, 7). They depend on unvalidated model scores and qualitative ADMET thresholds. They are preserved as outputs of the case study, not endorsed as experimental go/no-go decisions.
-
-## Reproduce normalized outputs
+## Reproduce the manuscript outputs
 
 From this directory:
 
 ```bash
 python scripts/reproduce_paper_numbers.py
-python -m pip install matplotlib
-python scripts/make_figure.py
+python scripts/make_figure.py \
+  --db data/farmaco.db \
+  --stage-counts analysis/stage_counts.csv \
+  --output figures/pgk2_case_study
 ```
 
-The first script uses only the Python standard library and writes:
+The figure script requires Matplotlib; the numerical reconstruction uses only the Python standard library.
 
-- `analysis/pgk2_candidates.csv`: one row per persisted ligand, including both recorded and literal filter status, Stage-1/Stage-2 evidence, Boltz-2 comparisons, triage labels, and selected ADMET outputs.
-- `analysis/stage_counts.csv`: qualified counts used in the manuscript and figure.
+The first script writes:
 
-The second script writes `figures/pgk2_case_study.png`.
+- `analysis/stage_counts.csv`, containing the four manuscript stage counts;
+- `analysis/table2_candidates.csv`, containing the five rows and values shown in Table 2; and
+- `analysis/stage2_scores.csv`, containing the paired PGK2 and PGK1 Boltz-2 NIM scores for all 58 Stage 1 passers.
 
-The supplied interactive report can also be regenerated with the three original scripts under `data/scripts/`, using the instructions in `README.original.md`.
+The figure script regenerates `figures/pgk2_case_study.png`, `.svg`, and `.pdf` from the released database.
 
-## Provenance and reproducibility limitations
+## Interpretation limits
 
-- The raw transcript, lossless message JSON, and `data/farmaco.db` preserve unusually detailed execution provenance for the completed retry.
-- The package records run creation timestamps and many per-result runtimes, but the database `run` table has no completion timestamps. The transcript can bound wall-clock intervals, but those intervals include agent reasoning and follow-up queries and are not clean benchmark timings.
-- Exact model versions, NIM/container image identifiers, code commit, random seeds, and all default tool parameters are not collected in one manifest.
-- DiffDock produced 20 poses per docked ligand, while the packaged stripped structures and downstream interaction report represent selected poses. The pose-selection and export path should be stated explicitly before release.
-- Boltz-2 was run without pocket conditioning. Loss of TYR242 contact is therefore evidence of disagreement with the pocket-guided pose, while retention is only model-to-model consistency, not proof of binding.
-- PLIP is a geometric interaction detector. The ligand-7 override demonstrates that its output still requires chemically informed structural review.
-- ADMET-AI endpoints have endpoint-specific semantics and calibration. A high model probability is not a measured liability, and the report's risk labels are heuristic.
-- The supplied receptor files have been stripped of identifying PDB headers and co-crystallized ligands. Their source accessions, preparation steps, ligand-removal procedure, and redistribution status should be documented.
-- No experimental ligand binding, target engagement, enzymatic inhibition, PGK2/PGK1 selectivity, or developability data are present.
-
-Before public release, confirm that the receptor structures and all generated molecules may be redistributed, add a model/tool/version and code-commit manifest, and resolve the strict-filter and ligand-20 gate discrepancies.
+- All binding, interaction, ADMET, and target--counter-target values are computational outputs.
+- DiffDock used one returned pose per ligand in this execution.
+- Boltz-2 co-folding was not conditioned on the CACHE pocket or TYR242.
+- Exact hosted NIM versions cannot be reconstructed from the archived responses.
+- None of the five selected ligands has yet been synthesized or experimentally evaluated in this study.

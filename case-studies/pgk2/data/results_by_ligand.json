@@ -1,0 +1,2650 @@
+{
+  "26": [
+    {
+      "result_id": 27,
+      "run_id": 2,
+      "tool": "rdkit_descriptors_calculate",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:26",
+        "ok": true,
+        "error_message": null,
+        "source_ligand_id": 26,
+        "valid": true,
+        "metrics": {
+          "MolWt": 354.36200000000014,
+          "MolLogP": 2.1983,
+          "TPSA": 101.65,
+          "NumRotatableBonds": 7.0,
+          "NumHDonors": 2.0,
+          "NumHAcceptors": 5.0,
+          "QED": 0.67437226080274,
+          "SA_Score": 2.443785622519794,
+          "FormalCharge": 0.0
+        }
+      }
+    },
+    {
+      "result_id": 114,
+      "run_id": 3,
+      "tool": "structural_alerts_screen",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:26",
+        "ok": true,
+        "error_message": null,
+        "source_ligand_id": 26,
+        "valid": true,
+        "any_match": false,
+        "passed": true,
+        "filters": [
+          "PAINS_A",
+          "PAINS_B",
+          "PAINS_C"
+        ],
+        "counts": {
+          "PAINS_A": 0,
+          "PAINS_B": 0,
+          "PAINS_C": 0
+        },
+        "matches": []
+      }
+    },
+    {
+      "result_id": 181,
+      "run_id": 4,
+      "tool": "generate_ligand_conformer",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:26",
+        "ok": true,
+        "error_message": null,
+        "requested_num_conformers": 1,
+        "generated_num_conformers": 1
+      }
+    },
+    {
+      "result_id": 203,
+      "run_id": 5,
+      "tool": "diffdock_predict",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "protein_ligand:1:26",
+        "ok": true,
+        "error_message": null,
+        "status_code": 200,
+        "request_payload": {
+          "ligand_file_type": "sdf",
+          "num_poses": 1,
+          "time_divisions": 20,
+          "steps": 18,
+          "save_trajectory": false,
+          "ligand_smiles": "O=C(O)CCn1cc(CCOc2ccc3ccccc3c2)c(=O)nc1O"
+        },
+        "response_payload": {
+          "position_confidence": [
+            -2.6649317741394043
+          ],
+          "status": "success",
+          "details": "success without retry"
+        }
+      }
+    },
+    {
+      "result_id": 222,
+      "run_id": 6,
+      "tool": "merge_protein_ligand_structure",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "structure_pair:2:117",
+        "ok": true,
+        "error_message": null,
+        "protein_structure_id": 2,
+        "ligand_conformer_structure_id": 117
+      }
+    },
+    {
+      "result_id": 241,
+      "run_id": 7,
+      "tool": "plip_analyze_complex",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "structure:136",
+        "ok": true,
+        "error_message": null,
+        "source_structure_id": 136,
+        "binding_site_count": 1,
+        "interaction_count": 4,
+        "interaction_type_counts": {
+          "hbond": 0,
+          "hydrophobic": 4,
+          "waterbridge": 0,
+          "saltbridge": 0,
+          "pistacking": 0,
+          "pication": 0,
+          "halogen": 0,
+          "metal": 0
+        },
+        "binding_sites": [
+          {
+            "binding_site_key": "UNL:Z:1",
+            "ligand_residue_name": "UNL",
+            "ligand_chain": "Z",
+            "ligand_residue_number": 1,
+            "interaction_count": 4,
+            "interaction_type_counts": {
+              "hbond": 0,
+              "hydrophobic": 4,
+              "waterbridge": 0,
+              "saltbridge": 0,
+              "pistacking": 0,
+              "pication": 0,
+              "halogen": 0,
+              "metal": 0
+            }
+          }
+        ],
+        "interactions": [
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 242,
+            "RESTYPE": "TYR",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.76",
+            "LIGCARBONIDX": 3092,
+            "PROTCARBONIDX": 1799,
+            "LIGCOO": [
+              54.797,
+              47.239,
+              31.434
+            ],
+            "PROTCOO": [
+              52.719,
+              48.771,
+              34.167
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 257,
+            "RESTYPE": "LEU",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.46",
+            "LIGCARBONIDX": 3092,
+            "PROTCARBONIDX": 1916,
+            "LIGCOO": [
+              54.797,
+              47.239,
+              31.434
+            ],
+            "PROTCOO": [
+              54.024,
+              49.181,
+              28.675
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 342,
+            "RESTYPE": "VAL",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.71",
+            "LIGCARBONIDX": 3097,
+            "PROTCARBONIDX": 2546,
+            "LIGCOO": [
+              50.904,
+              42.962,
+              30.177
+            ],
+            "PROTCOO": [
+              52.658,
+              40.411,
+              28.131
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 215,
+            "RESTYPE": "ALA",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.60",
+            "LIGCARBONIDX": 3101,
+            "PROTCARBONIDX": 1601,
+            "LIGCOO": [
+              51.272,
+              43.847,
+              25.54
+            ],
+            "PROTCOO": [
+              49.306,
+              46.862,
+              25.636
+            ]
+          }
+        ],
+        "truncated_interactions": false
+      }
+    },
+    {
+      "result_id": 507,
+      "run_id": 15,
+      "tool": "boltz2_predict",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "protein_ligand:1:26",
+        "ok": true,
+        "error_message": null,
+        "binding_affinity": 0.1767578125,
+        "confidence": 0.9299087524414062,
+        "predicted_pic50": 7.94290234375,
+        "binding_probability": 0.3046875,
+        "output_json_path": "sqltools/PGK2_v12_attempt1_stage2_boltz_pgk2/target_1_O_C_O_CCn1cc_CCOc2ccc3ccccc3c2_c_O_nc1O_87730026_output.json",
+        "structure_paths": [
+          "sqltools/PGK2_v12_attempt1_stage2_boltz_pgk2/target_1_O_C_O_CCn1cc_CCOc2ccc3ccccc3c2_c_O_nc1O_87730026_model_1.cif"
+        ],
+        "msa_status": "hit",
+        "msa_sequence_hash": "2e6b77f831b1e155dab8f173134df0d5710dac36d0c896e0f1c7fc7a11b5b816",
+        "msa_alignment_path": "sqltools/msa_search/2e6b77f831b1e155dab8f173134df0d5710dac36d0c896e0f1c7fc7a11b5b816-7db0928c1906f8cd2748b45dbc0c9cb70a7d3c06dde08921f1ae68acdc4e387e.a3m"
+      }
+    },
+    {
+      "result_id": 535,
+      "run_id": 16,
+      "tool": "diffdock_predict",
+      "target_id": 2,
+      "data": {
+        "subject_kind": "protein_ligand:2:26",
+        "ok": true,
+        "error_message": null,
+        "status_code": 200,
+        "request_payload": {
+          "ligand_file_type": "sdf",
+          "num_poses": 1,
+          "time_divisions": 20,
+          "steps": 18,
+          "save_trajectory": false,
+          "ligand_smiles": "O=C(O)CCn1cc(CCOc2ccc3ccccc3c2)c(=O)nc1O"
+        },
+        "response_payload": {
+          "position_confidence": [
+            -3.4092695713043213
+          ],
+          "status": "success",
+          "details": "success without retry"
+        }
+      }
+    },
+    {
+      "result_id": 563,
+      "run_id": 17,
+      "tool": "boltz2_predict",
+      "target_id": 2,
+      "data": {
+        "subject_kind": "protein_ligand:2:26",
+        "ok": true,
+        "error_message": null,
+        "binding_affinity": 0.5625,
+        "confidence": 0.9189702272415161,
+        "predicted_pic50": 7.41675,
+        "binding_probability": 0.2578125,
+        "output_json_path": "sqltools/PGK2_v12_attempt1_stage2_boltz_pgk1/target_2_O_C_O_CCn1cc_CCOc2ccc3ccccc3c2_c_O_nc1O_82d54aee_output.json",
+        "structure_paths": [
+          "sqltools/PGK2_v12_attempt1_stage2_boltz_pgk1/target_2_O_C_O_CCn1cc_CCOc2ccc3ccccc3c2_c_O_nc1O_82d54aee_model_1.cif"
+        ],
+        "msa_status": "hit",
+        "msa_sequence_hash": "d8d8bab91ebe2577fd58877ac8972c330a9f16ab3b5f2a4ba886fa1c310f16c0",
+        "msa_alignment_path": "sqltools/msa_search/d8d8bab91ebe2577fd58877ac8972c330a9f16ab3b5f2a4ba886fa1c310f16c0-19b441abc0ec30afc2a10f8187e035f20a332cfc7f533e5b2f4a0a44ea27f1b7.a3m"
+      }
+    },
+    {
+      "result_id": 591,
+      "run_id": 18,
+      "tool": "convert_mmcif_to_pdb",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "structure:292",
+        "ok": true,
+        "error_message": null,
+        "source_structure_id": 292
+      }
+    },
+    {
+      "result_id": 619,
+      "run_id": 19,
+      "tool": "convert_mmcif_to_pdb",
+      "target_id": 2,
+      "data": {
+        "subject_kind": "structure:348",
+        "ok": true,
+        "error_message": null,
+        "source_structure_id": 348
+      }
+    },
+    {
+      "result_id": 1337,
+      "run_id": 39,
+      "tool": "admet_ai_predict",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:26",
+        "ok": true,
+        "error_message": null,
+        "runtime_seconds": 0.895,
+        "prediction": {
+          "molecular_weight": 354.36200000000014,
+          "logP": 2.1983,
+          "hydrogen_bond_acceptors": 5.0,
+          "hydrogen_bond_donors": 2.0,
+          "Lipinski": 4.0,
+          "QED": 0.6743722608027399,
+          "stereo_centers": 0.0,
+          "tpsa": 101.65,
+          "PAINS_alert": 0.0,
+          "BRENK_alert": 0.0,
+          "NIH_alert": 0.0,
+          "AMES": 0.14863525331020355,
+          "BBB_Martins": 0.3873337507247925,
+          "Bioavailability_Ma": 0.8393808603286743,
+          "CYP1A2_Veith": 0.05465187877416611,
+          "CYP2C19_Veith": 0.09151031076908112,
+          "CYP2C9_Substrate_CarbonMangels": 0.3501092791557312,
+          "CYP2C9_Veith": 0.11773264408111572,
+          "CYP2D6_Substrate_CarbonMangels": 0.02823665365576744,
+          "CYP2D6_Veith": 0.02539902552962303,
+          "CYP3A4_Substrate_CarbonMangels": 0.1785777509212494,
+          "CYP3A4_Veith": 0.010425329208374023,
+          "Carcinogens_Lagunin": 0.45832785964012146,
+          "ClinTox": 0.28814825415611267,
+          "DILI": 0.9082830548286438,
+          "HIA_Hou": 0.7572399377822876,
+          "NR-AR-LBD": 0.01484419871121645,
+          "NR-AR": 0.05680493265390396,
+          "NR-AhR": 0.08714725822210312,
+          "NR-Aromatase": 0.01906852424144745,
+          "NR-ER-LBD": 0.03231578692793846,
+          "NR-ER": 0.13684149086475372,
+          "NR-PPAR-gamma": 0.05902092531323433,
+          "PAMPA_NCATS": 0.09882818162441254,
+          "Pgp_Broccatelli": 0.048727333545684814,
+          "SR-ARE": 0.11125471442937851,
+          "SR-ATAD5": 0.0317874550819397,
+          "SR-HSE": 0.012329901568591595,
+          "SR-MMP": 0.026657208800315857,
+          "SR-p53": 0.05707477778196335,
+          "Skin_Reaction": 0.29537057876586914,
+          "hERG": 0.10072438418865204,
+          "Caco2_Wang": -5.36152982711792,
+          "Clearance_Hepatocyte_AZ": 39.96437072753906,
+          "Clearance_Microsome_AZ": 16.028871536254883,
+          "Half_Life_Obach": -34.24321365356445,
+          "HydrationFreeEnergy_FreeSolv": -16.088764190673828,
+          "LD50_Zhu": 2.0002524852752686,
+          "Lipophilicity_AstraZeneca": -0.16881296038627625,
+          "PPBR_AZ": 88.74531555175781,
+          "Solubility_AqSolDB": -3.340982437133789,
+          "VDss_Lombardo": -4.775389194488525,
+          "molecular_weight_drugbank_approved_percentile": 54.41124780316345,
+          "logP_drugbank_approved_percentile": 47.521968365553604,
+          "hydrogen_bond_acceptors_drugbank_approved_percentile": 61.880492091388405,
+          "hydrogen_bond_donors_drugbank_approved_percentile": 61.37082601054482,
+          "Lipinski_drugbank_approved_percentile": 63.44463971880493,
+          "QED_drugbank_approved_percentile": 70.86115992970123,
+          "stereo_centers_drugbank_approved_percentile": 22.601054481546576,
+          "tpsa_drugbank_approved_percentile": 69.06854130052724,
+          "PAINS_alert_drugbank_approved_percentile": 47.59226713532514,
+          "BRENK_alert_drugbank_approved_percentile": 25.869947275922673,
+          "NIH_alert_drugbank_approved_percentile": 37.188049209138846,
+          "AMES_drugbank_approved_percentile": 37.57469244288225,
+          "BBB_Martins_drugbank_approved_percentile": 24.42882249560633,
+          "Bioavailability_Ma_drugbank_approved_percentile": 60.105448154657296,
+          "CYP1A2_Veith_drugbank_approved_percentile": 47.80316344463972,
+          "CYP2C19_Veith_drugbank_approved_percentile": 50.333919156414765,
+          "CYP2C9_Substrate_CarbonMangels_drugbank_approved_percentile": 92.23198594024605,
+          "CYP2C9_Veith_drugbank_approved_percentile": 67.97891036906854,
+          "CYP2D6_Substrate_CarbonMangels_drugbank_approved_percentile": 22.00351493848858,
+          "CYP2D6_Veith_drugbank_approved_percentile": 39.05096660808436,
+          "CYP3A4_Substrate_CarbonMangels_drugbank_approved_percentile": 24.534270650263622,
+          "CYP3A4_Veith_drugbank_approved_percentile": 34.86818980667839,
+          "Carcinogens_Lagunin_drugbank_approved_percentile": 91.35325131810194,
+          "ClinTox_drugbank_approved_percentile": 78.31282952548331,
+          "DILI_drugbank_approved_percentile": 83.76098418277681,
+          "HIA_Hou_drugbank_approved_percentile": 21.265377855887525,
+          "NR-AR-LBD_drugbank_approved_percentile": 58.558875219683664,
+          "NR-AR_drugbank_approved_percentile": 80.66783831282953,
+          "NR-AhR_drugbank_approved_percentile": 69.59578207381371,
+          "NR-Aromatase_drugbank_approved_percentile": 49.45518453427066,
+          "NR-ER-LBD_drugbank_approved_percentile": 65.58875219683657,
+          "NR-ER_drugbank_approved_percentile": 71.31810193321617,
+          "NR-PPAR-gamma_drugbank_approved_percentile": 82.07381370826012,
+          "PAMPA_NCATS_drugbank_approved_percentile": 17.293497363796135,
+          "Pgp_Broccatelli_drugbank_approved_percentile": 45.62390158172232,
+          "SR-ARE_drugbank_approved_percentile": 47.065026362038665,
+          "SR-ATAD5_drugbank_approved_percentile": 70.68541300527241,
+          "SR-HSE_drugbank_approved_percentile": 45.16695957820738,
+          "SR-MMP_drugbank_approved_percentile": 46.010544815465735,
+          "SR-p53_drugbank_approved_percentile": 62.284710017574696,
+          "Skin_Reaction_drugbank_approved_percentile": 20.632688927943764,
+          "hERG_drugbank_approved_percentile": 31.669595782073817,
+          "Caco2_Wang_drugbank_approved_percentile": 27.94376098418278,
+          "Clearance_Hepatocyte_AZ_drugbank_approved_percentile": 57.012302284710024,
+          "Clearance_Microsome_AZ_drugbank_approved_percentile": 40.35149384885765,
+          "Half_Life_Obach_drugbank_approved_percentile": 0.351493848857645,
+          "HydrationFreeEnergy_FreeSolv_drugbank_approved_percentile": 29.173989455184536,
+          "LD50_Zhu_drugbank_approved_percentile": 23.550087873462218,
+          "Lipophilicity_AstraZeneca_drugbank_approved_percentile": 27.662565905096663,
+          "PPBR_AZ_drugbank_approved_percentile": 67.41652021089631,
+          "Solubility_AqSolDB_drugbank_approved_percentile": 44.920913884007035,
+          "VDss_Lombardo_drugbank_approved_percentile": 3.690685413005273,
+          "smiles": "O=C(O)CCn1cc(CCOc2ccc3ccccc3c2)c(=O)nc1O"
+        },
+        "metrics": {
+          "hERG": 0.10072438418865204,
+          "AMES": 0.14863525331020355,
+          "DILI": 0.9082830548286438,
+          "ClinTox": 0.28814825415611267
+        }
+      }
+    }
+  ],
+  "78": [
+    {
+      "result_id": 79,
+      "run_id": 2,
+      "tool": "rdkit_descriptors_calculate",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:78",
+        "ok": true,
+        "error_message": null,
+        "source_ligand_id": 78,
+        "valid": true,
+        "metrics": {
+          "MolWt": 380.45200000000006,
+          "MolLogP": 1.2402999999999997,
+          "TPSA": 107.63,
+          "NumRotatableBonds": 6.0,
+          "NumHDonors": 2.0,
+          "NumHAcceptors": 6.0,
+          "QED": 0.6661720851350165,
+          "SA_Score": 3.1414096774957176,
+          "FormalCharge": 0.0
+        }
+      }
+    },
+    {
+      "result_id": 166,
+      "run_id": 3,
+      "tool": "structural_alerts_screen",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:78",
+        "ok": true,
+        "error_message": null,
+        "source_ligand_id": 78,
+        "valid": true,
+        "any_match": false,
+        "passed": true,
+        "filters": [
+          "PAINS_A",
+          "PAINS_B",
+          "PAINS_C"
+        ],
+        "counts": {
+          "PAINS_A": 0,
+          "PAINS_B": 0,
+          "PAINS_C": 0
+        },
+        "matches": []
+      }
+    },
+    {
+      "result_id": 191,
+      "run_id": 4,
+      "tool": "generate_ligand_conformer",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:78",
+        "ok": true,
+        "error_message": null,
+        "requested_num_conformers": 1,
+        "generated_num_conformers": 1
+      }
+    },
+    {
+      "result_id": 211,
+      "run_id": 5,
+      "tool": "diffdock_predict",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "protein_ligand:1:78",
+        "ok": true,
+        "error_message": null,
+        "status_code": 200,
+        "request_payload": {
+          "ligand_file_type": "sdf",
+          "num_poses": 1,
+          "time_divisions": 20,
+          "steps": 18,
+          "save_trajectory": false,
+          "ligand_smiles": "O=c1nc2nc(CCN3CCCC(CCc4ccccc4)C3)[nH]nc-2c(=O)[nH]1"
+        },
+        "response_payload": {
+          "position_confidence": [
+            -1.9657986164093018
+          ],
+          "status": "success",
+          "details": "success without retry"
+        }
+      }
+    },
+    {
+      "result_id": 230,
+      "run_id": 6,
+      "tool": "merge_protein_ligand_structure",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "structure_pair:2:125",
+        "ok": true,
+        "error_message": null,
+        "protein_structure_id": 2,
+        "ligand_conformer_structure_id": 125
+      }
+    },
+    {
+      "result_id": 249,
+      "run_id": 7,
+      "tool": "plip_analyze_complex",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "structure:144",
+        "ok": true,
+        "error_message": null,
+        "source_structure_id": 144,
+        "binding_site_count": 1,
+        "interaction_count": 5,
+        "interaction_type_counts": {
+          "hbond": 3,
+          "hydrophobic": 2,
+          "waterbridge": 0,
+          "saltbridge": 0,
+          "pistacking": 0,
+          "pication": 0,
+          "halogen": 0,
+          "metal": 0
+        },
+        "binding_sites": [
+          {
+            "binding_site_key": "UNL:Z:1",
+            "ligand_residue_name": "UNL",
+            "ligand_chain": "Z",
+            "ligand_residue_number": 1,
+            "interaction_count": 5,
+            "interaction_type_counts": {
+              "hbond": 3,
+              "hydrophobic": 2,
+              "waterbridge": 0,
+              "saltbridge": 0,
+              "pistacking": 0,
+              "pication": 0,
+              "halogen": 0,
+              "metal": 0
+            }
+          }
+        ],
+        "interactions": [
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hbond",
+            "RESNR": 239,
+            "RESTYPE": "GLY",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "SIDECHAIN": false,
+            "DIST_H-A": "3.52",
+            "DIST_D-A": "3.96",
+            "DON_ANGLE": "109.60",
+            "PROTISDON": true,
+            "DONORIDX": 1777,
+            "DONORTYPE": "Nam",
+            "ACCEPTORIDX": 3091,
+            "ACCEPTORTYPE": "Nar",
+            "LIGCOO": [
+              50.247,
+              43.15,
+              29.021
+            ],
+            "PROTCOO": [
+              48.497,
+              46.257,
+              30.747
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hbond",
+            "RESNR": 242,
+            "RESTYPE": "TYR",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "SIDECHAIN": true,
+            "DIST_H-A": "1.68",
+            "DIST_D-A": "2.39",
+            "DON_ANGLE": "130.35",
+            "PROTISDON": true,
+            "DONORIDX": 1805,
+            "DONORTYPE": "O3",
+            "ACCEPTORIDX": 3115,
+            "ACCEPTORTYPE": "O2",
+            "LIGCOO": [
+              52.95,
+              44.591,
+              31.645
+            ],
+            "PROTCOO": [
+              52.152,
+              44.664,
+              33.9
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hbond",
+            "RESNR": 242,
+            "RESTYPE": "TYR",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "SIDECHAIN": true,
+            "DIST_H-A": "2.51",
+            "DIST_D-A": "3.13",
+            "DON_ANGLE": "120.94",
+            "PROTISDON": false,
+            "DONORIDX": 3116,
+            "DONORTYPE": "Nar",
+            "ACCEPTORIDX": 1805,
+            "ACCEPTORTYPE": "O3",
+            "LIGCOO": [
+              50.999,
+              43.507,
+              31.229
+            ],
+            "PROTCOO": [
+              52.152,
+              44.664,
+              33.9
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 257,
+            "RESTYPE": "LEU",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.58",
+            "LIGCARBONIDX": 3095,
+            "PROTCARBONIDX": 1918,
+            "LIGCOO": [
+              52.709,
+              44.608,
+              25.3
+            ],
+            "PROTCOO": [
+              52.868,
+              47.736,
+              27.035
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 292,
+            "RESTYPE": "PHE",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "2.40",
+            "LIGCARBONIDX": 3099,
+            "PROTCARBONIDX": 2185,
+            "LIGCOO": [
+              56.657,
+              43.969,
+              22.796
+            ],
+            "PROTCOO": [
+              56.836,
+              41.734,
+              23.659
+            ]
+          }
+        ],
+        "truncated_interactions": false
+      }
+    },
+    {
+      "result_id": 513,
+      "run_id": 15,
+      "tool": "boltz2_predict",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "protein_ligand:1:78",
+        "ok": true,
+        "error_message": null,
+        "binding_affinity": 0.765625,
+        "confidence": 0.9192447066307068,
+        "predicted_pic50": 7.139687500000001,
+        "binding_probability": 0.17578125,
+        "output_json_path": "sqltools/PGK2_v12_attempt1_stage2_boltz_pgk2/target_1_O_c1nc2nc_CCN3CCCC_CCc4ccccc4_C3_nH_nc_2_8d14ee5a_output.json",
+        "structure_paths": [
+          "sqltools/PGK2_v12_attempt1_stage2_boltz_pgk2/target_1_O_c1nc2nc_CCN3CCCC_CCc4ccccc4_C3_nH_nc_2_8d14ee5a_model_1.cif"
+        ],
+        "msa_status": "hit",
+        "msa_sequence_hash": "2e6b77f831b1e155dab8f173134df0d5710dac36d0c896e0f1c7fc7a11b5b816",
+        "msa_alignment_path": "sqltools/msa_search/2e6b77f831b1e155dab8f173134df0d5710dac36d0c896e0f1c7fc7a11b5b816-7db0928c1906f8cd2748b45dbc0c9cb70a7d3c06dde08921f1ae68acdc4e387e.a3m"
+      }
+    },
+    {
+      "result_id": 541,
+      "run_id": 16,
+      "tool": "diffdock_predict",
+      "target_id": 2,
+      "data": {
+        "subject_kind": "protein_ligand:2:78",
+        "ok": true,
+        "error_message": null,
+        "status_code": 200,
+        "request_payload": {
+          "ligand_file_type": "sdf",
+          "num_poses": 1,
+          "time_divisions": 20,
+          "steps": 18,
+          "save_trajectory": false,
+          "ligand_smiles": "O=c1nc2nc(CCN3CCCC(CCc4ccccc4)C3)[nH]nc-2c(=O)[nH]1"
+        },
+        "response_payload": {
+          "position_confidence": [
+            -1.6509838104248047
+          ],
+          "status": "success",
+          "details": "success without retry"
+        }
+      }
+    },
+    {
+      "result_id": 569,
+      "run_id": 17,
+      "tool": "boltz2_predict",
+      "target_id": 2,
+      "data": {
+        "subject_kind": "protein_ligand:2:78",
+        "ok": true,
+        "error_message": null,
+        "binding_affinity": 1.1328125,
+        "confidence": 0.946554958820343,
+        "predicted_pic50": 6.63884375,
+        "binding_probability": 0.1611328125,
+        "output_json_path": "sqltools/PGK2_v12_attempt1_stage2_boltz_pgk1/target_2_O_c1nc2nc_CCN3CCCC_CCc4ccccc4_C3_nH_nc_2_34a82ec8_output.json",
+        "structure_paths": [
+          "sqltools/PGK2_v12_attempt1_stage2_boltz_pgk1/target_2_O_c1nc2nc_CCN3CCCC_CCc4ccccc4_C3_nH_nc_2_34a82ec8_model_1.cif"
+        ],
+        "msa_status": "hit",
+        "msa_sequence_hash": "d8d8bab91ebe2577fd58877ac8972c330a9f16ab3b5f2a4ba886fa1c310f16c0",
+        "msa_alignment_path": "sqltools/msa_search/d8d8bab91ebe2577fd58877ac8972c330a9f16ab3b5f2a4ba886fa1c310f16c0-19b441abc0ec30afc2a10f8187e035f20a332cfc7f533e5b2f4a0a44ea27f1b7.a3m"
+      }
+    },
+    {
+      "result_id": 597,
+      "run_id": 18,
+      "tool": "convert_mmcif_to_pdb",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "structure:298",
+        "ok": true,
+        "error_message": null,
+        "source_structure_id": 298
+      }
+    },
+    {
+      "result_id": 625,
+      "run_id": 19,
+      "tool": "convert_mmcif_to_pdb",
+      "target_id": 2,
+      "data": {
+        "subject_kind": "structure:354",
+        "ok": true,
+        "error_message": null,
+        "source_structure_id": 354
+      }
+    },
+    {
+      "result_id": 1338,
+      "run_id": 39,
+      "tool": "admet_ai_predict",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:78",
+        "ok": true,
+        "error_message": null,
+        "runtime_seconds": 0.171,
+        "prediction": {
+          "molecular_weight": 380.45200000000006,
+          "logP": 1.2402999999999997,
+          "hydrogen_bond_acceptors": 6.0,
+          "hydrogen_bond_donors": 2.0,
+          "Lipinski": 4.0,
+          "QED": 0.6661720851350165,
+          "stereo_centers": 1.0,
+          "tpsa": 107.63,
+          "PAINS_alert": 0.0,
+          "BRENK_alert": 0.0,
+          "NIH_alert": 0.0,
+          "AMES": 0.26154547929763794,
+          "BBB_Martins": 0.8090159296989441,
+          "Bioavailability_Ma": 0.8991661071777344,
+          "CYP1A2_Veith": 0.058421552181243896,
+          "CYP2C19_Veith": 0.033499523997306824,
+          "CYP2C9_Substrate_CarbonMangels": 0.2039063721895218,
+          "CYP2C9_Veith": 0.058424025774002075,
+          "CYP2D6_Substrate_CarbonMangels": 0.1403859257698059,
+          "CYP2D6_Veith": 0.29231202602386475,
+          "CYP3A4_Substrate_CarbonMangels": 0.44048434495925903,
+          "CYP3A4_Veith": 0.04758321866393089,
+          "Carcinogens_Lagunin": 0.375068724155426,
+          "ClinTox": 0.6111952066421509,
+          "DILI": 0.8140837550163269,
+          "HIA_Hou": 0.9922537803649902,
+          "NR-AR-LBD": 0.019872944802045822,
+          "NR-AR": 0.03612963482737541,
+          "NR-AhR": 0.01641293801367283,
+          "NR-Aromatase": 0.007017719559371471,
+          "NR-ER-LBD": 0.008867357857525349,
+          "NR-ER": 0.09954720735549927,
+          "NR-PPAR-gamma": 0.00808628834784031,
+          "PAMPA_NCATS": 0.6135956048965454,
+          "Pgp_Broccatelli": 0.15054398775100708,
+          "SR-ARE": 0.11530371010303497,
+          "SR-ATAD5": 0.01346964854747057,
+          "SR-HSE": 0.004796114284545183,
+          "SR-MMP": 0.011634144000709057,
+          "SR-p53": 0.043044693768024445,
+          "Skin_Reaction": 0.36879950761795044,
+          "hERG": 0.5652844309806824,
+          "Caco2_Wang": -5.761209011077881,
+          "Clearance_Hepatocyte_AZ": 8.154420852661133,
+          "Clearance_Microsome_AZ": 7.867983818054199,
+          "Half_Life_Obach": -6.71958065032959,
+          "HydrationFreeEnergy_FreeSolv": -19.568119049072266,
+          "LD50_Zhu": 2.581141948699951,
+          "Lipophilicity_AstraZeneca": 0.3694005310535431,
+          "PPBR_AZ": 85.6801528930664,
+          "Solubility_AqSolDB": -4.208596229553223,
+          "VDss_Lombardo": -0.8286086916923523,
+          "molecular_weight_drugbank_approved_percentile": 60.80843585237259,
+          "logP_drugbank_approved_percentile": 34.58699472759227,
+          "hydrogen_bond_acceptors_drugbank_approved_percentile": 72.46045694200352,
+          "hydrogen_bond_donors_drugbank_approved_percentile": 61.37082601054482,
+          "Lipinski_drugbank_approved_percentile": 63.44463971880493,
+          "QED_drugbank_approved_percentile": 69.59578207381371,
+          "stereo_centers_drugbank_approved_percentile": 55.32513181019333,
+          "tpsa_drugbank_approved_percentile": 72.44288224956064,
+          "PAINS_alert_drugbank_approved_percentile": 47.59226713532514,
+          "BRENK_alert_drugbank_approved_percentile": 25.869947275922673,
+          "NIH_alert_drugbank_approved_percentile": 37.188049209138846,
+          "AMES_drugbank_approved_percentile": 55.88752196836556,
+          "BBB_Martins_drugbank_approved_percentile": 57.99648506151143,
+          "Bioavailability_Ma_drugbank_approved_percentile": 78.45342706502637,
+          "CYP1A2_Veith_drugbank_approved_percentile": 48.646748681898075,
+          "CYP2C19_Veith_drugbank_approved_percentile": 33.67311072056239,
+          "CYP2C9_Substrate_CarbonMangels_drugbank_approved_percentile": 70.75571177504395,
+          "CYP2C9_Veith_drugbank_approved_percentile": 57.53954305799649,
+          "CYP2D6_Substrate_CarbonMangels_drugbank_approved_percentile": 58.76977152899825,
+          "CYP2D6_Veith_drugbank_approved_percentile": 76.90685413005274,
+          "CYP3A4_Substrate_CarbonMangels_drugbank_approved_percentile": 49.560632688927946,
+          "CYP3A4_Veith_drugbank_approved_percentile": 48.963093145869955,
+          "Carcinogens_Lagunin_drugbank_approved_percentile": 85.41300527240774,
+          "ClinTox_drugbank_approved_percentile": 96.13356766256591,
+          "DILI_drugbank_approved_percentile": 73.74340949033393,
+          "HIA_Hou_drugbank_approved_percentile": 41.40597539543058,
+          "NR-AR-LBD_drugbank_approved_percentile": 65.90509666080844,
+          "NR-AR_drugbank_approved_percentile": 65.02636203866433,
+          "NR-AhR_drugbank_approved_percentile": 46.57293497363796,
+          "NR-Aromatase_drugbank_approved_percentile": 34.76274165202109,
+          "NR-ER-LBD_drugbank_approved_percentile": 31.845342706502638,
+          "NR-ER_drugbank_approved_percentile": 56.59050966608085,
+          "NR-PPAR-gamma_drugbank_approved_percentile": 54.34094903339192,
+          "PAMPA_NCATS_drugbank_approved_percentile": 38.87521968365554,
+          "Pgp_Broccatelli_drugbank_approved_percentile": 58.13708260105449,
+          "SR-ARE_drugbank_approved_percentile": 47.978910369068544,
+          "SR-ATAD5_drugbank_approved_percentile": 57.25834797891037,
+          "SR-HSE_drugbank_approved_percentile": 27.10017574692443,
+          "SR-MMP_drugbank_approved_percentile": 37.01230228471002,
+          "SR-p53_drugbank_approved_percentile": 57.60984182776802,
+          "Skin_Reaction_drugbank_approved_percentile": 30.087873462214414,
+          "hERG_drugbank_approved_percentile": 66.08084358523726,
+          "Caco2_Wang_drugbank_approved_percentile": 18.137082601054484,
+          "Clearance_Hepatocyte_AZ_drugbank_approved_percentile": 23.40949033391916,
+          "Clearance_Microsome_AZ_drugbank_approved_percentile": 31.599297012302287,
+          "Half_Life_Obach_drugbank_approved_percentile": 11.388400702987699,
+          "HydrationFreeEnergy_FreeSolv_drugbank_approved_percentile": 17.609841827768015,
+          "LD50_Zhu_drugbank_approved_percentile": 58.80492091388401,
+          "Lipophilicity_AstraZeneca_drugbank_approved_percentile": 35.99297012302285,
+          "PPBR_AZ_drugbank_approved_percentile": 62.17926186291741,
+          "Solubility_AqSolDB_drugbank_approved_percentile": 27.87346221441125,
+          "VDss_Lombardo_drugbank_approved_percentile": 27.17047451669596,
+          "smiles": "O=c1nc2nc(CCN3CCCC(CCc4ccccc4)C3)[nH]nc-2c(=O)[nH]1"
+        },
+        "metrics": {
+          "hERG": 0.5652844309806824,
+          "AMES": 0.26154547929763794,
+          "DILI": 0.8140837550163269,
+          "ClinTox": 0.6111952066421509
+        }
+      }
+    }
+  ],
+  "160": [
+    {
+      "result_id": 325,
+      "run_id": 9,
+      "tool": "rdkit_descriptors_calculate",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:160",
+        "ok": true,
+        "error_message": null,
+        "source_ligand_id": 160,
+        "valid": true,
+        "metrics": {
+          "MolWt": 375.3680000000001,
+          "MolLogP": 1.2394000000000005,
+          "TPSA": 129.02,
+          "NumRotatableBonds": 4.0,
+          "NumHDonors": 3.0,
+          "NumHAcceptors": 5.0,
+          "QED": 0.6952819268936583,
+          "SA_Score": 3.1026008138934316,
+          "FormalCharge": 1.0
+        }
+      }
+    },
+    {
+      "result_id": 419,
+      "run_id": 10,
+      "tool": "structural_alerts_screen",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:160",
+        "ok": true,
+        "error_message": null,
+        "source_ligand_id": 160,
+        "valid": true,
+        "any_match": false,
+        "passed": true,
+        "filters": [
+          "PAINS_A",
+          "PAINS_B",
+          "PAINS_C"
+        ],
+        "counts": {
+          "PAINS_A": 0,
+          "PAINS_B": 0,
+          "PAINS_C": 0
+        },
+        "matches": []
+      }
+    },
+    {
+      "result_id": 449,
+      "run_id": 11,
+      "tool": "generate_ligand_conformer",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:160",
+        "ok": true,
+        "error_message": null,
+        "requested_num_conformers": 1,
+        "generated_num_conformers": 1
+      }
+    },
+    {
+      "result_id": 466,
+      "run_id": 12,
+      "tool": "diffdock_predict",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "protein_ligand:1:160",
+        "ok": true,
+        "error_message": null,
+        "status_code": 200,
+        "request_payload": {
+          "ligand_file_type": "sdf",
+          "num_poses": 1,
+          "time_divisions": 20,
+          "steps": 18,
+          "save_trajectory": false,
+          "ligand_smiles": "NC(=O)Nc1ccc(C[N+]2=C3N=C(c4ccccc4)N=C3C(=O)NC2=O)cc1"
+        },
+        "response_payload": {
+          "position_confidence": [
+            -0.7391708493232727
+          ],
+          "status": "success",
+          "details": "success without retry"
+        }
+      }
+    },
+    {
+      "result_id": 481,
+      "run_id": 13,
+      "tool": "merge_protein_ligand_structure",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "structure_pair:2:266",
+        "ok": true,
+        "error_message": null,
+        "protein_structure_id": 2,
+        "ligand_conformer_structure_id": 266
+      }
+    },
+    {
+      "result_id": 496,
+      "run_id": 14,
+      "tool": "plip_analyze_complex",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "structure:281",
+        "ok": true,
+        "error_message": null,
+        "source_structure_id": 281,
+        "binding_site_count": 1,
+        "interaction_count": 9,
+        "interaction_type_counts": {
+          "hbond": 3,
+          "hydrophobic": 6,
+          "waterbridge": 0,
+          "saltbridge": 0,
+          "pistacking": 0,
+          "pication": 0,
+          "halogen": 0,
+          "metal": 0
+        },
+        "binding_sites": [
+          {
+            "binding_site_key": "UNL:Z:1",
+            "ligand_residue_name": "UNL",
+            "ligand_chain": "Z",
+            "ligand_residue_number": 1,
+            "interaction_count": 9,
+            "interaction_type_counts": {
+              "hbond": 3,
+              "hydrophobic": 6,
+              "waterbridge": 0,
+              "saltbridge": 0,
+              "pistacking": 0,
+              "pication": 0,
+              "halogen": 0,
+              "metal": 0
+            }
+          }
+        ],
+        "interactions": [
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hbond",
+            "RESNR": 242,
+            "RESTYPE": "TYR",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "SIDECHAIN": true,
+            "DIST_H-A": "3.14",
+            "DIST_D-A": "3.83",
+            "DON_ANGLE": "132.58",
+            "PROTISDON": true,
+            "DONORIDX": 1805,
+            "DONORTYPE": "O3",
+            "ACCEPTORIDX": 3091,
+            "ACCEPTORTYPE": "O2",
+            "LIGCOO": [
+              50.36,
+              44.785,
+              30.512
+            ],
+            "PROTCOO": [
+              52.152,
+              44.664,
+              33.9
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hbond",
+            "RESNR": 314,
+            "RESTYPE": "LEU",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "SIDECHAIN": false,
+            "DIST_H-A": "2.16",
+            "DIST_D-A": "3.11",
+            "DON_ANGLE": "160.40",
+            "PROTISDON": false,
+            "DONORIDX": 3089,
+            "DONORTYPE": "Nam",
+            "ACCEPTORIDX": 2334,
+            "ACCEPTORTYPE": "O2",
+            "LIGCOO": [
+              50.669,
+              43.011,
+              31.974
+            ],
+            "PROTCOO": [
+              51.858,
+              40.143,
+              31.86
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hbond",
+            "RESNR": 314,
+            "RESTYPE": "LEU",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "SIDECHAIN": false,
+            "DIST_H-A": "2.89",
+            "DIST_D-A": "3.65",
+            "DON_ANGLE": "135.07",
+            "PROTISDON": false,
+            "DONORIDX": 3092,
+            "DONORTYPE": "Nam",
+            "ACCEPTORIDX": 2334,
+            "ACCEPTORTYPE": "O2",
+            "LIGCOO": [
+              51.739,
+              43.105,
+              29.722
+            ],
+            "PROTCOO": [
+              51.858,
+              40.143,
+              31.86
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 257,
+            "RESTYPE": "LEU",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.48",
+            "LIGCARBONIDX": 3107,
+            "PROTCARBONIDX": 1919,
+            "LIGCOO": [
+              57.329,
+              46.187,
+              27.449
+            ],
+            "PROTCOO": [
+              55.125,
+              48.688,
+              26.466
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 292,
+            "RESTYPE": "PHE",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.61",
+            "LIGCARBONIDX": 3102,
+            "PROTCARBONIDX": 2182,
+            "LIGCOO": [
+              57.734,
+              45.637,
+              26.258
+            ],
+            "PROTCOO": [
+              57.175,
+              42.07,
+              26.372
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 215,
+            "RESTYPE": "ALA",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.67",
+            "LIGCARBONIDX": 3096,
+            "PROTCARBONIDX": 1601,
+            "LIGCOO": [
+              52.355,
+              44.838,
+              25.958
+            ],
+            "PROTCOO": [
+              49.306,
+              46.862,
+              25.636
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 257,
+            "RESTYPE": "LEU",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "2.17",
+            "LIGCARBONIDX": 3115,
+            "PROTCARBONIDX": 1918,
+            "LIGCOO": [
+              52.6,
+              45.583,
+              27.106
+            ],
+            "PROTCOO": [
+              52.868,
+              47.736,
+              27.035
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 292,
+            "RESTYPE": "PHE",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.27",
+            "LIGCARBONIDX": 3103,
+            "PROTCARBONIDX": 2180,
+            "LIGCOO": [
+              59.086,
+              45.548,
+              26.008
+            ],
+            "PROTCOO": [
+              59.65,
+              42.332,
+              26.105
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 342,
+            "RESTYPE": "VAL",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "2.84",
+            "LIGCARBONIDX": 3094,
+            "PROTCARBONIDX": 2546,
+            "LIGCOO": [
+              51.707,
+              42.962,
+              27.309
+            ],
+            "PROTCOO": [
+              52.658,
+              40.411,
+              28.131
+            ]
+          }
+        ],
+        "truncated_interactions": false
+      }
+    },
+    {
+      "result_id": 524,
+      "run_id": 15,
+      "tool": "boltz2_predict",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "protein_ligand:1:160",
+        "ok": true,
+        "error_message": null,
+        "binding_affinity": 0.033447265625,
+        "confidence": 0.9544469118118286,
+        "predicted_pic50": 8.1383779296875,
+        "binding_probability": 0.306640625,
+        "output_json_path": "sqltools/PGK2_v12_attempt1_stage2_boltz_pgk2/target_1_NC_O_Nc1ccc_C_N_2_C3N_C_c4ccccc4_N_C3C_O_a9f2e503_output.json",
+        "structure_paths": [
+          "sqltools/PGK2_v12_attempt1_stage2_boltz_pgk2/target_1_NC_O_Nc1ccc_C_N_2_C3N_C_c4ccccc4_N_C3C_O_a9f2e503_model_1.cif"
+        ],
+        "msa_status": "hit",
+        "msa_sequence_hash": "2e6b77f831b1e155dab8f173134df0d5710dac36d0c896e0f1c7fc7a11b5b816",
+        "msa_alignment_path": "sqltools/msa_search/2e6b77f831b1e155dab8f173134df0d5710dac36d0c896e0f1c7fc7a11b5b816-7db0928c1906f8cd2748b45dbc0c9cb70a7d3c06dde08921f1ae68acdc4e387e.a3m"
+      }
+    },
+    {
+      "result_id": 552,
+      "run_id": 16,
+      "tool": "diffdock_predict",
+      "target_id": 2,
+      "data": {
+        "subject_kind": "protein_ligand:2:160",
+        "ok": true,
+        "error_message": null,
+        "status_code": 200,
+        "request_payload": {
+          "ligand_file_type": "sdf",
+          "num_poses": 1,
+          "time_divisions": 20,
+          "steps": 18,
+          "save_trajectory": false,
+          "ligand_smiles": "NC(=O)Nc1ccc(C[N+]2=C3N=C(c4ccccc4)N=C3C(=O)NC2=O)cc1"
+        },
+        "response_payload": {
+          "position_confidence": [
+            -2.092235803604126
+          ],
+          "status": "success",
+          "details": "success without retry"
+        }
+      }
+    },
+    {
+      "result_id": 580,
+      "run_id": 17,
+      "tool": "boltz2_predict",
+      "target_id": 2,
+      "data": {
+        "subject_kind": "protein_ligand:2:160",
+        "ok": true,
+        "error_message": null,
+        "binding_affinity": 0.53515625,
+        "confidence": 0.9477678537368774,
+        "predicted_pic50": 7.454046875,
+        "binding_probability": 0.2314453125,
+        "output_json_path": "sqltools/PGK2_v12_attempt1_stage2_boltz_pgk1/target_2_NC_O_Nc1ccc_C_N_2_C3N_C_c4ccccc4_N_C3C_O_03d535dc_output.json",
+        "structure_paths": [
+          "sqltools/PGK2_v12_attempt1_stage2_boltz_pgk1/target_2_NC_O_Nc1ccc_C_N_2_C3N_C_c4ccccc4_N_C3C_O_03d535dc_model_1.cif"
+        ],
+        "msa_status": "hit",
+        "msa_sequence_hash": "d8d8bab91ebe2577fd58877ac8972c330a9f16ab3b5f2a4ba886fa1c310f16c0",
+        "msa_alignment_path": "sqltools/msa_search/d8d8bab91ebe2577fd58877ac8972c330a9f16ab3b5f2a4ba886fa1c310f16c0-19b441abc0ec30afc2a10f8187e035f20a332cfc7f533e5b2f4a0a44ea27f1b7.a3m"
+      }
+    },
+    {
+      "result_id": 608,
+      "run_id": 18,
+      "tool": "convert_mmcif_to_pdb",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "structure:309",
+        "ok": true,
+        "error_message": null,
+        "source_structure_id": 309
+      }
+    },
+    {
+      "result_id": 636,
+      "run_id": 19,
+      "tool": "convert_mmcif_to_pdb",
+      "target_id": 2,
+      "data": {
+        "subject_kind": "structure:365",
+        "ok": true,
+        "error_message": null,
+        "source_structure_id": 365
+      }
+    },
+    {
+      "result_id": 1339,
+      "run_id": 39,
+      "tool": "admet_ai_predict",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:160",
+        "ok": true,
+        "error_message": null,
+        "runtime_seconds": 0.164,
+        "prediction": {
+          "molecular_weight": 375.3680000000001,
+          "logP": 1.2394000000000005,
+          "hydrogen_bond_acceptors": 5.0,
+          "hydrogen_bond_donors": 3.0,
+          "Lipinski": 4.0,
+          "QED": 0.6952819268936584,
+          "stereo_centers": 0.0,
+          "tpsa": 129.02,
+          "PAINS_alert": 0.0,
+          "BRENK_alert": 1.0,
+          "NIH_alert": 0.0,
+          "AMES": 0.43733644485473633,
+          "BBB_Martins": 0.6301539540290833,
+          "Bioavailability_Ma": 0.8064054250717163,
+          "CYP1A2_Veith": 0.5767712593078613,
+          "CYP2C19_Veith": 0.22651967406272888,
+          "CYP2C9_Substrate_CarbonMangels": 0.12717868387699127,
+          "CYP2C9_Veith": 0.19238296151161194,
+          "CYP2D6_Substrate_CarbonMangels": 0.039536140859127045,
+          "CYP2D6_Veith": 0.22586682438850403,
+          "CYP3A4_Substrate_CarbonMangels": 0.2607460618019104,
+          "CYP3A4_Veith": 0.027975017204880714,
+          "Carcinogens_Lagunin": 0.5670092701911926,
+          "ClinTox": 0.276144802570343,
+          "DILI": 0.9230754971504211,
+          "HIA_Hou": 0.8592367172241211,
+          "NR-AR-LBD": 0.018485477194190025,
+          "NR-AR": 0.030528953298926353,
+          "NR-AhR": 0.32697707414627075,
+          "NR-Aromatase": 0.019686587154865265,
+          "NR-ER-LBD": 0.02567143179476261,
+          "NR-ER": 0.14207163453102112,
+          "NR-PPAR-gamma": 0.0128769027069211,
+          "PAMPA_NCATS": 0.304660826921463,
+          "Pgp_Broccatelli": 0.03958110883831978,
+          "SR-ARE": 0.2668614983558655,
+          "SR-ATAD5": 0.04746905714273453,
+          "SR-HSE": 0.011690611951053143,
+          "SR-MMP": 0.13579614460468292,
+          "SR-p53": 0.09128312766551971,
+          "Skin_Reaction": 0.490027517080307,
+          "hERG": 0.32071784138679504,
+          "Caco2_Wang": -5.750219821929932,
+          "Clearance_Hepatocyte_AZ": 9.860010147094727,
+          "Clearance_Microsome_AZ": 27.0226993560791,
+          "Half_Life_Obach": -0.019332503899931908,
+          "HydrationFreeEnergy_FreeSolv": -20.665369033813477,
+          "LD50_Zhu": 2.4781126976013184,
+          "Lipophilicity_AstraZeneca": 1.1514009237289429,
+          "PPBR_AZ": 77.09024810791016,
+          "Solubility_AqSolDB": -4.156022071838379,
+          "VDss_Lombardo": -5.3619842529296875,
+          "molecular_weight_drugbank_approved_percentile": 59.648506151142364,
+          "logP_drugbank_approved_percentile": 34.58699472759227,
+          "hydrogen_bond_acceptors_drugbank_approved_percentile": 61.880492091388405,
+          "hydrogen_bond_donors_drugbank_approved_percentile": 78.20738137082601,
+          "Lipinski_drugbank_approved_percentile": 63.44463971880493,
+          "QED_drugbank_approved_percentile": 74.48154657293497,
+          "stereo_centers_drugbank_approved_percentile": 22.601054481546576,
+          "tpsa_drugbank_approved_percentile": 81.195079086116,
+          "PAINS_alert_drugbank_approved_percentile": 47.59226713532514,
+          "BRENK_alert_drugbank_approved_percentile": 66.52021089630932,
+          "NIH_alert_drugbank_approved_percentile": 37.188049209138846,
+          "AMES_drugbank_approved_percentile": 73.35676625659052,
+          "BBB_Martins_drugbank_approved_percentile": 42.601054481546576,
+          "Bioavailability_Ma_drugbank_approved_percentile": 52.056239015817226,
+          "CYP1A2_Veith_drugbank_approved_percentile": 82.98769771528998,
+          "CYP2C19_Veith_drugbank_approved_percentile": 67.76801405975397,
+          "CYP2C9_Substrate_CarbonMangels_drugbank_approved_percentile": 48.54130052724078,
+          "CYP2C9_Veith_drugbank_approved_percentile": 74.97363796133568,
+          "CYP2D6_Substrate_CarbonMangels_drugbank_approved_percentile": 26.29173989455185,
+          "CYP2D6_Veith_drugbank_approved_percentile": 72.9701230228471,
+          "CYP3A4_Substrate_CarbonMangels_drugbank_approved_percentile": 33.708260105448154,
+          "CYP3A4_Veith_drugbank_approved_percentile": 43.65553602811951,
+          "Carcinogens_Lagunin_drugbank_approved_percentile": 95.92267135325133,
+          "ClinTox_drugbank_approved_percentile": 77.25834797891038,
+          "DILI_drugbank_approved_percentile": 85.97539543057998,
+          "HIA_Hou_drugbank_approved_percentile": 24.42882249560633,
+          "NR-AR-LBD_drugbank_approved_percentile": 64.00702987697716,
+          "NR-AR_drugbank_approved_percentile": 57.29349736379614,
+          "NR-AhR_drugbank_approved_percentile": 87.97891036906854,
+          "NR-Aromatase_drugbank_approved_percentile": 50.017574692442885,
+          "NR-ER-LBD_drugbank_approved_percentile": 60.03514938488577,
+          "NR-ER_drugbank_approved_percentile": 72.54833040421794,
+          "NR-PPAR-gamma_drugbank_approved_percentile": 62.03866432337435,
+          "PAMPA_NCATS_drugbank_approved_percentile": 26.502636203866434,
+          "Pgp_Broccatelli_drugbank_approved_percentile": 43.72583479789104,
+          "SR-ARE_drugbank_approved_percentile": 68.01405975395431,
+          "SR-ATAD5_drugbank_approved_percentile": 76.48506151142355,
+          "SR-HSE_drugbank_approved_percentile": 44.07732864674868,
+          "SR-MMP_drugbank_approved_percentile": 68.2249560632689,
+          "SR-p53_drugbank_approved_percentile": 71.66959578207381,
+          "Skin_Reaction_drugbank_approved_percentile": 45.09666080843586,
+          "hERG_drugbank_approved_percentile": 51.9859402460457,
+          "Caco2_Wang_drugbank_approved_percentile": 18.34797891036907,
+          "Clearance_Hepatocyte_AZ_drugbank_approved_percentile": 25.729349736379614,
+          "Clearance_Microsome_AZ_drugbank_approved_percentile": 51.423550087873465,
+          "Half_Life_Obach_drugbank_approved_percentile": 22.214411247803167,
+          "HydrationFreeEnergy_FreeSolv_drugbank_approved_percentile": 15.500878734622145,
+          "LD50_Zhu_drugbank_approved_percentile": 52.61862917398946,
+          "Lipophilicity_AstraZeneca_drugbank_approved_percentile": 47.6274165202109,
+          "PPBR_AZ_drugbank_approved_percentile": 53.04042179261863,
+          "Solubility_AqSolDB_drugbank_approved_percentile": 29.068541300527244,
+          "VDss_Lombardo_drugbank_approved_percentile": 2.9173989455184537,
+          "smiles": "NC(=O)Nc1ccc(C[N+]2=C3N=C(c4ccccc4)N=C3C(=O)NC2=O)cc1"
+        },
+        "metrics": {
+          "hERG": 0.32071784138679504,
+          "AMES": 0.43733644485473633,
+          "DILI": 0.9230754971504211,
+          "ClinTox": 0.276144802570343
+        }
+      }
+    }
+  ],
+  "351": [
+    {
+      "result_id": 999,
+      "run_id": 28,
+      "tool": "rdkit_descriptors_calculate",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:351",
+        "ok": true,
+        "error_message": null,
+        "source_ligand_id": 351,
+        "valid": true,
+        "metrics": {
+          "MolWt": 358.3770000000001,
+          "MolLogP": 2.5729000000000006,
+          "TPSA": 81.77,
+          "NumRotatableBonds": 5.0,
+          "NumHDonors": 2.0,
+          "NumHAcceptors": 3.0,
+          "QED": 0.6870460658815466,
+          "SA_Score": 2.801285725151633,
+          "FormalCharge": 1.0
+        }
+      }
+    },
+    {
+      "result_id": 1092,
+      "run_id": 29,
+      "tool": "structural_alerts_screen",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:351",
+        "ok": true,
+        "error_message": null,
+        "source_ligand_id": 351,
+        "valid": true,
+        "any_match": false,
+        "passed": true,
+        "filters": [
+          "PAINS_A",
+          "PAINS_B",
+          "PAINS_C"
+        ],
+        "counts": {
+          "PAINS_A": 0,
+          "PAINS_B": 0,
+          "PAINS_C": 0
+        },
+        "matches": []
+      }
+    },
+    {
+      "result_id": 1124,
+      "run_id": 30,
+      "tool": "generate_ligand_conformer",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:351",
+        "ok": true,
+        "error_message": null,
+        "requested_num_conformers": 1,
+        "generated_num_conformers": 1
+      }
+    },
+    {
+      "result_id": 1143,
+      "run_id": 31,
+      "tool": "diffdock_predict",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "protein_ligand:1:351",
+        "ok": true,
+        "error_message": null,
+        "status_code": 200,
+        "request_payload": {
+          "ligand_file_type": "sdf",
+          "num_poses": 1,
+          "time_divisions": 20,
+          "steps": 18,
+          "save_trajectory": false,
+          "ligand_smiles": "O=C(O)c1ccc([N+]2=c3ccccc3=NC2=O)c(NCc2ccccc2)c1"
+        },
+        "response_payload": {
+          "position_confidence": [
+            -1.1870112419128418
+          ],
+          "status": "success",
+          "details": "success without retry"
+        }
+      }
+    },
+    {
+      "result_id": 1162,
+      "run_id": 32,
+      "tool": "merge_protein_ligand_structure",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "structure_pair:2:715",
+        "ok": true,
+        "error_message": null,
+        "protein_structure_id": 2,
+        "ligand_conformer_structure_id": 715
+      }
+    },
+    {
+      "result_id": 1181,
+      "run_id": 33,
+      "tool": "plip_analyze_complex",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "structure:734",
+        "ok": true,
+        "error_message": null,
+        "source_structure_id": 734,
+        "binding_site_count": 1,
+        "interaction_count": 7,
+        "interaction_type_counts": {
+          "hbond": 1,
+          "hydrophobic": 5,
+          "waterbridge": 0,
+          "saltbridge": 0,
+          "pistacking": 1,
+          "pication": 0,
+          "halogen": 0,
+          "metal": 0
+        },
+        "binding_sites": [
+          {
+            "binding_site_key": "UNL:Z:1",
+            "ligand_residue_name": "UNL",
+            "ligand_chain": "Z",
+            "ligand_residue_number": 1,
+            "interaction_count": 7,
+            "interaction_type_counts": {
+              "hbond": 1,
+              "hydrophobic": 5,
+              "waterbridge": 0,
+              "saltbridge": 0,
+              "pistacking": 1,
+              "pication": 0,
+              "halogen": 0,
+              "metal": 0
+            }
+          }
+        ],
+        "interactions": [
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hbond",
+            "RESNR": 313,
+            "RESTYPE": "GLY",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "SIDECHAIN": false,
+            "DIST_H-A": "2.53",
+            "DIST_D-A": "3.36",
+            "DON_ANGLE": "142.11",
+            "PROTISDON": false,
+            "DONORIDX": 3103,
+            "DONORTYPE": "Nam",
+            "ACCEPTORIDX": 2330,
+            "ACCEPTORTYPE": "O2",
+            "LIGCOO": [
+              52.966,
+              44.923,
+              29.7
+            ],
+            "PROTCOO": [
+              54.699,
+              44.095,
+              32.454
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 242,
+            "RESTYPE": "TYR",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.91",
+            "LIGCARBONIDX": 3101,
+            "PROTCARBONIDX": 1803,
+            "LIGCOO": [
+              50.897,
+              44.037,
+              30.541
+            ],
+            "PROTCOO": [
+              52.469,
+              46.778,
+              32.844
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 257,
+            "RESTYPE": "LEU",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.77",
+            "LIGCARBONIDX": 3094,
+            "PROTCARBONIDX": 1918,
+            "LIGCOO": [
+              51.391,
+              44.736,
+              25.287
+            ],
+            "PROTCOO": [
+              52.868,
+              47.736,
+              27.035
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 292,
+            "RESTYPE": "PHE",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.44",
+            "LIGCARBONIDX": 3115,
+            "PROTCARBONIDX": 2186,
+            "LIGCOO": [
+              53.817,
+              44.508,
+              24.048
+            ],
+            "PROTCOO": [
+              55.741,
+              41.693,
+              24.501
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 215,
+            "RESTYPE": "ALA",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.00",
+            "LIGCARBONIDX": 3094,
+            "PROTCARBONIDX": 1601,
+            "LIGCOO": [
+              51.391,
+              44.736,
+              25.287
+            ],
+            "PROTCOO": [
+              49.306,
+              46.862,
+              25.636
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 257,
+            "RESTYPE": "LEU",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.07",
+            "LIGCARBONIDX": 3114,
+            "PROTCARBONIDX": 1919,
+            "LIGCOO": [
+              56.997,
+              46.539,
+              25.325
+            ],
+            "PROTCOO": [
+              55.125,
+              48.688,
+              26.466
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "pistacking",
+            "RESNR": 292,
+            "RESTYPE": "PHE",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "PROT_IDX_LIST": "2181,2182,2183,2184,2185,2186",
+            "CENTDIST": "4.43",
+            "ANGLE": "68.18",
+            "OFFSET": "0.90",
+            "TYPE": "T",
+            "LIG_IDX_LIST": "3109,3110,3111,3112,3113,3114",
+            "LIGCOO": [
+              57.27033333333333,
+              46.22333333333333,
+              24.05033333333333
+            ],
+            "PROTCOO": [
+              57.00666666666667,
+              41.904333333333334,
+              25.017833333333332
+            ]
+          }
+        ],
+        "truncated_interactions": false
+      }
+    },
+    {
+      "result_id": 1212,
+      "run_id": 34,
+      "tool": "boltz2_predict",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "protein_ligand:1:351",
+        "ok": true,
+        "error_message": null,
+        "binding_affinity": 0.1982421875,
+        "confidence": 0.9368168115615845,
+        "predicted_pic50": 7.91359765625,
+        "binding_probability": 0.37109375,
+        "output_json_path": "sqltools/PGK2_v12_attempt2_stage2_boltz_pgk2/target_1_O_C_O_c1ccc_N_2_c3ccccc3_NC2_O_c_NCc2ccc_1ab974ae_output.json",
+        "structure_paths": [
+          "sqltools/PGK2_v12_attempt2_stage2_boltz_pgk2/target_1_O_C_O_c1ccc_N_2_c3ccccc3_NC2_O_c_NCc2ccc_1ab974ae_model_1.cif"
+        ],
+        "msa_status": "hit",
+        "msa_sequence_hash": "2e6b77f831b1e155dab8f173134df0d5710dac36d0c896e0f1c7fc7a11b5b816",
+        "msa_alignment_path": "sqltools/msa_search/2e6b77f831b1e155dab8f173134df0d5710dac36d0c896e0f1c7fc7a11b5b816-7db0928c1906f8cd2748b45dbc0c9cb70a7d3c06dde08921f1ae68acdc4e387e.a3m"
+      }
+    },
+    {
+      "result_id": 1242,
+      "run_id": 35,
+      "tool": "diffdock_predict",
+      "target_id": 2,
+      "data": {
+        "subject_kind": "protein_ligand:2:351",
+        "ok": true,
+        "error_message": null,
+        "status_code": 200,
+        "request_payload": {
+          "ligand_file_type": "sdf",
+          "num_poses": 1,
+          "time_divisions": 20,
+          "steps": 18,
+          "save_trajectory": false,
+          "ligand_smiles": "O=C(O)c1ccc([N+]2=c3ccccc3=NC2=O)c(NCc2ccccc2)c1"
+        },
+        "response_payload": {
+          "position_confidence": [
+            -1.4122148752212524
+          ],
+          "status": "success",
+          "details": "success without retry"
+        }
+      }
+    },
+    {
+      "result_id": 1272,
+      "run_id": 36,
+      "tool": "boltz2_predict",
+      "target_id": 2,
+      "data": {
+        "subject_kind": "protein_ligand:2:351",
+        "ok": true,
+        "error_message": null,
+        "binding_affinity": 0.734375,
+        "confidence": 0.957256019115448,
+        "predicted_pic50": 7.1823125,
+        "binding_probability": 0.345703125,
+        "output_json_path": "sqltools/PGK2_v12_attempt2_stage2_boltz_pgk1/target_2_O_C_O_c1ccc_N_2_c3ccccc3_NC2_O_c_NCc2ccc_cc979db6_output.json",
+        "structure_paths": [
+          "sqltools/PGK2_v12_attempt2_stage2_boltz_pgk1/target_2_O_C_O_c1ccc_N_2_c3ccccc3_NC2_O_c_NCc2ccc_cc979db6_model_1.cif"
+        ],
+        "msa_status": "hit",
+        "msa_sequence_hash": "d8d8bab91ebe2577fd58877ac8972c330a9f16ab3b5f2a4ba886fa1c310f16c0",
+        "msa_alignment_path": "sqltools/msa_search/d8d8bab91ebe2577fd58877ac8972c330a9f16ab3b5f2a4ba886fa1c310f16c0-19b441abc0ec30afc2a10f8187e035f20a332cfc7f533e5b2f4a0a44ea27f1b7.a3m"
+      }
+    },
+    {
+      "result_id": 1302,
+      "run_id": 37,
+      "tool": "convert_mmcif_to_pdb",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "structure:765",
+        "ok": true,
+        "error_message": null,
+        "source_structure_id": 765
+      }
+    },
+    {
+      "result_id": 1332,
+      "run_id": 38,
+      "tool": "convert_mmcif_to_pdb",
+      "target_id": 2,
+      "data": {
+        "subject_kind": "structure:825",
+        "ok": true,
+        "error_message": null,
+        "source_structure_id": 825
+      }
+    },
+    {
+      "result_id": 1340,
+      "run_id": 39,
+      "tool": "admet_ai_predict",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:351",
+        "ok": true,
+        "error_message": null,
+        "runtime_seconds": 0.164,
+        "prediction": {
+          "molecular_weight": 358.3770000000001,
+          "logP": 2.5729000000000006,
+          "hydrogen_bond_acceptors": 3.0,
+          "hydrogen_bond_donors": 2.0,
+          "Lipinski": 4.0,
+          "QED": 0.6870460658815466,
+          "stereo_centers": 0.0,
+          "tpsa": 81.77,
+          "PAINS_alert": 0.0,
+          "BRENK_alert": 1.0,
+          "NIH_alert": 0.0,
+          "AMES": 0.08871997892856598,
+          "BBB_Martins": 0.23616206645965576,
+          "Bioavailability_Ma": 0.8183067440986633,
+          "CYP1A2_Veith": 0.1298939734697342,
+          "CYP2C19_Veith": 0.15115274488925934,
+          "CYP2C9_Substrate_CarbonMangels": 0.22436252236366272,
+          "CYP2C9_Veith": 0.19681909680366516,
+          "CYP2D6_Substrate_CarbonMangels": 0.02126047946512699,
+          "CYP2D6_Veith": 0.0638287290930748,
+          "CYP3A4_Substrate_CarbonMangels": 0.17384259402751923,
+          "CYP3A4_Veith": 0.01170998066663742,
+          "Carcinogens_Lagunin": 0.44195812940597534,
+          "ClinTox": 0.19682040810585022,
+          "DILI": 0.939207911491394,
+          "HIA_Hou": 0.8972614407539368,
+          "NR-AR-LBD": 0.006920169107615948,
+          "NR-AR": 0.04741775244474411,
+          "NR-AhR": 0.21896247565746307,
+          "NR-Aromatase": 0.025106411427259445,
+          "NR-ER-LBD": 0.050301481038331985,
+          "NR-ER": 0.247711181640625,
+          "NR-PPAR-gamma": 0.02892761491239071,
+          "PAMPA_NCATS": 0.14237216114997864,
+          "Pgp_Broccatelli": 0.09625333547592163,
+          "SR-ARE": 0.1533869206905365,
+          "SR-ATAD5": 0.03311048075556755,
+          "SR-HSE": 0.009649810381233692,
+          "SR-MMP": 0.17719724774360657,
+          "SR-p53": 0.046360261738300323,
+          "Skin_Reaction": 0.2497653067111969,
+          "hERG": 0.22887971997261047,
+          "Caco2_Wang": -5.359364032745361,
+          "Clearance_Hepatocyte_AZ": 27.036670684814453,
+          "Clearance_Microsome_AZ": 17.4818115234375,
+          "Half_Life_Obach": 3.886528730392456,
+          "HydrationFreeEnergy_FreeSolv": -15.820257186889648,
+          "LD50_Zhu": 2.0564427375793457,
+          "Lipophilicity_AstraZeneca": -0.13160820305347443,
+          "PPBR_AZ": 89.82093048095703,
+          "Solubility_AqSolDB": -3.9683966636657715,
+          "VDss_Lombardo": -1.8313558101654053,
+          "molecular_weight_drugbank_approved_percentile": 55.465729349736385,
+          "logP_drugbank_approved_percentile": 53.77855887521969,
+          "hydrogen_bond_acceptors_drugbank_approved_percentile": 32.653778558875224,
+          "hydrogen_bond_donors_drugbank_approved_percentile": 61.37082601054482,
+          "Lipinski_drugbank_approved_percentile": 63.44463971880493,
+          "QED_drugbank_approved_percentile": 72.89982425307558,
+          "stereo_centers_drugbank_approved_percentile": 22.601054481546576,
+          "tpsa_drugbank_approved_percentile": 55.53602811950791,
+          "PAINS_alert_drugbank_approved_percentile": 47.59226713532514,
+          "BRENK_alert_drugbank_approved_percentile": 66.52021089630932,
+          "NIH_alert_drugbank_approved_percentile": 37.188049209138846,
+          "AMES_drugbank_approved_percentile": 24.81546572934974,
+          "BBB_Martins_drugbank_approved_percentile": 15.184534270650264,
+          "Bioavailability_Ma_drugbank_approved_percentile": 54.79789103690686,
+          "CYP1A2_Veith_drugbank_approved_percentile": 59.54305799648507,
+          "CYP2C19_Veith_drugbank_approved_percentile": 59.648506151142364,
+          "CYP2C9_Substrate_CarbonMangels_drugbank_approved_percentile": 74.72759226713534,
+          "CYP2C9_Veith_drugbank_approved_percentile": 75.3602811950791,
+          "CYP2D6_Substrate_CarbonMangels_drugbank_approved_percentile": 18.242530755711776,
+          "CYP2D6_Veith_drugbank_approved_percentile": 53.0755711775044,
+          "CYP3A4_Substrate_CarbonMangels_drugbank_approved_percentile": 23.97188049209139,
+          "CYP3A4_Veith_drugbank_approved_percentile": 35.746924428822496,
+          "Carcinogens_Lagunin_drugbank_approved_percentile": 90.26362038664324,
+          "ClinTox_drugbank_approved_percentile": 69.38488576449913,
+          "DILI_drugbank_approved_percentile": 88.78734622144113,
+          "HIA_Hou_drugbank_approved_percentile": 26.115992970123024,
+          "NR-AR-LBD_drugbank_approved_percentile": 36.69595782073814,
+          "NR-AR_drugbank_approved_percentile": 75.1493848857645,
+          "NR-AhR_drugbank_approved_percentile": 82.21441124780317,
+          "NR-Aromatase_drugbank_approved_percentile": 53.39191564147628,
+          "NR-ER-LBD_drugbank_approved_percentile": 75.46572934973639,
+          "NR-ER_drugbank_approved_percentile": 87.5219683655536,
+          "NR-PPAR-gamma_drugbank_approved_percentile": 73.00527240773287,
+          "PAMPA_NCATS_drugbank_approved_percentile": 19.472759226713535,
+          "Pgp_Broccatelli_drugbank_approved_percentile": 52.4780316344464,
+          "SR-ARE_drugbank_approved_percentile": 55.07908611599297,
+          "SR-ATAD5_drugbank_approved_percentile": 71.35325131810194,
+          "SR-HSE_drugbank_approved_percentile": 40.597539543058,
+          "SR-MMP_drugbank_approved_percentile": 72.02108963093147,
+          "SR-p53_drugbank_approved_percentile": 59.050966608084366,
+          "Skin_Reaction_drugbank_approved_percentile": 15.430579964850617,
+          "hERG_drugbank_approved_percentile": 44.99121265377856,
+          "Caco2_Wang_drugbank_approved_percentile": 27.978910369068544,
+          "Clearance_Hepatocyte_AZ_drugbank_approved_percentile": 45.41300527240774,
+          "Clearance_Microsome_AZ_drugbank_approved_percentile": 41.6871704745167,
+          "Half_Life_Obach_drugbank_approved_percentile": 29.068541300527244,
+          "HydrationFreeEnergy_FreeSolv_drugbank_approved_percentile": 30.36906854130053,
+          "LD50_Zhu_drugbank_approved_percentile": 26.22144112478032,
+          "Lipophilicity_AstraZeneca_drugbank_approved_percentile": 28.295254833040424,
+          "PPBR_AZ_drugbank_approved_percentile": 69.17398945518454,
+          "Solubility_AqSolDB_drugbank_approved_percentile": 33.04042179261863,
+          "VDss_Lombardo_drugbank_approved_percentile": 18.910369068541304,
+          "smiles": "O=C(O)c1ccc([N+]2=c3ccccc3=NC2=O)c(NCc2ccccc2)c1"
+        },
+        "metrics": {
+          "hERG": 0.22887971997261047,
+          "AMES": 0.08871997892856598,
+          "DILI": 0.939207911491394,
+          "ClinTox": 0.19682040810585022
+        }
+      }
+    }
+  ],
+  "369": [
+    {
+      "result_id": 1017,
+      "run_id": 28,
+      "tool": "rdkit_descriptors_calculate",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:369",
+        "ok": true,
+        "error_message": null,
+        "source_ligand_id": 369,
+        "valid": true,
+        "metrics": {
+          "MolWt": 381.43200000000013,
+          "MolLogP": 3.266000000000002,
+          "TPSA": 80.73,
+          "NumRotatableBonds": 7.0,
+          "NumHDonors": 1.0,
+          "NumHAcceptors": 5.0,
+          "QED": 0.6765565682752593,
+          "SA_Score": 2.4301705840622887,
+          "FormalCharge": 0.0
+        }
+      }
+    },
+    {
+      "result_id": 1110,
+      "run_id": 29,
+      "tool": "structural_alerts_screen",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:369",
+        "ok": true,
+        "error_message": null,
+        "source_ligand_id": 369,
+        "valid": true,
+        "any_match": false,
+        "passed": true,
+        "filters": [
+          "PAINS_A",
+          "PAINS_B",
+          "PAINS_C"
+        ],
+        "counts": {
+          "PAINS_A": 0,
+          "PAINS_B": 0,
+          "PAINS_C": 0
+        },
+        "matches": []
+      }
+    },
+    {
+      "result_id": 1129,
+      "run_id": 30,
+      "tool": "generate_ligand_conformer",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:369",
+        "ok": true,
+        "error_message": null,
+        "requested_num_conformers": 1,
+        "generated_num_conformers": 1
+      }
+    },
+    {
+      "result_id": 1148,
+      "run_id": 31,
+      "tool": "diffdock_predict",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "protein_ligand:1:369",
+        "ok": true,
+        "error_message": null,
+        "status_code": 200,
+        "request_payload": {
+          "ligand_file_type": "sdf",
+          "num_poses": 1,
+          "time_divisions": 20,
+          "steps": 18,
+          "save_trajectory": false,
+          "ligand_smiles": "O=C(O)c1ccnn1Cc1ccc(CN2CCC(Oc3ccccc3)CC2)o1"
+        },
+        "response_payload": {
+          "position_confidence": [
+            -1.574858546257019
+          ],
+          "status": "success",
+          "details": "success without retry"
+        }
+      }
+    },
+    {
+      "result_id": 1167,
+      "run_id": 32,
+      "tool": "merge_protein_ligand_structure",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "structure_pair:2:720",
+        "ok": true,
+        "error_message": null,
+        "protein_structure_id": 2,
+        "ligand_conformer_structure_id": 720
+      }
+    },
+    {
+      "result_id": 1186,
+      "run_id": 33,
+      "tool": "plip_analyze_complex",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "structure:739",
+        "ok": true,
+        "error_message": null,
+        "source_structure_id": 739,
+        "binding_site_count": 1,
+        "interaction_count": 7,
+        "interaction_type_counts": {
+          "hbond": 2,
+          "hydrophobic": 5,
+          "waterbridge": 0,
+          "saltbridge": 0,
+          "pistacking": 0,
+          "pication": 0,
+          "halogen": 0,
+          "metal": 0
+        },
+        "binding_sites": [
+          {
+            "binding_site_key": "UNL:Z:1",
+            "ligand_residue_name": "UNL",
+            "ligand_chain": "Z",
+            "ligand_residue_number": 1,
+            "interaction_count": 7,
+            "interaction_type_counts": {
+              "hbond": 2,
+              "hydrophobic": 5,
+              "waterbridge": 0,
+              "saltbridge": 0,
+              "pistacking": 0,
+              "pication": 0,
+              "halogen": 0,
+              "metal": 0
+            }
+          }
+        ],
+        "interactions": [
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hbond",
+            "RESNR": 242,
+            "RESTYPE": "TYR",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "SIDECHAIN": true,
+            "DIST_H-A": "1.69",
+            "DIST_D-A": "2.60",
+            "DON_ANGLE": "163.49",
+            "PROTISDON": true,
+            "DONORIDX": 1805,
+            "DONORTYPE": "O3",
+            "ACCEPTORIDX": 3091,
+            "ACCEPTORTYPE": "O.co2",
+            "LIGCOO": [
+              52.415,
+              43.811,
+              31.455
+            ],
+            "PROTCOO": [
+              52.152,
+              44.664,
+              33.9
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hbond",
+            "RESNR": 314,
+            "RESTYPE": "LEU",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "SIDECHAIN": false,
+            "DIST_H-A": "2.84",
+            "DIST_D-A": "3.73",
+            "DON_ANGLE": "159.81",
+            "PROTISDON": false,
+            "DONORIDX": 3091,
+            "DONORTYPE": "O.co2",
+            "ACCEPTORIDX": 2334,
+            "ACCEPTORTYPE": "O2",
+            "LIGCOO": [
+              52.415,
+              43.811,
+              31.455
+            ],
+            "PROTCOO": [
+              51.858,
+              40.143,
+              31.86
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 215,
+            "RESTYPE": "ALA",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.94",
+            "LIGCARBONIDX": 3099,
+            "PROTCARBONIDX": 1601,
+            "LIGCOO": [
+              50.998,
+              43.305,
+              25.744
+            ],
+            "PROTCOO": [
+              49.306,
+              46.862,
+              25.636
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 292,
+            "RESTYPE": "PHE",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "1.95",
+            "LIGCARBONIDX": 3105,
+            "PROTCARBONIDX": 2185,
+            "LIGCOO": [
+              56.737,
+              43.53,
+              22.912
+            ],
+            "PROTCOO": [
+              56.836,
+              41.734,
+              23.659
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 342,
+            "RESTYPE": "VAL",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.73",
+            "LIGCARBONIDX": 3093,
+            "PROTCARBONIDX": 2546,
+            "LIGCOO": [
+              50.123,
+              42.117,
+              30.268
+            ],
+            "PROTCOO": [
+              52.658,
+              40.411,
+              28.131
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 292,
+            "RESTYPE": "PHE",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "2.96",
+            "LIGCARBONIDX": 3112,
+            "PROTCARBONIDX": 2180,
+            "LIGCOO": [
+              60.92,
+              44.51,
+              24.562
+            ],
+            "PROTCOO": [
+              59.65,
+              42.332,
+              26.105
+            ]
+          },
+          {
+            "binding_site_key": "UNL:Z:1",
+            "interaction_type": "hydrophobic",
+            "RESNR": 292,
+            "RESTYPE": "PHE",
+            "RESCHAIN": "A",
+            "RESNR_LIG": 1,
+            "RESTYPE_LIG": "UNL",
+            "RESCHAIN_LIG": "Z",
+            "DIST": "3.46",
+            "LIGCARBONIDX": 3109,
+            "PROTCARBONIDX": 2183,
+            "LIGCOO": [
+              60.012,
+              43.885,
+              22.045
+            ],
+            "PROTCOO": [
+              58.098,
+              41.943,
+              24.179
+            ]
+          }
+        ],
+        "truncated_interactions": false
+      }
+    },
+    {
+      "result_id": 1216,
+      "run_id": 34,
+      "tool": "boltz2_predict",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "protein_ligand:1:369",
+        "ok": true,
+        "error_message": null,
+        "binding_affinity": 0.296875,
+        "confidence": 0.9255850911140442,
+        "predicted_pic50": 7.7790625,
+        "binding_probability": 0.171875,
+        "output_json_path": "sqltools/PGK2_v12_attempt2_stage2_boltz_pgk2/target_1_O_C_O_c1ccnn1Cc1ccc_CN2CCC_Oc3ccccc3_CC2_bec603f7_output.json",
+        "structure_paths": [
+          "sqltools/PGK2_v12_attempt2_stage2_boltz_pgk2/target_1_O_C_O_c1ccnn1Cc1ccc_CN2CCC_Oc3ccccc3_CC2_bec603f7_model_1.cif"
+        ],
+        "msa_status": "hit",
+        "msa_sequence_hash": "2e6b77f831b1e155dab8f173134df0d5710dac36d0c896e0f1c7fc7a11b5b816",
+        "msa_alignment_path": "sqltools/msa_search/2e6b77f831b1e155dab8f173134df0d5710dac36d0c896e0f1c7fc7a11b5b816-7db0928c1906f8cd2748b45dbc0c9cb70a7d3c06dde08921f1ae68acdc4e387e.a3m"
+      }
+    },
+    {
+      "result_id": 1246,
+      "run_id": 35,
+      "tool": "diffdock_predict",
+      "target_id": 2,
+      "data": {
+        "subject_kind": "protein_ligand:2:369",
+        "ok": true,
+        "error_message": null,
+        "status_code": 200,
+        "request_payload": {
+          "ligand_file_type": "sdf",
+          "num_poses": 1,
+          "time_divisions": 20,
+          "steps": 18,
+          "save_trajectory": false,
+          "ligand_smiles": "O=C(O)c1ccnn1Cc1ccc(CN2CCC(Oc3ccccc3)CC2)o1"
+        },
+        "response_payload": {
+          "position_confidence": [
+            -1.0892027616500854
+          ],
+          "status": "success",
+          "details": "success without retry"
+        }
+      }
+    },
+    {
+      "result_id": 1276,
+      "run_id": 36,
+      "tool": "boltz2_predict",
+      "target_id": 2,
+      "data": {
+        "subject_kind": "protein_ligand:2:369",
+        "ok": true,
+        "error_message": null,
+        "binding_affinity": 1.0859375,
+        "confidence": 0.9348565340042114,
+        "predicted_pic50": 6.70278125,
+        "binding_probability": 0.1552734375,
+        "output_json_path": "sqltools/PGK2_v12_attempt2_stage2_boltz_pgk1/target_2_O_C_O_c1ccnn1Cc1ccc_CN2CCC_Oc3ccccc3_CC2_034f18d1_output.json",
+        "structure_paths": [
+          "sqltools/PGK2_v12_attempt2_stage2_boltz_pgk1/target_2_O_C_O_c1ccnn1Cc1ccc_CN2CCC_Oc3ccccc3_CC2_034f18d1_model_1.cif"
+        ],
+        "msa_status": "hit",
+        "msa_sequence_hash": "d8d8bab91ebe2577fd58877ac8972c330a9f16ab3b5f2a4ba886fa1c310f16c0",
+        "msa_alignment_path": "sqltools/msa_search/d8d8bab91ebe2577fd58877ac8972c330a9f16ab3b5f2a4ba886fa1c310f16c0-19b441abc0ec30afc2a10f8187e035f20a332cfc7f533e5b2f4a0a44ea27f1b7.a3m"
+      }
+    },
+    {
+      "result_id": 1306,
+      "run_id": 37,
+      "tool": "convert_mmcif_to_pdb",
+      "target_id": 1,
+      "data": {
+        "subject_kind": "structure:769",
+        "ok": true,
+        "error_message": null,
+        "source_structure_id": 769
+      }
+    },
+    {
+      "result_id": 1336,
+      "run_id": 38,
+      "tool": "convert_mmcif_to_pdb",
+      "target_id": 2,
+      "data": {
+        "subject_kind": "structure:829",
+        "ok": true,
+        "error_message": null,
+        "source_structure_id": 829
+      }
+    },
+    {
+      "result_id": 1341,
+      "run_id": 39,
+      "tool": "admet_ai_predict",
+      "target_id": null,
+      "data": {
+        "subject_kind": "ligand:369",
+        "ok": true,
+        "error_message": null,
+        "runtime_seconds": 0.163,
+        "prediction": {
+          "molecular_weight": 381.43200000000013,
+          "logP": 3.266000000000002,
+          "hydrogen_bond_acceptors": 5.0,
+          "hydrogen_bond_donors": 1.0,
+          "Lipinski": 4.0,
+          "QED": 0.6765565682752593,
+          "stereo_centers": 0.0,
+          "tpsa": 80.73,
+          "PAINS_alert": 0.0,
+          "BRENK_alert": 0.0,
+          "NIH_alert": 0.0,
+          "AMES": 0.019633274525403976,
+          "BBB_Martins": 0.6015269160270691,
+          "Bioavailability_Ma": 0.8632852435112,
+          "CYP1A2_Veith": 0.01695958338677883,
+          "CYP2C19_Veith": 0.15991449356079102,
+          "CYP2C9_Substrate_CarbonMangels": 0.3449113965034485,
+          "CYP2C9_Veith": 0.1486114263534546,
+          "CYP2D6_Substrate_CarbonMangels": 0.09217865765094757,
+          "CYP2D6_Veith": 0.3600414991378784,
+          "CYP3A4_Substrate_CarbonMangels": 0.39170825481414795,
+          "CYP3A4_Veith": 0.010212020948529243,
+          "Carcinogens_Lagunin": 0.4612089693546295,
+          "ClinTox": 0.3706730306148529,
+          "DILI": 0.5433436632156372,
+          "HIA_Hou": 0.95573890209198,
+          "NR-AR-LBD": 0.00400013942271471,
+          "NR-AR": 0.015196745283901691,
+          "NR-AhR": 0.0076327817514538765,
+          "NR-Aromatase": 0.015907809138298035,
+          "NR-ER-LBD": 0.026254912838339806,
+          "NR-ER": 0.11880128085613251,
+          "NR-PPAR-gamma": 0.07539722323417664,
+          "PAMPA_NCATS": 0.4131655693054199,
+          "Pgp_Broccatelli": 0.18330484628677368,
+          "SR-ARE": 0.11562284082174301,
+          "SR-ATAD5": 0.003585992380976677,
+          "SR-HSE": 0.010270644910633564,
+          "SR-MMP": 0.03515687212347984,
+          "SR-p53": 0.014455532655119896,
+          "Skin_Reaction": 0.34803444147109985,
+          "hERG": 0.45349010825157166,
+          "Caco2_Wang": -5.212503433227539,
+          "Clearance_Hepatocyte_AZ": 18.881412506103516,
+          "Clearance_Microsome_AZ": 6.195286750793457,
+          "Half_Life_Obach": -11.06923770904541,
+          "HydrationFreeEnergy_FreeSolv": -13.413015365600586,
+          "LD50_Zhu": 2.5302977561950684,
+          "Lipophilicity_AstraZeneca": 0.2168603390455246,
+          "PPBR_AZ": 87.76273345947266,
+          "Solubility_AqSolDB": -3.186650514602661,
+          "VDss_Lombardo": -0.5601486563682556,
+          "molecular_weight_drugbank_approved_percentile": 61.019332161687174,
+          "logP_drugbank_approved_percentile": 65.48330404217927,
+          "hydrogen_bond_acceptors_drugbank_approved_percentile": 61.880492091388405,
+          "hydrogen_bond_donors_drugbank_approved_percentile": 36.59050966608085,
+          "Lipinski_drugbank_approved_percentile": 63.44463971880493,
+          "QED_drugbank_approved_percentile": 71.21265377855889,
+          "stereo_centers_drugbank_approved_percentile": 22.601054481546576,
+          "tpsa_drugbank_approved_percentile": 55.149384885764505,
+          "PAINS_alert_drugbank_approved_percentile": 47.59226713532514,
+          "BRENK_alert_drugbank_approved_percentile": 25.869947275922673,
+          "NIH_alert_drugbank_approved_percentile": 37.188049209138846,
+          "AMES_drugbank_approved_percentile": 5.448154657293498,
+          "BBB_Martins_drugbank_approved_percentile": 40.35149384885765,
+          "Bioavailability_Ma_drugbank_approved_percentile": 66.74868189806679,
+          "CYP1A2_Veith_drugbank_approved_percentile": 35.21968365553603,
+          "CYP2C19_Veith_drugbank_approved_percentile": 60.77328646748683,
+          "CYP2C9_Substrate_CarbonMangels_drugbank_approved_percentile": 91.95079086115994,
+          "CYP2C9_Veith_drugbank_approved_percentile": 71.42355008787347,
+          "CYP2D6_Substrate_CarbonMangels_drugbank_approved_percentile": 45.13181019332162,
+          "CYP2D6_Veith_drugbank_approved_percentile": 80.24604569420036,
+          "CYP3A4_Substrate_CarbonMangels_drugbank_approved_percentile": 45.27240773286468,
+          "CYP3A4_Veith_drugbank_approved_percentile": 34.55184534270651,
+          "Carcinogens_Lagunin_drugbank_approved_percentile": 91.66959578207383,
+          "ClinTox_drugbank_approved_percentile": 84.49912126537787,
+          "DILI_drugbank_approved_percentile": 57.469244288224964,
+          "HIA_Hou_drugbank_approved_percentile": 31.318101933216173,
+          "NR-AR-LBD_drugbank_approved_percentile": 22.56590509666081,
+          "NR-AR_drugbank_approved_percentile": 31.07205623901582,
+          "NR-AhR_drugbank_approved_percentile": 34.55184534270651,
+          "NR-Aromatase_drugbank_approved_percentile": 46.95957820738138,
+          "NR-ER-LBD_drugbank_approved_percentile": 60.49209138840071,
+          "NR-ER_drugbank_approved_percentile": 65.86994727592268,
+          "NR-PPAR-gamma_drugbank_approved_percentile": 84.85061511423551,
+          "PAMPA_NCATS_drugbank_approved_percentile": 30.439367311072058,
+          "Pgp_Broccatelli_drugbank_approved_percentile": 60.702987697715294,
+          "SR-ARE_drugbank_approved_percentile": 48.01405975395431,
+          "SR-ATAD5_drugbank_approved_percentile": 33.07557117750439,
+          "SR-HSE_drugbank_approved_percentile": 41.89806678383129,
+          "SR-MMP_drugbank_approved_percentile": 50.08787346221442,
+          "SR-p53_drugbank_approved_percentile": 35.67662565905097,
+          "Skin_Reaction_drugbank_approved_percentile": 26.92442882249561,
+          "hERG_drugbank_approved_percentile": 60.38664323374341,
+          "Caco2_Wang_drugbank_approved_percentile": 35.149384885764505,
+          "Clearance_Hepatocyte_AZ_drugbank_approved_percentile": 35.85237258347979,
+          "Clearance_Microsome_AZ_drugbank_approved_percentile": 30.158172231985944,
+          "Half_Life_Obach_drugbank_approved_percentile": 7.205623901581723,
+          "HydrationFreeEnergy_FreeSolv_drugbank_approved_percentile": 45.20210896309315,
+          "LD50_Zhu_drugbank_approved_percentile": 55.50087873462215,
+          "Lipophilicity_AstraZeneca_drugbank_approved_percentile": 33.67311072056239,
+          "PPBR_AZ_drugbank_approved_percentile": 65.79964850615114,
+          "Solubility_AqSolDB_drugbank_approved_percentile": 48.33040421792619,
+          "VDss_Lombardo_drugbank_approved_percentile": 30.158172231985944,
+          "smiles": "O=C(O)c1ccnn1Cc1ccc(CN2CCC(Oc3ccccc3)CC2)o1"
+        },
+        "metrics": {
+          "hERG": 0.45349010825157166,
+          "AMES": 0.019633274525403976,
+          "DILI": 0.5433436632156372,
+          "ClinTox": 0.3706730306148529
+        }
+      }
+    }
+  ]
+}
