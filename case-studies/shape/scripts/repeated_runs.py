@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 METRICS = [
     "wall_clock_s",
     "total_tokens",
+    "cached_input_share",
     "llm_cost_usd",
     "spearman_vs_reference",
     "kendall_vs_reference",
@@ -85,6 +86,9 @@ def main():
                 "run": run,
                 "wall_clock_s": json.loads((log / "summary.json").read_text())["latency_seconds"],
                 "llm_calls": totals["llm_call_count"],
+                "input_tokens": totals["input_tokens"],
+                "cached_input_tokens": totals["cache_read_tokens"],
+                "cached_input_share": round(totals["cache_read_tokens"] / totals["input_tokens"], 3),
                 "total_tokens": totals["total_tokens"],
                 "llm_cost_usd": round(totals["cost"], 4),
                 "compounds_ranked": len(answer),

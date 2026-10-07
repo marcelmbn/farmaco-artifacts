@@ -137,6 +137,7 @@ but not the architecture, cost, or duration, and could recompute results itself.
 |---|---:|---:|---:|
 | Wall clock (s) | **158 ± 45** (29 %) | 397 ± 45 (11 %) | 448 ± 92 (20 %) |
 | Total tokens | **110,117 ± 8,986** (8 %) | 262,439 ± 40,785 (16 %) | 823,980 ± 463,469 (56 %) |
+| Cached share of input tokens | 30 ± 2 % | 45 ± 6 % | 95 ± 2 % |
 | LLM cost (USD) | **0.204 ± 0.018** (9 %) | 0.384 ± 0.062 (16 %) | 0.338 ± 0.130 (39 %) |
 | Conformers per compound | 1 | 1 | 8–20 |
 | Spearman ρ to reference | 0.920 ± 0.010 | 0.929 ± 0.017 | 0.931 ± 0.078 |
@@ -151,7 +152,10 @@ inside the workflow tool (7–10 k tokens), priced as in the single-run table ab
 The efficiency ordering of the first runs holds: mode A was fastest and cheapest in every
 repetition and used the fewest tokens, at less than half the tokens and about half the cost of
 mode B. Codex varied most: its token count ranged from 382 k to 1.31 M depending on how many
-script revisions it needed. Ranking quality was similar on average; the single-conformer runs
+script revisions it needed. Most of these tokens are context re-sent with every call and served
+from the prompt cache (92–97 % of input tokens, against 28–32 % for mode A and 41–52 % for
+mode B), which is billed at a tenth of the fresh-input rate; Codex therefore cost less than mode B
+despite three times the tokens. Ranking quality was similar on average; the single-conformer runs
 of modes A and B agreed with the reference with little spread, whereas Codex, which chose between
 8 and 20 conformers per compound, ranged from ρ = 0.84 to 0.98. With one conformer per compound,
 the top rank is sensitive to the generated geometry: three of the six single-conformer runs placed
