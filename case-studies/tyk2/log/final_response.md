@@ -1,0 +1,3 @@
+**Yes, computationally.** Ligand **15** is a close analogue of the seed, with one ortho chlorine replaced by fluorine. In the water-free RBFE calculation, its predicted affinity was essentially unchanged: **ΔΔG (15 − seed) = +0.018 ± 0.099 kcal/mol**.
+
+That makes it a useful matched-pair candidate, **not yet a confirmed equally potent inhibitor**. Experimental TYK2 activity measurements are needed to verify the comparison.

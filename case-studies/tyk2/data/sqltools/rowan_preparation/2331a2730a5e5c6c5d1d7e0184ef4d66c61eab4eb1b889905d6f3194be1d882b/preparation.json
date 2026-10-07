@@ -1,0 +1,26 @@
+{
+  "request_id": "2331a2730a5e5c6c5d1d7e0184ef4d66c61eab4eb1b889905d6f3194be1d882b",
+  "status": "completed",
+  "workflow_uuid": "244f92b9-7f12-432f-8d24-cddcdb611ab4",
+  "settings": {
+    "add_missing_method": "pdbfixer",
+    "cap_residues": "ace_nme",
+    "protonation_method": "openmm",
+    "pH": 7.4,
+    "retain_protonation": true,
+    "retain_non_polymer": {
+      "NA": null,
+      "CL": null,
+      "MG": null
+    },
+    "chains": [
+      "A"
+    ],
+    "max_credits": null
+  },
+  "source_protein_uuid": "b49da370-a25a-42bc-bae0-1eb567914b3e",
+  "logfile": "   __________  _   ______  ____  ____\n  / ____/ __ \\/ | / / __ \\/ __ \\/ __ \\\n / /   / / / /  |/ / / / / / / / /_/ /\n/ /___/ /_/ / /|  / /_/ / /_/ / _, _/\n\\____/\\____/_/ |_/_____/\\____/_/ |_|\n\nCondor: a computational chemistry package\nCopyright Rowan Scientific, 2026\nCondor version: cf14c79\n\nFetching workflow data from backend\nWorkflow data fetched in 0.1 s; 20.3 s elapsed since started_at (queue wait + subprocess launch + imports)\nStarting: ProteinPreparationWorkflow\nStarted at: 2026-10-02 19:09:14.808457+00:00\nProtein resolution complete in 0.4 s\nDispatching complete protein-preparation workflow to Modal\nModal protein-preparation log:\n\nStep 1/3: add missing atoms\nadd_missing_method=pdbfixer; adding missing heavy atoms \u2014 cap_scheme=<CapResidueSetting.ACE_NME: 'ace_nme'> protonate_model=<ProtonationMethod.OPENMM: 'openmm'> pH=7.4\nPDBFixer missing-atom addition complete in 3.1 s\nPre-protonation hydrogen stripping complete in 0.0 s\nretain_non_polymer: retaining 0 residue(s)\nNon-polymer setup complete in 0.0 s\n\nStep 2/3: protonation\nProtonation (ProtonationMethod.OPENMM) complete in 3.9 s\n\nStep 3/3: optimize H positions\nH-bond network: 1 Asn/Gln amide flip(s) across 2 iteration(s)\nH-bond network optimization: setup + amide-flip pass complete in 0.1 s\nH-bond minimization platform: CUDA\nH-bond network optimization: minimization setup complete in 0.7 s (2340 heavy atoms restrained; 2312 covalent constraints retained)\nH-bond network optimization: minimization + serialization complete in 0.1 s (maxIterations=1000)\nH-bond network optimization complete in 1.1 s\nResidue map: 288 / 290 prepared residues matched to original numbering\nResidue map: 288 / 290 prepared residues matched to original numbering\nPrepared structure adherence: all-heavy-atom RMSD=0.07 \u00c5, backbone RMSD=0.01 \u00c5\nPrepared protein finalize & save complete in 0.0 s\n\nProteinPreparationWorkflow complete in 8.2 s\n\nCompleted in 1m 24s\n\n+--------------------------------------------------------------------------------------------------------------+\n| THE TEST OF A FIRST-RATE INTELLIGENCE IS THE ABILITY TO HOLD TWO OPPOSED IDEAS IN THE MIND AT THE SAME TIME, |\n| AND STILL RETAIN THE ABILITY TO FUNCTION.                                                                    |\n|     - F. SCOTT FITZGERALD                                                                                    |\n+--------------------------------------------------------------------------------------------------------------+",
+  "credits_charged": 4.22,
+  "prepared_protein_uuid": "a47fd910-a9c5-4ae9-8263-78457c910bdc",
+  "messages": []
+}

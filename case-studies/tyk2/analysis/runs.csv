@@ -1,0 +1,68 @@
+id,tool,parameters,created_at
+1,rdkit_descriptors_calculate,"{""metric_names"": [""MolWt"", ""MolLogP"", ""TPSA"", ""NumRotatableBonds"", ""NumHDonors"", ""NumHAcceptors""]}",2026-10-02 14:57:17.971396
+2,admet_ai_predict,"{""metric_names"": [""Solubility_AqSolDB"", ""Caco2_Wang"", ""Clearance_Hepatocyte_AZ"", ""AMES"", ""hERG"", ""DILI""]}",2026-10-02 14:57:39.526217
+3,structural_alerts_screen,"{""filters"": [""PAINS_A"", ""PAINS_B"", ""PAINS_C"", ""BRENK"", ""NIH""]}",2026-10-02 14:57:52.102597
+4,posebusters_bust_structure,"{""config"": ""dock"", ""protein_structure_id"": 1}",2026-10-02 14:58:03.959728
+5,posebusters_bust_structure,"{""config"": ""dock"", ""protein_structure_id"": 1}",2026-10-02 14:58:34.119612
+6,generate_ligand_conformer,{},2026-10-02 14:58:56.618295
+7,diffdock_predict,"{""protein_structure_id"": 1, ""num_poses"": 2}",2026-10-02 14:59:24.049354
+8,posebusters_bust_structure,"{""config"": ""dock"", ""protein_structure_id"": 1}",2026-10-02 15:00:11.217438
+9,boltz2_predict,{},2026-10-02 15:04:08.065231
+10,merge_protein_ligand_structure,{},2026-10-02 15:05:26.048537
+11,plip_analyze_complex,{},2026-10-02 15:06:06.708148
+12,boltz2_predict,"{""recycling_steps"": 1, ""sampling_steps"": 10, ""sampling_steps_affinity"": 10}",2026-10-02 15:06:31.859013
+13,molecular_shape_feature_compare_ref,"{""reference_structure_id"": 3}",2026-10-02 15:07:23.471027
+14,supplier_lookup,"{""backend"": ""enamine"", ""limit"": 3, ""enamine_mode"": ""exact""}",2026-10-02 15:07:34.564482
+15,supplier_lookup,"{""limit"": 3}",2026-10-02 15:08:00.115348
+16,molmim_molecule_sampler,"{""num_molecules"": 12, ""property_name"": ""plogP"", ""minimize"": true, ""min_similarity"": 0.55}",2026-10-02 15:33:17.326021
+17,genmol_generate,"{""prompt"": ""CC(=O)Nc1cc(NC(=O)c2c(Cl)cc([*{1-6}])cc2)ccn1"", ""num_molecules"": 20, ""temperature"": 0.7, ""unique"": true}",2026-10-02 15:33:36.320262
+18,rdkit_descriptors_calculate,"{""metric_names"": [""MolWt"", ""MolLogP"", ""TPSA"", ""NumHDonors"", ""NumHAcceptors"", ""NumRotatableBonds""]}",2026-10-02 15:34:14.799124
+19,structural_alerts_screen,"{""filters"": [""PAINS_A"", ""PAINS_B"", ""PAINS_C"", ""BRENK"", ""NIH""], ""include_matches"": true}",2026-10-02 15:34:30.500834
+20,admet_ai_predict,"{""metric_names"": [""Solubility_AqSolDB"", ""Caco2_Wang"", ""AMES"", ""hERG"", ""DILI""]}",2026-10-02 15:35:02.440303
+21,generate_ligand_conformer,{},2026-10-02 15:35:39.479608
+22,diffdock_predict,"{""protein_structure_id"": 1, ""num_poses"": 2, ""time_divisions"": 3, ""steps"": 1}",2026-10-02 15:36:02.783298
+23,diffdock_predict,"{""protein_structure_id"": 1, ""num_poses"": 2}",2026-10-02 15:37:08.667041
+24,posebusters_bust_structure,"{""config"": ""dock"", ""protein_structure_id"": 1, ""full_report"": true}",2026-10-02 15:38:14.890783
+25,merge_protein_ligand_structure,{},2026-10-02 15:38:36.492264
+26,plip_analyze_complex,{},2026-10-02 15:39:28.859690
+27,posebusters_bust_structure,"{""config"": ""dock"", ""protein_structure_id"": 1}",2026-10-02 15:40:03.119799
+28,clean_protein_structure,{},2026-10-02 15:42:03.658526
+29,prexsyn_search,"{""top"": 5}",2026-10-02 15:42:21.944508
+30,pocketxmol_sample,"{""pocket_coord"": [-8.8, -8.6, -15.5], ""radius"": 10.0, ""num_mols"": 12}",2026-10-02 15:44:38.676564
+31,rdkit_descriptors_calculate,"{""metric_names"": [""MolWt"", ""MolLogP"", ""TPSA"", ""NumHDonors"", ""NumHAcceptors"", ""NumRotatableBonds""]}",2026-10-02 15:45:37.519498
+32,structural_alerts_screen,"{""filters"": [""PAINS_A"", ""PAINS_B"", ""PAINS_C"", ""BRENK"", ""NIH""], ""include_matches"": true}",2026-10-02 15:45:53.189070
+33,posebusters_bust_structure,"{""config"": ""dock"", ""protein_structure_id"": 61}",2026-10-02 15:46:10.033080
+34,admet_ai_predict,"{""metric_names"": [""Solubility_AqSolDB"", ""Caco2_Wang"", ""AMES"", ""hERG""]}",2026-10-02 15:47:30.788961
+35,merge_protein_ligand_structure,{},2026-10-02 15:47:48.640471
+36,plip_analyze_complex,{},2026-10-02 15:48:33.497687
+37,rdkit_descriptors_calculate,{},2026-10-02 15:54:49.250037
+38,admet_ai_predict,"{""metric_names"": [""Solubility_AqSolDB"", ""Caco2_Wang"", ""AMES"", ""hERG""]}",2026-10-02 15:55:14.034431
+39,structural_alerts_screen,{},2026-10-02 15:55:27.126403
+40,ligand_template_pose,"{""reference_structure_id"": 3, ""max_poses"": 3, ""min_core_fraction"": 0.75}",2026-10-02 18:35:15.670585
+41,generate_ligand_conformer,{},2026-10-02 18:36:01.291644
+42,posebusters_bust_structure,"{""config"": ""dock"", ""protein_structure_id"": 1}",2026-10-02 18:36:49.078947
+43,molecular_shape_feature_compare_ref,"{""reference_structure_id"": 3, ""mode"": ""score_only""}",2026-10-02 18:37:12.408325
+44,diffdock_predict,"{""protein_structure_id"": 1, ""num_poses"": 2}",2026-10-02 18:37:34.957100
+45,ligand_template_pose,"{""reference_structure_id"": 3, ""max_poses"": 2, ""min_core_atoms"": 9, ""min_core_fraction"": 0.55}",2026-10-02 18:38:33.434153
+46,posebusters_bust_structure,"{""config"": ""dock"", ""protein_structure_id"": 1}",2026-10-02 18:39:33.941489
+47,molecular_shape_feature_compare_ref,"{""reference_structure_id"": 3, ""mode"": ""score_only""}",2026-10-02 18:39:52.675781
+48,posebusters_bust_structure,"{""config"": ""dock"", ""protein_structure_id"": 1}",2026-10-02 18:40:40.077034
+49,posebusters_bust_structure,"{""config"": ""dock"", ""protein_structure_id"": 61}",2026-10-02 18:41:27.803313
+50,merge_protein_ligand_structure,{},2026-10-02 18:42:12.834350
+51,plip_analyze_complex,"{""max_interactions"": 50}",2026-10-02 18:43:57.201286
+52,supplier_lookup,"{""backend"": ""enamine"", ""limit"": 3, ""enamine_mode"": ""exact""}",2026-10-02 18:44:53.332852
+53,rowan_prepare_protein,"{""chains"": [""A""], ""cap_residues"": ""terminal_templates"", ""retain_non_polymer"": {""HOH"": null}}",2026-10-02 18:51:17.722679
+54,rowan_prepare_protein,"{""chains"": [""A""], ""add_missing_method"": ""pdbfixer""}",2026-10-02 19:05:16.887617
+55,posebusters_bust_structure,"{""config"": ""dock"", ""protein_structure_id"": 101}",2026-10-02 19:11:38.480618
+56,molecular_shape_feature_compare_ref,"{""reference_structure_id"": 3, ""mode"": ""score_only""}",2026-10-02 19:14:32.372054
+57,opal_rbfe_submit,"{""assign_protonation_states"": false, ""ph"": 7.4, ""equil_length"": 0.5, ""prod_length"": 5.0, ""protein_structure_id"": 101, ""reference_ligand_structure_id"": 3}",2026-10-03 02:23:12.364790
+58,boltz2_predict,{},2026-10-05 14:52:07.419857
+59,boltz2_predict,{},2026-10-05 14:52:53.677779
+60,boltz2_predict,{},2026-10-05 15:00:11.457344
+61,opal_collect,"{""opal_job_id"": 1, ""remote_job_id"": ""9740cfcc-26c1-459f-bbad-a5b06b45b6ff"", ""effective_input"": {""pdb_file"": ""sqltools/rowan_preparation/2331a2730a5e5c6c5d1d7e0184ef4d66c61eab4eb1b889905d6f3194be1d882b/prepared.pdb"", ""ligand_file_a"": ""seed_001.sdf"", ""ligand_file_b"": ""sqltools/ligand_reference_geometry/template_pose_01_7bedc82c2a36.sdf"", ""smiles_a"": ""CC(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1"", ""smiles_b"": ""CC(=O)Nc1cc(NC(=O)c2c(Cl)cc(F)cc2)ccn1"", ""ligand_in_pdb_file_a"": false, ""ligand_in_pdb_file_b"": false, ""assign_protonation_states"": false, ""ph"": 7.4, ""equil_length"": 0.5, ""prod_length"": 5.0, ""protocol_repeats"": 3, ""keep_dirs"": true}}",2026-10-05 15:04:33.171318
+62,opal_collect,"{""opal_job_id"": 2, ""remote_job_id"": ""60a6916f-0469-4ff9-ad90-8371eaee79e7"", ""effective_input"": {""pdb_file"": ""sqltools/rowan_preparation/2331a2730a5e5c6c5d1d7e0184ef4d66c61eab4eb1b889905d6f3194be1d882b/prepared.pdb"", ""ligand_file_a"": ""seed_001.sdf"", ""ligand_file_b"": ""sqltools/ligand_reference_geometry/template_pose_01_9a246f9ddf32.sdf"", ""smiles_a"": ""CC(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1"", ""smiles_b"": ""CC(=O)Nc1cc(NC(=O)c2c(F)cccc2F)ccn1"", ""ligand_in_pdb_file_a"": false, ""ligand_in_pdb_file_b"": false, ""assign_protonation_states"": false, ""ph"": 7.4, ""equil_length"": 0.5, ""prod_length"": 5.0, ""protocol_repeats"": 3, ""keep_dirs"": true}}",2026-10-05 15:04:33.920827
+63,posebusters_bust_structure,"{""config"": ""dock"", ""protein_structure_id"": 101}",2026-10-05 15:09:12.789824
+64,opal_rbfe_submit,"{""assign_protonation_states"": false, ""ph"": 7.4, ""equil_length"": 0.5, ""prod_length"": 5.0, ""protein_structure_id"": 101, ""reference_ligand_structure_id"": 3}",2026-10-05 15:10:03.253474
+65,opal_rbfe_submit,"{""assign_protonation_states"": false, ""ph"": 7.4, ""equil_length"": 0.5, ""prod_length"": 5.0, ""protein_structure_id"": 101, ""reference_ligand_structure_id"": 3}",2026-10-05 18:11:19.877478
+66,opal_rbfe_submit,"{""assign_protonation_states"": false, ""ph"": 7.4, ""equil_length"": 0.5, ""prod_length"": 5.0, ""protein_structure_id"": 101, ""reference_ligand_structure_id"": 3}",2026-10-05 18:21:33.382012
+67,opal_collect,"{""opal_job_id"": 3, ""remote_job_id"": ""f5cac9b2-7707-46cb-bf30-be9acd195f54"", ""effective_input"": {""pdb_file"": ""sqltools/rowan_preparation/2331a2730a5e5c6c5d1d7e0184ef4d66c61eab4eb1b889905d6f3194be1d882b/prepared.pdb"", ""ligand_file_a"": ""seed_001.sdf"", ""ligand_file_b"": ""sqltools/ligand_reference_geometry/template_pose_01_f34863ac9c11.sdf"", ""smiles_a"": ""CC(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1"", ""smiles_b"": ""CC(=O)Nc1cc(NC(=O)c2c(F)cccc2Cl)ccn1"", ""ligand_in_pdb_file_a"": false, ""ligand_in_pdb_file_b"": false, ""assign_protonation_states"": false, ""ph"": 7.4, ""equil_length"": 0.5, ""prod_length"": 5.0, ""protocol_repeats"": 3, ""keep_dirs"": true}}",2026-10-06 19:09:58.989025

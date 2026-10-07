@@ -1,0 +1,213 @@
+   __________  _   ______  ____  ____
+  / ____/ __ \/ | / / __ \/ __ \/ __ \
+ / /   / / / /  |/ / / / / / / / /_/ /
+/ /___/ /_/ / /|  / /_/ / /_/ / _, _/
+\____/\____/_/ |_/_____/\____/_/ |_|
+
+Condor: a computational chemistry package
+Copyright Rowan Scientific, 2026
+Condor version: cf14c79
+
+Fetching workflow data from backend
+Workflow data fetched in 0.1 s; 6.6 s elapsed since started_at (queue wait + subprocess launch + imports)
+Starting: ProteinPreparationWorkflow
+Started at: 2026-10-02 18:56:36.850444+00:00
+Protein resolution complete in 0.4 s
+Dispatching complete protein-preparation workflow to Modal
+Modal protein-preparation log:
+
+Step 1/3: add missing atoms
+add_missing_method=boltz_2; PATCHR template-guided diffusion inpainting — cap_scheme=<CapResidueSetting.TERMINAL_TEMPLATES: 'terminal_templates'> protonate_model=<ProtonationMethod.OPENMM: 'openmm'> pH=7.4
+───────────────────── Processing PDB: TEMPLATE, Chains: A ──────────────────────
+INFO     UniProt mode: OFF
+INFO     Loading structure file from local path: 
+/tmp/patchr_add_missing_zri2tq4b/template.cif
+OK       Successfully loaded template.cif
+INFO     Treating chain IDs as author chain IDs (from PDB viewer)
+         A (author) -> A (internal)
+DEBUG    Before mapping - manual_sequences keys: []
+DEBUG    chain_id_mapping: {'A': 'A'}
+DEBUG    After mapping - manual_sequences keys: []
+───────────────────────────── Processing Chain: A ──────────────────────────────
+INFO     Using RCSB canonical sequence for chain A (entity 1, length: 290)
+DEBUG    Checking sequence for chain A:
+         Available in manual_sequences: False
+         manual_sequences keys: []
+         Entity type: protein
+         SEQRES sequence length: 290
+INFO     Parsed 4658 atoms for chain A
+INFO     label_seq_id unusable (missing/out-of-range/duplicate); falling back to
+alignment
+INFO     Aligning structure (292 residues) to SEQRES (290 residues)
+INFO     Found 288 residues in structure
+INFO     Mapped to sequence positions: 2 to 289
+INFO     Original residue range: 0 to 291
+───────────────────────────── MISSING ATOMS CHECK ──────────────────────────────
+         No missing atoms found in residues with structure!
+───────────────── INPAINTING REGIONS (residue-level analysis) ──────────────────
+         Total residues: 290
+         Residues FULLY FIXED (all atoms have structure): 288
+           Residues: 2 - 289
+         Residues PARTIALLY FIXED (some atoms have structure, some need 
+inpainting): 0
+           Residues: (none)
+         Residues FULLY INPAINTED (no atoms have structure): 2
+           Residues: 1, 290
+         Total atoms WITH template structure: 2335 / 2345
+         Total atoms to be INPAINTED: 10 / 2345
+INFO     Renumbered 4640 atoms
+OK       Saved CIF file: /tmp/patchr_add_missing_zri2tq4b/TEMPLATE.cif
+INFO     Saved inpainting metadata: 
+/tmp/patchr_add_missing_zri2tq4b/template_inpainting_metadata.json
+OK       Saved YAML file: /tmp/patchr_add_missing_zri2tq4b/template.yaml
+───────────────────────────── Processing complete! ─────────────────────────────
+PATCHR template/MSA generation complete in 94.4 s (1 chain(s))
+Checking input data.
+Processing 1 inputs with 1 threads.
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Running structure prediction for 1 input.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+You are using a CUDA device ('NVIDIA A100-SXM4-80GB') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+[Inpainting] Loaded pre-computed metadata from /tmp/patchr_add_missing_zri2tq4b/template_inpainting_metadata.json
+
+[Inpainting] Batch 0 validation (from pre-computed metadata):
+  Number of chains: 1
+
+  Chain A:
+    Total residues: 290
+    Fully fixed residues: 288
+      Residues: 2 - 289
+    Partially fixed residues: 0
+    Fully inpainted residues: 2
+      Residues: 1, 290
+    Atoms with structure: 2335 / 2345
+  Total atoms WITH template structure: 2335 / 2368
+  Total atoms to be INPAINTED: 33 / 2368
+[Inpainting] Template coordinates before centering (mean: 19.671640, values: [-11.285, 2.119, -15.973])
+[Inpainting] Template coordinates after centering (mean: 0.000001, values: [-0.000, -0.000, -0.000])
+
+[Inpainting] Validation complete. Template coordinates prepared.
+[Inpainting] Diffusion will fix 2335 template atoms
+
+[Inpainting] Starting Stage 2: Boundary Refinement
+  - Boundary window: ±3 residues
+  - Starting sigma: 1.5Å
+  - Refinement steps: 25
+  - Inpainting region mode: False
+  - Boundary refinement: PROTEIN only (DNA, RNA, ligand excluded)
+  - Boundary refinement: modification (PTM) residues excluded from refinement
+  - Boundary atoms to refine: 67 / 2345.0
+  [BND-DEBUG] N_tokens=290, N_atoms=2345
+  [BND-DEBUG] Template tokens: 288/290
+  [BND-DEBUG] Generated token ranges: 0-0, 289-289
+  [BND-DEBUG] Boundary init tokens: [0, 1, 288, 289]
+  [BND-DEBUG] Boundary expanded tokens (window=3): [0, 1, 2, 3, 286, 287, 288, 289]
+  [BND-DEBUG] Per-token boundary atoms: ['0(G):5/5', '1(T):7/7', '2(T):7/7', '3(T):11/11', '286(T):9/9', '287(T):12/12', '288(T):11/11', '289(G):5/5']
+  [BOLTZ-LRD] Schedule (25 steps): σ_start=1.5000, σ_end=0.0016, σ_final=0
+  [BOLTZ-LRD] Params: gamma_0=0.8, gamma_min=1.0, noise_scale=1.003, step_scale=1.5
+  [BOLTZ-LRD] sigma_min=0.0001, sigma_max_override=0.093750, rho=7
+  [BOLTZ-LRD] Init noise σ=1.5000 applied to 67 boundary atoms
+  [BOLTZ-LRD step  1/25] σ=1.5000→1.2475, t_hat=2.7000, γ=0.80, noise_var=5.070286, bnd_disp: mean=1.170 max=3.072Å, denoise_mag=4.240Å
+  [BOLTZ-LRD step  2/25] σ=1.2475→1.0323, t_hat=2.2455, γ=0.80, noise_var=3.506814, bnd_disp: mean=1.040 max=2.752Å, denoise_mag=3.473Å
+  [BOLTZ-LRD step  3/25] σ=1.0323→0.8498, t_hat=1.0323, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.948 max=2.724Å, denoise_mag=1.576Å
+  [BOLTZ-LRD step  4/25] σ=0.8498→0.6956, t_hat=0.8498, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.889 max=2.688Å, denoise_mag=1.286Å
+  [BOLTZ-LRD step  5/25] σ=0.6956→0.5661, t_hat=0.6956, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.847 max=2.676Å, denoise_mag=1.051Å
+  [BOLTZ-LRD step  6/25] σ=0.5661→0.4578, t_hat=0.5661, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.820 max=2.656Å, denoise_mag=0.844Å
+  [BOLTZ-LRD step  7/25] σ=0.4578→0.3678, t_hat=0.4578, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.798 max=2.686Å, denoise_mag=0.682Å
+  [BOLTZ-LRD step  8/25] σ=0.3678→0.2934, t_hat=0.3678, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.786 max=2.716Å, denoise_mag=0.562Å
+  [BOLTZ-LRD step  9/25] σ=0.2934→0.2323, t_hat=0.2934, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.776 max=2.728Å, denoise_mag=0.440Å
+  [BOLTZ-LRD step 10/25] σ=0.2323→0.1824, t_hat=0.2323, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.772 max=2.733Å, denoise_mag=0.342Å
+  [BOLTZ-LRD step 11/25] σ=0.1824→0.1420, t_hat=0.1824, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.768 max=2.741Å, denoise_mag=0.263Å
+  [BOLTZ-LRD step 12/25] σ=0.1420→0.1096, t_hat=0.1420, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.764 max=2.744Å, denoise_mag=0.205Å
+  [BOLTZ-LRD step 13/25] σ=0.1096→0.0837, t_hat=0.1096, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.762 max=2.749Å, denoise_mag=0.153Å
+  [BOLTZ-LRD step 14/25] σ=0.0837→0.0632, t_hat=0.0837, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.761 max=2.752Å, denoise_mag=0.117Å
+  [BOLTZ-LRD step 15/25] σ=0.0632→0.0472, t_hat=0.0632, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.760 max=2.755Å, denoise_mag=0.086Å
+  [BOLTZ-LRD step 16/25] σ=0.0472→0.0348, t_hat=0.0472, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.759 max=2.756Å, denoise_mag=0.062Å
+  [BOLTZ-LRD step 17/25] σ=0.0348→0.0253, t_hat=0.0348, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.758 max=2.758Å, denoise_mag=0.045Å
+  [BOLTZ-LRD step 18/25] σ=0.0253→0.0181, t_hat=0.0253, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.758 max=2.758Å, denoise_mag=0.031Å
+  [BOLTZ-LRD step 19/25] σ=0.0181→0.0128, t_hat=0.0181, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.758 max=2.759Å, denoise_mag=0.021Å
+  [BOLTZ-LRD step 20/25] σ=0.0128→0.0088, t_hat=0.0128, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.758 max=2.760Å, denoise_mag=0.013Å
+  [BOLTZ-LRD step 21/25] σ=0.0088→0.0060, t_hat=0.0088, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.758 max=2.760Å, denoise_mag=0.008Å
+  [BOLTZ-LRD step 22/25] σ=0.0060→0.0040, t_hat=0.0060, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.758 max=2.761Å, denoise_mag=0.005Å
+  [BOLTZ-LRD step 23/25] σ=0.0040→0.0026, t_hat=0.0040, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.758 max=2.761Å, denoise_mag=0.003Å
+  [BOLTZ-LRD step 24/25] σ=0.0026→0.0016, t_hat=0.0026, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.758 max=2.761Å, denoise_mag=0.002Å
+  [BOLTZ-LRD step 25/25] σ=0.0016→0.0000, t_hat=0.0016, γ=0.00, noise_var=0.000000, bnd_disp: mean=0.758 max=2.761Å, denoise_mag=0.001Å
+  [BOLTZ-LRD] Overall boundary displacement (pre→post): mean=5.003Å, max=7.208Å, min=3.006Å
+  [BOLTZ-LRD] Fixed atom drift (pre→post): mean=4.819Å, max=4.855Å
+[Inpainting] Boundary refinement completed
+Number of failed examples: 0
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1/1 0:00:33 • 0:00:00 0.00it/s 
+Results saved to /tmp/patchr_add_missing_zri2tq4b/patchr_results_template
+PATCHR inference complete in 129.9 s
+Superimposed PATCHR output onto template using 288 Cα pairs
+PATCHR output restored to input coordinate frame in 0.2 s
+Patchr add missing atoms: capping with PDBFixer complete in 0.1 s: added 0 atom(s): 
+Patchr add missing atoms: retained-protonation patch complete in 0.0 s
+PATCHR add-missing-atoms complete in 226.7 s
+Pre-protonation hydrogen stripping complete in 0.0 s
+retain_non_polymer: restoring 2 residue(s)
+Retained waters: standardized 2 water(s), added 0 hydrogen atom(s)
+Non-polymer setup complete in 0.0 s
+
+Step 2/3: protonation
+Workflow failed
+Traceback (most recent call last):
+  File "/app/condor/task_queue/subprocess_runner.py", line 140, in run_workflow_subprocess
+    finished_data = runner(workflow_data, client, workflow_id)
+  File "/app/condor/workflow/protein_preparation/celery_runner.py", line 57, in run
+    run_protein_preparation_workflow(wf, save_protein=save_protein)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/condor/workflow/protein_preparation/run_protein_preparation.py", line 119, in run_protein_preparation_workflow
+    return _run_workflow_on_modal(workflow, save_protein, pocket)
+  File "/app/condor/workflow/protein_preparation/run_protein_preparation.py", line 71, in _run_workflow_on_modal
+    raise RuntimeError(f"Modal protein preparation failed:\n{error}")
+RuntimeError: Modal protein preparation failed:
+Traceback (most recent call last):
+  File "/root/modal_inference.py", line 149, in run_protein_preparation
+    run_protein_preparation_workflow(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        workflow,
+        ^^^^^^^^^
+        use_modal=False,
+        ^^^^^^^^^^^^^^^^
+        patchr_cache=f"{MODELS_PATH}/boltz2",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/root/condor/workflow/protein_preparation/run_protein_preparation.py", line 215, in run_protein_preparation_workflow
+    result_pdb = protonate_pdb(
+        aligned_pdb,
+    ...<4 lines>...
+        ligand_molblocks=ligand_molblocks,
+    )
+  File "/root/condor/workflow/protein_preparation/protonation.py", line 101, in protonate_pdb
+    return _shared_protonate_pdb(
+        aligned_pdb,
+    ...<3 lines>...
+        ligand_molblocks=ligand_molblocks,
+    )
+  File "/app/condor/protein/protonate/protonation.py", line 136, in protonate_pdb
+    add_hydrogens_openmm(
+    ~~~~~~~~~~~~~~~~~~~~^
+        pdb_str,
+        ^^^^^^^^
+    ...<2 lines>...
+        ligand_molblocks=ligand_molblocks,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/condor/protein/protonate/openmm_engine.py", line 81, in add_hydrogens_openmm
+    modeller.addHydrogens(ff, pH=pH, variants=variants)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/condor/workflow/protein_preparation/.pixi/envs/gpu/lib/python3.13/site-packages/openmm/app/modeller.py", line 1050, in addHydrogens
+    system = forcefield.createSystem(newTopology, rigidWater=False, nonbondedMethod=CutoffNonPeriodic, residueTemplates=newResidueTemplates)
+  File "/app/condor/workflow/protein_preparation/.pixi/envs/gpu/lib/python3.13/site-packages/openmm/app/forcefield.py", line 1299, in createSystem
+    templateForResidue = self._matchAllResiduesToTemplates(data, topology, residueTemplates, ignoreExternalBonds)
+  File "/app/condor/workflow/protein_preparation/.pixi/envs/gpu/lib/python3.13/site-packages/openmm/app/forcefield.py", line 1572, in _matchAllResiduesToTemplates
+    raise ValueError('No template found for residue %d (%s).  %s  For more information, see https://github.com/openmm/openmm/wiki/Frequently-Asked-Questions#template' % (res.index, res.name, _findMatchErrors(self, res)))
+ValueError: No template found for residue 0 (UNK).  The set of heavy atoms matches NALA, but the residue is missing 1 H atom.  You may be able to add it with Modeller.addHydrogens().  For more information, see https://github.com/openmm/openmm/wiki/Frequently-Asked-Questions#template
+

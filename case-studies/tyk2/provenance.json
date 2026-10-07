@@ -1,0 +1,18 @@
+{
+  "source_run": "ElAgenteFarmaco/eval/prompt_outputs/2026-10-06/19-12-38-ui-92ecead9",
+  "chat_uuid": "92ecead9-a815-4d1a-b857-e4d3b7d5817a",
+  "source_bundle": "azulene_labs_example/opal_tyk2_abfe_rbfe_validators",
+  "initial_asset_package": "ElAgenteFarmaco/prompts/difficult/tyk2_adaptive_lead_optimization/assets/initial/",
+  "initial_inputs_verified_byte_identical": true,
+  "seed_alias_to_source": {
+    "seed_001": "lig_ejm_31"
+  },
+  "receptor_transformation": "Retain coordinate/connectivity records verbatim; remove identifying headers before upload.",
+  "ligand_transformation": "Preserve SDF mol block with seed alias; remove historical property fields before upload.",
+  "input_sha256": {
+    "seed.csv": "a3f196b21ab8e10617a59cd279afef6c2d0f962bf9a0b84df5dcb7d8f1b81307",
+    "seed_001.sdf": "c33c435ec47e47b794a1d82fe87143b34837b010df65e60b92e7d0264ab808b1",
+    "protein.pdb": "8778f66adc7ce749d375daf9c3dce565fc41254aea32f9489d02417e0934fa4c"
+  },
+  "scope": "One interactive design session; no reference/experimental reveal, no remote trajectory downloads; full original workspace and saved run exports retained."
+}

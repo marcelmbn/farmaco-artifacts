@@ -1,0 +1,1 @@
+So we found a related ligand, which shows very similar binding affinity compared to the original seed ligand?

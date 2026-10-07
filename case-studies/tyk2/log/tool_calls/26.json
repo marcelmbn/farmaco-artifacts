@@ -1,0 +1,40 @@
+[
+  {
+    "turn_index": 25,
+    "turn_id": "5476d440-7953-448b-a457-e28d7d3748d2",
+    "tool_name": "opal_collect",
+    "tool_args": {
+      "job_ids": [
+        3
+      ],
+      "limit": 1
+    },
+    "tool_call_id": "call_ZCNDe0twDAnJa7c56IKaL9Vl",
+    "node_id": null,
+    "created_at": "2026-10-06T19:09:58.403331Z"
+  },
+  {
+    "turn_index": 25,
+    "turn_id": "5476d440-7953-448b-a457-e28d7d3748d2",
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT result_id,metric_name,value_float,unit FROM metric WHERE result_id=294 AND metric_name='ddg_binding' LIMIT 2",
+      "limit": 2
+    },
+    "tool_call_id": "call_vZfdsllk75D5K8DhJxyeTuw2",
+    "node_id": null,
+    "created_at": "2026-10-06T19:10:26.195956Z"
+  },
+  {
+    "turn_index": 25,
+    "turn_id": "5476d440-7953-448b-a457-e28d7d3748d2",
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT id,json_extract(data,'$.ok') AS ok,json_extract(data,'$.candidate_ligand_id') AS candidate_ligand_id,json_extract(data,'$.reference_ligand_id') AS reference_ligand_id,json_extract(data,'$.uncertainty') AS uncertainty,json_extract(data,'$.uncertainty_unit') AS uncertainty_unit,json_extract(data,'$.raw_results.warnings[0]') AS warning FROM result WHERE id=294 LIMIT 1",
+      "limit": 1
+    },
+    "tool_call_id": "call_PgBlGjltrakaLaTI3yQYjK5J",
+    "node_id": null,
+    "created_at": "2026-10-06T19:10:27.192283Z"
+  }
+]

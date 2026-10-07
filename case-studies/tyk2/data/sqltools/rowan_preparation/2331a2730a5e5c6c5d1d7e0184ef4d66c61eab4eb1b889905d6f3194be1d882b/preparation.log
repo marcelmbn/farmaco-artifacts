@@ -1,0 +1,49 @@
+   __________  _   ______  ____  ____
+  / ____/ __ \/ | / / __ \/ __ \/ __ \
+ / /   / / / /  |/ / / / / / / / /_/ /
+/ /___/ /_/ / /|  / /_/ / /_/ / _, _/
+\____/\____/_/ |_/_____/\____/_/ |_|
+
+Condor: a computational chemistry package
+Copyright Rowan Scientific, 2026
+Condor version: cf14c79
+
+Fetching workflow data from backend
+Workflow data fetched in 0.1 s; 20.3 s elapsed since started_at (queue wait + subprocess launch + imports)
+Starting: ProteinPreparationWorkflow
+Started at: 2026-10-02 19:09:14.808457+00:00
+Protein resolution complete in 0.4 s
+Dispatching complete protein-preparation workflow to Modal
+Modal protein-preparation log:
+
+Step 1/3: add missing atoms
+add_missing_method=pdbfixer; adding missing heavy atoms — cap_scheme=<CapResidueSetting.ACE_NME: 'ace_nme'> protonate_model=<ProtonationMethod.OPENMM: 'openmm'> pH=7.4
+PDBFixer missing-atom addition complete in 3.1 s
+Pre-protonation hydrogen stripping complete in 0.0 s
+retain_non_polymer: retaining 0 residue(s)
+Non-polymer setup complete in 0.0 s
+
+Step 2/3: protonation
+Protonation (ProtonationMethod.OPENMM) complete in 3.9 s
+
+Step 3/3: optimize H positions
+H-bond network: 1 Asn/Gln amide flip(s) across 2 iteration(s)
+H-bond network optimization: setup + amide-flip pass complete in 0.1 s
+H-bond minimization platform: CUDA
+H-bond network optimization: minimization setup complete in 0.7 s (2340 heavy atoms restrained; 2312 covalent constraints retained)
+H-bond network optimization: minimization + serialization complete in 0.1 s (maxIterations=1000)
+H-bond network optimization complete in 1.1 s
+Residue map: 288 / 290 prepared residues matched to original numbering
+Residue map: 288 / 290 prepared residues matched to original numbering
+Prepared structure adherence: all-heavy-atom RMSD=0.07 Å, backbone RMSD=0.01 Å
+Prepared protein finalize & save complete in 0.0 s
+
+ProteinPreparationWorkflow complete in 8.2 s
+
+Completed in 1m 24s
+
++--------------------------------------------------------------------------------------------------------------+
+| THE TEST OF A FIRST-RATE INTELLIGENCE IS THE ABILITY TO HOLD TWO OPPOSED IDEAS IN THE MIND AT THE SAME TIME, |
+| AND STILL RETAIN THE ABILITY TO FUNCTION.                                                                    |
+|     - F. SCOTT FITZGERALD                                                                                    |
++--------------------------------------------------------------------------------------------------------------+

@@ -1,0 +1,153 @@
+{
+  "chat_uuid": "92ecead9-a815-4d1a-b857-e4d3b7d5817a",
+  "first_turn_at": "2026-10-02T14:54:58.107595Z",
+  "last_turn_at": "2026-10-06T19:12:38.722205Z",
+  "conversation": {
+    "turn_count": 28,
+    "tool_call_count": 264,
+    "llm_call_count": 467,
+    "input_tokens": 17362620,
+    "output_tokens": 91618,
+    "cache_read_tokens": 13686292,
+    "reasoning_tokens": 35462,
+    "total_tokens": 17454238,
+    "total_cost_usd": 9.818122,
+    "models": [
+      "gpt-6-sol"
+    ]
+  },
+  "database_counts": {
+    "ligand": 63,
+    "structure": 113,
+    "run": 67,
+    "result": 294,
+    "metric": 1370,
+    "opaljob": 3
+  },
+  "consolidated_candidate_ids": [
+    2,
+    3,
+    4,
+    5,
+    13,
+    15,
+    24,
+    26,
+    56,
+    62,
+    63
+  ],
+  "pose_supported_followup_ids": [
+    2,
+    5,
+    15,
+    24,
+    63
+  ],
+  "generation_records": {
+    "MolMIM": 24,
+    "GenMol": 17,
+    "PocketXMol": 11
+  },
+  "rbfe_direction": "Delta G(candidate) - Delta G(seed)",
+  "rbfe_results": [
+    {
+      "opal_job_id": 1,
+      "remote_job_id": "9740cfcc-26c1-459f-bbad-a5b06b45b6ff",
+      "result_id": 288,
+      "reference_ligand_id": 1,
+      "candidate_ligand_id": 2,
+      "candidate_pose_id": 77,
+      "candidate_smiles": "CC(=O)Nc1cc(NC(=O)c2c(Cl)cc(F)cc2)ccn1",
+      "ddg_binding_kcal_mol": 1.7102175376172983,
+      "uncertainty_kcal_mol": 0.11430884348324309,
+      "boltz_predicted_pic50": 8.57828125,
+      "boltz_binding_affinity": -0.2890625,
+      "boltz_normalized_pic50": 6.2890625,
+      "boltz_binding_probability": 0.73046875,
+      "equil_length_ns": 0.5,
+      "prod_length_ns": 5.0,
+      "protocol_repeats": 3,
+      "protein_structure_id": 101,
+      "reference_pose_id": 3,
+      "omitted_bulk_files": 2,
+      "archive_bytes": 39929565,
+      "full_archive_bytes": 95069666
+    },
+    {
+      "opal_job_id": 2,
+      "remote_job_id": "60a6916f-0469-4ff9-ad90-8371eaee79e7",
+      "result_id": 289,
+      "reference_ligand_id": 1,
+      "candidate_ligand_id": 5,
+      "candidate_pose_id": 76,
+      "candidate_smiles": "CC(=O)Nc1cc(NC(=O)c2c(F)cccc2F)ccn1",
+      "ddg_binding_kcal_mol": 0.8069189358276603,
+      "uncertainty_kcal_mol": 0.2046864244252257,
+      "boltz_predicted_pic50": 8.41444140625,
+      "boltz_binding_affinity": -0.1689453125,
+      "boltz_normalized_pic50": 6.1689453125,
+      "boltz_binding_probability": 0.7421875,
+      "equil_length_ns": 0.5,
+      "prod_length_ns": 5.0,
+      "protocol_repeats": 3,
+      "protein_structure_id": 101,
+      "reference_pose_id": 3,
+      "omitted_bulk_files": 2,
+      "archive_bytes": 40424632,
+      "full_archive_bytes": 95674241
+    },
+    {
+      "opal_job_id": 3,
+      "remote_job_id": "f5cac9b2-7707-46cb-bf30-be9acd195f54",
+      "result_id": 294,
+      "reference_ligand_id": 1,
+      "candidate_ligand_id": 15,
+      "candidate_pose_id": 80,
+      "candidate_smiles": "CC(=O)Nc1cc(NC(=O)c2c(F)cccc2Cl)ccn1",
+      "ddg_binding_kcal_mol": 0.01798550375697694,
+      "uncertainty_kcal_mol": 0.09864940718169311,
+      "boltz_predicted_pic50": 9.254953125,
+      "boltz_binding_affinity": -0.78515625,
+      "boltz_normalized_pic50": 6.78515625,
+      "boltz_binding_probability": 0.828125,
+      "equil_length_ns": 0.5,
+      "prod_length_ns": 5.0,
+      "protocol_repeats": 3,
+      "protein_structure_id": 101,
+      "reference_pose_id": 3,
+      "omitted_bulk_files": 2,
+      "archive_bytes": 40784425,
+      "full_archive_bytes": 96046410
+    }
+  ],
+  "preparation": [
+    {
+      "run_id": 53,
+      "result_id": 265,
+      "status": "failed",
+      "source_structure_id": 1,
+      "workflow_uuid": "fc57eeac-16bf-44dc-a79b-c65525126407",
+      "credits_charged": 13.86,
+      "add_missing_method": "boltz_2",
+      "cap_residues": "terminal_templates",
+      "pH": 7.4,
+      "report_path": "sqltools/rowan_preparation/2504a9dc2ac3c28b7f4ce98b81e5e15565c8f949ec76416be71504c68c309648/preparation.json",
+      "logfile_path": "sqltools/rowan_preparation/2504a9dc2ac3c28b7f4ce98b81e5e15565c8f949ec76416be71504c68c309648/preparation.log"
+    },
+    {
+      "run_id": 54,
+      "result_id": 266,
+      "status": "completed",
+      "source_structure_id": 61,
+      "workflow_uuid": "244f92b9-7f12-432f-8d24-cddcdb611ab4",
+      "credits_charged": 4.22,
+      "add_missing_method": "pdbfixer",
+      "cap_residues": "ace_nme",
+      "pH": 7.4,
+      "report_path": "sqltools/rowan_preparation/2331a2730a5e5c6c5d1d7e0184ef4d66c61eab4eb1b889905d6f3194be1d882b/preparation.json",
+      "logfile_path": "sqltools/rowan_preparation/2331a2730a5e5c6c5d1d7e0184ef4d66c61eab4eb1b889905d6f3194be1d882b/preparation.log"
+    }
+  ],
+  "workspace_file_count": 152
+}
