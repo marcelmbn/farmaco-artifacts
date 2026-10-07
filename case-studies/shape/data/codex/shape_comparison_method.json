@@ -1,0 +1,315 @@
+{
+  "rdkit_version": "2026.03.6",
+  "embedding": "ETKDGv3, 10 attempted conformers per molecule, fixed seed; Open Babel --gen3d fallback when ETKDG fails",
+  "conformer_counts": {
+    "DRUG-001": 10,
+    "DRUG-002": 10,
+    "DRUG-003": 10,
+    "DRUG-004": 10,
+    "DRUG-005": 10,
+    "DRUG-006": 10,
+    "DRUG-007": 10,
+    "DRUG-008": 10,
+    "DRUG-009": 10,
+    "DRUG-010": 10,
+    "DRUG-011": 10,
+    "DRUG-012": 10,
+    "DRUG-013": 10,
+    "DRUG-014": 10,
+    "DRUG-015": 10,
+    "DRUG-016": 10,
+    "DRUG-017": 10,
+    "DRUG-018": 10,
+    "DRUG-019": 10,
+    "DRUG-020": 10,
+    "DRUG-021": 10,
+    "DRUG-022": 10,
+    "DRUG-023": 1,
+    "DRUG-024": 10,
+    "DRUG-025": 10,
+    "DRUG-026": 10,
+    "DRUG-027": 10,
+    "DRUG-028": 10,
+    "DRUG-029": 10,
+    "DRUG-030": 10,
+    "DRUG-031": 10,
+    "DRUG-032": 10,
+    "DRUG-033": 10,
+    "DRUG-034": 10,
+    "DRUG-035": 10,
+    "DRUG-036": 10,
+    "DRUG-037": 10,
+    "DRUG-038": 10,
+    "DRUG-039": 10,
+    "DRUG-040": 10,
+    "DRUG-041": 10,
+    "DRUG-042": 10,
+    "DRUG-043": 10,
+    "DRUG-044": 10,
+    "DRUG-045": 10,
+    "DRUG-046": 10,
+    "DRUG-047": 10,
+    "DRUG-048": 10,
+    "DRUG-049": 10,
+    "DRUG-050": 10
+  },
+  "seed": 20261007,
+  "optimization": "MMFF94, with UFF fallback",
+  "reference": "DRUG-001 Aspirin",
+  "reference_conformers": [
+    2,
+    4,
+    5
+  ],
+  "alignment": "RDKit rdShapeAlign.AlignMol, hydrogens removed, color enabled, opt_param=0.5",
+  "selection": "maximum shape + color over 3 lowest-energy reference and all available probe conformers",
+  "combined_score": "shape score + color score",
+  "scores": "RDKit shape and pharmacophore color overlap scores; higher is better",
+  "overlays": [
+    {
+      "Compound_ID": "DRUG-008",
+      "reference_conformer": 5,
+      "probe_conformer": 9
+    },
+    {
+      "Compound_ID": "DRUG-047",
+      "reference_conformer": 5,
+      "probe_conformer": 3
+    },
+    {
+      "Compound_ID": "DRUG-029",
+      "reference_conformer": 5,
+      "probe_conformer": 5
+    },
+    {
+      "Compound_ID": "DRUG-017",
+      "reference_conformer": 4,
+      "probe_conformer": 0
+    },
+    {
+      "Compound_ID": "DRUG-046",
+      "reference_conformer": 2,
+      "probe_conformer": 6
+    },
+    {
+      "Compound_ID": "DRUG-004",
+      "reference_conformer": 4,
+      "probe_conformer": 5
+    },
+    {
+      "Compound_ID": "DRUG-048",
+      "reference_conformer": 4,
+      "probe_conformer": 8
+    },
+    {
+      "Compound_ID": "DRUG-003",
+      "reference_conformer": 5,
+      "probe_conformer": 4
+    },
+    {
+      "Compound_ID": "DRUG-041",
+      "reference_conformer": 2,
+      "probe_conformer": 7
+    },
+    {
+      "Compound_ID": "DRUG-020",
+      "reference_conformer": 2,
+      "probe_conformer": 9
+    },
+    {
+      "Compound_ID": "DRUG-005",
+      "reference_conformer": 4,
+      "probe_conformer": 0
+    },
+    {
+      "Compound_ID": "DRUG-009",
+      "reference_conformer": 5,
+      "probe_conformer": 4
+    },
+    {
+      "Compound_ID": "DRUG-019",
+      "reference_conformer": 4,
+      "probe_conformer": 2
+    },
+    {
+      "Compound_ID": "DRUG-024",
+      "reference_conformer": 4,
+      "probe_conformer": 3
+    },
+    {
+      "Compound_ID": "DRUG-032",
+      "reference_conformer": 4,
+      "probe_conformer": 6
+    },
+    {
+      "Compound_ID": "DRUG-021",
+      "reference_conformer": 2,
+      "probe_conformer": 4
+    },
+    {
+      "Compound_ID": "DRUG-045",
+      "reference_conformer": 2,
+      "probe_conformer": 6
+    },
+    {
+      "Compound_ID": "DRUG-039",
+      "reference_conformer": 5,
+      "probe_conformer": 2
+    },
+    {
+      "Compound_ID": "DRUG-050",
+      "reference_conformer": 2,
+      "probe_conformer": 7
+    },
+    {
+      "Compound_ID": "DRUG-025",
+      "reference_conformer": 4,
+      "probe_conformer": 1
+    },
+    {
+      "Compound_ID": "DRUG-026",
+      "reference_conformer": 4,
+      "probe_conformer": 1
+    },
+    {
+      "Compound_ID": "DRUG-022",
+      "reference_conformer": 5,
+      "probe_conformer": 4
+    },
+    {
+      "Compound_ID": "DRUG-027",
+      "reference_conformer": 5,
+      "probe_conformer": 5
+    },
+    {
+      "Compound_ID": "DRUG-002",
+      "reference_conformer": 4,
+      "probe_conformer": 7
+    },
+    {
+      "Compound_ID": "DRUG-007",
+      "reference_conformer": 4,
+      "probe_conformer": 6
+    },
+    {
+      "Compound_ID": "DRUG-033",
+      "reference_conformer": 4,
+      "probe_conformer": 8
+    },
+    {
+      "Compound_ID": "DRUG-023",
+      "reference_conformer": 4,
+      "probe_conformer": 0
+    },
+    {
+      "Compound_ID": "DRUG-018",
+      "reference_conformer": 2,
+      "probe_conformer": 3
+    },
+    {
+      "Compound_ID": "DRUG-044",
+      "reference_conformer": 5,
+      "probe_conformer": 1
+    },
+    {
+      "Compound_ID": "DRUG-031",
+      "reference_conformer": 2,
+      "probe_conformer": 3
+    },
+    {
+      "Compound_ID": "DRUG-010",
+      "reference_conformer": 2,
+      "probe_conformer": 3
+    },
+    {
+      "Compound_ID": "DRUG-040",
+      "reference_conformer": 4,
+      "probe_conformer": 0
+    },
+    {
+      "Compound_ID": "DRUG-034",
+      "reference_conformer": 4,
+      "probe_conformer": 5
+    },
+    {
+      "Compound_ID": "DRUG-049",
+      "reference_conformer": 4,
+      "probe_conformer": 0
+    },
+    {
+      "Compound_ID": "DRUG-006",
+      "reference_conformer": 5,
+      "probe_conformer": 0
+    },
+    {
+      "Compound_ID": "DRUG-015",
+      "reference_conformer": 4,
+      "probe_conformer": 8
+    },
+    {
+      "Compound_ID": "DRUG-016",
+      "reference_conformer": 4,
+      "probe_conformer": 1
+    },
+    {
+      "Compound_ID": "DRUG-028",
+      "reference_conformer": 4,
+      "probe_conformer": 2
+    },
+    {
+      "Compound_ID": "DRUG-014",
+      "reference_conformer": 4,
+      "probe_conformer": 7
+    },
+    {
+      "Compound_ID": "DRUG-030",
+      "reference_conformer": 2,
+      "probe_conformer": 7
+    },
+    {
+      "Compound_ID": "DRUG-013",
+      "reference_conformer": 4,
+      "probe_conformer": 5
+    },
+    {
+      "Compound_ID": "DRUG-037",
+      "reference_conformer": 2,
+      "probe_conformer": 6
+    },
+    {
+      "Compound_ID": "DRUG-036",
+      "reference_conformer": 4,
+      "probe_conformer": 8
+    },
+    {
+      "Compound_ID": "DRUG-043",
+      "reference_conformer": 2,
+      "probe_conformer": 2
+    },
+    {
+      "Compound_ID": "DRUG-042",
+      "reference_conformer": 5,
+      "probe_conformer": 8
+    },
+    {
+      "Compound_ID": "DRUG-038",
+      "reference_conformer": 4,
+      "probe_conformer": 6
+    },
+    {
+      "Compound_ID": "DRUG-012",
+      "reference_conformer": 5,
+      "probe_conformer": 4
+    },
+    {
+      "Compound_ID": "DRUG-011",
+      "reference_conformer": 4,
+      "probe_conformer": 2
+    },
+    {
+      "Compound_ID": "DRUG-035",
+      "reference_conformer": 4,
+      "probe_conformer": 7
+    }
+  ]
+}

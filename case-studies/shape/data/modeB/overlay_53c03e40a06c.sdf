@@ -1,0 +1,96 @@
+DRUG-002 Ibuprofen
+     RDKit          3D
+
+ 15 15  0  0  0  0  0  0  0  0999 V2000
+    3.9330    2.6009    1.9694 C   0  0  0  0  0  0  0  0  0  0  0  0
+    3.3034    3.5754    0.9705 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.3125    4.6692    0.6119 C   0  0  0  0  0  0  0  0  0  0  0  0
+    2.8289    2.8627   -0.3110 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.6760    1.9130   -0.0894 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.8726    0.5288   -0.1407 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.8056   -0.3489    0.0683 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4818    0.1383    0.3366 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.6548   -0.7989    0.5600 C   0  0  2  0  0  0  0  0  0  0  0  0
+   -1.4192   -1.7701    1.7200 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.0548   -1.5105   -0.7200 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.8264   -1.0807   -1.5647 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.4444   -2.6968   -0.9155 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.6763    1.5261    0.3789 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.3910    2.4033    0.1700 C   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+  2  3  1  0
+  2  4  1  0
+  4  5  1  0
+  5  6  2  0
+  6  7  1  0
+  7  8  2  0
+  8  9  1  0
+  9 10  1  1
+  9 11  1  0
+ 11 12  2  0
+ 11 13  1  0
+  8 14  1  0
+ 14 15  2  0
+ 15  5  1  0
+M  END
+>  <Compound_ID>  (1) 
+DRUG-002
+
+>  <Drug_Name>  (1) 
+Ibuprofen
+
+>  <shape_align_shape_tanimoto>  (1) 
+0.63259866414838029
+
+>  <shape_align_color_tanimoto>  (1) 
+0.10806700476770077
+
+>  <FARMACO_core_smarts>  (1) 
+[#6]1:&@[#6]:&@[#6]:&@[#6]:&@[#6]:&@[#6]:&@1-&!@[#6&!R]
+
+>  <FARMACO_mapped_core_atoms>  (1) 
+7
+
+>  <FARMACO_reference_core_coverage>  (1) 
+0.5384615384615384
+
+>  <FARMACO_probe_core_coverage>  (1) 
+0.4666666666666667
+
+>  <FARMACO_mapping_search_truncated>  (1) 
+False
+
+>  <FARMACO_mode>  (1) 
+optimized_overlay
+
+>  <FARMACO_shape_score>  (1) 
+0.6325986641483803
+
+>  <FARMACO_color_score>  (1) 
+0.10806700476770077
+
+>  <FARMACO_combo_score>  (1) 
+0.7406656689160811
+
+>  <FARMACO_feature_source>  (1) 
+rdkit_default
+
+>  <FARMACO_fingerprint_similarity>  (1) 
+0.2
+
+>  <FARMACO_fingerprint_method>  (1) 
+Morgan radius=2 bits=2048 chirality=True Tanimoto
+
+>  <FARMACO_mapped_core_rmsd>  (1) 
+2.00467514531052
+
+>  <FARMACO_atom_map>  (1) 
+[(6, 8), (5, 7), (4, 6), (14, 5), (13, 4), (7, 9), (8, 10)]
+
+>  <FARMACO_reference_sdf_path>  (1) 
+ligand_3d/DRUG-001.sdf
+
+>  <FARMACO_source_structure_id>  (1) 
+-1
+
+$$$$

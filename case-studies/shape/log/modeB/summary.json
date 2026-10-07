@@ -1,0 +1,50 @@
+{
+  "session_id": "186742b8-af4d-4ed0-8ba3-b2db92782dd5",
+  "backend": "farmaco",
+  "chat_uuid": "2a74cd6d-92f9-4319-9dac-90bb0b0b692b",
+  "agent_uuid": "93b014c4-3e79-4b79-a9bc-ee01dcfc6d45",
+  "user_uuid": "a2ecdd2b-1909-4632-95e1-28731f1d4c1f",
+  "mode": "B",
+  "node_id": "drug_discovery_expert",
+  "working_dir": "/home/mueller/source/elagente-demo/local-dir/8291b54b9763902f82c7e6673c4ece0b/950f0504824bcc0888b6ffe556eeded7/a06bd51a72f7ca1a2f94056ed886b145",
+  "input_files": [
+    {
+      "source_path": "ElAgenteFarmaco/prompts/easy/assets/ligand_library_sample.csv",
+      "artifact_path": "input_files/ligand_library_sample.csv",
+      "filename": "ligand_library_sample.csv",
+      "size_bytes": 2969
+    }
+  ],
+  "latency_seconds": 333.55,
+  "error": null,
+  "history_error": null,
+  "turn_id": "0e092d48-06a0-4e2c-b87f-49e05d4eb55f",
+  "turn_status": "completed",
+  "total_cost_usd": 0.372329,
+  "total_tokens": 221626,
+  "traces": {
+    "langsmith": {
+      "trace_id": "01a116f5-c894-7603-b5e7-c0143646a7b6",
+      "url": "https://smith.langchain.com/o/27fdbc2f-224e-4c16-b8d1-f52adab5935a/projects/p/28905472-3cfe-4c94-8cf3-a5c656dcebb0/r/01a116f5-c894-7603-b5e7-c0143646a7b6?trace_id=01a116f5-c894-7603-b5e7-c0143646a7b6&start_time=2026-10-07T15:22:48.855786"
+    },
+    "logfire": [
+      {
+        "trace_id": "01a116f5c85b723e8cfdd7b79f74146f",
+        "url": null
+      }
+    ]
+  },
+  "run_dir": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/prompt_outputs/2026-10-07/15-22-46",
+  "artifact_files": [
+    "metadata.json",
+    "prompt.md",
+    "input_files",
+    "history.json",
+    "latest_turn.json",
+    "tool_calls.json",
+    "final_response.md",
+    "working_dir",
+    "working_dir.txt",
+    "costs.json"
+  ]
+}

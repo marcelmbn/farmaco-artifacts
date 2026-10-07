@@ -1,0 +1,1039 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {
+      "path": ""
+    },
+    "tool_call_id": "call_KDNkMnv6k7ptZJD8FY3kP27f",
+    "node_id": null,
+    "created_at": "2026-10-07T15:22:54.841335Z"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "ligand_library_sample.csv",
+      "max_chars": 12000
+    },
+    "tool_call_id": "call_4GuiFK8A54Fj5HDINr3ekVo5",
+    "node_id": null,
+    "created_at": "2026-10-07T15:22:59.308721Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import os,csv\nfrom rdkit import Chem\nfrom rdkit.Chem import AllChem\nprint('cwd',os.getcwd(),'rdkit',Chem.rdBase.rdkitVersion,'csv exists',os.path.isfile('ligand_library_sample.csv'))\nwith open('ligand_library_sample.csv',newline='') as f: rows=list(csv.DictReader(f))\nprint('rows',len(rows),'ids',rows[0]['Compound_ID'],rows[-1]['Compound_ID'])\nprint('invalid',[(r['Compound_ID'],r['Drug_Name']) for r in rows if Chem.MolFromSmiles(r['smiles']) is None])"
+    },
+    "tool_call_id": "call_sqYrEBwzHOaM6XsUeUHFTKOD",
+    "node_id": null,
+    "created_at": "2026-10-07T15:23:14.915224Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import os,csv\nfrom rdkit import Chem\nfrom rdkit.Chem import AllChem\nrows=list(csv.DictReader(open('ligand_library_sample.csv',newline='')))\nos.makedirs('ligand_3d',exist_ok=True)\nout=[]\nfor row in rows:\n m=Chem.AddHs(Chem.MolFromSmiles(row['smiles']))\n params=AllChem.ETKDGv3();params.randomSeed=42;params.maxIterations=500\n cid=AllChem.EmbedMolecule(m,params)\n if cid < 0:\n  params.useRandomCoords=True;cid=AllChem.EmbedMolecule(m,params)\n if cid<0:\n  out.append((row['Compound_ID'],'embedding failed'));continue\n if AllChem.MMFFHasAllMoleculeParams(m):AllChem.MMFFOptimizeMolecule(m,maxIters=300)\n else:AllChem.UFFOptimizeMolecule(m,maxIters=300)\n m=Chem.RemoveHs(m);m.SetProp('_Name',row['Compound_ID']+' '+row['Drug_Name']);m.SetProp('Compound_ID',row['Compound_ID']);m.SetProp('Drug_Name',row['Drug_Name'])\n path='ligand_3d/'+row['Compound_ID']+'.sdf'\n writer=Chem.SDWriter(path);writer.write(m);writer.close()\n out.append((row['Compound_ID'],path))\nprint('generated',sum(os.path.isfile(p) for _,p in out),'of',len(rows))\nprint('failures',[v for v in out if not os.path.isfile(v[1])])\nprint('reference',out[0])"
+    },
+    "tool_call_id": "call_fckZ1g0UfoDVHaSsqUDaa2Wb",
+    "node_id": null,
+    "created_at": "2026-10-07T15:23:33.941496Z"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "COc1ccc2c3c1O[C@H]1[C@@H](O)C=C[C@H]4[C@@H](C3)N(C)CC[C@@]41C2",
+      "optimize_geometry": true,
+      "num_conformers": 1
+    },
+    "tool_call_id": "call_CJMikBRFAhYsuVvejpWfCpLc",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:06.110663Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-002.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_y1XpFoKEsKjuiuKRdB6m1sr4",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:12.446054Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-003.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_vFyLNkGev3ZneJ1UsQylPKoB",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:30.680214Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-004.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_Am9ea6IwVlFOjvVtdV6g2QAY",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:30.804694Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-005.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_hTvPUfvGRMkJ3YZsi0HC5Z2Z",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:30.951630Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-006.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_iWSqVpgpUQxD1ggsUVhilYqe",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:31.056001Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-007.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_wek11Nz2DfFnZoiqHoOSWhi8",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:31.185640Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-008.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_AghQRBXwxRo6ZPC7ySXam3zf",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:31.332603Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-009.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_wdZqXTYJY5wKKrE397BFc3Zp",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:31.487968Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-010.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_fGLXkTJlHPpQwx0jQdD0ibHM",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:31.681962Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-011.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_tPD1Egg5pqUone9DolSTrSQO",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:31.853283Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-012.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_06uaqU0NTPHCefXUWbSB6CeK",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:32.038462Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-013.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_213wnjtHGNOQM0NukNuYuWl2",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:32.209121Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-014.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_rToWMn5CjeXKvICljrcM6Fqd",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:32.498768Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-015.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_pIIyMDb0mgT1K0FMXdY5gpiI",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:53.196957Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-016.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_lIcsWsaCLLt0cg0zw6S0BWop",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:53.331462Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-017.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_NaFzmJhF9nveY0b1iRGSu9IB",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:53.440295Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-018.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_tJnsKiT79pagTwS2oMCtos9F",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:53.602477Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-019.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_Y1kUCopRBmTrkn6vMEgiMcmu",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:53.747831Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-020.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_Q9EGZlwiMl0MivN0iTvhMATw",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:53.916862Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-021.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_zJm189tkZDBqvyUWF8Q5SobB",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:54.060315Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-022.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_LKdk6ll16csKRTTDn40Vrb38",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:54.283755Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "COc1ccc2c3c1O_C_H_1_C_H_O_C_C_C_H_4_C_H__c3533421_conf_001.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_6h77wv51SZd4Cw3bDhzVPj20",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:54.476336Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-024.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_IoVrApbEo6bzikSdBocY0U3V",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:54.658956Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-025.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_KdL2PFgo55DyXeRDzfLPOtOY",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:54.813170Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-026.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_80kTz69g0oXwuAhSEoPaIujq",
+    "node_id": null,
+    "created_at": "2026-10-07T15:25:55.031579Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-027.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_d0fw2gHNSp5pvO5VgyqyZlQi",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:17.443714Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-028.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_Nn16lxQ936QsfWgn1RROA1Nb",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:17.600524Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-029.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_G3J1uFDg7cOApkX5TEAcECcL",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:17.779641Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-030.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_gJ6E18tLAb9oZjDaWxLCxax8",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:18.239917Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-031.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_1uHjLQnEeG4mIsBNnXbZBEAZ",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:18.448059Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-032.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_pcQUw1lOqqHNBCXegmE7Eis8",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:18.695980Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-033.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_DXb95P2pNO118FaLdErZvtr6",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:18.983303Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-034.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_Ue8i888zyv1Hr40coACH0oU5",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:19.227426Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-035.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_gCswBRy6soaKaWwpqMtHMKmW",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:19.436867Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-036.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_1rNhFsQgCDPc6GpNciAI0KWY",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:19.662779Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-037.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_F0yEZZDbjjKfGYWcYkPyDpU1",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:19.904564Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-038.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_svpOlhP0cjDR76Zv0VXGSmXx",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:20.108316Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-039.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_ZgjDaiemQdBizyPUq4a6NsAC",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:45.434460Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-040.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_OOaNfMlhd4PvY2cpiHZWMPwW",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:45.881675Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-041.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_zEfXBh50EZJDTuqBKIRiPWcj",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:46.566834Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-042.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_zn9Co9J7U3QaBEYUdYWaXeak",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:47.098065Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-043.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_6fHjhHlIxpJx5yilDjUSQzFE",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:47.600395Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-044.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_rFJj045x2Ceabfh4oo0l3Tq6",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:48.035872Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-045.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_RPPgu7iA5rGVxaS62Z02C5Md",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:48.714822Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-046.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_bPRwo0vEzop694e4TnkJNqpo",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:49.481061Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-047.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_V7eei9BC9THfwo39SOFJcfMT",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:49.997690Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-048.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_kqFq1rVU1RlJrwLiwm1mKnaZ",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:50.490402Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-049.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_I1jeEnVaUx3zHDsxEITSafFX",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:51.008185Z"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "ligand_3d/DRUG-050.sdf",
+      "reference_sdf_path": "ligand_3d/DRUG-001.sdf",
+      "use_colors": true,
+      "opt_param": 0.5,
+      "max_preiters": 10,
+      "max_postiters": 30,
+      "rank_by": "combo",
+      "min_combo_score": null,
+      "min_shape_score": null,
+      "mode": "optimized_overlay",
+      "core_smarts": null,
+      "mcs_timeout": 10
+    },
+    "tool_call_id": "call_xY1K2fW3vb8WswJpOiLamBPi",
+    "node_id": null,
+    "created_at": "2026-10-07T15:26:51.623289Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import os,csv,shutil\nsrc='COc1ccc2c3c1O_C_H_1_C_H_O_C_C_C_H_4_C_H__c3533421_conf_001.sdf'\ndst='ligand_3d/DRUG-023.sdf'\nif os.path.isfile(src):shutil.copyfile(src,dst)\nscore_text='''\n002 .6325986641483803 .10806700476770077 .7406656689160811\n003 .6934840926926418 .24432029418137022 .937804386874012\n004 .837514020024949 .1556278349540841 .9931418549790332\n005 .6714041760340826 .13823165435046497 .8096358303845477\n006 .5342470696134441 .11408543366590239 .6483325032793466\n007 .6480831695568391 .09079680372514473 .7388799732819838\n008 .7714412754925244 .4183794809306837 1.1898207564232082\n009 .6265499449686968 .13538603354625958 .7619359785149563\n010 .602814203510058 .09198003423188389 .6947942377419418\n011 .32958302701458564 .10702450590670945 .43660753292129506\n012 .3627874103941839 .05592529996363005 .41871271035781393\n013 .4442031651974844 .06144877111604008 .5056519363135245\n014 .5560804857964546 .015126631344021325 .571207117140476\n015 .48637698147055647 .11393514892394492 .6003121303945014\n016 .4830183993928015 .046525740763824965 .5295441401566264\n017 .7866458667162842 .09595531657237212 .8826011832886563\n018 .6810956558517575 .06006200955383112 .7411576654055886\n019 .678860955384616 .08802178470227398 .76688274008689\n020 .7038877943361259 .1982624795225164 .9021502738586423\n021 .6838784006958125 .16024042234410416 .8441188230399167\n022 .6621102726758118 .10519325169588736 .7673035243716991\n023 .6404645135990926 .06982470387493545 .7102892174740281\n024 .582236689136737 .2710218683045128 .8532585574412498\n025 .5667485908743193 .13367870579581825 .7004272966701375\n026 .6818238709758356 .08078789819336885 .7626117691692045\n027 .6299998033136937 .07733312106652704 .7073329243802207\n028 .5059863326472828 .10588174110593777 .6118680737532205\n029 .6571033154799624 .14361898112388002 .8007222966038424\n030 .3951642275129509 .06873246017369279 .46389668768664366\n031 .5420499381666803 .12863117660318468 .670681114769865\n032 .7110383915084096 .1410446646637264 .852083056172136\n033 .7394155628237159 0 .7394155628237159\n034 .40711286697474275 .1178853363771531 .5249982033518958\n035 .2921996377407827 .07905707283074798 .3712567105715307\n036 .4511432037255179 .0848288868395527 .5359720905650707\n037 .37909842291750057 .10628753007982787 .48538595299732845\n038 .4362317587885986 .051775265030072966 .48800702381867156\n039 .6265502740240577 .18897943156024047 .8155297055842982\n040 .5050771199301036 .13707564064668637 .64215276057679\n041 .6947492633559055 .05932289488306284 .7540721582389683\n042 .45281839981420885 .07154142902566607 .524359828839875\n043 .3500844709039986 .18194815023207503 .5320326211360736\n044 .5415329002935257 .11641282104391543 .6579457213374411\n045 .7408507848145373 .08677842885533306 .8276292136698703\n046 .6858014953584056 .19319213763310064 .8789936329915062\n047 .7832352734891262 .16122107577439207 .9444563492635183\n048 .7058322094012386 .22875120182283967 .9345834112240783\n049 .5880150957499874 .08933849363305847 .6773535893830459\n050 .653914392855945 .07027969936661912 .7241940922225641\n'''\nrows=list(csv.DictReader(open('ligand_library_sample.csv',newline='')))\nscores={int(i):(float(s),float(c),float(t)) for i,s,c,t in (line.split() for line in score_text.strip().splitlines())}\nassert len(scores)==49 and all(abs(s+c-t)<1e-12 for s,c,t in scores.values())\nassert all(os.path.isfile('ligand_3d/'+row['Compound_ID']+'.sdf') for row in rows)\nranked=sorted((dict(Compound_ID=r['Compound_ID'],Drug_Name=r['Drug_Name'],shape_score=scores[j][0],color_score=scores[j][1],combined_score=scores[j][2]) for j,r in enumerate(rows,1) if j>1),key=lambda d:-d['combined_score'])\nwith open('aspirin_shape_pharmacophore_ranked.csv','w',newline='') as f:\n w=csv.DictWriter(f,fieldnames=['rank','Compound_ID','Drug_Name','shape_score','color_score','combined_score']);w.writeheader();w.writerows(dict(rank=i,**r) for i,r in enumerate(ranked,1))\nprint('conformers',len(rows),'comparisons',len(ranked),'sum checks passed','ranked CSV saved')\nfor i,r in enumerate(ranked,1):print(f\"{i:2} | {r['Compound_ID']} | {r['Drug_Name']} | {r['shape_score']:.4f} | {r['color_score']:.4f} | {r['combined_score']:.4f}\")"
+    },
+    "tool_call_id": "call_lAuoh2SiJlF0aYTWXFBa2rlG",
+    "node_id": null,
+    "created_at": "2026-10-07T15:27:23.949591Z"
+  }
+]
