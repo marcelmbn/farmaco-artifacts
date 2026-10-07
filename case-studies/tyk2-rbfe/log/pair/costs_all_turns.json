@@ -1,0 +1,138 @@
+{
+  "chat_uuid": "b426e819-b4e9-477e-9ac1-9f253b910883",
+  "total": {
+    "llm_call_count": 38,
+    "input_tokens": 336998,
+    "output_tokens": 7658,
+    "cache_read_tokens": 258812,
+    "reasoning_tokens": 3046,
+    "total_tokens": 344656,
+    "total_cost_usd": 0.732742,
+    "tool_calls": 29,
+    "models": [
+      "gpt-5.5"
+    ]
+  },
+  "turns": [
+    {
+      "turn_index": 0,
+      "turn_id": "e92df389-ffb7-47a2-b133-9db686fd5aab",
+      "status": "completed",
+      "tool_calls": 13,
+      "unified": {
+        "models": [
+          "gpt-5.5"
+        ],
+        "llm_call_count": 14,
+        "input_tokens": 71493,
+        "output_tokens": 2846,
+        "cache_read_tokens": 44496,
+        "reasoning_tokens": 936,
+        "total_tokens": 74339,
+        "total_cost_usd": 0.233946
+      },
+      "traces": {
+        "langsmith": {
+          "trace_id": "01a0edc6-cb72-7292-b0e8-c276fcb4e761",
+          "url": "https://smith.langchain.com/o/27fdbc2f-224e-4c16-b8d1-f52adab5935a/projects/p/28905472-3cfe-4c94-8cf3-a5c656dcebb0/r/01a0edc6-cb72-7292-b0e8-c276fcb4e761?trace_id=01a0edc6-cb72-7292-b0e8-c276fcb4e761&start_time=2026-09-29T15:27:03.538518"
+        },
+        "logfire": [
+          {
+            "trace_id": "01a0edc6cb5b474fa18c3c9b19460a29",
+            "url": "https://logfire-us.pydantic.dev/matterlab/farmaco-marcel?q=trace_id%3D%2701a0edc6cb5b474fa18c3c9b19460a29%27&traceId=01a0edc6cb5b474fa18c3c9b19460a29"
+          }
+        ]
+      }
+    },
+    {
+      "turn_index": 1,
+      "turn_id": "ee4d2438-3578-4409-9cb4-eb0147c9190b",
+      "status": "completed",
+      "tool_calls": 1,
+      "unified": {
+        "models": [
+          "gpt-5.5"
+        ],
+        "llm_call_count": 2,
+        "input_tokens": 20021,
+        "output_tokens": 143,
+        "cache_read_tokens": 9274,
+        "reasoning_tokens": 39,
+        "total_tokens": 20164,
+        "total_cost_usd": 0.062662
+      },
+      "traces": {
+        "langsmith": {
+          "trace_id": "01a0edca-003c-7771-b56a-45a080f262b2",
+          "url": "https://smith.langchain.com/o/27fdbc2f-224e-4c16-b8d1-f52adab5935a/projects/p/28905472-3cfe-4c94-8cf3-a5c656dcebb0/r/01a0edca-003c-7771-b56a-45a080f262b2?trace_id=01a0edca-003c-7771-b56a-45a080f262b2&start_time=2026-09-29T15:30:33.660448"
+        },
+        "logfire": [
+          {
+            "trace_id": "01a0edca00281ffabdc01665560b6035",
+            "url": "https://logfire-us.pydantic.dev/matterlab/farmaco-marcel?q=trace_id%3D%2701a0edca00281ffabdc01665560b6035%27&traceId=01a0edca00281ffabdc01665560b6035"
+          }
+        ]
+      }
+    },
+    {
+      "turn_index": 2,
+      "turn_id": "ee45a8e6-584d-4496-9fbe-984af97f76d2",
+      "status": "completed",
+      "tool_calls": 1,
+      "unified": {
+        "models": [
+          "gpt-5.5"
+        ],
+        "llm_call_count": 2,
+        "input_tokens": 24246,
+        "output_tokens": 184,
+        "cache_read_tokens": 9786,
+        "reasoning_tokens": 9,
+        "total_tokens": 24430,
+        "total_cost_usd": 0.082713
+      },
+      "traces": {
+        "langsmith": {
+          "trace_id": "01a0eea9-5a34-7af0-a691-c46b0065d77a",
+          "url": "https://smith.langchain.com/o/27fdbc2f-224e-4c16-b8d1-f52adab5935a/projects/p/28905472-3cfe-4c94-8cf3-a5c656dcebb0/r/01a0eea9-5a34-7af0-a691-c46b0065d77a?trace_id=01a0eea9-5a34-7af0-a691-c46b0065d77a&start_time=2026-09-29T19:34:31.222426"
+        },
+        "logfire": [
+          {
+            "trace_id": "01a0eea95a1ca98bc9e145a4c9842d36",
+            "url": "https://logfire-us.pydantic.dev/matterlab/farmaco-marcel?q=trace_id%3D%2701a0eea95a1ca98bc9e145a4c9842d36%27&traceId=01a0eea95a1ca98bc9e145a4c9842d36"
+          }
+        ]
+      }
+    },
+    {
+      "turn_index": 3,
+      "turn_id": "688e19b5-f00b-4a95-8200-1c048eecad01",
+      "status": "completed",
+      "tool_calls": 14,
+      "unified": {
+        "models": [
+          "gpt-5.5"
+        ],
+        "llm_call_count": 20,
+        "input_tokens": 221238,
+        "output_tokens": 4485,
+        "cache_read_tokens": 195256,
+        "reasoning_tokens": 2062,
+        "total_tokens": 225723,
+        "total_cost_usd": 0.353421
+      },
+      "traces": {
+        "langsmith": {
+          "trace_id": "01a0eea9-e0ac-7400-9883-efe5a90d73fb",
+          "url": "https://smith.langchain.com/o/27fdbc2f-224e-4c16-b8d1-f52adab5935a/projects/p/28905472-3cfe-4c94-8cf3-a5c656dcebb0/r/01a0eea9-e0ac-7400-9883-efe5a90d73fb?trace_id=01a0eea9-e0ac-7400-9883-efe5a90d73fb&start_time=2026-09-29T19:35:05.645006"
+        },
+        "logfire": [
+          {
+            "trace_id": "01a0eea9e092388e25e402b2897c3ab4",
+            "url": "https://logfire-us.pydantic.dev/matterlab/farmaco-marcel?q=trace_id%3D%2701a0eea9e092388e25e402b2897c3ab4%27&traceId=01a0eea9e092388e25e402b2897c3ab4"
+          }
+        ]
+      }
+    }
+  ]
+}
