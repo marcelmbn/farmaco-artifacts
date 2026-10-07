@@ -1,0 +1,30 @@
+{
+  "judged_at": "2026-10-07T18:48:30.491451+00:00",
+  "judge_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "rubric": null,
+  "overall_median": 10,
+  "verdicts": [
+    "pass"
+  ],
+  "judge_cost_usd": 0.166407,
+  "attempts": [
+    {
+      "workspace": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/standalone-codex/runs-judge/13fee8400bb66c39",
+      "error": null,
+      "judgment": {
+        "task_completion": 10,
+        "scientific_correctness": 10,
+        "evidence_consistency": 10,
+        "overall": 10,
+        "verdict": "pass",
+        "issues": [],
+        "rationale": "Verified the CSV, SQLite records, 50 conformer SDFs, and 49 overlay SDFs. Structures preserve input connectivity and specified stereochemistry, with valid 3D coordinates and rigid overlays. All reported scores and ranks match the database, and combined scores equal shape plus color. Independent scoring of the saved poses reproduced both scores within 0.000007. The documented RDKit shape/pharmacophore method with equal optimization weights is appropriate for the requested comparison."
+      },
+      "latency_seconds": 271.1,
+      "exit_code": 0,
+      "total_tokens": 338885,
+      "cost_usd": 0.166407
+    }
+  ]
+}

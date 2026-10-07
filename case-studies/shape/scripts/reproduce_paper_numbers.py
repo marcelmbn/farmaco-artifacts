@@ -13,6 +13,35 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = {"modeA": "Fármaco database", "modeB": "Plain tool calls", "codex": "Standalone Codex"}
+# USD per million tokens for gpt-6-sol (input, cached input, output), from the Codex launcher's
+# pricing snapshot.
+PRICE = {"input": 2.0, "cache_read": 0.2, "output": 10.0}
+
+
+def usage(costs):
+    """Calls, token counts, and cost over every LLM call of a run.
+
+    Codex runs have one record. Fármaco runs merge LangSmith (the LangChain agent) and Logfire;
+    in mode A, Logfire holds the pydantic-ai agents inside db_run_workflow (workflow
+    parameterization and subset selection). Logfire's price table has no gpt-6-sol entry and
+    records their cost as 0, so they are priced here at the API rates above.
+    """
+    if "codex" in costs:
+        u = costs["codex"]
+        return {k: u[k] for k in ("models", "llm_call_count", "input_tokens", "cache_read_tokens",
+                                  "output_tokens", "total_tokens")} | {"cost": u["total_cost_usd"]}
+    u = costs["unified"]
+    cost = u["total_cost_usd"]
+    logfire = costs.get("logfire") or {}
+    if logfire.get("llm_call_count") and not logfire.get("total_cost_usd"):
+        cached = logfire.get("cache_read_tokens", 0)
+        cost += (
+            (logfire["input_tokens"] - cached) * PRICE["input"]
+            + cached * PRICE["cache_read"]
+            + logfire["output_tokens"] * PRICE["output"]
+        ) / 1e6
+    return {k: u[k] for k in ("models", "llm_call_count", "input_tokens", "cache_read_tokens",
+                              "output_tokens", "total_tokens")} | {"cost": cost}
 
 
 def answer_table(run):
@@ -92,7 +121,7 @@ def main():
     for run, label in RUNS.items():
         meta = json.loads((ROOT / f"log/{run}/metadata.json").read_text())
         costs = json.loads((ROOT / f"log/{run}/costs.json").read_text())
-        usage = costs.get("codex") or costs["langsmith"]
+        totals = usage(costs)
         calls = json.loads((ROOT / f"log/{run}/tool_calls.json").read_text())
         answer, stored = answer_table(run), persisted(run)
         combined = {cid: row[3] for cid, row in answer.items()}
@@ -114,16 +143,16 @@ def main():
         table.append({
             "configuration": label,
             "run": run,
-            "model": ",".join(usage["models"]),
+            "model": ",".join(totals["models"]),
             "user_turns": 1,
             "wall_clock_s": meta["latency_seconds"],
-            "llm_calls": usage["llm_call_count"],
+            "llm_calls": totals["llm_call_count"],
             "tool_calls": len(calls),
-            "input_tokens": usage["input_tokens"],
-            "cached_input_tokens": usage["cache_read_tokens"],
-            "output_tokens": usage["output_tokens"],
-            "total_tokens": usage["total_tokens"],
-            "llm_cost_usd": round(usage["total_cost_usd"], 4),
+            "input_tokens": totals["input_tokens"],
+            "cached_input_tokens": totals["cache_read_tokens"],
+            "output_tokens": totals["output_tokens"],
+            "total_tokens": totals["total_tokens"],
+            "llm_cost_usd": round(totals["cost"], 4),
             "compounds_ranked": len(answer),
             "fidelity_issues": len(problems),
             "spearman_vs_reference": round(spearman(combined, ref), 3),
@@ -142,7 +171,7 @@ def main():
     with open(ROOT / "analysis/rankings.csv", "w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=["Compound_ID", "Drug_Name", "reference", *RUNS])
         writer.writeheader()
-        writer.writerows(sorted(wide.values(), key=lambda r: -r["reference"]))
+        writer.writerows(sorted(wide.values(), key=lambda r: (-r["reference"], r["Compound_ID"])))
     for row in table:
         print(json.dumps(row, ensure_ascii=False))
 

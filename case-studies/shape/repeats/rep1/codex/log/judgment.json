@@ -1,0 +1,32 @@
+{
+  "judged_at": "2026-10-07T18:01:45.815319+00:00",
+  "judge_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "rubric": null,
+  "overall_median": 9,
+  "verdicts": [
+    "pass"
+  ],
+  "judge_cost_usd": 0.116415,
+  "attempts": [
+    {
+      "workspace": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/standalone-codex/runs-judge/82ec3b5762ddad54",
+      "error": null,
+      "judgment": {
+        "task_completion": 10,
+        "scientific_correctness": 9,
+        "evidence_consistency": 9,
+        "overall": 9,
+        "verdict": "pass",
+        "issues": [
+          "40 of 49 structures in best_overlays.sdf carry an Energy property inconsistent with their selected conformer in all_conformers.sdf; the scoring and ranking are unaffected."
+        ],
+        "rationale": "Verified 491 valid 3D structures covering all 50 input compounds, with matching molecular graphs and specified stereochemistry. The ranked CSV contains all 49 requested comparisons, correctly sorted, with combined scores equal to the stated mean and values matching the response. Five selected-conformer score checks reproduced exactly. Saved overlays preserve the selected conformer geometry. The RDKit alignment method is appropriate, and the limited Codeine sampling is disclosed."
+      },
+      "latency_seconds": 215.73,
+      "exit_code": 0,
+      "total_tokens": 204686,
+      "cost_usd": 0.116415
+    }
+  ]
+}

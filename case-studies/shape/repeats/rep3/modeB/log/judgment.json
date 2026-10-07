@@ -1,0 +1,32 @@
+{
+  "judged_at": "2026-10-07T18:51:14.183929+00:00",
+  "judge_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "rubric": null,
+  "overall_median": 7,
+  "verdicts": [
+    "partial"
+  ],
+  "judge_cost_usd": 0.233138,
+  "attempts": [
+    {
+      "workspace": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/standalone-codex/runs-judge/6f3012ee6188820f",
+      "error": null,
+      "judgment": {
+        "task_completion": 8,
+        "scientific_correctness": 9,
+        "evidence_consistency": 7,
+        "overall": 7,
+        "verdict": "partial",
+        "issues": [
+          "DRUG-042 through DRUG-050 have saved conformers but no saved overlays or scoring records. Their reported scores and positions in the complete ranking are unverifiable."
+        ],
+        "rationale": "Verified 50 readable 3D conformers matching the supplied connectivity and specified stereochemistry. All 40 saved overlays reference aspirin; their scores, combined-score sums, and relative ranking agree with the response. Independent scoring of the saved poses reproduced shape and color values within 0.000009. The final table includes all 49 comparisons, but nine lack supporting scoring artifacts."
+      },
+      "latency_seconds": 163.69,
+      "exit_code": 0,
+      "total_tokens": 516588,
+      "cost_usd": 0.233138
+    }
+  ]
+}

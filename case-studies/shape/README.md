@@ -43,6 +43,13 @@ binding or activity predictions.
 - `scripts/reference_overlay.py`: RDKit and Open Babel; writes the reference ranking (about 2 min).
 - `scripts/reproduce_paper_numbers.py`: standard library only. Re-derives every number below and
   prints `MISMATCH` on any disagreement between a delivered table and the run's persisted results.
+- `repeats/rep1/` to `repeats/rep3/`: three further runs of each architecture (see *Repeated
+  runs*), each as `<run>/log/` (run record, cost record, and the judge's `judgment.json`) and
+  `<run>/data/` (working directory without Python environments, caches, or the generated
+  `AGENTS.md`). The NVIDIA NIM key that the Codex instructions carried is replaced by
+  `nvapi-REDACTED` in the Codex event logs.
+- `scripts/repeated_runs.py`: standard library only. Writes `analysis/repeated_runs.csv` (per run)
+  and `analysis/repeated_runs_summary.csv` (mean, standard deviation, coefficient of variation).
 
 ## What the three runs did
 
@@ -50,13 +57,13 @@ binding or activity predictions.
 |---|---:|---:|---:|
 | User turns | 1 | 1 | 1 |
 | Wall clock | **132 s** | 334 s | 660 s |
-| LLM calls | 15 | 12 | 30 |
+| LLM calls | 21 | 12 | 30 |
 | Tool calls | 15 | 55 | 24 |
-| Input tokens | 83,576 | 211,862 | 539,348 |
+| Input tokens | 93,547 | 211,862 | 539,348 |
 | Cached input tokens (included above) | 28,104 | 82,797 | 489,600 |
-| Output tokens | 3,664 | 9,764 | 8,834 |
-| Total tokens | **87,240** | 221,626 | 548,182 |
-| LLM cost (USD) | **0.15** | 0.37 | 0.29 |
+| Output tokens | 4,545 | 9,764 | 8,834 |
+| Total tokens | **98,092** | 221,626 | 548,182 |
+| LLM cost (USD) | **0.18** | 0.37 | 0.29 |
 | Conformers per probe / per aspirin | 1 / 1 | 1 / 1 | 10 / 3 |
 | Compounds ranked | 49 / 49 | 49 / 49 | 49 / 49 |
 | Delivered table matches persisted results | yes | yes | yes |
@@ -64,14 +71,17 @@ binding or activity predictions.
 **Mode A** issued two workflow calls for the scientific work: one generated a conformer for each of
 the 50 imported ligands, and one compared the 49 probes against aspirin. Both wrote their results,
 structures and metrics into `farmaco.db`; the agent never saw an individual overlay payload, and
-assembled the ranked table with one SQL query. Mode A's token count includes the data-ingestion
-sub-agent that mapped the CSV columns.
+assembled the ranked table with one SQL query. Mode A's counts include six calls made inside the
+workflow tool: a parameterization agent per workflow call and a subset-selection agent that picks
+the ligands to process. These pydantic-ai agents are traced through Logfire, whose price table has
+no `gpt-6-sol` entry and records their cost as zero; the scripts price them at the `gpt-6-sol` API
+rates (USD 2.00, 0.20, and 10.00 per million input, cached input, and output tokens).
 
 **Mode B** generated conformers with RDKit in its Python tool, fell back to
 `raw_generate_ligand_conformer` for codeine, and issued 49 individual `raw_shape_feature_compare`
 calls — one JSON result per compound in its context. To write its ranked CSV it then re-typed all
-49 score triples from its context into a Python call. That accounts for the 2.5-fold token count
-and cost of mode A on the same model and the same underlying tool code.
+49 score triples from its context into a Python call. That accounts for more than twice the token
+count and cost of mode A on the same model and the same underlying tool code.
 
 **Codex** spent its first calls creating a virtual environment and installing RDKit, wrote a
 151-line `shape_compare.py`, and needed three versions of it: the first run stopped when MMFF optimization of an atorvastatin
@@ -110,13 +120,54 @@ conformer per compound — a choice the agent made, since the conformer workflow
 so score below the best attainable overlay, whereas Codex took the best of 30 conformer pairs per
 probe and comes closer to the reference, which uses the same best-of-pairs procedure with more
 pairs. Between the two single-conformer runs, the database-backed run matched the plain-tool-call
-ranking quality (ρ 0.917 against 0.944, identical top-10 overlap) at 39 % of the wall clock, 39 %
-of the tokens and 41 % of the cost.
+ranking quality (ρ 0.917 against 0.944, identical top-10 overlap) at 39 % of the wall clock, 44 %
+of the tokens and 49 % of the cost.
+
+## Repeated runs
+
+To sample run-to-run variation, the same prompt and input were run three more times per
+architecture on 2026-10-07 between 17:34 and 18:54 UTC, interleaved (A, B, Codex, A, B, Codex, …)
+with Fármaco's `eval/scripts/compare_modes.py --runs` workflow. All nine runs completed in one
+user turn and delivered a complete, internally consistent 49-compound table. Each run was also
+scored by a blinded reviewer: a separate Codex session (`gpt-6.1-sol`, high reasoning effort)
+that saw the task, the final answer, and a copy of the working directory including `farmaco.db`,
+but not the architecture, cost, or duration, and could recompute results itself.
+
+| Mean ± SD over 3 runs (CV) | Mode A (database) | Mode B (plain tool calls) | Standalone Codex |
+|---|---:|---:|---:|
+| Wall clock (s) | **158 ± 45** (29 %) | 397 ± 45 (11 %) | 448 ± 92 (20 %) |
+| Total tokens | **110,117 ± 8,986** (8 %) | 262,439 ± 40,785 (16 %) | 823,980 ± 463,469 (56 %) |
+| LLM cost (USD) | **0.204 ± 0.018** (9 %) | 0.384 ± 0.062 (16 %) | 0.338 ± 0.130 (39 %) |
+| Conformers per compound | 1 | 1 | 8–20 |
+| Spearman ρ to reference | 0.920 ± 0.010 | 0.929 ± 0.017 | 0.931 ± 0.078 |
+| Top-10 overlap with reference | 7.3 ± 0.6 | 7.3 ± 1.2 | 8.3 ± 0.6 |
+| Salicylic acid ranked first | 1 of 3 | 2 of 3 | 3 of 3 |
+| Reviewer score (0–10) | 9.7 ± 0.6 | 8.0 ± 1.0 | 9.0 ± 0.0 |
+| Reviewer verdicts | 3 pass | 2 pass, 1 partial | 3 pass |
+
+Token and cost totals cover every LLM call, including the five or six calls per mode A run made
+inside the workflow tool (7–10 k tokens), priced as in the single-run table above.
+
+The efficiency ordering of the first runs holds: mode A was fastest and cheapest in every
+repetition and used the fewest tokens, at less than half the tokens and about half the cost of
+mode B. Codex varied most: its token count ranged from 382 k to 1.31 M depending on how many
+script revisions it needed. Ranking quality was similar on average; the single-conformer runs
+of modes A and B agreed with the reference with little spread, whereas Codex, which chose between
+8 and 20 conformers per compound, ranged from ρ = 0.84 to 0.98. With one conformer per compound,
+the top rank is sensitive to the generated geometry: three of the six single-conformer runs placed
+metronidazole or paracetamol above salicylic acid. In all three Codex repeats the combined score
+is the mean of shape and color rather than their sum, which leaves the ranking unchanged.
+
+The reviewer flagged only reproducibility details for mode A (conformer settings not recorded),
+missing overlay records for DRUG-042 to DRUG-050 in one mode B run (the scores could not be
+verified from the saved files), and stale or inconsistent metadata in the Codex overlay files.
 
 ## Limitations
 
-- One run per architecture; run-to-run variation in agent choices (for example, the number of
-  conformers) is not sampled.
+- The detailed single-run comparison above uses one run per architecture; *Repeated runs* adds
+  three runs each, still too few for firm statistical statements.
+- The blinded reviewer is a language model from the same family as the agents and scored each run
+  once.
 - The reference is a better-sampled solution of the same scoring function, not ground truth; it
   favours runs that searched more conformers by construction.
 - Wall clock includes service and environment overheads specific to each setup, notably Codex's

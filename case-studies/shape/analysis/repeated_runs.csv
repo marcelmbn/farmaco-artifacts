@@ -1,0 +1,10 @@
+repeat,configuration,run,wall_clock_s,llm_calls,total_tokens,llm_cost_usd,compounds_ranked,combined_definition,top_ranked,fidelity_issues,spearman_vs_reference,kendall_vs_reference,top10_overlap_vs_reference,top1_matches_reference,judge_overall,judge_verdict
+rep1,Fármaco database,modeA,204.74,21,106596,0.2051,49,sum,Metronidazole,0,0.914,0.743,8,False,10,pass
+rep1,Plain tool calls,modeB,448.25,20,284329,0.3699,49,sum,Salicylic acid,0,0.949,0.823,8,True,8,pass
+rep1,Standalone Codex,codex,490.2,63,1306432,0.4681,49,mean,Salicylic acid,0,0.969,0.872,8,True,9,pass
+rep2,Fármaco database,modeA,115.02,21,103424,0.1852,49,sum,Salicylic acid,0,0.931,0.787,7,True,9,pass
+rep2,Plain tool calls,modeB,380.46,15,287605,0.4517,49,sum,Salicylic acid,0,0.918,0.755,6,True,9,pass
+rep2,Standalone Codex,codex,342.94,20,382171,0.2078,49,mean,Salicylic acid,0,0.983,0.918,9,True,9,pass
+rep3,Fármaco database,modeA,153.55,27,120330,0.2218,49,sum,Paracetamol,0,0.914,0.748,7,False,10,pass
+rep3,Plain tool calls,modeB,363.0,12,215383,0.3292,49,sum,Paracetamol,0,0.92,0.753,8,False,7,partial
+rep3,Standalone Codex,codex,510.66,36,783336,0.3378,49,mean,Salicylic acid,0,0.841,0.668,8,True,9,pass
