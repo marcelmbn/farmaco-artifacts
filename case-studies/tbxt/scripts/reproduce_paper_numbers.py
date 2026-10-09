@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Regenerate every statistic reported in the TBXT case study from the shared data.
+Regenerate the TBXT statistics supported by the released data.
 
 Requires only pandas and numpy. Structures are NOT needed: the human set is
-released blinded, and all structure-derived quantities (descriptors, scaffold
-groups, Tanimoto similarities) are pre-computed in the CSVs.
+released blinded. Purchased-compound descriptors and scaffold assignments are
+withheld; their summaries cannot be recomputed from this release.
 
     python reproduce_paper_numbers.py
 """
@@ -60,13 +60,14 @@ print("=" * 66)
 print(f"{'metric':24s} {'agent':>8s} {'human':>8s}")
 for col, lab in [("QED", "mean QED"), ("Ro5_violations", "Ro5 violations"),
                  ("clogP", "mean clogP"), ("MW", "mean MW")]:
-    print(f"{lab:24s} {agent[col].mean():8.2f} {human[col].mean():8.2f}")
+    human_summary = f"{human[col].mean():8.2f}" if col in human else "withheld"
+    print(f"{lab:24s} {agent[col].mean():8.2f} {human_summary:>8s}")
 
 print("\n" + "=" * 66)
 print("CHEMICAL SPACE")
 print("=" * 66)
 n_agent_scaf = agent.murcko_scaffold.nunique()
-n_human_scaf = human.scaffold_group.nunique()
+n_human_scaf = human.scaffold_group.nunique() if "scaffold_group" in human else "withheld"
 print(f"Murcko scaffolds / compounds   agent {n_agent_scaf} / {len(agent)}"
       f"   human {n_human_scaf} / {len(human)}")
 for s in ("agent", "human_purchased"):
@@ -84,5 +85,6 @@ print("ORACLE AGREEMENT (agent set only)")
 print("=" * 66)
 print(f"Spearman(Vina 7ZKF, Boltz pIC50)      {spearman(agent.vina_7zkf, agent.boltz_pIC50_conventional):+.2f}")
 print(f"Spearman(Vina 7ZKF, binding prob)     {spearman(agent.vina_7zkf, agent.raw_binding_probability):+.2f}")
-print("\nAll values above should match the manuscript. Any deviation indicates a")
+print("\nAvailable values above should match the manuscript. Purchased descriptors")
+print("and scaffold assignments are withheld. Any other deviation indicates a")
 print("data or software version difference and should be reported.")

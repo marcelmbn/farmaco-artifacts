@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 r"""
-Regenerate the manuscript figure (panels a-c) from the shared data alone.
+Generate the panels supported by the released TBXT data.
 
-Requires pandas, numpy and matplotlib. No RDKit and no structures: every
-structure-derived quantity was pre-computed into the CSVs, so the figure builds
-identically for the blinded and the open set.
+Requires pandas, numpy and matplotlib. No RDKit and no structures. Purchased
+descriptors are withheld, so panel c shows only the available agent summaries;
+the original manuscript comparison cannot be fully regenerated.
 
     python make_figure.py            # writes fig_case_study.{png,svg} beside this file
 
@@ -126,15 +126,25 @@ ax.set_title("b   Boltz-2 potency", fontsize=FS_TITLE,
 ax = fig.add_axes([PX[2], PY, PWS[2], PH])
 metrics = ["QED", "Ro5\nviol.", "clogP", "MW/100"]
 ev = [agent.QED.mean(), agent.Ro5_violations.mean(), agent.clogP.mean(), agent.MW.mean() / 100]
-ov = [human.QED.mean(), human.Ro5_violations.mean(), human.clogP.mean(), human.MW.mean() / 100]
+human_descriptors_available = all(col in human for col in ("QED", "Ro5_violations", "clogP", "MW"))
+ov = ([human.QED.mean(), human.Ro5_violations.mean(), human.clogP.mean(), human.MW.mean() / 100]
+      if human_descriptors_available else [])
 x = np.arange(len(metrics)); w = 0.46
-ax.bar(x - w / 2, ev, w, color=PLUM, label=f"Fármaco (n={len(agent)})", edgecolor=EDGE, lw=0.4)
-ax.bar(x + w / 2, ov, w, color=TEAL, label=f"Purchased (n={len(human)})", edgecolor=EDGE, lw=0.4)
-for xi, (a, b) in enumerate(zip(ev, ov)):
-    ax.text(xi - w / 2, a + 0.05, f"{a:.2f}", ha="center", fontsize=FS_BAR, color=PLUM, fontweight="bold")
-    ax.text(xi + w / 2, b + 0.05, f"{b:.2f}", ha="center", fontsize=FS_BAR, color=TEAL_D, fontweight="bold")
+agent_x = x - w / 2 if human_descriptors_available else x
+ax.bar(agent_x, ev, w, color=PLUM, label=f"Fármaco (n={len(agent)})", edgecolor=EDGE, lw=0.4)
+for xi, value in zip(agent_x, ev):
+    ax.text(xi, value + 0.05, f"{value:.2f}", ha="center", fontsize=FS_BAR, color=PLUM, fontweight="bold")
+if human_descriptors_available:
+    ax.bar(x + w / 2, ov, w, color=TEAL, label=f"Purchased (n={len(human)})", edgecolor=EDGE, lw=0.4)
+    for xi, value in zip(x + w / 2, ov):
+        ax.text(xi, value + 0.05, f"{value:.2f}", ha="center", fontsize=FS_BAR, color=TEAL_D, fontweight="bold")
+else:
+    ax.text(0.5, 0.95, "Purchased descriptors withheld", transform=ax.transAxes,
+            ha="center", va="top", fontsize=FS_ANNOT, color=EDGE)
 ax.set_xticks(x); ax.set_xticklabels(metrics, fontsize=FS_TICK)
-ax.legend(frameon=False, fontsize=FS_LEGEND, loc="upper right", handlelength=1.2,
+ax.legend(frameon=False, fontsize=FS_LEGEND,
+          loc="upper right" if human_descriptors_available else "upper left",
+          bbox_to_anchor=(1, 1) if human_descriptors_available else (0, 0.86), handlelength=1.2,
           handletextpad=0.5, borderaxespad=0.2, labelspacing=0.3)
 ax.grid(axis="y", ls="--", alpha=0.3); ax.set_axisbelow(True)
 ax.set_ylim(0, max(ev + ov) * 1.30)
@@ -148,6 +158,8 @@ fig.savefig(OUT_SVG, facecolor="white")
 plt.close(fig)
 print(f"WROTE {OUT}")
 print(f"WROTE {OUT_SVG}")
+if not human_descriptors_available:
+    print("Purchased descriptors are withheld; panel c shows agent summaries only.")
 print("For the caption (no longer drawn in the figure):")
 print(f"  Mann-Whitney p     = {p:.2f}  (manuscript reports 0.26)")
 print(f"  max cross-set Tani = {cross.max_tanimoto_to_human.max():.2f}")

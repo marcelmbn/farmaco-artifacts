@@ -39,7 +39,7 @@ python scripts/reproduce_paper_numbers.py
 python scripts/make_figure.py
 ```
 
-The released comparison tables reproduce the principal descriptive results:
+The released comparison tables reproduce the docking and similarity summaries below. Purchased-compound descriptor and scaffold summaries are historical manuscript results and cannot be recomputed from the current blinded release:
 
 - 34 agent-selected and 39 structurally available purchased compounds;
 - docking Mann-Whitney `U = 561.5`, two-sided `p = 0.26`;
@@ -57,7 +57,7 @@ The expert-led campaign purchased 40 compounds. Structures were retrievable for 
 
 Do not add the accession-to-structure or accession-to-supplier mapping to this repository, figures, presentations, or Git history unless the authors explicitly lift the embargo.
 
-Because the structures are blinded, readers can recompute summaries from the released derived values but cannot independently rerun docking, recompute descriptors, or verify scaffold identities for the purchased set. The zero-shared-scaffold result was calculated before blinding and is reported as an author-verified derived result.
+The purchased-compound CSV contains only `compound_id`, `set`, `vina_7zkf`, `vina_7zk2`, `boltz_pIC50_conventional`, and `boltz_binding_probability`. Per-compound descriptors and scaffold assignments are withheld. Readers can recompute docking and Boltz-2 summaries from the released scores but cannot independently rerun docking, recompute descriptors, or verify scaffold identities for the purchased set. `reproduce_paper_numbers.py` marks unavailable summaries as withheld; `make_figure.py` shows only the agent summaries in the drug-likeness panel. The supplied manuscript figures preserve the original aggregate comparison. The zero-shared-scaffold result was calculated before blinding and is reported as an author-verified derived result.
 
 ## Important interpretation and provenance notes
 
@@ -76,7 +76,7 @@ Because the structures are blinded, readers can recompute summaries from the rel
 The normalized analysis tables are:
 
 1. `01_agent_selected_full.csv` - structures, raw agent outputs, common rescoring, and descriptors for 34 selected compounds.
-2. `02_human_purchased_blinded.csv` - blinded common rescoring and derived properties for 39 purchased compounds.
+2. `02_human_purchased_blinded.csv` - blinded identifiers and common docking/Boltz-2 scores for 39 purchased compounds.
 3. `03_published_reference.csv` - five published structures, common docking scores, and reported SPR Kd values.
 4. `04_crossset_similarity.csv` - maximum and mean similarity from each agent compound to the purchased set.
 5. `05_within_set_tanimoto.csv` - within-set pairwise similarities.
