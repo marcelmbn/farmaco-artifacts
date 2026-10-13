@@ -1,0 +1,1 @@
+Can you write your findings regarding the first steps into a markdown file so that a later agent could pick up from this point in time? List all the suggested hits, and all the findings.

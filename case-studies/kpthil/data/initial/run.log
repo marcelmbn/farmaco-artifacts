@@ -1,0 +1,144 @@
+[INFO] Console - predicting pockets for proteins from dataset [KpThiL_refine_011.pdb]
+[INFO] PredictPocketsRoutine - outdir: .
+[INFO] Model - Loading model from directory (v3 format): /opt/p2rank/models/default
+[INFO] FeatureSetup - enabledFeatures: [chem, volsite, protrusion, bfactor, atom_table]
+[INFO] Dataset - processing dataset [KpThiL_refine_011.pdb] using 0 threads
+[INFO] Dataset - 
+------------------------------------------------------------------------------------------------------------------------
+processing [KpThiL_refine_011.pdb] (1/1)
+------------------------------------------------------------------------------------------------------------------------
+
+[INFO] Console - processing [KpThiL_refine_011.pdb] (1/1)
+[INFO] Protein - loading protein [/data/6a2893db88a2e33d0b390d76ea8c2f7f/1a33a901738ef0d86fd04059d1b80121/ede3eccdcd1b05c03ca330c68edffd28/KpThiL_refine_011.pdb]
+[INFO] PdbUtils - loading file [/data/6a2893db88a2e33d0b390d76ea8c2f7f/1a33a901738ef0d86fd04059d1b80121/ede3eccdcd1b05c03ca330c68edffd28/KpThiL_refine_011.pdb]
+[INFO] Struct - all groups in chain A: 315
+[INFO] Struct - all groups in chain B: 316
+[INFO] Struct - all groups in chain A: 315
+[INFO] Struct - 315 groups in chain A
+[INFO] Struct - all groups in chain B: 316
+[INFO] Struct - 316 groups in chain B
+[INFO] Protein - structure atoms: 10955
+[INFO] Protein - protein   atoms: 4593
+[INFO] Protein - loading ligands
+[INFO] SLinkClusterer - clustering [9] elements
+[INFO] SLinkClusterer - clusters: [id:0( 1 ), id:1( 1 ), id:2( 1 ), id:3( 1 ), id:4( 1 ), id:5( 1 ), id:6( 1 ), id:7( 1 ), id:8( 1 )]
+[INFO] SLinkClusterer - clusters together: 9 / 9
+[INFO] Ligands - loading 9 ligands
+[INFO] Ligand - ligand EDO atoms:10
+[INFO] Ligand - ligand EDO atoms:10
+[INFO] Ligand - ligand TPS atoms:38
+[INFO] Ligand - ligand EDO atoms:10
+[INFO] Ligand - ligand TPS atoms:38
+[INFO] Ligand - ligand MG atoms:1
+[INFO] Ligand - ligand MG atoms:1
+[INFO] Ligand - ligand MG atoms:1
+[INFO] Ligand - ligand MG atoms:1
+[INFO] Ligands - ignoring ligand MG with only 1 atoms (min 5)
+[INFO] Ligands - ignoring ligand MG with only 1 atoms (min 5)
+[INFO] Ligands - ignoring ligand MG with only 1 atoms (min 5)
+[INFO] Ligands - ignoring ligand MG with only 1 atoms (min 5)
+[INFO] Ligands - loading 0 ligands
+[INFO] Ligands - Loaded 5 relevant ligands: [EDO, EDO, TPS, EDO, TPS]
+[INFO] FeatureSetup - enabledFeatures: [chem, volsite, protrusion, bfactor, atom_table]
+[INFO] Protein - SAS points: 7767
+[INFO] Protein - exposed protein atoms: 2786 of 4593
+[INFO] SLinkClusterer - clustering [154] elements
+[INFO] SLinkClusterer - clusters: [id:2( 1 ), id:22( 85 ), id:33( 3 ), id:34( 2 ), id:38( 2 ), id:47( 1 ), id:48( 2 ), id:49( 2 ), id:72( 1 ), id:75( 1 ), id:79( 1 ), id:94( 1 ), id:112( 35 ), id:125( 2 ), id:126( 1 ), id:137( 9 ), id:139( 2 ), id:140( 1 ), id:141( 2 )]
+[INFO] SLinkClusterer - clusters together: 154 / 154
+[INFO] PocketPredictor - PREDICTING POCKETS.... ====================================
+[INFO] PocketPredictor - SAS POINTS: 7767
+[INFO] PocketPredictor - LIGANDABLE POINTS: 154
+[INFO] PocketPredictor - CLUSTERS: 19
+[INFO] PocketPredictor - FILTERED CLUSTERS: 4
+[INFO] PocketPredictor - pocket 1 -  surf_atoms:  85   points:  85   score:   33.4
+[INFO] PocketPredictor - pocket 2 -  surf_atoms:  38   points:  35   score:   14.4
+[INFO] PocketPredictor - pocket 3 -  surf_atoms:  12   points:   9   score:    3.4
+[INFO] PocketPredictor - pocket 4 -  surf_atoms:  18   points:   3   score:    1.1
+[INFO] PredictResults - 
+Classifier:  LegacyFlatBinaryForest (/opt/p2rank/models/default) 
+
+N:	 7767
+Positives:	 240
+Negatives:	 7527
+Ratio p/n:	 0.0319
+
+CONFUSION MATRIX
+
+       	TN   	  FP	 (SPC)
+       	FN   	  TP	 (R)
+       	(NPV)	 (P)
+
+Absolute:
+       	 pred[0]	  pred[1]
+obs[0] 	 7409	  118	 98.4
+obs[1] 	 204	  36	 15.0
+       	 97.3	  23.4
+
+Relative:
+       	 95.4	 1.5
+       	 2.6	 .5
+
+METRICS
+
+ACC:	 0.9585	 accuracy
+P:	 0.2338	 precision / positive predictive value    		TP / (TP + FP)
+R:	 0.15	 recall / sensitivity / true positive rate		TP / (TP + FN)
+NPV:	 0.9732	 negative predictive value       		TN / (TN + FN)
+SPC:	 0.9843	 specificity / true negative rate		TN / (TN + FP)
+
+TPX:	 0.1006	 TP / (TP + FN + FP)
+AUPRC:	 0.1426	 area under PR curve
+AUC:	 0.815	 area under ROC curve
+F1:	 0.1827	 f-measure
+MCC:	 0.1667	 Matthews correlation coefficient
+
+
+
+[INFO] Console - 
+Success Rates:
+tolerances:	[0]	[1]	[2]	[4]	[10]	[99]
+DCA(2.0)	.0	.0	.0	.0	.0	.0
+DCA(3.0)	20.0	20.0	20.0	20.0	20.0	20.0
+DCA(4.0)	20.0	20.0	20.0	20.0	20.0	20.0
+DCA(5.0)	40.0	40.0	40.0	40.0	40.0	40.0
+DCA(6.0)	40.0	40.0	40.0	40.0	40.0	40.0
+DCA(7.0)	40.0	40.0	40.0	40.0	40.0	40.0
+DCA(8.0)	40.0	40.0	40.0	40.0	40.0	40.0
+DCA(9.0)	40.0	40.0	40.0	40.0	40.0	40.0
+DCA(10.0)	40.0	40.0	40.0	40.0	40.0	40.0
+DCA(11.0)	40.0	40.0	40.0	40.0	40.0	40.0
+DCA(12.0)	40.0	40.0	40.0	40.0	40.0	40.0
+DCC(4.0)	.0	.0	.0	.0	.0	.0
+DCC(5.0)	.0	.0	.0	.0	.0	.0
+DCC(6.0)	.0	.0	.0	.0	.0	.0
+DCC(7.0)	.0	.0	.0	.0	.0	.0
+DCC(8.0)	.0	.0	.0	.0	.0	.0
+DCC(9.0)	.0	.0	.0	.0	.0	.0
+DCC(10.0)	20.0	20.0	20.0	20.0	20.0	20.0
+DCC(11.0)	20.0	20.0	20.0	20.0	20.0	20.0
+DCC(12.0)	40.0	40.0	40.0	40.0	40.0	40.0
+DCC(13.0)	40.0	40.0	40.0	40.0	40.0	40.0
+DCC(14.0)	40.0	40.0	40.0	40.0	40.0	40.0
+DSO(0.7)	.0	.0	.0	.0	.0	.0
+DSO(0.6)	.0	.0	.0	.0	.0	.0
+DSO(0.5)	.0	.0	.0	.0	.0	.0
+DSO(0.4)	.0	.0	.0	.0	.0	.0
+DSO(0.3)	.0	.0	.0	.0	.0	.0
+DSO(0.2)	.0	.0	.0	.0	.0	.0
+DSO(0.1)	40.0	40.0	40.0	40.0	40.0	40.0
+DSWO(1.0;0.2)	.0	.0	.0	.0	.0	.0
+DSWO(0.9;0.2)	.0	.0	.0	.0	.0	.0
+DSWO(0.8;0.2)	.0	.0	.0	.0	.0	.0
+DSWO(0.7;0.2)	.0	.0	.0	.0	.0	.0
+DSWO(0.6;0.2)	.0	.0	.0	.0	.0	.0
+DSWO(0.5;0.2)	.0	.0	.0	.0	.0	.0
+DSWO(0.4;0.2)	20.0	20.0	20.0	20.0	20.0	20.0
+DSWO(0.3;0.2)	40.0	40.0	40.0	40.0	40.0	40.0
+DSWO(0.2;0.2)	40.0	40.0	40.0	40.0	40.0	40.0
+DSWO(0.1;0.2)	40.0	40.0	40.0	40.0	40.0	40.0
+
+
+[INFO] Console - predicting pockets finished in 0 hours 0 minutes 5.362 seconds
+[INFO] Console - results saved to directory [/data/6a2893db88a2e33d0b390d76ea8c2f7f/1a33a901738ef0d86fd04059d1b80121/ede3eccdcd1b05c03ca330c68edffd28]
+[INFO] Console - 
+[INFO] Console - Finished successfully in 0 hours 0 minutes 6.482 seconds.

@@ -1,0 +1,54 @@
+{
+  "health": {
+    "device": "cuda",
+    "status": "ok"
+  },
+  "request": {
+    "max_length": 16,
+    "num_samples": 64,
+    "smiles": "O=c1c2nc(nc3ccnn13)CN1CCCCC1CCOCCNc1cccc(c1)N2",
+    "top": 5
+  },
+  "response": {
+    "device": "cuda",
+    "max_length": 16,
+    "molecule_count": 1,
+    "num_samples": 64,
+    "predictions": [
+      {
+        "input_smiles": "O=c1c2nc(nc3ccnn13)CN1CCCCC1CCOCCNc1cccc(c1)N2",
+        "results": [
+          {
+            "similarity": 0.372093,
+            "smiles": "C1=C(C2(c3nc4ccnn4c4c3CCCC4)CCN(C3CCOCC3)CC2)CNC12CCOCC2",
+            "synthesis": "- Reaction Index: 96\n  Possible Products:\n  - C1=C(C2(c3nc4ccnn4c4c3CCCC4)CCN(C3CCOCC3)CC2)C2(CCOCC2)NC1\n  - C1=C(C2(c3nc4ccnn4c4c3CCCC4)CCN(C3CCOCC3)CC2)CNC12CCOCC2\n  Reactants:\n  - Reaction Index: 108\n    Possible Products:\n    - BrC1(c2nc3ccnn3c3c2CCCC3)CCN(C2CCOCC2)CC1\n    Reactants:\n    - Reaction Index: 98\n      Possible Products:\n      - OC1(c2nc3ccnn3c3c2CCCC3)CCN(C2CCOCC2)CC1\n      Reactants:\n      - Reaction Index: 108\n        Possible Products:\n        - Brc1nc2ccnn2c2c1CCCC2\n        Reactants:\n        - SMILES: Oc1nc2ccnn2c2c1CCCC2\n          Building Block Index: 135806\n          ID: EN300-1129849\n      - SMILES: O=C1CCN(C2CCOCC2)CC1\n        Building Block Index: 187773\n        ID: EN300-6252404\n  - SMILES: C1=CC2(CCOCC2)NC1\n    Building Block Index: 180005\n    ID: EN300-7430284"
+          },
+          {
+            "similarity": 0.360465,
+            "smiles": "C1=C(C2CN(C3CCOCC3)C2)CN(c2cc(-c3ccccc3)n3nccc3n2)C12CCOCC2",
+            "synthesis": "- Reaction Index: 9\n  Possible Products:\n  - C1=C(C2CN(C3CCOCC3)C2)C2(CCOCC2)N(c2cc(-c3ccccc3)n3nccc3n2)C1\n  - C1=C(C2CN(C3CCOCC3)C2)CN(c2cc(-c3ccccc3)n3nccc3n2)C12CCOCC2\n  Reactants:\n  - Reaction Index: 96\n    Possible Products:\n    - C1=C(C2CN(C3CCOCC3)C2)C2(CCOCC2)NC1\n    - C1=C(C2CN(C3CCOCC3)C2)CNC12CCOCC2\n    Reactants:\n    - Reaction Index: 108\n      Possible Products:\n      - BrC1CN(C2CCOCC2)C1\n      Reactants:\n      - SMILES: OC1CN(C2CCOCC2)C1\n        Building Block Index: 107652\n        ID: EN300-6498197\n    - SMILES: C1=CC2(CCOCC2)NC1\n      Building Block Index: 180005\n      ID: EN300-7430284\n  - SMILES: Clc1cc(-c2ccccc2)n2nccc2n1\n    Building Block Index: 136360\n    ID: EN300-7549234"
+          },
+          {
+            "similarity": 0.357143,
+            "smiles": "c1ccc(-c2cc(N(C3CCOCC3)C3CCN4CCCCC34)n3nccc3n2)cc1",
+            "synthesis": "- Reaction Index: 9\n  Possible Products:\n  - c1ccc(-c2cc(N(C3CCOCC3)C3CCN4CCCCC34)n3nccc3n2)cc1\n  Reactants:\n  - Reaction Index: 43\n    Possible Products:\n    - C1CCN2CCC(NC3CCOCC3)C2C1\n    Reactants:\n    - SMILES: NC1CCOCC1\n      Building Block Index: 6730\n      ID: EN300-49115\n    - SMILES: O=C1CCN2CCCCC12\n      Building Block Index: 10122\n      ID: EN300-53931\n  - Reaction Index: 109\n    Possible Products:\n    - Clc1cc(-c2ccccc2)nc2ccnn12\n    Reactants:\n    - SMILES: Oc1cc(-c2ccccc2)nc2ccnn12\n      Building Block Index: 200756\n      ID: EN300-254980"
+          },
+          {
+            "similarity": 0.348315,
+            "smiles": "Nc1cc(C(C2CCCOC2N2CCCN(C3CCOCC3)CC2)N2C3CCC2CC3)n2nccc2n1",
+            "synthesis": "- Reaction Index: 9\n  Possible Products:\n  - Nc1cc(C(C2CCCOC2N2CCCN(C3CCOCC3)CC2)N2C3CCC2CC3)n2nccc2n1\n  Reactants:\n  - Reaction Index: 108\n    Possible Products:\n    - Nc1cc(C(Br)C2CCCOC2N2CCCN(C3CCOCC3)CC2)n2nccc2n1\n    Reactants:\n    - Reaction Index: 98\n      Possible Products:\n      - Nc1cc(C(O)C2CCCOC2N2CCCN(C3CCOCC3)CC2)n2nccc2n1\n      Reactants:\n      - Reaction Index: 59\n        Possible Products:\n        - O=CC1CCCOC1N1CCCN(C2CCOCC2)CC1\n        Reactants:\n        - SMILES: C1CNCCN(C2CCOCC2)C1\n          Building Block Index: 25951\n          ID: EN300-82183\n        - SMILES: O=CC1=COCCC1\n          Building Block Index: 9614\n          ID: EN300-43151\n      - SMILES: Nc1cc(Cl)n2nccc2n1\n        Building Block Index: 140270\n        ID: EN300-319108\n  - SMILES: C1CC2CCC1N2\n    Building Block Index: 399\n    ID: EN300-27295"
+          },
+          {
+            "similarity": 0.348315,
+            "smiles": "C1=C(C2(c3nc4ccnn4c4c3CCCC4)CCN(C3CCOCC3)CC2)C2(CCOCC2)NC1",
+            "synthesis": "- Reaction Index: 96\n  Possible Products:\n  - C1=C(C2(c3nc4ccnn4c4c3CCCC4)CCN(C3CCOCC3)CC2)C2(CCOCC2)NC1\n  - C1=C(C2(c3nc4ccnn4c4c3CCCC4)CCN(C3CCOCC3)CC2)CNC12CCOCC2\n  Reactants:\n  - Reaction Index: 108\n    Possible Products:\n    - BrC1(c2nc3ccnn3c3c2CCCC3)CCN(C2CCOCC2)CC1\n    Reactants:\n    - Reaction Index: 98\n      Possible Products:\n      - OC1(c2nc3ccnn3c3c2CCCC3)CCN(C2CCOCC2)CC1\n      Reactants:\n      - Reaction Index: 108\n        Possible Products:\n        - Brc1nc2ccnn2c2c1CCCC2\n        Reactants:\n        - SMILES: Oc1nc2ccnn2c2c1CCCC2\n          Building Block Index: 135806\n          ID: EN300-1129849\n      - SMILES: O=C1CCN(C2CCOCC2)CC1\n        Building Block Index: 187773\n        ID: EN300-6252404\n  - SMILES: C1=CC2(CCOCC2)NC1\n    Building Block Index: 180005\n    ID: EN300-7430284"
+          }
+        ],
+        "target_canonical_smiles": "O=c1c2nc(nc3ccnn13)CN1CCCCC1CCOCCNc1cccc(c1)N2"
+      }
+    ],
+    "runtime_seconds": 0.579,
+    "top": 5
+  },
+  "status_code": 200
+}

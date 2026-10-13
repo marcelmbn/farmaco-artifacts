@@ -1,0 +1,46 @@
+{
+  "initial": {
+    "turns": 16,
+    "event_counts": {
+      "human": 16,
+      "thinking": 117,
+      "action": 18,
+      "tool_call": 116,
+      "tool_result": 116
+    },
+    "model_names": [],
+    "supplier_hits_by_phase": {
+      "seed_enamine": 185,
+      "seed_chemdiv": 4,
+      "molmim_enamine": 736,
+      "seed_exact": 0
+    },
+    "initial_seed_hits": 189,
+    "all_raw_supplier_hits": 925,
+    "molmim_generated": 40,
+    "selected_compounds": 50,
+    "pains_passed": 50,
+    "descriptor_valid": 50,
+    "persisted_structures": 0
+  },
+  "continuation": {
+    "turns": 7,
+    "event_counts": {
+      "human": 7,
+      "thinking": 23,
+      "action": 7,
+      "tool_call": 48,
+      "tool_result": 48
+    },
+    "model_names": [],
+    "pocketxmol_generated": 10,
+    "pains_passed": 10,
+    "descriptor_valid": 10,
+    "posebusters_mol_passed": 10,
+    "posebusters_checks_per_conformer": 12,
+    "prexsyn_successes": 9,
+    "prexsyn_failures": 1,
+    "prexsyn_analog_hits": 45,
+    "diffdock_failed": 3
+  }
+}
