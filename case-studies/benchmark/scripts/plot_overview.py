@@ -5,8 +5,7 @@
 """Overview: judge score, latency, cost and peak context per mode, one panel each.
 
 Dots are single runs; the black bar is the 95% CI from resampling tasks. Score shows the mean,
-the skewed metrics the median on a log axis. Latency is stall-adjusted when available; the open
-marker is then the median of the measured latency.
+the skewed metrics the median on a log axis. Latency is stall-adjusted when available.
 """
 
 from __future__ import annotations
@@ -17,7 +16,6 @@ import numpy as np
 from common import (
     DOUBLE_COLUMN,
     INK,
-    INK_SECONDARY,
     METRICS,
     MODE_COLORS,
     MODE_MARKERS,
@@ -72,19 +70,6 @@ def main() -> None:
                 markeredgewidth=0.7,
                 zorder=4 + MODE_ZORDER[mode],
             )
-            raw = np.median([r["raw_latency_s"] for r in mode_runs])
-            if key == "latency_s" and abs(raw - value) > 1:
-                ax.plot(
-                    x + 0.34,
-                    raw,
-                    marker=MODE_MARKERS[mode],
-                    markersize=4.5,
-                    markerfacecolor="white",
-                    color=INK_SECONDARY,
-                    markeredgecolor=INK_SECONDARY,
-                    markeredgewidth=0.7,
-                    zorder=3 + MODE_ZORDER[mode],
-                )
         ax.set_title(title)
         ax.set_ylabel(label)
         metric_axis(ax, key)

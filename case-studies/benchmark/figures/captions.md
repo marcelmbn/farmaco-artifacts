@@ -18,18 +18,16 @@ bootstrap resamples of whole tasks, keeping the runs within each sampled task
 together. Latency, cost, and peak-context axes use logarithmic scales.
 
 Latency uses the stall-adjusted measurements for modes A and B, with approximately
-300-second model-call stalls removed, and measured latency for mode C. This is
+300-second model-call stalls removed, and black-box service latency for mode C. This is
 the adjustment previously noted inside the overview as “stalls removed”.
 
 ## overview.svg
 
-Dots: runs. Bar: 95% CI over tasks. Marker: mean (score) or median. Open marker:
-measured latency.
+Dots: runs. Bar: 95% CI over tasks. Marker: mean (score) or median.
 
 Each panel compares one metric across modes. Filled summary markers show the
-mean judge score or median latency, cost, or peak context. Open markers in the
-latency panel show the median measured latency where it differs from the
-adjusted median by more than one second.
+mean judge score or median latency, cost, or peak context. The latency panel
+shows only the timings used in the analysis, without the unadjusted overlays.
 
 ## per_task.svg
 
