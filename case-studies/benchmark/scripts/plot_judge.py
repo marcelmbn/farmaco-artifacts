@@ -15,10 +15,10 @@ import matplotlib.pyplot as plt
 from common import (
     DOUBLE_COLUMN,
     INK,
-    INK_SECONDARY,
     MODE_COLORS,
     MODE_MARKERS,
     MODE_NAMES,
+    MODE_ZORDER,
     SUBSCORES,
     VERDICT_COLORS,
     VERDICTS,
@@ -26,7 +26,6 @@ from common import (
     load_runs,
     mode_legend,
     modes,
-    run_note,
     save,
     task_bootstrap_ci,
 )
@@ -34,7 +33,7 @@ from common import (
 
 def main() -> None:
     args = cli(__doc__.splitlines()[0])
-    runs, excluded = load_runs(args.package)
+    runs, _ = load_runs(args.package)
     mode_list = modes(runs)
     fig, (scores, shares) = plt.subplots(
         1, 2, figsize=(DOUBLE_COLUMN, 0.9 + 0.32 * len(SUBSCORES)), width_ratios=[1.15, 1]
@@ -48,7 +47,8 @@ def main() -> None:
             if all(r[key] is None for r in mode_runs):
                 continue
             value, low, high = task_bootstrap_ci(mode_runs, key)
-            scores.plot([low, high], [y + offset[mode]] * 2, color=INK, linewidth=0.9, zorder=2)
+            scores.plot([low, high], [y + offset[mode]] * 2, color=INK, linewidth=0.9,
+                        zorder=2 + MODE_ZORDER[mode])
             scores.plot(
                 value,
                 y + offset[mode],
@@ -57,13 +57,13 @@ def main() -> None:
                 color=MODE_COLORS[mode],
                 markeredgecolor="white",
                 markeredgewidth=0.5,
-                zorder=3,
+                zorder=3 + MODE_ZORDER[mode],
             )
     scores.set_yticks(range(len(rows)), [SUBSCORES[k] for k in rows])
     scores.tick_params(axis="y", length=0)
     scores.grid(axis="y", visible=False)
-    scores.set_xlabel("Mean score (0–10)")
-    scores.set_title("Judge sub-scores")
+    scores.set_xlabel("mean score (0–10)")
+    scores.set_title("judge sub-scores")
 
     for y, mode in enumerate(reversed(mode_list)):
         verdicts = [v for r in runs if r["mode"] == mode for v in r["verdicts"]]
@@ -99,8 +99,8 @@ def main() -> None:
     shares.tick_params(axis="y", length=0)
     shares.grid(False)
     shares.spines["left"].set_visible(False)
-    shares.set_xlabel("Share of judge sessions")
-    shares.set_title("Judge verdicts")
+    shares.set_xlabel("share of judge sessions")
+    shares.set_title("judge verdicts")
     # Segments too narrow for an inline label still need one.
     shares.legend(
         handles=[plt.Rectangle((0, 0), 1, 1, color=VERDICT_COLORS[v], label=v) for v in VERDICTS],
@@ -115,14 +115,6 @@ def main() -> None:
     )
 
     mode_legend(fig, mode_list, loc="lower left", bbox_to_anchor=(0.0, 1.0))
-    fig.text(
-        0.0,
-        0.0,
-        "Bars: 95% CI over tasks." + run_note(excluded),
-        color=INK_SECONDARY,
-        fontsize=6.5,
-        va="top",
-    )
     fig.tight_layout(w_pad=2.5)
     save(fig, args.out, "judge")
 

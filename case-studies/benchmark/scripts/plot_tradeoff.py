@@ -14,16 +14,15 @@ import matplotlib.pyplot as plt
 
 from common import (
     DOUBLE_COLUMN,
-    INK_SECONDARY,
     METRICS,
     MODE_COLORS,
     MODE_MARKERS,
+    MODE_ZORDER,
     cli,
     load_runs,
     metric_axis,
     mode_legend,
     modes,
-    run_note,
     save,
     task_bootstrap_ci,
 )
@@ -31,7 +30,7 @@ from common import (
 
 def main() -> None:
     args = cli(__doc__.splitlines()[0])
-    runs, excluded = load_runs(args.package)
+    runs, _ = load_runs(args.package)
     mode_list = modes(runs)
     keys = [k for k in METRICS if k != "overall"]
     score_stat = METRICS["overall"][2]
@@ -54,12 +53,14 @@ def main() -> None:
                         color=MODE_COLORS[mode],
                         alpha=0.45,
                         markeredgewidth=0,
-                        zorder=2,
+                        zorder=2 + MODE_ZORDER[mode],
                     )
             x, x_low, x_high = task_bootstrap_ci(mode_runs, key, stat)
             y, y_low, y_high = task_bootstrap_ci(mode_runs, "overall", score_stat)
-            ax.plot([x_low, x_high], [y, y], color=MODE_COLORS[mode], linewidth=1.1, zorder=3)
-            ax.plot([x, x], [y_low, y_high], color=MODE_COLORS[mode], linewidth=1.1, zorder=3)
+            ax.plot([x_low, x_high], [y, y], color=MODE_COLORS[mode], linewidth=1.1,
+                    zorder=3 + MODE_ZORDER[mode])
+            ax.plot([x, x], [y_low, y_high], color=MODE_COLORS[mode], linewidth=1.1,
+                    zorder=3 + MODE_ZORDER[mode])
             ax.plot(
                 x,
                 y,
@@ -68,11 +69,11 @@ def main() -> None:
                 color=MODE_COLORS[mode],
                 markeredgecolor="white",
                 markeredgewidth=0.8,
-                zorder=4,
+                zorder=4 + MODE_ZORDER[mode],
             )
         metric_axis(ax, key, axis="x")
         ax.set_xlabel(label)
-        ax.set_title(f"Score vs {title.lower()}")
+        ax.set_title(f"score vs {title}")
     metric_axis(axes[0], "overall")
     # Task means span only part of 0-10; start below the lowest instead of at 0.
     lowest = min(line.get_ydata()[0] for line in axes[0].lines)
@@ -80,15 +81,6 @@ def main() -> None:
     axes[0].yaxis.set_major_locator(plt.MultipleLocator(1))
     axes[0].set_ylabel(METRICS["overall"][1])
     mode_legend(fig, mode_list, loc="lower center", bbox_to_anchor=(0.5, 1.0))
-    fig.text(
-        0.0,
-        0.0,
-        "Small: tasks. Large: mode mean score and median metric; lines: 95% CI over tasks."
-        + run_note(excluded),
-        color=INK_SECONDARY,
-        fontsize=6.5,
-        va="top",
-    )
     fig.tight_layout(w_pad=1.2)
     save(fig, args.out, "tradeoff")
 

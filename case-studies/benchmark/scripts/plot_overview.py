@@ -22,17 +22,18 @@ from common import (
     MODE_COLORS,
     MODE_MARKERS,
     MODE_NAMES,
+    MODE_ZORDER,
     cli,
     load_runs,
     metric_axis,
     modes,
-    run_note,
     save,
     task_bootstrap_ci,
 )
 
 
-def strip(ax, x: float, values: list[float], color: str, marker: str, discrete: bool) -> None:
+def strip(ax, x: float, values: list[float], color: str, marker: str, discrete: bool,
+          zorder: float) -> None:
     """Runs as dots left of x. Equal discrete values are spread evenly instead of randomly."""
     if discrete:
         xs, ys = [], []
@@ -44,22 +45,23 @@ def strip(ax, x: float, values: list[float], color: str, marker: str, discrete: 
     else:
         rng = np.random.default_rng(0)
         xs, ys = x - 0.12 + rng.uniform(-0.1, 0.1, len(values)), values
-    ax.scatter(xs, ys, s=5, marker=marker, color=color, alpha=0.45, linewidths=0, zorder=2)
+    ax.scatter(xs, ys, s=5, marker=marker, color=color, alpha=0.45, linewidths=0, zorder=zorder)
 
 
 def main() -> None:
     args = cli(__doc__.splitlines()[0])
-    runs, excluded = load_runs(args.package)
+    runs, _ = load_runs(args.package)
     mode_list = modes(runs)
-    adjusted = any(r["latency_s"] != r["raw_latency_s"] for r in runs)
     fig, axes = plt.subplots(1, len(METRICS), figsize=(DOUBLE_COLUMN, 2.35))
     for ax, (key, (title, label, stat, log, _)) in zip(axes, METRICS.items()):
         for x, mode in enumerate(mode_list):
             mode_runs = [r for r in runs if r["mode"] == mode]
             values = [r[key] for r in mode_runs if r[key] is not None]
-            strip(ax, x, values, MODE_COLORS[mode], MODE_MARKERS[mode], discrete=not log)
+            strip(ax, x, values, MODE_COLORS[mode], MODE_MARKERS[mode], discrete=not log,
+                  zorder=2 + MODE_ZORDER[mode])
             value, low, high = task_bootstrap_ci(mode_runs, key, stat)
-            ax.plot([x + 0.2] * 2, [low, high], color=INK, linewidth=1, zorder=3)
+            ax.plot([x + 0.2] * 2, [low, high], color=INK, linewidth=1,
+                    zorder=3 + MODE_ZORDER[mode])
             ax.plot(
                 x + 0.2,
                 value,
@@ -68,7 +70,7 @@ def main() -> None:
                 color=MODE_COLORS[mode],
                 markeredgecolor="white",
                 markeredgewidth=0.7,
-                zorder=4,
+                zorder=4 + MODE_ZORDER[mode],
             )
             raw = np.median([r["raw_latency_s"] for r in mode_runs])
             if key == "latency_s" and abs(raw - value) > 1:
@@ -78,23 +80,20 @@ def main() -> None:
                     marker=MODE_MARKERS[mode],
                     markersize=4.5,
                     markerfacecolor="white",
+                    color=INK_SECONDARY,
                     markeredgecolor=INK_SECONDARY,
                     markeredgewidth=0.7,
-                    zorder=3,
+                    zorder=3 + MODE_ZORDER[mode],
                 )
-        ax.set_title(title + (" (stalls removed)" if key == "latency_s" and adjusted else ""))
+        ax.set_title(title)
         ax.set_ylabel(label)
         metric_axis(ax, key)
         ax.set_xticks(
-            range(len(mode_list)), [MODE_NAMES[m].replace(" + ", "\n+ ") for m in mode_list]
+            range(len(mode_list)), [MODE_NAMES[m].replace("tool calls", "tool\ncalls") for m in mode_list]
         )
         ax.set_xlim(-0.5, len(mode_list) - 0.5)
         ax.tick_params(axis="x", length=0)
         ax.grid(axis="x", visible=False)
-    note = "Dots: runs. Bar: 95% CI over tasks. Marker: mean (score) or median."
-    if adjusted:
-        note += " Open marker: measured latency."
-    fig.text(0.0, -0.02, note + run_note(excluded), color=INK_SECONDARY, fontsize=6.5, va="top")
     fig.tight_layout(w_pad=1.5)
     save(fig, args.out, "overview")
 

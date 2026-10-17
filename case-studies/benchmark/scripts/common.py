@@ -19,25 +19,54 @@ import numpy as np
 from matplotlib.ticker import FixedLocator, FuncFormatter, LogLocator, NullFormatter
 
 # Mode letters as written by the runners; names as they should appear in the paper.
-MODE_NAMES = {"A": "ElAgente + database", "B": "ElAgente", "C": "Codex"}
+MODE_NAMES = {"A": "Fármaco", "B": "plain tool calls", "C": "Codex"}
 # Fixed per mode (colour follows the entity, never its rank), so a figure with fewer modes keeps
-# the same colours. The first three slots of the validated reference palette; the aqua slot is
-# below 3:1 on white, so every mode also has its own marker shape and a legend entry.
-MODE_COLORS = {"A": "#2a78d6", "B": "#eb6834", "C": "#1baf7a"}
+# the same colours. Teal and amber match the manuscript's AmpC/PGK2 figures;
+# purple matches its TBXT figure. Distinct hues and marker shapes separate the modes.
+MODE_COLORS = {"A": "#27866f", "B": "#d18b26", "C": "#7b5aa6"}
 MODE_MARKERS = {"A": "o", "B": "s", "C": "^"}
+# Within each visual layer, draw Fármaco above plain tool calls above Codex.
+MODE_ZORDER = {"A": 0.2, "B": 0.1, "C": 0.0}
 SUBSCORES = {
-    "task_completion": "Task completion",
-    "scientific_correctness": "Scientific correctness",
-    "evidence_consistency": "Evidence consistency",
-    "overall": "Overall",
+    "task_completion": "task completion",
+    "scientific_correctness": "scientific correctness",
+    "evidence_consistency": "evidence consistency",
+    "overall": "overall",
 }
 VERDICTS = ["pass", "partial", "fail"]
-# Status colours (reserved for verdicts), always shown with their verdict label.
-VERDICT_COLORS = {"pass": "#0ca30c", "partial": "#fab219", "fail": "#d03b3b"}
+# Verdict colours, always shown with their verdict label.
+VERDICT_COLORS = {"pass": "#27866f", "partial": "#d18b26", "fail": "#a54b4b"}
 
-INK = "#0b0b0b"
-INK_SECONDARY = "#52514e"
-GRID = "#e1e0d9"
+INK = "#243b53"
+INK_SECONDARY = "#52606d"
+GRID = "#d9e2ec"
+
+# Scientific task names, checked against prompts/easy/<task>/prompt.md.
+# Keep proper names, target symbols and scientific abbreviations in their standard case.
+TASK_NAMES = {
+    "STK17B_Boltz-2_48": "STK17B binding prediction (48 ligands)",
+    "STK17B_sequence_alignment": "STK17B kinase-domain conservation",
+    "STK17B_structure_sequence": "STK17B structure and sequence",
+    "ampc_admet_comparison": "AmpC hit ADMET comparison",
+    "ampc_docking_validation": "AmpC docking and pose assessment",
+    "ampc_hit_triage": "AmpC hit triage",
+    "ampc_pocket_detection": "AmpC binding-pocket detection",
+    "ampc_screening_analysis": "AmpC screening analysis",
+    "ampc_staged_followup": "AmpC reference binding-mode comparison",
+    "ampc_staged_screening": "AmpC staged hit prioritization",
+    "ampc_synthesis_analogues": "synthesis-supported AmpC analogues",
+    "building_blocks_filter_for_reaction": "amidation building-block selection",
+    "kpthil_sequence_structure": "KpThiL structure prediction",
+    "kpthil_substrate_interactions": "KpThiL substrate recognition",
+    "ligand_cartesian_geometry": "ligand conformer ensembles",
+    "molecular_shape_feature_compare": "3D shape and pharmacophore comparison",
+    "pgk2_pocket_generation": "PGK2 pocket-conditioned generation",
+    "pgk2_property_screen": "PGK2 candidate property screening",
+    "tbxt_complex_prediction": "TBXT co-folding poses",
+    "tbxt_scaffold_elaboration": "TBXT scaffold elaboration",
+    "tyk2_reference_comparison": "TYK2 reference-ligand comparison",
+    "tyk2_template_pose": "TYK2 analogue binding-mode hypotheses",
+}
 # Journal column widths in inches.
 SINGLE_COLUMN = 3.5
 DOUBLE_COLUMN = 7.2
@@ -152,10 +181,10 @@ def _tokens(value: float) -> str:
 # key: (title, axis label, statistic, log axis, tick label). Score shows the mean; the skewed
 # metrics show the median on a log axis.
 METRICS: dict[str, tuple[str, str, Callable, bool, Callable[[float], str]]] = {
-    "overall": ("Judge score", "Score (0–10)", np.mean, False, lambda v: f"{v:g}"),
-    "latency_s": ("Latency", "Seconds per run", np.median, True, lambda v: f"{v:,.0f}"),
-    "cost_usd": ("Cost", "USD per run", np.median, True, lambda v: f"${v:g}"),
-    "peak_context": ("Peak context", "Input tokens", np.median, True, _tokens),
+    "overall": ("judge score", "score (0–10)", np.mean, False, lambda v: f"{v:g}"),
+    "latency_s": ("latency", "seconds per run", np.median, True, lambda v: f"{v:,.0f}"),
+    "cost_usd": ("cost", "USD per run", np.median, True, lambda v: f"${v:g}"),
+    "peak_context": ("peak context", "input tokens", np.median, True, _tokens),
 }
 
 
@@ -173,14 +202,8 @@ def metric_axis(ax: plt.Axes, key: str, axis: str = "y") -> None:
     target.set_major_formatter(FuncFormatter(lambda v, _pos: label(v)))
 
 
-def run_note(excluded: list[dict]) -> str:
-    if not excluded:
-        return ""
-    return f" {len(excluded)} run(s) ending in a runner error excluded."
-
-
 def task_label(task: str) -> str:
-    return task.replace("_", " ")
+    return TASK_NAMES[task]
 
 
 def mode_legend(fig: plt.Figure, mode_list: Sequence[str], **kwargs) -> None:
@@ -203,7 +226,10 @@ def mode_legend(fig: plt.Figure, mode_list: Sequence[str], **kwargs) -> None:
 
 def save(fig: plt.Figure, out: Path, name: str) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out / f"{name}.svg", metadata={"Date": None})
+    path = out / f"{name}.svg"
+    fig.savefig(path, metadata={"Date": None})
+    # Matplotlib leaves spaces at the end of SVG path lines.
+    path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
     plt.close(fig)
     print(out / f"{name}.svg")
 

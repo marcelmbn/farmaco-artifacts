@@ -11,20 +11,20 @@ runs of that task, and the grey line spans the modes.
 from __future__ import annotations
 
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FixedLocator
 
 from common import (
     DOUBLE_COLUMN,
     GRID,
-    INK_SECONDARY,
     METRICS,
     MODE_COLORS,
     MODE_MARKERS,
+    MODE_ZORDER,
     cli,
     load_runs,
     metric_axis,
     mode_legend,
     modes,
-    run_note,
     save,
     task_label,
 )
@@ -32,7 +32,7 @@ from common import (
 
 def main() -> None:
     args = cli(__doc__.splitlines()[0])
-    runs, excluded = load_runs(args.package)
+    runs, _ = load_runs(args.package)
     mode_list = modes(runs)
     tasks = sorted({r["task"] for r in runs}, key=str.lower, reverse=True)  # A at the top
     height = 0.75 + 0.16 * len(tasks)
@@ -67,23 +67,18 @@ def main() -> None:
                     markeredgecolor="white",
                     markeredgewidth=0.5,
                     linestyle="",
-                    zorder=2,
+                    zorder=2 + MODE_ZORDER[mode],
                 )
         ax.set_title(title)
         metric_axis(ax, key, axis="x")
+        if key == "cost_usd":
+            # Keep currency labels apart in the narrow task panels.
+            ax.xaxis.set_major_locator(FixedLocator([0.05, 0.2, 1.0]))
         ax.grid(axis="y", visible=False)
         ax.tick_params(axis="y", length=0)
         ax.set_ylim(-0.7, len(tasks) - 0.3)
     axes[0].set_yticks(range(len(tasks)), [task_label(t) for t in tasks])
     mode_legend(fig, mode_list, loc="lower center", bbox_to_anchor=(0.5, 1.0))
-    fig.text(
-        0.0,
-        0.0,
-        "Mean score or median per task over its runs." + run_note(excluded),
-        color=INK_SECONDARY,
-        fontsize=6.5,
-        va="top",
-    )
     fig.tight_layout(w_pad=1.0)
     save(fig, args.out, "per_task")
 
