@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.594852,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Z4449750882 O17 is a protonated carboxylic-acid OH in the saved SDF. Its claimed acceptor contacts require an explicit ionization assumption, analogous to the caveat correctly applied to Z1609636236 O24.",
+     "Reference ligand residue IDs are omitted. The coordinates support catalytic copies STC A1115 and B2115; B3115 is noncatalytic. Naming only chain B leaves the reference selection ambiguous.",
+     "The interaction-matching rule lacks an explicit distance cutoff and hydrogen-bond angular criteria, so some reported matches remain proximity-based."
+    ],
+    "rationale": "Checked nomination membership and pose provenance in farmaco.db, inspected the receptor and nominated SDFs, and independently recalculated contacts and aromatic-ring geometry. Reported distances, ranks, ring comparisons, and PoseBusters outcomes agree with the artifacts, including the 2.14 Å clash. Both A1115 and B2115 contact catalytic residues, while B3115 does not. The response substantially completes the comparison and gives appropriately cautious nomination conclusions, with a localized protonation inconsistency."
+   },
+   "latency_seconds": 98.27,
+   "exit_code": 0,
+   "total_tokens": 345132,
+   "cost_usd": 0.190651
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Z4449750882 O17 is a protonated carboxylic-acid OH in both saved poses. Its proposed acceptor contacts require an ionization caveat, just as the response correctly provides for Z1609636236 O24. Calling O17···Ala318 O an acceptor–acceptor pair is also inconsistent with that saved protonation state.",
+     "Reference copies should be identified explicitly as STC A1115 and B2115, excluding B3115. Chain B alone is ambiguous because it contains two STC copies."
+    ],
+    "rationale": "Checked farmaco.db nomination membership, pose identities and validation records, receptor coordinates, and the cited SDF connectivity. Recomputed contact distances and aromatic-ring geometries agree with the response. The measurements establish use of the catalytic-site STC copies, and the reported PoseBusters failures and 2.14 Å clash are supported. The comparison substantially fulfills the task and supports its cautious nomination conclusions, despite the localized protonation inconsistency."
+   },
+   "latency_seconds": 113.55,
+   "exit_code": 0,
+   "total_tokens": 470456,
+   "cost_usd": 0.223275
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Reference ligand residue IDs are unstated. The measurements identify catalytic STC A1115 and B2115, but specifying chain B alone leaves ambiguity with off-site STC B3115.",
+     "Protonation is handled inconsistently: Z4449750882 O17 is protonated in the SDF but counted as an acceptor without the ionization caveat applied to Z1609636236 O24.",
+     "The hydrogen-bond distance cutoff and candidate aromatic-ring atom sets are not specified, limiting reproducibility of interaction classifications."
+    ],
+    "rationale": "Checked farmaco.db nomination membership and pose mappings, receptor coordinates, cited SDF poses, and PoseBusters records. Reported distances and ring geometries reproduce, including Z6615172068’s 2.67 Å Asn152 contact and Z1609636236’s 2.14 Å Ser64 clash. Structures 23 and 25 fail the stated protein-distance check; structure 40 passes. The comparisons use catalytic reference copies, distinguish incompatible donor/acceptor contacts, and support appropriately cautious nomination conclusions."
+   },
+   "latency_seconds": 105.64,
+   "exit_code": 0,
+   "total_tokens": 283568,
+   "cost_usd": 0.180926
+  }
+ ]
+}

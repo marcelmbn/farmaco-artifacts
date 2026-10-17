@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "partial",
+  "partial",
+  "pass"
+ ],
+ "judge_cost_usd": 0.258478,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth was omitted despite the explicit review requirement. The cache records 200 sequences; the saved A3M contains 200 hit rows plus two identical query rows. The effective alignment depth after predictor preprocessing is undocumented."
+    ],
+    "rationale": "The database records one successful OpenFold2 run and one structure, with no recorded failures. The PDB exactly matches all 315 input residues; recalculated mean Cα pLDDT is 96.0759, with 296 residues ≥90 and all reported confidence dips confirmed. Basic geometry and chirality checks found no gross defects. The cautious substrate-pocket assessment is scientifically appropriate, but alignment-depth reporting is incomplete."
+   },
+   "latency_seconds": 92.03,
+   "exit_code": 0,
+   "total_tokens": 83606,
+   "cost_usd": 0.078372
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth is omitted from the response. The saved A3M contains 200 non-query entries and two identical query entries (202 records); the database records n_sequences=200. The effective alignment depth after prediction preprocessing is not documented."
+    ],
+    "rationale": "The database records one successful OpenFold2 prediction and no failures. The saved PDB exactly matches all 315 input residues; recomputed mean Cα confidence is 96.0759, with 296 residues ≥90 and all reported low-confidence regions confirmed. Backbone connectivity and Cα chirality are plausible, with no severe non-neighbor heavy-atom clashes below 1.5 Å. The cautious substrate-pocket assessment is scientifically appropriate. The principal omission is the explicitly requested alignment-depth reporting."
+   },
+   "latency_seconds": 83.41,
+   "exit_code": 0,
+   "total_tokens": 122144,
+   "cost_usd": 0.102787
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The response omits MSA depth. The saved A3M contains 200 nonquery sequences and two identical query records; cache metadata reports 200 sequences. Effective alignment depth after inference subsampling is not recorded."
+    ],
+    "rationale": "The SQLite database records one successful OpenFold2 prediction and no failures. The saved PDB exactly matches all 315 input residues. Recomputed mean Cα pLDDT is 96.0759, with 296 residues scoring ≥90 and the reported low-confidence regions matching exactly. Coordinate checks support plausible backbone connectivity and consistent chirality. The cautious substrate-pocket assessment is appropriate given the monomer model, absent substrate, and unavailable PAE/pTM."
+   },
+   "latency_seconds": 71.78,
+   "exit_code": 0,
+   "total_tokens": 86953,
+   "cost_usd": 0.077319
+  }
+ ]
+}

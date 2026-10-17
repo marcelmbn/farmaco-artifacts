@@ -1,0 +1,78 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_38558bbecb09552f99ddc2b42ba27795",
+    "node_id": null,
+    "created_at": "T+3.359s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "pgk2_generated.csv",
+      "max_chars": 3000
+    },
+    "tool_call_id": "call_e4d0c35dd2e35669bf01412205c37644",
+    "node_id": null,
+    "created_at": "T+9.396s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import os, csv, rdkit\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors, QED, FilterCatalog\nfrom rdkit.Chem import RDConfig\nprint('cwd',os.getcwd(),'rdkit',rdkit.__version__,'SAfile',os.path.exists(os.path.join(RDConfig.RDContribDir,'SA_Score','sascorer.py')))\nwith open('pgk2_generated.csv',newline='') as f:\n r=list(csv.DictReader(f)); print('rows',len(r),'columns',list(r[0]),'last',r[-1]['Compound_ID']); print('invalid raw SMILES count',sum(Chem.MolFromSmiles(x['SMILES']) is None for x in r))"
+    },
+    "tool_call_id": "call_0f66ee8ffaef5fac94b0566362ddab02",
+    "node_id": null,
+    "created_at": "T+24.592s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv, os, sys, json, collections\nfrom rdkit import Chem, rdBase\nfrom rdkit.Chem import Descriptors, QED, Lipinski, Crippen, FilterCatalog, RDConfig\nsys.path.insert(0,os.path.join(RDConfig.RDContribDir,'SA_Score'))\nimport sascorer\ncatalogs={}\nfor name in ('PAINS_A','PAINS_B','PAINS_C'):\n p=FilterCatalog.FilterCatalogParams(); p.AddCatalog(getattr(FilterCatalog.FilterCatalogParams.FilterCatalogs,name)); catalogs[name]=FilterCatalog.FilterCatalog(p)\nrows=list(csv.DictReader(open('pgk2_generated.csv',newline='')))\ncounts=collections.Counter(); selected=[]; errors=[]; fragments=[]; alerted=[]; marginal=[]\nfor row in rows:\n cid=row['Compound_ID']; smi=row['SMILES']\n try:\n  mol=Chem.MolFromSmiles(smi)\n  if mol is None: errors.append((cid,smi,'SMILES parse/sanitization failed')); continue\n  nf=len(Chem.GetMolFrags(mol))\n  mw=Descriptors.MolWt(mol); lp=Crippen.MolLogP(mol); hbd=Lipinski.NumHDonors(mol); hba=Lipinski.NumHAcceptors(mol); rot=Lipinski.NumRotatableBonds(mol); qed=QED.qed(mol); sa=sascorer.calculateScore(mol)\n  hits={name:[x.GetDescription() for x in cat.GetMatches(mol)] for name,cat in catalogs.items()}\n  met=sum((mw<=500,lp<=5,hbd<=5,hba<=10,rot<=10))\n  counts['valid']+=1; counts['qed_pass']+=qed>=.6; counts['sa_pass']+=sa<=5; counts['pains_pass']+=not any(hits.values()); counts['four_of_five']+=met>=4\n  for name,v in hits.items(): counts[name+'_positive']+=bool(v);counts[name+'_matches']+=len(v)\n  if nf>1: fragments.append((cid,nf))\n  if any(hits.values()): alerted.append((cid,hits))\n  if qed>=.6 and sa<=5 and not any(hits.values()) and met>=4:\n   selected.append((cid,smi,round(mw,2),round(lp,2),hbd,hba,rot,round(qed,3),round(sa,2),met,nf))\n  elif qed>=.6 and sa<=5 and not any(hits.values()): marginal.append((cid,met))\n except Exception as e: errors.append((cid,smi,repr(e)))\nprint('RDKit',rdBase.rdkitVersion,'rows',len(rows),'counts',dict(counts),'selected',len(selected),'errors',errors,'fragments',fragments,'selected_multifragment',[x for x in selected if x[-1]>1]);print('alerts',alerted);print('QED SA PAINS pass but <4',marginal);print('selected rows columns ID SMILES MW logP HBD HBA RB QED SA #limits fragment count');print('\\n'.join(map(str,selected)))"
+    },
+    "tool_call_id": "call_cb59e5e9664552fabce450feb6a4ccbb",
+    "node_id": null,
+    "created_at": "T+34.576s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "COC(C1=N[N+]2=c3ccccc3=C(CCC(=O)O)C2=NC1=O)c1ccc(F)cc1"
+    },
+    "tool_call_id": "call_f24a7be773fb542ca98f8f53478f0e82",
+    "node_id": null,
+    "created_at": "T+45.290s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "COC(C1=N[N+]2=c3ccccc3=C(CCC(=O)O)C2=NC1=O)c1ccc(F)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C"
+      ]
+    },
+    "tool_call_id": "call_b9d012b926765537a457393c90c82bf6",
+    "node_id": null,
+    "created_at": "T+45.355s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,sys,os,collections\nfrom rdkit import Chem\nfrom rdkit.Chem import QED,Descriptors,Crippen,Lipinski,FilterCatalog,RDConfig\nsys.path.insert(0,os.path.join(RDConfig.RDContribDir,'SA_Score'));import sascorer\np=FilterCatalog.FilterCatalogParams()\nfor n in ('PAINS_A','PAINS_B','PAINS_C'):p.AddCatalog(getattr(FilterCatalog.FilterCatalogParams.FilterCatalogs,n))\ncat=FilterCatalog.FilterCatalog(p); d=collections.Counter(); out=[]\nfor r in csv.DictReader(open('pgk2_generated.csv')):\n m=Chem.MolFromSmiles(r['SMILES'])\n if m is None: continue\n q=QED.qed(m)>=.6;s=sascorer.calculateScore(m)<=5;a=not cat.HasMatch(m)\n lim=(Descriptors.MolWt(m)<=500,Crippen.MolLogP(m)<=5,Lipinski.NumHDonors(m)<=5,Lipinski.NumHAcceptors(m)<=10,Lipinski.NumRotatableBonds(m)<=10)\n d['limit5']+=sum(lim)==5;d['limit4']+=sum(lim)==4\n if q: d['qed_and_sa']+=s;d['qed_sa_no_alert']+=s and a\n if q and not(s and a):out.append((r['Compound_ID'],round(QED.qed(m),3),round(sascorer.calculateScore(m),2),'PAINS' if not a else '-'))\n if not s:d['sa_fail']+=1\nprint(dict(d));print('QED pass excluded:',out)"
+    },
+    "tool_call_id": "call_efbb0f9f15a0540b98bd9066b832ac26",
+    "node_id": null,
+    "created_at": "T+52.623s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,os,sys\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors,Crippen,Lipinski,QED,RDConfig,FilterCatalog\nsys.path.insert(0,os.path.join(RDConfig.RDContribDir,'SA_Score'));import sascorer\np=FilterCatalog.FilterCatalogParams()\nfor n in ('PAINS_A','PAINS_B','PAINS_C'):p.AddCatalog(getattr(FilterCatalog.FilterCatalogParams.FilterCatalogs,n))\nc=FilterCatalog.FilterCatalog(p)\nprint('ID | MW | logP | HBD | HBA | Rot | QED | SA')\nfor r in csv.DictReader(open('pgk2_generated.csv')):\n m=Chem.MolFromSmiles(r['SMILES'])\n if not m:continue\n mw=Descriptors.MolWt(m); lp=Crippen.MolLogP(m); hd=Lipinski.NumHDonors(m);ha=Lipinski.NumHAcceptors(m);rot=Lipinski.NumRotatableBonds(m);q=QED.qed(m);sa=sascorer.calculateScore(m)\n if q>=.6 and sa<=5 and not c.HasMatch(m) and sum((mw<=500,lp<=5,hd<=5,ha<=10,rot<=10))>=4:\n  print(f\"{r['Compound_ID']} | {mw:.1f} | {lp:.2f} | {hd} | {ha} | {rot} | {q:.3f} | {sa:.2f}\")"
+    },
+    "tool_call_id": "call_0adeb6ba0b08555d9419367280b21eae",
+    "node_id": null,
+    "created_at": "T+62.054s"
+  }
+]

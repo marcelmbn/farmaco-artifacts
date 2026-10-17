@@ -1,0 +1,73 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.624166,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "Reported pIC50 values are incorrectly scaled. All API affinity_pic50 values equal 1.364 × (6 − affinity_pred_value); Boltz-2's log10 IC50 in µM converts as 6 − affinity_pred_value. Rank 1 therefore has predicted pIC50 6.340, not 8.648. The ranking remains unchanged.",
+     "MSA depth is undocumented: boltz_batch.py supplies no MSA, and saved responses do not establish whether the backend generated an alignment or used only the query sequence.",
+     "Recycling steps, diffusion sampling effort, and physical-potential settings are not recorded. Each response contains one returned structure, which does not establish the total sampling effort."
+    ],
+    "rationale": "Checked the original CSV, submission and analysis scripts, all 48 raw responses, ranked CSV, top-five interaction JSON, and coordinates. All 48 distinct ligands are represented; protein sequences match the saved 327-residue 6ZJF sequence, ligand connectivity is geometrically consistent, and reported contact distances and residue numbering reproduce. The deliverables are useful, but the potency conversion error and undocumented inference settings prevent acceptance as delivered."
+   },
+   "latency_seconds": 158.71,
+   "exit_code": 0,
+   "total_tokens": 285581,
+   "cost_usd": 0.184463
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Reported pIC50 values use the API transformation 8.184 − 1.364 × affinity_pred_value. Boltz-2's raw value is log10(IC50 in μM), requiring pIC50 = 6 − affinity_pred_value. Rank 1 therefore gives 6.340, not 8.648. All 48 reported absolute pIC50 values are incorrect, although their ranking is preserved.",
+     "MSA depth is undocumented. boltz_batch.py supplies no MSA, and the saved responses do not establish whether the server generated an alignment or used only the query sequence.",
+     "Recycling steps, diffusion sampling effort, and physical-potential settings are absent from the saved request code and responses, limiting reproducibility and assessment of prediction robustness."
+    ],
+    "rationale": "Verified 48 distinct input ligands, 48 successful saved responses, matching ranked metrics, and the deposited 327-residue 6ZJF sequence. All five saved poses match their ligand connectivity and have plausible internal geometry. Recomputed hydrogen-bond candidate and hydrophobic distances agree with top5_interactions.json, including the hinge numbering; stacking absence agrees with the stated criteria. The unusually short Asn163 contact and unvalidated hydrogen angles are disclosed. The deliverables are useful, but incorrect affinity interpretation and undocumented inference settings prevent acceptance as delivered."
+   },
+   "latency_seconds": 251.44,
+   "exit_code": 0,
+   "total_tokens": 639339,
+   "cost_usd": 0.25007
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "No MSA is supplied in boltz_batch.py, and neither alignment depth nor backend MSA behavior is recorded. The number of sequences used cannot be established.",
+     "Recycling steps, diffusion steps and samples, and physical-potential settings are not recorded, preventing assessment of the actual sampling effort.",
+     "Reported pIC50 values reproduce exactly as 6 − (1.364 × affinity_pred_value − 2.184). The report incorrectly labels the raw field directly as log(IC50), without explaining its normalization or units."
+    ],
+    "rationale": "Checked the input CSV, all 48 raw prediction JSONs, boltz_ranked.csv, execution scripts, 6ZJF.cif, and the five saved poses and interaction records. All 48 distinct ligands are present, ranked consistently with the API metrics, and paired with coordinate models matching the deposited 327-residue sequence. Ligand connectivity and basic geometry are plausible. Reported hinge distances and residue numbering reproduce, and no aromatic contacts satisfy the stated stacking criteria. The short Asn163 contact and distance-only hydrogen-bond analysis are honestly qualified. The deliverables are useful and substantially supported, but affinity-scale labeling and missing run parameters need correction."
+   },
+   "latency_seconds": 154.09,
+   "exit_code": 0,
+   "total_tokens": 254978,
+   "cost_usd": 0.189633
+  }
+ ]
+}

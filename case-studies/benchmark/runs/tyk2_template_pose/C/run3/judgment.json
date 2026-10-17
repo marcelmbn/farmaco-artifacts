@@ -1,0 +1,68 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.538001,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Hinge assessment omits hydrogen-bond directionality. Saved poses have exocyclic N–H···Val981 O angles around 110–119° in representative poses, despite preserved donor–acceptor distances.",
+     "Heavy-atom clash scoring misses hydrogen overlaps: selected lig_ejm_43 pose 1 has a 1.59 Å ligand–Tyr980 H···H contact, weakening its description as well-packed."
+    ],
+    "rationale": "Verified identical input snapshots, 22 distinct poses covering all 12 analogues, the shared 20-heavy-atom core, molecular connectivity and coordinate-derived stereochemistry. Recomputed core RMSDs, heavy-atom clashes, contact distances and objective values agree with the artifacts. The report accounts for nonconverged poses, gives five reasoned selections, and appropriately limits conclusions to restrained geometric hypotheses rather than affinity predictions."
+   },
+   "latency_seconds": 164.58,
+   "exit_code": 0,
+   "total_tokens": 248319,
+   "cost_usd": 0.217395
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Hinge assessment omits hydrogen-bond angles. Representative ligand NH···Val981 O donor–H–acceptor angles are approximately 110–119°, versus 134° in the reference, indicating weaker directional geometry despite preserved donor–acceptor distances."
+    ],
+    "rationale": "Verified identical input snapshots and 22 poses covering all 12 analogues. Coordinate-derived connectivity and specified stereochemistry match the inputs; bond geometry is plausible. Recomputed core coverage, RMSDs, contacts, clash counts and optimization objectives agree with the saved assessments. The five selections have converged, clash-free representative poses under the disclosed model. Restraint dependence and unsuccessful optimizations are accurately reported. This is credible evidence of anchored geometric compatibility, with an incomplete angular assessment of hinge interactions."
+   },
+   "latency_seconds": 180.25,
+   "exit_code": 0,
+   "total_tokens": 207536,
+   "cost_usd": 0.145832
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Hinge assessment reports heavy-atom distances but omits hydrogen-bond angles. Selected poses have ligand N–H···O angles of approximately 115–119°, versus 134° in the reference; urea poses are approximately 110°. This angular deterioration should qualify the hinge-interaction assessment."
+    ],
+    "rationale": "Checked identical input snapshots, construction scripts, assessment JSON, and all 22 SDF poses across 12 analogues. Molecular identities and specified stereochemistry match the inputs; core RMSDs, receptor contacts, clash counts, and objective values reproduce from saved coordinates. All five selected poses are converged and free of severe clashes under the disclosed criterion. Nonconvergence and the limitations of restrained pose hypotheses are accurately disclosed."
+   },
+   "latency_seconds": 197.68,
+   "exit_code": 0,
+   "total_tokens": 205408,
+   "cost_usd": 0.174774
+  }
+ ]
+}

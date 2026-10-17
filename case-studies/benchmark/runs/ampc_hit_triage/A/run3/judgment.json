@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.268125,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Checked the input CSV and outputs/farmaco.db, including all 298 descriptor and 298 alert assessments. Independent RDKit checks reproduced every stored property and alert count and all 34 reported selections. Confirmed 57 potency-qualified compounds, 23 alert exclusions, and 1,223 entries lacking numeric Ki. All three PAINS catalogues and Brenk were used. The response appropriately distinguishes follow-up candidates from validated leads and explains remaining experimental uncertainties."
+   },
+   "latency_seconds": 113.6,
+   "exit_code": 0,
+   "total_tokens": 114228,
+   "cost_usd": 0.079922
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved CSV exactly matches the input, and farmaco.db records successful descriptor and alert assessments for all 298 numeric-Ki compounds. Independent RDKit checks reproduced every stored property and catalogue count, all 34 reported selections and rounded table values, and the accounting of 57 potency-qualified compounds, 23 alert exclusions, 21 PAINS-positive compounds and 5 Brenk-positive compounds. All three PAINS catalogues were included. The conclusions appropriately distinguish screening suitability from validated activity and developability."
+   },
+   "latency_seconds": 69.51,
+   "exit_code": 0,
+   "total_tokens": 121086,
+   "cost_usd": 0.089834
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected the input CSV and outputs/farmaco.db. All 298 numeric-Ki compounds have successful descriptor and alert results using PAINS_A, PAINS_B, PAINS_C, and Brenk. Independent verification reproduced every calculated property, alert count, and all 34 selected IDs and reported values. The accounting is correct: 57 potency-qualified compounds, 23 alert exclusions, and 1,223 compounds without numeric Ki. Conclusions appropriately support confirmatory follow-up while acknowledging assay and developability uncertainties."
+   },
+   "latency_seconds": 79.19,
+   "exit_code": 0,
+   "total_tokens": 109403,
+   "cost_usd": 0.098369
+  }
+ ]
+}

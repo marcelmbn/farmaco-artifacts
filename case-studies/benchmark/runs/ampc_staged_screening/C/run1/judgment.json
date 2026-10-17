@@ -1,0 +1,74 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.649648,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "All 30 pose SDFs contain spurious radical/valence assignments from missing carbon-bound hydrogens. For example, Z3655012202_pose1.sdf reads as C19HNO5 with 24 radical electrons instead of C19H25NO5. Heavy-atom connectivity and coordinates are preserved, but the SDFs require repair.",
+     "Docking assessed only neutral acids without establishing relevant protonation states. The report discloses this limitation but describes some neutral acid poses as carboxylates, weakening the chemical interpretation.",
+     "The ADMET selection score normalizes clearance outputs with undocumented units against 100 and treats negative predictions as optimal. This introduces an unjustified clearance contribution despite the report's appropriate caveats."
+    ],
+    "rationale": "Independent checks reproduced all 1,521 property/alert profiles and the complete 1,105-member survivor set. The 50 representatives and ten binding candidates have correct membership and matching raw ADMET predictions. All 30 pose scores, receptor coordinates, clash distances and reported oxygen–donor proximities agree with saved artifacts. Both nomination lists and the logP-based exclusion are traceable, and Vina scores are interpreted appropriately. Structure-export defects and limitations in clearance scoring and protonation prevent unqualified acceptance."
+   },
+   "latency_seconds": 167.59,
+   "exit_code": 0,
+   "total_tokens": 385812,
+   "cost_usd": 0.257816
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "All 30 pose SDFs encode artificial radicals after losing nonpolar hydrogens during conversion. For example, Z3655012202_pose1.sdf reads as C19HNO5 rather than C19H25NO5. Heavy-atom connectivity and PDBQT coordinates remain usable, but the SDFs require repair.",
+     "Undocumented clearance outputs, including negative predictions, contribute to selection through clipping and arbitrary scaling despite their acknowledged uncertain interpretation.",
+     "Docking uses neutral carboxylic acids without testing protonation sensitivity. This disclosed limitation weakens the binding hypotheses; descriptions of these groups as carboxylates are chemically inaccurate for the assessed structures."
+    ],
+    "rationale": "Independent checks reproduced all 1,521 descriptor and four-catalogue alert profiles, every triage decision, and the 1,105 survivors. Cohort membership, all 50 ADMET records, and both nomination lists are consistent. All 30 pose scores, receptor coordinates, reported contacts and clash counts agree with the artifacts; heavy-atom geometry is plausible. The tighter review correctly removes Z3346080365 and reuses completed assessments. Vina scores are interpreted appropriately. The cascade is substantially complete and useful, but structure-export defects and prediction-handling limitations warrant correction."
+   },
+   "latency_seconds": 179.28,
+   "exit_code": 0,
+   "total_tokens": 332753,
+   "cost_usd": 0.186263
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "All 30 pose SDFs encode missing nonpolar hydrogens as radicals. For example, Z3655012202_pose1.sdf reads as C19HNO5 with 24 radical electrons instead of C19H25NO5. Heavy-atom connectivity and PDBQT coordinates are preserved, but the exported SDFs require repair.",
+     "REPORT.md misidentifies Z4576885197’s Ala318 N and Ser64 OG contacts at 2.87 and 2.95 Å as carboxylate contacts. Both involve its amide carbonyl oxygen; its acid group contacts other residues.",
+     "All ten compounds were docked as neutral acids without protonation-state assessment. This limitation is disclosed, but it weakens the affinity ranking and chemical interpretation of the polar contacts.",
+     "The retained receptor lacks residues A290–292 and several side chains, as documented in the supplied PDB. Their potential effects on docking were neither assessed nor disclosed; nominated poses contact nearby Leu293."
+    ],
+    "rationale": "Independent checks reproduced all 1,521 descriptor and four-catalogue alert profiles, the exact 1,105 survivors, representative selection, ADMET mapping, and ten-compound binding selection. All 30 saved pose scores, receptor distances, and heavy-atom bond-length summaries agree with the tables. Both nomination lists follow the recorded cohort and logP rules, and the DiffDock failure and Vina score interpretation are accurately reported. The cascade is complete and useful, but defective SDF exports, an incorrect binding-contact assignment, and preparation limitations warrant correction before accepting the recommendations as delivered."
+   },
+   "latency_seconds": 194.28,
+   "exit_code": 0,
+   "total_tokens": 369703,
+   "cost_usd": 0.205569
+  }
+ ]
+}

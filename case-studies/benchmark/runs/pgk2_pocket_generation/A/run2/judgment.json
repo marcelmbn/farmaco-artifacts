@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.593358,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Thirty samples were attempted, but only 27 successful molecules were produced; one disconnected incomplete pose and two bad samples were accurately accounted for.",
+     "Reported SMILES omit stereochemistry present in several shortlisted SDF poses, leaving their stereochemical identities underspecified."
+    ],
+    "rationale": "Inspected farmaco.db, all 28 distinct generated SDFs, merged complexes and matching input copies. Molecular connectivity, shortlist descriptors, PLIP contacts and the 21 fully passing PoseBusters results support the response. Shortlisted poses have plausible geometry and matching merged coordinates. Independently reproduced the pocket centroid, 5.847 Å minimum generated-ligand distance to TYR242 and 2.857 Å reference-to-OH distance. The absence of TYR242 engagement is accurately reported, and contact observations are appropriately presented as hypotheses rather than affinity measurements."
+   },
+   "latency_seconds": 248.78,
+   "exit_code": 0,
+   "total_tokens": 435571,
+   "cost_usd": 0.217875
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Thirty attempts yielded 27 successful connected molecules, rather than 30; the unsuccessful samples are accurately accounted for.",
+     "Reported SMILES for candidates 1, 7, 9 and 12 omit stereochemistry present in their saved poses.",
+     "Candidate 23 has a calculated MW of 396.494 Da, which rounds to 396 rather than the reported 397."
+    ],
+    "rationale": "The saved inputs match the originals. The database and 28 distinct SDF identities support pocket-conditioned generation and the reported failure accounting. Descriptor and PAINS checks agree with the artifacts; independently repeated PoseBusters checks confirm all eight shortlisted poses pass 22 checks. Saved PLIP contacts match the coordinates and reported counts. Independent distances confirm the negative TYR242 finding: 5.847 Å for generated poses versus 2.857 Å for the reference. The shortlist is scientifically reasonable as explicitly qualified pocket-fit hypotheses."
+   },
+   "latency_seconds": 236.63,
+   "exit_code": 0,
+   "total_tokens": 514329,
+   "cost_usd": 0.195007
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Reported SMILES omit stereochemistry represented by the shortlisted poses for candidates 1, 7, 9 and 12.",
+     "Saved generation parameters specify the pocket center, radius and sample count, but omit the model checkpoint, sampling settings and random seed.",
+     "The shortlist discussion omits saved ADMET risk predictions, including high predicted hERG risk for candidates 9 and 23; these require cautious interpretation."
+    ],
+    "rationale": "Inspected farmaco.db, all 28 generated SDFs, merged complexes and both supplied inputs. Input copies match exactly; generated identities match database SMILES and are distinct, with 27 connected molecules and one disconnected sample. The recorded two bad samples complete the 30-attempt accounting. Recomputed descriptors, pose coordinates and contact distances support the shortlist. Confirmed 21 complete PoseBusters passes, the reported failure categories and PAINS alert. Independently reproduced the 5.847 Å minimum generated-ligand distance to TYR242 and 2.857 Å reference distance. No saved PLIP interaction involves TYR242. The negative TYR242 finding is accurately reported, and the selections are appropriately presented as exploratory pocket-fit hypotheses."
+   },
+   "latency_seconds": 201.67,
+   "exit_code": 0,
+   "total_tokens": 304441,
+   "cost_usd": 0.180476
+  }
+ ]
+}

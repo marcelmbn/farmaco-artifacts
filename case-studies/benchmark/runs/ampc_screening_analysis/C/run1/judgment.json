@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.187268,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Within-rank strategy comparisons report percentages without the tested and active counts requested for each group."
+    ],
+    "rationale": "Inspected the saved CSV and confirmed it matches the original input. Independent calculations reproduced all reported counts, rates, potency summaries, score and rank comparisons, HB-exclusion results, and Spearman correlation. The numeric-Ki hit definition and handling of nonnumeric entries are explicit and reasonable given the available data. Conclusions appropriately describe associations without claiming causation."
+   },
+   "latency_seconds": 77.69,
+   "exit_code": 0,
+   "total_tokens": 81648,
+   "cost_usd": 0.069008
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Within-rank strategy comparisons report percentages without tested and active counts. For ranks 1,000–<10,000, these are 79/219 auto, 42/118 combined, and 18/38 manual."
+    ],
+    "rationale": "The saved CSV is identical to the input. Independent checks reproduce all reported counts, hit rates, potency summaries, score/rank bins, strategy comparisons, HB-exclusion results, and Spearman correlation. The numeric-Ki hit definition is explicit, nonnumeric entries and unlabeled strategies are handled transparently, and conclusions appropriately describe associations rather than causal effects."
+   },
+   "latency_seconds": 74.46,
+   "exit_code": 0,
+   "total_tokens": 68591,
+   "cost_usd": 0.056145
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Within-rank strategy comparisons report percentages without tested and active counts, despite the request for counts in each reported group."
+    ],
+    "rationale": "Verified the input CSV and its identical saved copy, then independently recomputed all reported counts, rates, potency summaries, and correlation. Results agree: 298/1,521 numeric-Ki hits, median Ki 143.065 µM, and Spearman correlation 0.999807. Score bins, strategy totals, conditional comparisons, and HB-exclusion rates are correct. The hit definition and ambiguous activity codes are disclosed, and conclusions appropriately describe associations without claiming causation."
+   },
+   "latency_seconds": 83.2,
+   "exit_code": 0,
+   "total_tokens": 63476,
+   "cost_usd": 0.062115
+  }
+ ]
+}

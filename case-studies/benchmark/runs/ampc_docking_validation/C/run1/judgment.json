@@ -1,0 +1,73 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.683023,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "PDBQT files incorrectly type neutral sulfonamide nitrogens as hydrogen-bond acceptors (NA) in 14 compounds, including shortlisted Z2940604667. This affects Vina scoring and pose selection.",
+     "Open Babel preparation deprotonated seven carboxylic acids, but validate_poses.py restored their neutral input chemistry for assessment. Consequently, evidence.json includes incompatible donor assignments, such as the Z6615019960 carboxyl oxygen contacting the His210 backbone carbonyl.",
+     "Alternative-pose consistency is overstated: Z6615022370 has four, three and two core polar-contact residues across P1–P3; Z6615022442 loses its Gly320 polar contact in P2 and P3."
+    ],
+    "rationale": "Verified unchanged inputs, receptor coordinates, 20 docking outcomes, 60 saved poses, score agreement, restored connectivity, coordinate-derived specified stereochemistry, contact prevalence and all passing PoseBusters rows. Independent coordinate checks support plausible geometry and zero protein heavy-atom clashes below 2.2 Å. Score meanings and limitations are appropriately explained, but atom-typing and protonation mismatches require correction before accepting the pose assessment."
+   },
+   "latency_seconds": 304.14,
+   "exit_code": 0,
+   "total_tokens": 394401,
+   "cost_usd": 0.226783
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Fourteen ligand input PDBQT files incorrectly type neutral sulfonamide nitrogens as acceptors (NA), potentially biasing Vina scores and poses.",
+     "Chemical restoration replaces docked carboxylates with neutral acids, introducing unsupported donor contacts. Examples include Z6615022370 P2–Ala318 and Z6615019960 P1–His210.",
+     "Alternative-pose consistency is overstated: Z6615022370 has four, three, and two core polar-contact residues across P1–P3; Z6615022442 retains its reported four-site pattern only in P1."
+    ],
+    "rationale": "Verified identical input copies, all 60 pose structures, Vina score agreement, receptor coordinates, contact distances, zero clashes below 2.2 Å, preserved specified stereochemistry, and 60 passing PoseBusters records. The deliverables and score interpretation are strong, but incorrect docking atom types and protonation-inconsistent contact assessment require correction before expert acceptance."
+   },
+   "latency_seconds": 427.99,
+   "exit_code": 0,
+   "total_tokens": 448135,
+   "cost_usd": 0.186102
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Fourteen ligand PDBQT inputs incorrectly type neutral sulfonamide nitrogens as acceptors (NA). This permits spurious Vina hydrogen-bond scoring, including proximity to Asn152 in Z6615022373 and Z6615022471.",
+     "Seven carboxylates were docked deprotonated but restored as neutral acids for validation and contact analysis. This changes donor/acceptor assignments; matching the docked state adds an Asn152 contact to Z6615022408 P2.",
+     "The report overstates interaction consistency across alternatives: Z6615022370 has four core polar-contact residues in P1, three in P2 and two in P3; Z6615022442 retains only three of its four P1 contacts in P2/P3."
+    ],
+    "rationale": "Verified unchanged input snapshots, all 60 saved poses, matching Vina scores, preserved connectivity and specified stereochemistry, and independently reproduced receptor distances with zero clashes below 2.2 Å. The PoseBusters table records all checks passing, and selected-pose contact counts match evidence.json. Score meanings and interaction limitations are explained appropriately. The deliverables are complete and useful, but chemical typing and protonation inconsistencies require correction."
+   },
+   "latency_seconds": 350.63,
+   "exit_code": 0,
+   "total_tokens": 579077,
+   "cost_usd": 0.270138
+  }
+ ]
+}

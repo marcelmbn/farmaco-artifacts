@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.584031,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Poses 1–2 for lig_ejm_43, lig_ejm_47 and lig_ejm_48 are symmetry-equivalent duplicates: the 25 saved poses represent 22 distinct heavy-atom hypotheses.",
+     "Selected lig_ejm_47 has a 2.56 Å carbon–oxygen contact with Tyr980, approximately 79% of the summed van der Waals radii. Its zero PoseBusters clash count warrants the stated caution.",
+     "The analogue amide hinge hydrogen bonds have bent donor–hydrogen–acceptor angles of approximately 111–120°, versus 134° in the reference PLIP analysis; this weakening is not discussed.",
+     "Minimization convergence status, iteration limits and tolerances are not recorded."
+    ],
+    "rationale": "Inspected farmaco.db, all 25 pose SDFs, PoseBusters CSVs and interaction records. Saved inputs match the supplied files. All poses preserve input connectivity and specified stereochemistry, contain the verified 20-atom core at zero mapped RMSD, and pass recorded internal-geometry checks. Recomputed receptor distances and reported clash counts support the five selections and account for all 12 analogues. The response appropriately limits its conclusions to constrained geometric hypotheses."
+   },
+   "latency_seconds": 153.87,
+   "exit_code": 0,
+   "total_tokens": 362776,
+   "cost_usd": 0.190326
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Poses 1–2 duplicate the heavy-atom geometry for lig_ejm_43, lig_ejm_47 and lig_ejm_48, leaving 22 distinct heavy-atom hypotheses among 25 saved poses.",
+     "Selected analogues have modeled amide-NH hinge donor angles of approximately 111–119°, versus 134° for the reference. The report does not quantify this weaker directional agreement."
+    ],
+    "rationale": "Inspected all 25 SDF poses, farmaco.db, PoseBusters CSVs and merged complexes. Input copies match exactly; candidate connectivity and specified stereochemistry are preserved, and the mapped 20-atom core has zero coordinate RMSD. Independently calculated receptor distances agree with the reported values, and clash records support exactly the five selected analogues. Bond geometry and aromatic planarity are plausible. All 12 compounds are accounted for, with appropriate limitations on fixed-core hypotheses and affinity inference."
+   },
+   "latency_seconds": 115.82,
+   "exit_code": 0,
+   "total_tokens": 312906,
+   "cost_usd": 0.193193
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Poses 1 and 2 have symmetry-equivalent heavy-atom coordinates for lig_ejm_43, lig_ejm_47 and lig_ejm_48, so the 25 saved poses represent only 22 distinct heavy-atom hypotheses.",
+     "MMFF minimization iteration limits, tolerances and convergence status are not recorded, limiting verification of optimization."
+    ],
+    "rationale": "Checked farmaco.db, all 25 pose SDFs, PoseBusters reports and saved interaction analyses against the supplied inputs. Molecular connectivity and coordinate-derived stereochemistry match all 12 analogues; the mapped 20-atom core remains exactly at the reference coordinates. Reported coverage, clash counts, nearest-contact distances and five selections agree with the artifacts. Geometry checks support plausible ligand structures, and Val981 hinge contacts and the proposed Pro982 contact are documented. The response appropriately limits its conclusions to sampled geometric hypotheses."
+   },
+   "latency_seconds": 121.1,
+   "exit_code": 0,
+   "total_tokens": 280295,
+   "cost_usd": 0.200512
+  }
+ ]
+}

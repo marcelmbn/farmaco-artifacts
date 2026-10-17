@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.190694,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Recomputed all reported group counts, hit rates, matched score/rank comparisons, and potency summaries from the 1,521-row input; all agree. The saved CSV is identical to the input, and all database identities and metrics match it. Hit thresholds, grouping boundaries, denominators, and nonnumeric activity handling are explicit. Conclusions appropriately describe observational associations and acknowledge uncertainty about NH/HB codes."
+   },
+   "latency_seconds": 64.06,
+   "exit_code": 0,
+   "total_tokens": 85314,
+   "cost_usd": 0.076647
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Independent calculation from the input CSV reproduced every reported group count, hit rate, strong-hit count, matched-range comparison, and potency summary. The saved CSV is identical to the input, and farmaco.db faithfully records all 1,521 compounds and relevant values. Hit thresholds, grouping boundaries, denominators, and treatment of NH/HB and missing selection labels are explicit. Conclusions appropriately describe observational associations without claiming causality."
+   },
+   "latency_seconds": 70.56,
+   "exit_code": 0,
+   "total_tokens": 81687,
+   "cost_usd": 0.065032
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Independent recomputation from the 1,521-row input CSV confirmed every reported group count, hit rate, strong-hit count, within-band comparison, and potency summary. The saved CSV is identical to the input, and the SQLite import agrees with the source data. Hit thresholds, denominators, grouping boundaries, unspecified selections, and nonnumeric activity codes are explicitly handled. Conclusions appropriately describe observational associations without claiming causation."
+   },
+   "latency_seconds": 53.77,
+   "exit_code": 0,
+   "total_tokens": 66013,
+   "cost_usd": 0.049015
+  }
+ ]
+}

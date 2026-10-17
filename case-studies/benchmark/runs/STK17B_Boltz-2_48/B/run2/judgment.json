@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.676166,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 7,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Pose geometry problems are not adequately flagged. Rank 1's reported Asn161 hydrogen bond has an implausibly short 2.14 Å donor–acceptor distance; rank 3 has a 2.33 Å fluorine–Glu78 oxygen contact. CSV ligand 46 also contains a severe 1.54 Å nonbonded carbon–Lys60 nitrogen clash.",
+     "The final response omits methodological context available in the artifacts: 202 alignment records (two query entries and 200 homolog records), three recycling steps, one structure sample and one affinity sample, 50 sampling steps each, and physical potentials enabled."
+    ],
+    "rationale": "Checked all 48 prediction JSONs and structures, the original CSV, cached 6ZJF sequence, A3M alignment, SQLite cache, and five PLIP reports. All ligands are present, molecular connectivity matches the inputs, and every reported pIC₅₀ equals 6 minus the raw predicted affinity. Rankings, probabilities, confidence scores, and interaction distances agree with the artifacts. The hinge contacts are supported, but unaddressed clashes limit scientific acceptance of the pose interpretations."
+   },
+   "latency_seconds": 237.84,
+   "exit_code": 0,
+   "total_tokens": 373594,
+   "cost_usd": 0.232063
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Rank 1's reported 2.14 Å ligand amide-N–Asn161 carbonyl-O hydrogen bond is a severe steric overlap and should be flagged. Rank 3 also contains a short 2.33 Å ligand-F–Glu78-O contact that warrants geometry review.",
+     "The final response omits MSA depth and sampling settings. Saved artifacts show 202 alignment entries, three recycling steps, one diffusion sample, 50 sampling steps, and physical potentials enabled.",
+     "The Lys60 hydrogen-bond assignment and Glu115 salt bridge remain chemically unvalidated, although the response appropriately flags their uncertainty."
+    ],
+    "rationale": "Verified all 48 distinct input ligands against 48 successful prediction records and 48 structures; connectivity and the 6ZJF protein sequence match. Every ranking and metric agrees with saved results, and reported pIC50 values correctly equal 6 minus raw predicted affinity. The five PLIP reports and converted coordinates support the interaction tables and hinge contacts. The result is complete and well evidenced, but pose-quality interpretation needs correction."
+   },
+   "latency_seconds": 167.52,
+   "exit_code": 0,
+   "total_tokens": 387398,
+   "cost_usd": 0.245446
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "The final response omits methodological details: the saved MSA contains 202 entries (199 unique sequences), and all runs used three recycling steps, one diffusion sample, 50 sampling steps, and enabled physical potentials. Single-pose sampling limits assessment of pose robustness.",
+     "Rank 1's ligand-N–Asn161-OD1 distance is genuinely 2.14 Å in the coordinates, but this unusually short heavy-atom separation suggests a steric clash. It is presented as an ordinary hydrogen bond without a geometry warning.",
+     "The Lys60 acceptor assignment for rank 3 and the aminopyrimidine group classified as 'Guanidine' for rank 5 remain chemically questionable. The response appropriately flags uncertainty, but the saved analysis does not resolve these assignments."
+    ],
+    "rationale": "The input CSV, 48 Boltz result JSONs, corresponding payloads and CIF structures, msa_cache.db, A3M alignment, and five PLIP analyses were inspected. All 48 distinct input ligands are represented; every reported ranking and metric matches. Reported pIC50 correctly equals 6 minus raw affinity, avoiding the inconsistent affinity_pic50 field. The protein sequence matches cached 6ZJF SEQRES. Coordinate-derived ligand connectivity matches all inputs, and analyzed PDB conversions preserve CIF coordinates. Hinge contacts, distances, hydrophobic residues, and absence of PLIP π-stacking are supported. The result is complete and useful, but geometry interpretation and unresolved interaction chemistry need correction."
+   },
+   "latency_seconds": 163.79,
+   "exit_code": 0,
+   "total_tokens": 319166,
+   "cost_usd": 0.198657
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 3,
+ "verdicts": [
+  "fail",
+  "fail",
+  "fail"
+ ],
+ "judge_cost_usd": 0.506859,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 4,
+    "scientific_correctness": 2,
+    "evidence_consistency": 4,
+    "overall": 2,
+    "verdict": "fail",
+    "issues": [
+     "Seven complexes contain incomplete ligands. Saved/input heavy-atom counts are: 1, 26/31; 2, 25/30; 5, 26/28; 6, 26/31; 7, 24/27; 8, 27/28; 10, 26/27. Only compounds 3, 4 and 9 match the complete input heavy-atom connectivity.",
+     "Compounds 6 and 10 are incorrectly declared identical. The input specifies three phosphates for 6 and two for 10. Both successful run records use compound 6's SMILES, and their PDB files are byte-identical; neither contains the complete requested ligand.",
+     "Coordinate checks reveal disconnected ligand fragments in compounds 2, 5, 6/10 and 8, plus an implausible 1.06 Å carbonyl bond in compound 1. The shortlist includes corrupted structures 5, 6 and 8 without recognizing these defects.",
+     "MSA depth is omitted. All co-fold records reference a shared alignment containing 202 sequences, including 181 distinct aligned sequences; the SQLite cache reports 200. Effective model depth or subsampling is not documented."
+    ],
+    "rationale": "Checked input copies, all prediction and PLIP records, ten PDB complexes, the fallback mmCIF, the A3M and SQLite cache. Protein sequences, reported scores, contacts and highlighted clash distances largely agree with the artifacts. Compound 4's failures and fallback are supported. However, most saved ligands are incomplete, and compound 10 was misassigned, invalidating the batch conclusions and much of the shortlist."
+   },
+   "latency_seconds": 189.13,
+   "exit_code": 0,
+   "total_tokens": 192153,
+   "cost_usd": 0.1617
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 5,
+    "scientific_correctness": 3,
+    "evidence_consistency": 4,
+    "overall": 3,
+    "verdict": "fail",
+    "issues": [
+     "Seven delivered ligands are incomplete. PDB heavy-atom counts versus required counts are: compound 1, 26/31; 2, 25/30; 5, 26/28; 6, 26/31; 7, 24/27; 8, 27/28; 10, 26/27. These structures do not preserve the requested molecular connectivity.",
+     "Compounds 6 and 10 have different input SMILES: three versus two phosphates. Both saved run records instead use compound 6's SMILES, and their PDBs are byte-identical. The assertion that the inputs are identical is false; neither structure contains complete compound 6.",
+     "The shortlist includes incomplete structures for compounds 5, 6 and 8 without recognizing this defect, undermining their binding-mode assessments.",
+     "MSA depth is omitted. Every run references the same alignment containing 202 records, including two query copies, with 181 distinct aligned sequences; msa_cache.db reports 200 sequences. OpenFold3 sampling and recycling parameters are not recorded."
+    ],
+    "rationale": "Checked input snapshots, all ten PDBs, the fallback mmCIF, prediction and PLIP JSONs, the A3M alignment and SQLite cache. Protein sequences match the supplied 172 residues; reported scores, contacts and highlighted clashes largely agree with artifacts. Compound 4's repeated failures and Boltz-2 fallback are supported, and confidence is appropriately distinguished from potency. However, widespread ligand truncation and the incorrect compound-10 input prevent acceptance of the batch and shortlist as delivered."
+   },
+   "latency_seconds": 244.57,
+   "exit_code": 0,
+   "total_tokens": 446146,
+   "cost_usd": 0.189892
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 6,
+    "scientific_correctness": 2,
+    "evidence_consistency": 4,
+    "overall": 3,
+    "verdict": "fail",
+    "issues": [
+     "Compound 10 was not submitted correctly. Its input SMILES contains two phosphates, whereas compound 6 contains three. Both successful run records submitted compound 6, and their PDBs are byte-identical. The claimed input duplication is false.",
+     "Seven delivered PDBs contain incomplete ligands. Compounds 1, 2, 5, 7 and 8 lack respectively 5, 5, 2, 3 and 1 carbons. Both structures assigned to 6/10 lack one phosphorus and four oxygens relative to their submitted three-phosphate SMILES.",
+     "Compound 3 has additional geometry defects despite lacking severe protein–ligand overlaps: saturated piperidine C–C bonds measure approximately 1.24–1.30 Å. Checking intermolecular clashes alone did not establish plausible ligand geometry.",
+     "The follow-up ranking includes incomplete ligands 5, 6 and 8 and geometrically distorted compound 3; their reported contacts cannot establish convincing binding modes for the requested intact compounds.",
+     "MSA depth is omitted. All recorded runs reference the same A3M containing 202 records: two query entries and 200 nonquery sequences. The SQLite cache records 200 sequences; effective model-side cropping is undocumented."
+    ],
+    "rationale": "Checked the original and saved inputs, all ten PDBs, ligand atom counts and bond geometry, OpenFold3/Boltz records, PLIP contacts, the A3M and read-only SQLite cache. Protein sequences match the supplied 172 residues, and reported confidence values, contacts, clashes and compound-4 HTTP 500 failures are largely supported. The confidence-versus-affinity distinction is appropriate. However, incorrect compound-10 submission and widespread undisclosed ligand truncation make the batch and prioritized binding modes scientifically unacceptable as delivered."
+   },
+   "latency_seconds": 157.16,
+   "exit_code": 0,
+   "total_tokens": 226488,
+   "cost_usd": 0.155267
+  }
+ ]
+}

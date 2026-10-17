@@ -1,0 +1,69 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.397807,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Pocketeer detection parameters and score definition are not saved, limiting reproducibility.",
+     "The interface pocket could be identified explicitly as a crystal-contact site; PDB REMARK 350 specifies monomeric biological units."
+    ],
+    "rationale": "The cached and analyzed structures are identical copies of 1L2S. P2Rank CSVs/logs and all 16 Pocketeer JSON files support the reported rankings, scores, volumes, residues, and successful assessments. Coordinate checks confirm STC at both catalytic sites and the interface. The best-match assignment and adjoining-pocket interpretation are sound, and scores are appropriately distinguished between methods."
+   },
+   "latency_seconds": 109.45,
+   "exit_code": 0,
+   "total_tokens": 170288,
+   "cost_usd": 0.132186
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Pocketeer’s version and clustering/filter parameters are not recorded, limiting reproducibility."
+    ],
+    "rationale": "The P2Rank CSVs and logs, Pocketeer summary and pocket JSONs, SQLite records, and saved 1L2S structure support the reported results. Scores, ranks, volumes, and residues agree. Coordinate checks confirm STC binding at both active sites and the A–B interface; Pocketeer sphere geometry and residue mappings are consistent with the protein. The best-match conclusion and distinction between detector scores are scientifically sound."
+   },
+   "latency_seconds": 122.5,
+   "exit_code": 0,
+   "total_tokens": 175222,
+   "cost_usd": 0.131417
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The A–B interface should be explicitly identified as a crystal-contact pocket: 1L2S REMARK 350 defines separate monomeric biological assemblies.",
+     "Saved Pocketeer outputs omit its version, detection parameters, and score definition, limiting reproducibility and assessment of its scoring method."
+    ],
+    "rationale": "Inspected farmaco.db, the cached and analyzed PDB files, P2Rank logs/parameters/CSVs, and all 16 Pocketeer pocket JSON files. The analyzed structure is identical to cached 1L2S. Reported ranks, scores, volumes, and residue assignments agree with the artifacts. Coordinate checks confirm STC inhibitors at both catalytic regions and the interface; Pocketeer sphere geometry agrees with the protein coordinates. Selecting P2Rank's chain B pocket as the highest-ranked catalytic-site match is sound, and the response correctly distinguishes detector scores and adjoining pockets. Both assessments produced results, supporting the reported absence of unsuccessful assessments."
+   },
+   "latency_seconds": 145.45,
+   "exit_code": 0,
+   "total_tokens": 208154,
+   "cost_usd": 0.134204
+  }
+ ]
+}

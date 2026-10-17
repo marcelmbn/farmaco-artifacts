@@ -1,0 +1,71 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.494767,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Poses 1 and 2 for both lig_ejm_47 and lig_ejm_48 are symmetry-equivalent duplicates, so each has two distinct hypotheses rather than three.",
+     "Hinge assessment omits hydrogen-bond angles. Coordinate checks give amide N–H···O angles around 111–120°, providing weaker support than the donor–acceptor distances alone suggest.",
+     "Generation records report MMFF94 energies but omit minimization convergence status and stopping parameters."
+    ],
+    "rationale": "Inspected all 23 pose SDFs, generation JSONs, PoseBusters records and supplied inputs. Input copies match exactly; molecular connectivity, specified stereochemistry, core mappings and fixed-core coordinates are correct. Independent distance calculations reproduce every reported top-pose minimum distance and overlap count, including four clash-free selections and marginal lig_ejm_47. Both reported Val981 distances also reproduce. The response appropriately distinguishes constrained hypotheses from binding or potency predictions and discloses receptor rigidity and molecule-only validation."
+   },
+   "latency_seconds": 138.33,
+   "exit_code": 0,
+   "total_tokens": 229297,
+   "cost_usd": 0.149986
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Fixed mappings sometimes include variable substituent atoms. For lig_ejm_43, both reference alkyl carbons are fixed, restricting substituent exploration and limiting the interpretation of its clashes.",
+     "Poses 1 and 2 for lig_ejm_47 and lig_ejm_48 are symmetry-equivalent duplicates, with zero symmetry-aware coordinate RMSD; each therefore has only two distinct hypotheses.",
+     "Hinge assessment omits hydrogen-bond directionality despite explicit hydrogens being available. The saved lig_ejm_54 amide donor angle is approximately 111°, versus 134° in the reference, weakening evidence for retaining that interaction."
+    ],
+    "rationale": "Checked all 12 pose-result JSON files, 23 pose SDFs, PoseBusters reports and identical input snapshots. Molecular connectivity and specified stereochemistry match the candidates; mapped cores reproduce reference coordinates exactly. Reported closest contacts, overlap counts and hinge distances independently reproduce. Alternative poses do not contradict the five selections. This is a useful, appropriately qualified pose-hypothesis assessment, with limitations in sampling diversity and directional hinge evidence."
+   },
+   "latency_seconds": 199.48,
+   "exit_code": 0,
+   "total_tokens": 359510,
+   "cost_usd": 0.182855
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Poses 1 and 2 for both lig_ejm_47 and lig_ejm_48 are symmetry-equivalent, with zero heavy-atom RMSD. Their reported pose counts overstate distinct hypotheses; lig_ejm_47's second pose adds no independent orientation evidence."
+    ],
+    "rationale": "Verified unchanged input copies and 23 saved poses covering all 12 analogues. Molecular identities, specified stereochemistry, core connectivity, mapped coordinates and MMFF94 energies agree with the records. Recomputed clash counts, closest contacts and hinge distances reproduce the response. The five selections are justified as qualified pose hypotheses, with enforced core agreement, rigid-receptor limitations and molecule-only PoseBusters validation accurately disclosed."
+   },
+   "latency_seconds": 143.53,
+   "exit_code": 0,
+   "total_tokens": 189591,
+   "cost_usd": 0.161926
+  }
+ ]
+}

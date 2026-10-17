@@ -1,0 +1,41 @@
+[
+  {
+    "tool_name": "raw_genmol_generate",
+    "tool_args": {
+      "scaffold_smiles": "c1ccc(Cc2ccccc2)cc1",
+      "num_molecules": 100,
+      "unique": true,
+      "scoring": "QED"
+    },
+    "tool_call_id": "call_35579f2ab514556c86a8ff783ed01860",
+    "node_id": null,
+    "created_at": "T+4.728s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json, importlib.util\np='genmol_c1ccc_Cc2ccccc2_cc1_fb8a490100ab4164bf0c0f006808ff38.json'\nd=json.load(open(p)); print('keys',list(d),'candidates',len(d.get('candidates',[]))); print('rdkit',bool(importlib.util.find_spec('rdkit')))"
+    },
+    "tool_call_id": "call_2564a017ee3958dc8ed29c838ff72fe9",
+    "node_id": null,
+    "created_at": "T+14.478s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import RDConfig\nimport os,importlib.util\nprint(RDConfig.RDContribDir,os.path.isfile(os.path.join(RDConfig.RDContribDir,'SA_Score','sascorer.py')))\nfrom rdkit.Chem import FilterCatalog\nprint('catalog',FilterCatalog.FilterCatalogParams.FilterCatalogs.PAINS_A)"
+    },
+    "tool_call_id": "call_6a84c32426dc51b5962249f3ae9cd5ac",
+    "node_id": null,
+    "created_at": "T+19.025s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,sys,os\nfrom rdkit import Chem,RDConfig\nfrom rdkit.Chem import Descriptors,rdMolDescriptors,Crippen,QED,FilterCatalog\nsys.path.insert(0,os.path.join(RDConfig.RDContribDir,'SA_Score'));import sascorer\nD=json.load(open('genmol_c1ccc_Cc2ccccc2_cc1_fb8a490100ab4164bf0c0f006808ff38.json'))\nids=[i for i in range(1,31) if i not in (21,22,26)]+[33,34,39]\nsc=Chem.MolFromSmiles('c1ccc(Cc2ccccc2)cc1');p=FilterCatalog.FilterCatalogParams()\nfor t in ('PAINS_A','PAINS_B','PAINS_C','BRENK'):p.AddCatalog(getattr(FilterCatalog.FilterCatalogParams.FilterCatalogs,t))\nfc=FilterCatalog.FilterCatalog(p)\nfor i in ids:\n s=D['candidates'][i-1]['sample'];m=Chem.MolFromSmiles(s)\n if m is None:print('INVALID',i,s);continue\n matches=fc.GetMatches(m)\n print(f'{i:02d} MW={Descriptors.MolWt(m):.1f} logP={Crippen.MolLogP(m):.2f} QED={QED.qed(m):.3f} SA={sascorer.calculateScore(m):.2f} core={m.HasSubstructMatch(sc)} alerts={\";\".join(sorted(set(x.GetDescription() for x in matches))) or \"none\"} | {s}')"
+    },
+    "tool_call_id": "call_5d023aa1b0f9585c9481e3230c6684b7",
+    "node_id": null,
+    "created_at": "T+26.524s"
+  }
+]

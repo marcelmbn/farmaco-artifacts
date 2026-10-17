@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.65645,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Selection rationale is mostly qualitative; exact property strata and compound-level promotion reasons are not retained. SMILES-prefix diversity is a weak method, although the selected cohorts are demonstrably diverse.",
+     "No assay pH or protonation/tautomer preparation protocol is documented. Both nominees were docked as neutral inputs despite containing ionizable acidic groups, limiting confidence in their binding-mode hypotheses.",
+     "Clearance units are absent from the saved predictions and are inferred in the response; the resulting interpretation remains incompletely traceable."
+    ],
+    "rationale": "Checked farmaco.db, input copies, all descriptor/alert results, cohort memberships, ligand structures, PoseBusters CSVs, Boltz inputs/outputs and nominee complexes. All 1,521 profiles agree with recomputation, yielding exactly 1,105 survivors. All 50 ADMET candidates pass triage, and all ten binding candidates belong to that cohort. Saved structures preserve connectivity and specified stereochemistry. Independent receptor-distance checks confirm 28 clashing poses and the two passing poses, 53 and 66; reported nominee contacts agree with PLIP records. Both ordered nomination subsets and all three tighter-logP exclusions are correct. Affinity conversion, failure reporting and uncertainty statements are supported. The result is acceptable for conditional experimental prioritization."
+   },
+   "latency_seconds": 223.93,
+   "exit_code": 0,
+   "total_tokens": 479856,
+   "cost_usd": 0.228984
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The representative and binding-stage selection rules lack reproducible strata boundaries, scoring rules, and detailed inclusion rationales. SMILES-prefix diversity is weak, although independent checks found substantial diversity in the selected cohorts.",
+     "Ligand ionization/tautomer choices and receptor protonation are undocumented. Both nominees contain ionizable acidic groups, making their binding hypotheses sensitive to these settings."
+    ],
+    "rationale": "The delivered cascade is substantially complete and accurately reported. Independent RDKit checks reproduced descriptors, all four alert screens, and the 1,105 survivors; all 50 ADMET candidates passed triage, and all ten binding candidates belonged to that cohort. The database, raw predictions, 30 pose files, PoseBusters reports and PLIP complexes support the reported values and two passing poses. Coordinate checks confirmed ligand connectivity, specified stereochemistry and the nominees' receptor distances and active-site contacts. Both saved nomination subsets contain the reported compounds in order, and the tighter-logP exclusions are correct. Affinity interpretation, negative clearance outputs, elevated DILI predictions and the recovered prediction failure are handled candidly."
+   },
+   "latency_seconds": 194.73,
+   "exit_code": 0,
+   "total_tokens": 405449,
+   "cost_usd": 0.224525
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Selection rationale is qualitative: property-stratum boundaries, tie-breaking and compound-level reasons for selecting ten from fifty are not retained.",
+     "No pH, protonation or tautomer-selection protocol is documented. Both supporting nominee poses model ionizable acidic groups as neutral, limiting confidence in the proposed contacts.",
+     "The final failure summary omits the internal-energy failure recorded for pose structure 52, although that pose was correctly excluded."
+    ],
+    "rationale": "Inspection of farmaco.db, raw prediction JSON, all 30 PoseBusters reports and assessed ligand coordinates supports the reported cascade and nominations. Independent descriptor and four-catalogue alert checks reproduced all 1,105 survivors without discrepancies; cohort membership was valid throughout. The fifty representatives contain 49 distinct Murcko scaffolds. Assessed coordinates preserve input connectivity and specified stereochemistry, and the cleaned receptor preserves supplied protein coordinates. Structures 53 and 66 are the only fully passing poses and support the reported active-site contacts. Affinity conversions, ADMET values and unchanged ordered nominations under logP ≤ 3 agree with the artifacts. Prediction limitations and failed attempts are disclosed appropriately."
+   },
+   "latency_seconds": 187.73,
+   "exit_code": 0,
+   "total_tokens": 340012,
+   "cost_usd": 0.202941
+  }
+ ]
+}

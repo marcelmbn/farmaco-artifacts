@@ -1,0 +1,7 @@
+**All 50 AmpC compounds were assessed.** Every requested endpoint returned a prediction; there were no missing values or failed assessments.
+
+The ten-compound ADMET shortlist is **Z6615020109, Z6615014498, Z6615014672, Z6615022375, Z6615014517, Z6615014525, Z3523549303, Z6615022373, Z6615022393, and Z6615019960**. Z6615020109 has the strongest combined solubility, clearance, and hERG profile. Z3523549303 has the lowest liver-injury score, though its AMES and hERG scores are higher.
+
+**Liver injury is the shared concern:** all 50 DILI scores exceed 0.5. Eleven compounds also have hERG scores of at least 0.5, and one has an AMES score of at least 0.5. Lower hERG, AMES, DILI, and clearance values are favorable; higher intestinal absorption and aqueous solubility are favorable. Solubility is reported as log₁₀(mol/L). The service does not specify physical units for its clearance outputs, so those values are compared within each clearance column.
+
+The [full report](workspace/ampc_admet_report.md) compares every compound and explains each selection or exclusion. The [comparison CSV](workspace/ampc_admet_comparison.csv) contains the row-level values and decisions; [raw predictions](workspace/ampc_admet_raw.json) preserve the complete service responses.

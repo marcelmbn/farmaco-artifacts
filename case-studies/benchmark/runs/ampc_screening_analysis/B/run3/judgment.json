@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.170505,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Verified that outputs/ampc_beta-lactamase.csv matches the original input and independently checked all reported counts, rates, stratified comparisons, and potency summaries. The 1,521 records contain 298 positive numeric Ki values, 1,149 NH entries, and 74 HB entries; all reported statistics agree with the data. The hit definition and nonnumeric-value treatment are explicit, and conclusions appropriately describe associations while acknowledging sparse groups and score–rank dependence."
+   },
+   "latency_seconds": 74.48,
+   "exit_code": 0,
+   "total_tokens": 83605,
+   "cost_usd": 0.06634
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved CSV is identical to the input. Independent checks reproduce every reported group count, hit rate, potency median, range, and threshold count, including 298 quantified hits among 1,521 compounds. The response clearly defines hits, bin boundaries, and treatment of nonnumeric activities and missing selection labels. Strategy comparisons support the conclusions, with appropriate caveats about sparse groups, correlated scores and ranks, and causality."
+   },
+   "latency_seconds": 55.22,
+   "exit_code": 0,
+   "total_tokens": 63526,
+   "cost_usd": 0.059604
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved CSV is identical to the input. Independent checks reproduced all reported counts, hit rates, strategy comparisons, and potency summaries: 298/1,521 hits, median Ki 143.065 µM, and 16 hits at ≤10 µM. Hit definitions, nonnumeric values, missing labels, and bin boundaries are explicit. Conclusions appropriately describe associations and acknowledge sparse groups, score–rank dependence, and lack of causal evidence."
+   },
+   "latency_seconds": 53.86,
+   "exit_code": 0,
+   "total_tokens": 64119,
+   "cost_usd": 0.044561
+  }
+ ]
+}

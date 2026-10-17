@@ -1,0 +1,66 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.406144,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved mmCIF confirms one STK17B protein chain, the nonprotein identities, and 1.75 Å resolution. Independent checks verified the 327-residue deposited sequence, exact match to UniProt residues 25–329, continuous coordinates A17–A309, missing segments, and all coverage percentages. Both extracted PDBs preserve the source coordinates exactly. The report correctly distinguishes author and mmCIF numbering and explains suitable sequence and structure inputs."
+   },
+   "latency_seconds": 195.37,
+   "exit_code": 0,
+   "total_tokens": 188974,
+   "cost_usd": 0.143257
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The recommended receptor retains alternate conformations at 19 native residues; the prediction guidance should mention selecting compatible conformations when required by the prediction tool.",
+     "Successful retrieval is supported by the saved source files, but the claimed HTTP 200 statuses have no saved retrieval logs."
+    ],
+    "rationale": "The saved mmCIF confirms one STK17B chain, X-ray resolution of 1.75 Å, the reported nonprotein identities, and missing residues A3–A16 and A310–A329. Independent checks confirm the 327-residue construct, exact native-sequence match to UniProt positions 25–329, all coverage percentages, and resolved residue identities. Both extracted PDBs preserve the corresponding deposited coordinates exactly and have plausible peptide connectivity. The requested analysis is complete and scientifically sound apart from minor preparation and provenance limitations."
+   },
+   "latency_seconds": 120.39,
+   "exit_code": 0,
+   "total_tokens": 165002,
+   "cost_usd": 0.162265
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "HTTP 200 statuses and the absence of retrieval failures are asserted in the report; no saved retrieval log independently verifies those details."
+    ],
+    "rationale": "Checked the source mmCIF, deposited and UniProt FASTAs, mapping report, analysis script, and both exported PDBs. Confirmed one STK17B chain, the exact 327-residue construct mapping, 293 resolved residues, missing A3–A16 and A310–A329, and all reported coverage percentages. Both PDBs preserve the corresponding source atoms and coordinates, with complete, continuous backbone geometry. Sequence and structure recommendations are scientifically appropriate."
+   },
+   "latency_seconds": 123.19,
+   "exit_code": 0,
+   "total_tokens": 120940,
+   "cost_usd": 0.100622
+  }
+ ]
+}

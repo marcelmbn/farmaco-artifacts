@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.286736,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The generation receipt records the prompt and QED ranking but omits model version and sampling settings, limiting reproducibility.",
+     "The comparison of #4 and #7 is imprecise: both use the same scaffold substitution position and differ in ring size, linker, and attachment mode."
+    ],
+    "rationale": "The generation receipt contains all 30 reported candidates, 18 additional accepted elaborations, and five correctly classified rejections. Independent RDKit checks confirmed scaffold retention and 30 distinct identities, including after charge and tautomer normalization. All 30 descriptor records and reported structural alerts reproduced exactly; all ten selections were alert-free in the stated catalogs. Grouping and selection reasons address property balance and diversity without claiming TBXT activity."
+   },
+   "latency_seconds": 133.29,
+   "exit_code": 0,
+   "total_tokens": 196213,
+   "cost_usd": 0.127816
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The generation receipt records the prompt and QED scoring but omits model version and sampling settings, limiting reproducibility."
+    ],
+    "rationale": "The generation receipt contains all 30 reported molecules in the stated order. RDKit verification confirmed 48 distinct accepted elaborations retaining the scaffold and the five correctly classified rejections. All 30 saved descriptor records reproduce, and independent alert screening agrees with every reported assignment, including no matches for the ten selections. Chemical-change labels and selection reasons address property balance and diversity without claiming TBXT activity."
+   },
+   "latency_seconds": 60.47,
+   "exit_code": 0,
+   "total_tokens": 74584,
+   "cost_usd": 0.072442
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Generation provenance records the prompt and QED ranking but omits the model version, random seed, and sampling settings, limiting reproducibility.",
+     "No protonation or tautomer standardization policy is documented. The charged #17 and imidic-acid representations affect interpretation of lipophilicity and structural alerts.",
+     "The selection rationale describes #4 and #7 as different attachment positions; both substitute the scaffold para position and instead differ in ring size and linkage."
+    ],
+    "rationale": "Inspected the GenMol receipt, all 30 descriptor files, and five structural-alert files. All reported molecules occur in generator order. RDKit canonicalization and substructure checks confirm 48 distinct accepted elaborations retaining the scaffold, plus four scaffold mismatches and one unchanged-scaffold rejection. Independent calculations reproduce every reported MW, cLogP, QED, SA score, and alert classification. All ten selections are alert-free under the stated catalogs and provide reasonable property and chemical diversity without unsupported TBXT activity claims."
+   },
+   "latency_seconds": 103.86,
+   "exit_code": 0,
+   "total_tokens": 101891,
+   "cost_usd": 0.086478
+  }
+ ]
+}

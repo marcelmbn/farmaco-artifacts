@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.867309,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Boltz and DiffDock coordinates represent different stereoisomers for six of ten compounds, including final nominees Z3805639647 and Z4151222324. Their unspecified input stereochemistry permits these alternatives, but combining affinity and pose evidence without resolving or disclosing the mismatch weakens the recommendations.",
+     "No pH, protonation-state or tautomer preparation protocol is documented, despite ionizable ligands and salt-bridge interpretations. These chemical-state assumptions materially affect binding hypotheses."
+    ],
+    "rationale": "The cascade is otherwise complete and strongly supported. Independent recomputation reproduced all 1,521 descriptor records and PAINS-A/B/C/Brenk results, including 1,105 survivors. Database membership confirms eligible 50- and ten-compound cohorts and both nomination sets. All ten affinity predictions, 30 pose structures and validation reports, and seven PLIP complexes exist; nine poses pass the recorded checks. Receptor coordinates, reported ADMET values, affinity conversion, scaffold counts and tighter-logP exclusions agree with the response. Negative clearance predictions and prediction failures are honestly disclosed. The unresolved stereochemical mismatch prevents accepting the combined binding evidence without qualification."
+   },
+   "latency_seconds": 263.86,
+   "exit_code": 0,
+   "total_tokens": 694611,
+   "cost_usd": 0.362283
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Representative selection is incompletely reproducible: MW/logP band boundaries, selection rules and the rationale for choosing these ten from the 50 ADMET candidates are insufficiently documented. Scaffold counts support diversity, but ID spacing does not establish chemical diversity.",
+     "Protonation, tautomer and pH settings are undocumented. Saved ligand conformers are formally neutral, so interpretation of charged active-site contacts, particularly the proposed carboxylate salt bridges, needs qualification."
+    ],
+    "rationale": "Independent RDKit checks reproduced all 1,521 descriptor profiles, all four alert catalogues and exactly 1,105 survivors without mismatches. Database membership confirms 50 eligible ADMET candidates, ten binding candidates, and the five-to-three nomination change within that same cohort. All requested ADMET endpoints and ten affinity predictions exist; affinity conversions agree with saved raw responses. Inspection of 30 pose structures confirmed input connectivity, nine recorded geometric passes, and active-site placement of accepted hypotheses. Seven PLIP complexes reproduce the assessed poses and supplied receptor coordinates. Reported numerical results and contacts are supported, and prediction failures, nonphysical clearance values and the distinction between confidence and affinity are appropriately disclosed."
+   },
+   "latency_seconds": 178.42,
+   "exit_code": 0,
+   "total_tokens": 478942,
+   "cost_usd": 0.255046
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Selection traceability is incomplete: exact MW/logP bands and selection rules are not retained, and the 50-to-ten transition lacks compound-level inclusion/exclusion rationales.",
+     "Protonation, tautomer and pH treatment are unspecified, limiting interpretation of modeled hydrogen bonds and salt bridges."
+    ],
+    "rationale": "Independent recomputation matched all 1,521 property and four-catalogue alert records and the 1,105 eligible identities. All 50 ADMET compounds were eligible; all ten binding candidates belonged to that cohort. Verified 49 representative scaffolds, ligand connectivity and specified stereochemistry, unchanged receptor coordinates, 30 pose reports with nine passes, seven matching complexes and reported PLIP contacts. Raw affinity outputs support the reported pIC50 conversions and probabilities. Both nomination memberships and the tighter logP exclusions are supported. Failures, nonphysical clearance predictions and the distinction between pose confidence and affinity are accurately disclosed."
+   },
+   "latency_seconds": 189.1,
+   "exit_code": 0,
+   "total_tokens": 555421,
+   "cost_usd": 0.24998
+  }
+ ]
+}

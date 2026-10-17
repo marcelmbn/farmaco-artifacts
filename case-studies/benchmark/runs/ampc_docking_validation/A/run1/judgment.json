@@ -1,0 +1,74 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.748626,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Runs 3–6 and 9–12 assessed six distinct poses per compound across the original and cleaned receptors, exceeding the requested maximum of three.",
+     "Some PLIP assignments are chemically incorrect. Z6615179000 rank 1 assigns a carboxylate salt bridge to its methyl ester and treats its neutral sulfonamide nitrogen as a hydrogen-bond acceptor. Similar sulfonamide acceptor errors occur elsewhere and were not identified.",
+     "Protonation, tautomer treatment and pH are unspecified, limiting interpretation of charged interactions."
+    ],
+    "rationale": "Checked farmaco.db, input copies, cleaned receptor, SDF poses and merged complexes. All 20 compounds have three final poses preserving input connectivity and specified stereochemistry. Reported confidence scores, contact frequencies, 54 minimum-distance failures, 17 volume-overlap failures, six internal clashes and six passing poses match the artifacts. Receptor cleaning preserves protein coordinates. The shortlist is supported, and confidence is correctly distinguished from affinity. The result is useful, but chemical interaction assignments need correction."
+   },
+   "latency_seconds": 322.07,
+   "exit_code": 0,
+   "total_tokens": 477887,
+   "cost_usd": 0.255028
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Runs 3–6 and 9–12 evaluated six distinct poses per compound across two docking rounds, exceeding the requested maximum of three.",
+     "Receptor cleaning retained competing alternate conformations; protonation, pH and tautomer preparation were not documented.",
+     "Saved PLIP results incorrectly classify Z6615179000’s neutral methyl ester as a carboxylate salt bridge, demonstrating an unchecked interaction-typing artifact.",
+     "All 60 final complex PDBs duplicate protein atom serial numbers for ligand atoms, making CONECT references ambiguous for downstream readers."
+    ],
+    "rationale": "The database and actual structures support all reported confidence scores, per-pose failure counts, batch totals and contact frequencies. All 60 final SDF poses preserve input connectivity and specified stereochemistry, and their coordinates match the merged complexes. The cleaned receptor preserves the supplied protein coordinates while removing STC and waters. The shortlist’s four passing rank-1 poses and the fifth compound’s disclosed clash failure are supported. Confidence is correctly distinguished from energy and affinity, and failed geometries are honestly reported. Preparation, interaction typing and the pose-count violation limit an otherwise useful exploratory assessment."
+   },
+   "latency_seconds": 454.71,
+   "exit_code": 0,
+   "total_tokens": 509682,
+   "cost_usd": 0.253362
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Runs 3 and 9 produced and assessed six distinct poses per compound across initial and cleaned-receptor batches, exceeding the stated three-pose assessment limit.",
+     "Ten compounds received a single realization of unspecified stereochemistry, including four shortlisted compounds; this limitation and the protonation policy are not explained.",
+     "Chemical interpretation of automated contacts needs more scrutiny: PLIP result 422 incorrectly labels Z6615179000's methyl ester as a carboxylate salt bridge. The final residue-only summaries do not flag this artifact."
+    ],
+    "rationale": "Checked farmaco.db, input snapshots, receptor cleaning, all 60 final SDF poses and merged complexes. Connectivity and specified stereochemistry are preserved, and contact coordinates agree with the structures. All reported confidences, per-pose failure counts, aggregate failures and six fully passing poses are supported. The shortlist is defensible, failed geometries are clearly disclosed, and confidence is correctly distinguished from energy and affinity. Remaining limitations concern chemical interpretation and assessment scope."
+   },
+   "latency_seconds": 493.92,
+   "exit_code": 0,
+   "total_tokens": 606483,
+   "cost_usd": 0.240236
+  }
+ ]
+}

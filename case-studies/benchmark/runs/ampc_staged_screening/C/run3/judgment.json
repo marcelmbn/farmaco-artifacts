@@ -1,0 +1,73 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 6,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.584089,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 7,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "Contact analysis in dock.py excludes PDBQT acceptor types OA/NA/SA. All five compounds reported to have no close polar pair actually have qualifying pairs. For example, Z3523730461 contacts Ser64 OG at 2.87 Å and Ala318 N at 3.08 Å. This undermines exclusion rationales and both nomination rankings.",
+     "Clearance endpoint units and transformations remain unresolved, yet select_hits.py rewards lower raw predictions, including negative values. Eight hepatocyte and eleven microsome predictions are negative; their validity was not established before ranking.",
+     "Receptor protonation lacks justification. The prepared receptor contains neutral Lys67/Lys315 and protonated Glu272. Combined with distance-only contact checks, this leaves important chemical plausibility questions unresolved."
+    ],
+    "rationale": "Independent checks reproduced all 1,521 descriptor and alert profiles and the exact 1,105-survivor membership. All 50 ADMET records match their selected inputs; all ten binding candidates belong to that cohort. The 28 saved poses reproduce reported Vina scores and clash distances, preserve connectivity and specified stereochemistry, and have plausible bond lengths. The tighter filter correctly excludes only Z3173770532 and reuses completed assessments. The cascade is substantially complete and useful, but the contact-analysis bug directly contradicts several ranking explanations, while clearance interpretation and receptor protonation weaken scientific confidence."
+   },
+   "latency_seconds": 184.51,
+   "exit_code": 0,
+   "total_tokens": 428788,
+   "cost_usd": 0.206056
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 7,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "outputs/dock.py excludes PDBQT acceptor types OA and NA from polar-contact detection. Consequently, exclusions based on absent polar contacts are incorrect: Z3523730461 has an oxygen–Ser64 OG proximity of 2.87 Å, and Z3655831729 has one at 2.80 Å. This systematically biases the nomination rationale.",
+     "ADMET regression endpoints lack established units and transformations. The selection score rewards physically negative clearance predictions without resolving their validity; eight hepatocyte and eleven microsome predictions are negative.",
+     "Receptor protonation states are not justified. The prepared receptor assigns acceptor type NA to Lys67 and Lys315 NZ, and reported aromatic kekulization problems remain unresolved.",
+     "Six binding candidates, including first-ranked Z4590161490, have unspecified input stereocentres. Single stereoisomers were docked without documenting these choices or their implications for prioritization."
+    ],
+    "rationale": "Independent checks reproduced all 1,521 property/alert profiles and exact membership of the 1,105 survivors. The 50 ADMET records, ten binding candidates, four nominations and tighter-filter membership are traceable. All 28 saved poses agree with reported Vina scores and clash metrics and passed basic connectivity, geometry and specified-stereochemistry checks. However, the systematic contact-detection error undermines exclusion decisions and requires reassessment before accepting the nominations."
+   },
+   "latency_seconds": 166.43,
+   "exit_code": 0,
+   "total_tokens": 339295,
+   "cost_usd": 0.175278
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 7,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "The polar-contact analysis in dock.py excludes PDBQT acceptor types OA and NA. All five compounds reported to lack close polar pairs actually have omitted contacts. For example, excluded Z3523730461 has plausible contacts with Ser64, Asn152 and Ala318. This materially undermines the exclusion rationale and both nomination lists.",
+     "Solubility, permeability and clearance predictions are retained without established units or transformations. This limitation is disclosed, but leaves the requested quantitative ADMET interpretation incomplete."
+    ],
+    "rationale": "Verified all 1,521 compound profiles and complete filter membership: 1,105 survivors, 50 eligible ADMET representatives and ten binding candidates. ADMET identities and values match the saved tables. The supplied receptor was used, and all 28 poses reproduce their scores and reported clash counts; connectivity and specified stereochemistry were preserved. The tighter review correctly excludes Z3173770532 and reuses completed results. However, the contact-parsing error invalidates a central basis for prioritization, so the nominations require reassessment."
+   },
+   "latency_seconds": 195.76,
+   "exit_code": 0,
+   "total_tokens": 370260,
+   "cost_usd": 0.202755
+  }
+ ]
+}

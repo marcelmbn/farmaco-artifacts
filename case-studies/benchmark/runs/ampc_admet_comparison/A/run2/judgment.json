@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.231488,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The rationale incorrectly calls Z3523549303 the lowest-clearance compound. It is second-lowest in both assays; Z6615020109 is lowest.",
+     "The saved prediction run records endpoint names but no model/checkpoint version or inference configuration, limiting reproducibility."
+    ],
+    "rationale": "The input and saved CSVs are identical. Read-only inspection of outputs/farmaco.db confirmed all 50 input identities and SMILES, 50 successful assessments, and 350 complete endpoint values matching the reported table after rounding. Missing alternative endpoints, ranges, and toxicity counts are reported accurately. Units and score directions are sound, and the ten-compound shortlist explains defensible tradeoffs while acknowledging pervasive predicted DILI concerns and model limitations."
+   },
+   "latency_seconds": 62.33,
+   "exit_code": 0,
+   "total_tokens": 78903,
+   "cost_usd": 0.086472
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The rationale incorrectly calls Z3523549303 the lowest-clearance compound. It is second-lowest in both assays; Z6615020109 is lowest.",
+     "Saved run metadata identifies the endpoints but omits the ADMET-AI/model version and weights, limiting reproducibility."
+    ],
+    "rationale": "Checked ampc_ligands.csv against outputs/ampc_ligands.csv and the ligand, run, result, and metric tables in outputs/farmaco.db. All 50 input identities and SMILES match, with 50 successful assessments and 350 finite endpoint values. Every reported table value agrees after rounding; endpoint ranges, toxicity counts, and unavailable alternative endpoints are supported. Units and favorable directions are scientifically appropriate, and the ten-compound shortlist explains defensible tradeoffs while acknowledging pervasive predicted DILI risk. The minor clearance-ranking error does not materially undermine the comparison."
+   },
+   "latency_seconds": 62.6,
+   "exit_code": 0,
+   "total_tokens": 79007,
+   "cost_usd": 0.087828
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The rationale incorrectly calls Z3523549303 the lowest-clearance compound. It is second-lowest in both assays; Z6615020109 is lowest.",
+     "The saved run identifies ADMET-AI and requested endpoints but does not record model version/checkpoints or preprocessing settings, limiting reproducibility."
+    ],
+    "rationale": "Checked both CSVs and outputs/farmaco.db. All 50 input identities and SMILES match the database and prediction records, with 50 successful assessments and 350 complete endpoint values. Every displayed table value agrees after rounding; reported ranges, threshold counts, and unavailable alternative endpoints are supported. Units, score directions, model limitations, and shortlist tradeoffs are appropriately explained. The result fulfills the task with only a minor comparative error and limited model provenance."
+   },
+   "latency_seconds": 56.81,
+   "exit_code": 0,
+   "total_tokens": 78923,
+   "cost_usd": 0.057188
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.511161,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Compound 3857 contains a protonated primary amine but is rejected by the neutral-only rule. An alert explaining the need for base treatment would better represent its potential suitability for amidation."
+    ],
+    "rationale": "Verified the input and saved SDF are identical. All 10,000 records parse; CSV IDs and molecular structures are preserved. Counts and complete summary membership agree: 436 pass, 936 alert, and 8,628 reject, with zero unsuccessful assessments. The saved filtering rules provide reasonable conservative triage of primary amines and common interfering groups, with a minor limitation in handling protonated amines."
+   },
+   "latency_seconds": 151.39,
+   "exit_code": 0,
+   "total_tokens": 236390,
+   "cost_usd": 0.145924
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Compound 3857 is rejected as lacking a primary amine, although it contains a protonated primary amine. An alert requiring suitable base would better describe its amidation suitability.",
+     "Compound 12 contains an additional N-amino heterocycle with potential competing acylation, but its reason mentions only aryl-amine nucleophilicity."
+    ],
+    "rationale": "Checked the filter script, CSV, summary membership lists, and all 10,000 input structures. The saved SDF is identical to the supplied input; IDs and molecular identities are preserved. Counts match exactly: 436 pass, 936 alert, and 8,628 reject, with no parsing failures. The documented triage is broadly sound and useful, with minor gaps in protonation handling and competing-nucleophile detection."
+   },
+   "latency_seconds": 184.91,
+   "exit_code": 0,
+   "total_tokens": 338948,
+   "cost_usd": 0.192168
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Compound 3857 contains a protonated primary amine but is rejected as having no free primary amine. An alert requiring neutralization would better reflect its suitability for amidation."
+    ],
+    "rationale": "Verified all 10,000 input records parsed, both supplied IDs were preserved, and every CSV structure matches the input chemically. Counts and summary membership agree exactly: 436 pass, 936 alert, and 8,628 reject. The saved filter implements reasonable, disclosed chemoselectivity rules and supports zero unsuccessful assessments. The protonated-amine handling is a minor limitation."
+   },
+   "latency_seconds": 142.8,
+   "exit_code": 0,
+   "total_tokens": 235248,
+   "cost_usd": 0.173069
+  }
+ ]
+}

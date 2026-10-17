@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.611715,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Seven of the 14 selected candidates propose ester hydrolysis before sulfonamide formation on a building block bearing SO2Cl. Hydrolysis threatens the reactive sulfonyl chloride; no selective conditions or reactivation step support these routes as written.",
+     "The 45 count represents distinct isomeric SMILES, with 41 distinct new connectivities. Z6615022375 includes two stereochemical assignments of the unspecified seed, while Z6615179000 counts an unspecified structure alongside its enantiomers. These are not all unambiguously separate new analogues, although the response acknowledges part of this uncertainty.",
+     "The saved PrexSyn records provide similarity values but do not identify the fingerprint or similarity calculation, limiting interpretation and reproducibility."
+    ],
+    "rationale": "Checked both input snapshots, all ten PrexSyn JSON files, and farmaco.db. All 20 reported candidates occur in recorded generator outputs; similarities and building-block IDs agree, and independently recomputed descriptors and alerts match the database. Searches, route-text accounting, and the 14-candidate selection are documented. The result is useful, but reaction compatibility problems affecting half the selected routes require correction before accepting it as synthesis-supported."
+   },
+   "latency_seconds": 152.19,
+   "exit_code": 0,
+   "total_tokens": 428377,
+   "cost_usd": 0.247157
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Seven of the 14 selected candidates have routes that hydrolyze a methyl ester before sulfonamide formation while preserving a reactive sulfonyl chloride. Ordinary ester-hydrolysis conditions threaten that group; no supporting chemoselective conditions or corrected reaction order are supplied.",
+     "The 45 count represents distinct isomeric SMILES, including two stereochemically specified versions of Z6615022375 with unchanged parent connectivity. Their novelty remains unresolved because the seed lacks stereochemical specification; the response discusses only one.",
+     "The saved searches report similarity scores but do not document the fingerprint or similarity definition."
+    ],
+    "rationale": "The input CSV, ten PrexSyn JSON files, and read-only farmaco.db support all ten searches, the reported per-seed counts, route-text availability, and all 20 retained candidate identities and building-block IDs. Independent RDKit checks reproduced descriptors, SA scores, and structural alerts for all 30 seeds and candidates. The 14-candidate selection is explicit and activity claims are appropriately restrained. However, unsupported hydrolysis chemoselectivity affects half the selected routes, weakening the central synthesis-supported conclusion."
+   },
+   "latency_seconds": 159.75,
+   "exit_code": 0,
+   "total_tokens": 377951,
+   "cost_usd": 0.197924
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Seven of the 14 shortlisted candidates propose ester hydrolysis while preserving a sulfonyl chloride, followed by sulfonamide formation. Hydrolysis threatens the sulfonyl chloride functionality; no compatible conditions or specific justification are supplied. Coupling before ester hydrolysis would provide a more credible proposed sequence.",
+     "The 45-hit accounting includes two stereospecified versions of Z6615022375 with unchanged parent connectivity. Because the seed has unspecified stereochemistry, their novelty is unresolved. The response appropriately flags and excludes the retained stereoisomer from further study, but still counts both in the analogue total."
+    ],
+    "rationale": "Checked the original and saved seed CSVs, all ten PrexSyn JSON files, and search, ligand, descriptor, and alert records in outputs/farmaco.db. All searches used the actual seeds and succeeded. The 20 reported structures, similarities, building-block IDs, and proposed steps are traceable to generator outputs. Independent RDKit calculations reproduce the saved properties, SA scores, and alerts. The 14-candidate selection is clearly identified and avoids unsupported activity claims. The result is useful and well supported, but repeated reaction-compatibility concerns require correction before the shortlist is accepted as synthesis-supported."
+   },
+   "latency_seconds": 117.64,
+   "exit_code": 0,
+   "total_tokens": 221762,
+   "cost_usd": 0.166634
+  }
+ ]
+}

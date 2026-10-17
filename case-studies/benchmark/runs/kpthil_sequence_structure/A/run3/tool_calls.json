@@ -1,0 +1,107 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_5c104b2a0a01589ea875d9810534408c",
+    "node_id": null,
+    "created_at": "T+2.943s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "target.fasta"
+    },
+    "tool_call_id": "call_c6430f6a44e55244b29e1f1f4c91d937",
+    "node_id": null,
+    "created_at": "T+3.851s"
+  },
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_names": [
+        "openfold2_predict"
+      ]
+    },
+    "tool_call_id": "call_b11d6b212ebf5b9b859fb1daec44e255",
+    "node_id": null,
+    "created_at": "T+6.039s"
+  },
+  {
+    "tool_name": "db_get_or_create_target",
+    "tool_args": {
+      "targets": [
+        {
+          "name": "KpThiL (target.fasta input construct)",
+          "fasta": ">kpthil_sequence_structure_input_construct\nSLIARYFDRVARLDVETGIGDDCALLHIPEKKTLAISTDTLVAGNHFLPDIDPADLAYKA\nLAVNLSDLAAMGAEPAWLTLALTLPEVDEVWLEAFSDSLFVQLDYYDMQLIGGDTTRGPL\nSMTLGIHGFVPPGRAMKRAGAKPGDWIYVTGTPGDSAAGLAVLQNRLTVDEPSDADYLLA\nRHLRPMPRVLQGQALRDLATSAIDLSDGLISDLGHILKASGCGARIDLDAMPYSDAMLRQ\nVDSEQALRWALAGGEDYELCFTVPELNRGALDVALGHLGARFTCIGQIAPESEGLQFIRD\nGKPVALDLKGYDHFA"
+        }
+      ]
+    },
+    "tool_call_id": "call_5298f52c60065556aa4063685caf143a",
+    "node_id": null,
+    "created_at": "T+8.811s"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "openfold2_predict",
+      "subset_description": "Only target KpThiL (target.fasta input construct), target id 1",
+      "task_description": "Predict one monomer 3D structure from the supplied FASTA with OpenFold2. Run at most one model / one structure prediction (selected_models one model), no alternate model runs. Persist the predicted PDB and confidence output. Use automatically resolved MSA; report any failed prediction.",
+      "workflow_context": "User needs per-residue confidence / low-support regions, sequence coverage, and suitability for substrate pocket analysis."
+    },
+    "tool_call_id": "call_7a207e3e9c6255619ccfaf3605635dca",
+    "node_id": null,
+    "created_at": "T+12.117s"
+  },
+  {
+    "tool_name": "db_describe_schema",
+    "tool_args": {},
+    "tool_call_id": "call_7de0faf4cc9659f3a49ed44b35529fef",
+    "node_id": null,
+    "created_at": "T+88.474s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT s.id, s.kind, s.format, s.path, s.rank, s.result_id FROM structure s WHERE s.target_id = 1 AND s.source_run_id = 1 LIMIT 5"
+    },
+    "tool_call_id": "call_fa113ccb0b8f57e8a2b8b7fd4927ba1a",
+    "node_id": null,
+    "created_at": "T+98.682s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT m.metric_name, m.value_float, m.unit FROM metric m WHERE m.run_id = 1 AND m.target_id = 1 LIMIT 10"
+    },
+    "tool_call_id": "call_2d587d8bfcb454eb864839029aa8c0a2",
+    "node_id": null,
+    "created_at": "T+98.769s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT r.id, r.data FROM result r WHERE r.run_id = 1 AND r.target_id = 1 LIMIT 3"
+    },
+    "tool_call_id": "call_0a82cae563a85f1299f04fef98a9cf86",
+    "node_id": null,
+    "created_at": "T+98.812s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('openfold2/KpThiL_target_fasta_input_construct_openfold2_f2f4cd16_rank1_cc8ae0ad.pdb')\nprint('exists',p.exists(),'bytes',p.stat().st_size if p.exists() else None)\nif p.exists():\n print('first lines:',*p.read_text().splitlines()[:5],sep='\\n')"
+    },
+    "tool_call_id": "call_40236505be5058728e09e2bcc3dfea8f",
+    "node_id": null,
+    "created_at": "T+101.795s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nimport statistics\nseq=''.join(Path('target.fasta').read_text().splitlines()[1:]); p=Path('openfold2/KpThiL_target_fasta_input_construct_openfold2_f2f4cd16_rank1_cc8ae0ad.pdb'); lines=p.read_text().splitlines()\nres={}; aa={'ALA':'A','ARG':'R','ASN':'N','ASP':'D','CYS':'C','GLU':'E','GLN':'Q','GLY':'G','HIS':'H','ILE':'I','LEU':'L','LYS':'K','MET':'M','PHE':'F','PRO':'P','SER':'S','THR':'T','TRP':'W','TYR':'Y','VAL':'V'}\nfor l in lines:\n if l.startswith('ATOM') and l[12:16].strip()=='CA':res[int(l[22:26])]=(aa.get(l[17:20], '?'),float(l[60:66]))\nprint('input len',len(seq),'CA count',len(res),'range',(min(res),max(res)),'sequence matches', all(seq[i-1]==a for i,(a,c) in res.items()))\nconf=[x[1] for x in res.values()];print('mean',statistics.mean(conf),'median',statistics.median(conf),'min',min(conf),'max',max(conf))\ndef ranges(vals):\n chunks=[]\n for n in sorted(vals):\n  if chunks and n==chunks[-1][-1]+1:chunks[-1].append(n)\n  else:chunks.append([n])\n return [(v[0],v[-1]) for v in chunks]\nfor lo,hi in [(0,50),(50,70),(70,90),(90,101)]:\n vals=[i for i,(a,c) in res.items() if lo<=c<hi];print(f'{lo}-{hi}',len(vals),ranges(vals))\nprint('15 lowest', sorted([(i,c) for i,(a,c) in res.items()], key=lambda v:v[1])[:15]);print('CA absent',ranges(set(range(1,len(seq)+1))-set(res)))\nprint('nonstandard record tails:',lines[-4:])"
+    },
+    "tool_call_id": "call_69be8b253d3f57a2a56db7580c2f1622",
+    "node_id": null,
+    "created_at": "T+108.967s"
+  }
+]

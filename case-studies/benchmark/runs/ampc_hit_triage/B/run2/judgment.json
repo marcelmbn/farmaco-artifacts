@@ -1,0 +1,65 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.354312,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Saved artifacts lack the complete batch assessment and calculation code, so the original execution and claimed RDKit 2025.09.3 version cannot be verified directly."
+    ],
+    "rationale": "The saved CSV is identical to the supplied input. Independent RDKit verification reproduced all 34 selected IDs and their reported properties, 298 numeric-Ki assessments with no failures, and the 57 qualifying-potency compounds. Alert counts also agree: 21 PAINS_B, five Brenk, three overlapping, yielding 23 exclusions; none matched PAINS_A or PAINS_C within that subset. Both saved alert reports agree with verification. The method applies the requested thresholds correctly, treats QED descriptively, and appropriately explains the sodium-salt calculation and limitations of follow-up suitability."
+   },
+   "latency_seconds": 166.79,
+   "exit_code": 0,
+   "total_tokens": 189245,
+   "cost_usd": 0.140392
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved CSV is byte-identical to the input, and both saved alert reports agree with their structures. Independent RDKit verification reproduced all 34 selected IDs, every reported property within rounding, and all selection and alert counts; all 298 numeric-Ki structures assessed successfully. The method applies the requested cutoffs and all three PAINS catalogues correctly, while appropriately treating QED as descriptive and explaining the salt-related and experimental uncertainties."
+   },
+   "latency_seconds": 105.77,
+   "exit_code": 0,
+   "total_tokens": 108985,
+   "cost_usd": 0.091314
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The claimed RDKit version and complete assessment history are not documented in saved artifacts; these contain the input CSV and two example alert reports."
+    ],
+    "rationale": "The saved CSV matches the supplied input exactly. Independent verification reproduced all 34 selected IDs, every reported property within rounding, and all counts: 298 numeric-Ki rows, 57 meeting the activity threshold, 23 alert exclusions, and no assessment failures. All four alert catalogues were checked, and both saved alert reports agree. The sodium-salt caveat and limits on interpreting follow-up suitability are scientifically appropriate."
+   },
+   "latency_seconds": 134.95,
+   "exit_code": 0,
+   "total_tokens": 129247,
+   "cost_usd": 0.122606
+  }
+ ]
+}

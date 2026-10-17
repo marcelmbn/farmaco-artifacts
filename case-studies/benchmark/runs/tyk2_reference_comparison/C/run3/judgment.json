@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.309916,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Checked compare_tyk2.py, the ranking CSV, and all 13 SDF/CSV inputs. Saved inputs are unchanged; molecular identities and coordinate stereochemistry match. Plausible geometry and shared-core RMSDs below 0.08 Å support comparing the supplied poses directly. Independent checks reproduced every reported property and similarity score, confirming the ranking led by lig_ejm_46. The combined score, successful-comparison accounting, and limitations concerning binding affinity are clearly and correctly stated."
+   },
+   "latency_seconds": 87.38,
+   "exit_code": 0,
+   "total_tokens": 172736,
+   "cost_usd": 0.120218
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Checked compare_tyk2.py, the ranking CSV, and all 13 input and saved SDFs. Input copies are unchanged; connectivity and coordinate stereochemistry match the CSV identities, with plausible geometry. Shared-core coordinate RMS deviations are below 0.08 Å, supporting comparison without realignment. All reported properties and similarity scores reproduce exactly, confirming lig_ejm_46 ranks first. The combined score, failure handling, pose dependence, and limits regarding binding affinity are correctly explained."
+   },
+   "latency_seconds": 111.36,
+   "exit_code": 0,
+   "total_tokens": 148227,
+   "cost_usd": 0.093358
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Verified compare_tyk2.py, the ranking CSV, and all 13 SDFs against the inputs. Molecular identities, coordinate-derived stereochemistry, and input files are preserved; geometries are plausible. Shared-core coordinate agreement supports comparison without additional alignment. Independent recalculation reproduced every reported property and similarity score, with all 12 competitors ranked correctly. The defined scoring method is scientifically reasonable, its pose dependence is disclosed, and the response correctly avoids inferring stronger binding."
+   },
+   "latency_seconds": 104.39,
+   "exit_code": 0,
+   "total_tokens": 138562,
+   "cost_usd": 0.09634
+  }
+ ]
+}

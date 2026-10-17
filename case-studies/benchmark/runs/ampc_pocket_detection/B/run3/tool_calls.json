@@ -1,0 +1,56 @@
+[
+  {
+    "tool_name": "raw_pdb_download",
+    "tool_args": {
+      "pdb_id": "1L2S"
+    },
+    "tool_call_id": "call_048ab59a80de5ab3b96815311eb69194",
+    "node_id": null,
+    "created_at": "T+3.919s"
+  },
+  {
+    "tool_name": "p2rank_predict",
+    "tool_args": {
+      "input_path": "1L2S_1l2s_70545d10.pdb"
+    },
+    "tool_call_id": "call_c5f5f06b54f35ba597393f216c40bdfc",
+    "node_id": null,
+    "created_at": "T+8.947s"
+  },
+  {
+    "tool_name": "pocketeer_find_pockets",
+    "tool_args": {
+      "structure_path": "1L2S_1l2s_70545d10.pdb"
+    },
+    "tool_call_id": "call_9292648f147757fca2139674664ddf81",
+    "node_id": null,
+    "created_at": "T+8.991s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from collections import defaultdict,Counter\np='1L2S_1l2s_70545d10.pdb'\na=defaultdict(lambda:defaultdict(set)); heads=[]\nfor line in open(p):\n if line.startswith(('HEADER','TITLE ','COMPND','HETNAM','SITE ','REMARK 465')): heads.append(line.rstrip())\n if line.startswith(('ATOM  ','HETATM')):\n  a[line[:6].strip()][line[21]].add((line[17:20].strip(),line[22:27].strip()))\nprint('\\n'.join(heads[:95]));print('RESIDUES', {t:{c:(len(rs),list(sorted(rs))[:12]) for c,rs in chains.items()} for t,chains in a.items()})"
+    },
+    "tool_call_id": "call_861b0f07b15854619dea5245f036c846",
+    "node_id": null,
+    "created_at": "T+9.025s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from collections import defaultdict\nimport numpy as np\np='1L2S_1l2s_70545d10.pdb'; h=defaultdict(list)\nfor l in open(p):\n if l.startswith('HETATM') and l[17:20].strip()!='HOH':\n  h[(l[17:20].strip(),l[21],l[22:27].strip())].append((l[12:16].strip(),np.array([float(l[i:i+8]) for i in (30,38,46)])))\nfor key,atoms in h.items():\n c=np.mean([v for n,v in atoms if not n.startswith('H')],axis=0)\n print(key,'atoms',len(atoms),'centroid',np.round(c,2),'atomnames',[n for n,v in atoms[:6]])\nfor l in open(p):\n if l.startswith(('LINK  ','REMARK 800','FORMUL','HET   ')): print(l.rstrip())"
+    },
+    "tool_call_id": "call_92fbbcf748545cf4a8034e43b724d81a",
+    "node_id": null,
+    "created_at": "T+18.420s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nl={'A active STC':[23.56,5.74,14.40],'B active STC':[79.80,5.35,29.95],'interface STC':[51.49,-2.27,22.30]}\np={'P2 B active':[75.696,5.7582,21.8627],'P2 A active':[27.8518,7.009,21.767],'P2 interface':[51.6333,.9548,23.0319],'Pock B cleft':[74.5388,5.9217,19.6184],'Pock A cleft':[27.9022,7.1112,23.0668],'Pock interface':[51.4792,-.1695,22.293],'Pock B catalytic subpocket':[81.077,5.4833,32.2513],'Pock A catalytic subpocket':[22.4937,5.3283,11.4205]}\nfor k,v in p.items(): print(k, 'closest ligand centroid:',min(((round(np.linalg.norm(np.array(v)-np.array(x)),1),n) for n,x in l.items())))"
+    },
+    "tool_call_id": "call_ae045fe1a3e755e38d3190e5aade9f00",
+    "node_id": null,
+    "created_at": "T+36.652s"
+  }
+]

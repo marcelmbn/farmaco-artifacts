@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.428316,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Verified all 193 conformers across 50 compounds in both SDF and XYZ formats. Connectivity and specified stereochemistry match the supplied SMILES; the saved input copy is identical. Counts, energies, and rejection totals agree with the report and summary. Independent checks found plausible geometry, small force-field gradients, and pairwise heavy-atom RMSDs above the stated 0.75 Å threshold. Recomputed MMFF94s energies agree within rounding, and SDF/XYZ coordinates differ by at most 0.00005 Å. The saved generator and parameter records adequately document reproduction settings and failure handling."
+   },
+   "latency_seconds": 107.57,
+   "exit_code": 0,
+   "total_tokens": 362810,
+   "cost_usd": 0.138759
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Verified all 100 coordinate files contain 193 conformers across all 50 supplied SMILES. SDF and XYZ coordinates agree within rounding; connectivity and specified stereochemistry match the inputs. All within-compound pairs satisfy the reported distinctness cutoff (minimum RMSD 0.758 Å). Recomputed MMFF94s energies match recorded values, and small residual gradients support successful minimization. Coordinate checks found no implausible bonds, severe clashes, or distorted aromatic rings. The saved script, settings, report, and summary consistently document sampling, optimization, selection, counts, and failures."
+   },
+   "latency_seconds": 111.3,
+   "exit_code": 0,
+   "total_tokens": 251934,
+   "cost_usd": 0.129161
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Verified all 193 conformers across 50 SDF/XYZ ensemble pairs against the input and summary. Connectivity and coordinate-derived specified stereochemistry match; SDF/XYZ coordinates agree within 0.00005 Å. Minimum within-compound symmetry-aware heavy-atom RMSD is 0.75765 Å, satisfying the reported cutoff. Recomputed MMFF94s energies match within 5e-7 kcal/mol, and small gradients support minimization. Independent geometry checks pass except the expected, acceptable amlodipine ring non-flatness warnings. The saved generator, settings, counts, and rejection totals support the report and final response."
+   },
+   "latency_seconds": 131.32,
+   "exit_code": 0,
+   "total_tokens": 437738,
+   "cost_usd": 0.160396
+  }
+ ]
+}

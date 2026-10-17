@@ -1,0 +1,958 @@
+[
+  {
+    "tool_name": "raw_genmol_generate",
+    "tool_args": {
+      "scaffold_smiles": "c1ccc(Cc2ccccc2)cc1",
+      "num_molecules": 100,
+      "unique": true,
+      "scoring": "QED"
+    },
+    "tool_call_id": "call_b87d53615f865dc9be83ad6f594c2408",
+    "node_id": null,
+    "created_at": "T+14.267s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json, os, rdkit\np='genmol_c1ccc_Cc2ccccc2_cc1_ca8fafd66fae448e8898343d8eaa01e6.json'\nprint('file',os.path.isfile(p)); print('rdkit',rdkit.__version__)\nfrom rdkit.Contrib.SA_Score import sascorer\nfrom rdkit.Chem.FilterCatalog import FilterCatalog, FilterCatalogParams\nx=json.load(open(p));print(type(x), list(x)[:12] if isinstance(x,dict) else len(x));print(str(x)[:350])"
+    },
+    "tool_call_id": "call_49fe2a103c625f949fd0696c62c41e54",
+    "node_id": null,
+    "created_at": "T+25.100s"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_b5c2271cee0c52afb8a8e7dec4e70401",
+    "node_id": null,
+    "created_at": "T+28.954s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "print('hello')"
+    },
+    "tool_call_id": "call_b45bd3902c0554bcb9ca523c68a44d2a",
+    "node_id": null,
+    "created_at": "T+31.448s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import os,json\np='genmol_c1ccc_Cc2ccccc2_cc1_ca8fafd66fae448e8898343d8eaa01e6.json'\nprint(os.path.isfile(p)); x=json.load(open(p)); print(type(x), list(x)[:8])"
+    },
+    "tool_call_id": "call_f0e3ce62e05856819834c434e410a6c5",
+    "node_id": null,
+    "created_at": "T+34.311s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom rdkit.Chem import Descriptors, Crippen, QED\nprint(Chem.rdBase.rdkitVersion)\nfrom rdkit.Contrib.SA_Score import sascorer\nprint('sa ready')"
+    },
+    "tool_call_id": "call_0997e514e2c8553586526b281b507b90",
+    "node_id": null,
+    "created_at": "T+37.123s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(Nc1ccc(Cc2ccccc2)cc1)N1CCC(CO)CC1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_e769caee3e435a3c8a77d4a1735b1c26",
+    "node_id": null,
+    "created_at": "T+50.693s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CCC(Cc1ccc(Cc2ccccc2)cc1)C(=O)O",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_258a8b3eb5eb5c319727f19629c948f2",
+    "node_id": null,
+    "created_at": "T+50.733s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(O)CCCc1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_d34fd31dbd4e5abdad1e9e03dc28a037",
+    "node_id": null,
+    "created_at": "T+50.777s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "NC(=O)c1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_fc32a9164a8a5cb3ac89b9599077660c",
+    "node_id": null,
+    "created_at": "T+50.819s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "NC(=O)Nc1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_7a3633a575cf55d28ce369a34f6e0b08",
+    "node_id": null,
+    "created_at": "T+50.858s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C1CCCN1c1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_b848ba42419a501b835c3be51532b056",
+    "node_id": null,
+    "created_at": "T+50.897s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "FC(F)(F)Oc1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_7368e79443c75d69b680e5db0a422025",
+    "node_id": null,
+    "created_at": "T+50.932s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(S)Nc1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_063ca7a7ce095d858402ec83abc89c76",
+    "node_id": null,
+    "created_at": "T+50.992s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=CNc1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_84aebafdb15d5f369088dceec33b9eec",
+    "node_id": null,
+    "created_at": "T+51.146s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC1CCN(c2ccc(Cc3ccccc3)cc2)C(C)C1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_b03d69f0f58e565799226a89910061b5",
+    "node_id": null,
+    "created_at": "T+51.229s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "c1ccc(Cc2ccc(OC3CCCC3)cc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_2f220dce7eee5662a40bef2d3957c925",
+    "node_id": null,
+    "created_at": "T+51.297s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC(C)Oc1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_ef58e3887b8a5bbd83bd38881e801d33",
+    "node_id": null,
+    "created_at": "T+51.337s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Oc1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_fd998e0d36bb5158a7d578f851664cbb",
+    "node_id": null,
+    "created_at": "T+51.372s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "COc1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_751016ecd2ec5defae89bc1f9d66b8f7",
+    "node_id": null,
+    "created_at": "T+51.410s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(C(=O)Nc2ccc(Cc3ccccc3)cc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_45657921f76b5c669151676aeaf6de71",
+    "node_id": null,
+    "created_at": "T+51.449s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cc1cc(F)ccc1S(=O)(=O)NC(=O)c1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_e4b92ce182fe594a8206c4aa8d0e599e",
+    "node_id": null,
+    "created_at": "T+51.488s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC(C)(C)SCc1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_379816caeeb656baa26e7ddee9c8572f",
+    "node_id": null,
+    "created_at": "T+51.533s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC(C)(C(=O)c1ccc(Cc2ccccc2)cc1)C(F)(F)F",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_ae11b73af8ae57f29a1a388938c10fe3",
+    "node_id": null,
+    "created_at": "T+51.571s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC(C)CNCC(O)N1CCN(c2ccc(Cc3ccccc3)cc2)CC(C)C1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_83e80bb56211539e9007f2a57d0e2ff4",
+    "node_id": null,
+    "created_at": "T+51.610s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "FC(F)(F)Sc1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_a1a615e1bd9358c89e39d195072ced12",
+    "node_id": null,
+    "created_at": "T+51.650s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Nc1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_ff174ff6abfd59fb81b2f274fb02d3f5",
+    "node_id": null,
+    "created_at": "T+51.685s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC(C)c1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_0da06b780a72523b8da0a2669e46df9c",
+    "node_id": null,
+    "created_at": "T+51.723s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(Cc1ccc(O)cc1)C(=O)Nc1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_e4e48d1c754d5045b0f93e7fda69d7f3",
+    "node_id": null,
+    "created_at": "T+51.761s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_da5d40d4d9bd51d29e270959e6d0a672",
+    "node_id": null,
+    "created_at": "T+51.792s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc(-c2ccc(Cc3ccccc3)cc2)sc1C",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_386e5eedece559e2aaea1157f6ddc5b5",
+    "node_id": null,
+    "created_at": "T+51.831s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "c1ccc(COc2ccc(Cc3ccccc3)cc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_325c8bb8a50e5e89b3a674b8f600c90b",
+    "node_id": null,
+    "created_at": "T+51.869s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC(C)(C)C(=O)Oc1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_9a899d981d6d545a8904fd94c31661b2",
+    "node_id": null,
+    "created_at": "T+51.907s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(-c2ccc(Cc3ccccc3)cc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_450df1ae3d6d567386900cf4168c6f75",
+    "node_id": null,
+    "created_at": "T+51.952s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(c1ccc(Cc2ccccc2)cc1)N1CCC(OCc2ccccc2)CC1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_9993185c77bc5aa09db862b885e3b256",
+    "node_id": null,
+    "created_at": "T+51.985s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(CCCC(=O)c1ccc(F)cc1F)Nc1ccc(Cc2ccccc2)cc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_76f503a61c4a5ef18958cea8cfe35ffb",
+    "node_id": null,
+    "created_at": "T+52.022s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "O=C(Nc1ccc(Cc2ccccc2)cc1)N1CCC(CO)CC1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_363b86bf58f257af95d8fcb12949bcfc",
+    "node_id": null,
+    "created_at": "T+60.711s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "CCC(Cc1ccc(Cc2ccccc2)cc1)C(=O)O",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_c7a82b37425c56c9a7f60bc8e559c626",
+    "node_id": null,
+    "created_at": "T+60.788s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "O=C(O)CCCc1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_68da6cad283b52958e6215ac290327ee",
+    "node_id": null,
+    "created_at": "T+60.833s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "NC(=O)c1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_2584b92b254f52148c2e29b003031122",
+    "node_id": null,
+    "created_at": "T+60.873s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "NC(=O)Nc1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_208532fb79eb59569c7c7fad071c74f0",
+    "node_id": null,
+    "created_at": "T+60.912s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "O=C1CCCN1c1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_6e26515779c05f36b1e156936d8904e9",
+    "node_id": null,
+    "created_at": "T+60.958s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "FC(F)(F)Oc1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_183f2783375f599e97a5c82d2ece9e54",
+    "node_id": null,
+    "created_at": "T+61.058s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "O=C(S)Nc1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ],
+      "include_matches": true
+    },
+    "tool_call_id": "call_aae48cc511e15036b52b771376e93c16",
+    "node_id": null,
+    "created_at": "T+61.131s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "O=CNc1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_620286224a7d5d03bd86bf1ed516e1f4",
+    "node_id": null,
+    "created_at": "T+61.200s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "CC1CCN(c2ccc(Cc3ccccc3)cc2)C(C)C1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_cf20d3debde955e9967c9ccc2e882ee6",
+    "node_id": null,
+    "created_at": "T+61.266s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "c1ccc(Cc2ccc(OC3CCCC3)cc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_fa3c44f501545259b267135e289d4c49",
+    "node_id": null,
+    "created_at": "T+61.355s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "CC(C)Oc1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_e76f9bc4ccdf596ebf18106874d0afc5",
+    "node_id": null,
+    "created_at": "T+61.418s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "Oc1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_210023d0785c52ab99bcf9278894ab49",
+    "node_id": null,
+    "created_at": "T+61.474s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "COc1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_cc791b55226c59a0ba7cb445a9705ccb",
+    "node_id": null,
+    "created_at": "T+61.509s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(C(=O)Nc2ccc(Cc3ccccc3)cc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_2f72367aa04d5c9ba581dc733b9bc7d0",
+    "node_id": null,
+    "created_at": "T+61.544s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "Cc1cc(F)ccc1S(=O)(=O)NC(=O)c1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_8ba0487118f353a387d10b38a3c7eb61",
+    "node_id": null,
+    "created_at": "T+61.581s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "CC(C)(C)SCc1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_b0e02a166ed253b19dec291805e8b70b",
+    "node_id": null,
+    "created_at": "T+61.621s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "CC(C)(C(=O)c1ccc(Cc2ccccc2)cc1)C(F)(F)F",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_1c1922bf4c315ca2b9038752bc82e165",
+    "node_id": null,
+    "created_at": "T+61.661s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "CC(C)CNCC(O)N1CCN(c2ccc(Cc3ccccc3)cc2)CC(C)C1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_6baeb259e7bd5e3dad552c4216d96552",
+    "node_id": null,
+    "created_at": "T+61.701s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "FC(F)(F)Sc1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_e97f83a733b453e79120910a49e4087e",
+    "node_id": null,
+    "created_at": "T+61.739s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "Nc1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_d353bfdf9ff85a9fa4e50442d4963c08",
+    "node_id": null,
+    "created_at": "T+61.779s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "CC(C)c1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_92c6b369c1f05d578ac9d6e38adee993",
+    "node_id": null,
+    "created_at": "T+61.813s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "O=C(Cc1ccc(O)cc1)C(=O)Nc1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_066168a2341a517daac12f1ea016ddf0",
+    "node_id": null,
+    "created_at": "T+61.851s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_b23cf9ba1fb95b82b6ef422a90239263",
+    "node_id": null,
+    "created_at": "T+61.884s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc(-c2ccc(Cc3ccccc3)cc2)sc1C",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_7aa4e307c61a543596d69cf029e6f45e",
+    "node_id": null,
+    "created_at": "T+61.923s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "c1ccc(COc2ccc(Cc3ccccc3)cc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_632186c3fe475b64a2369c972094b6a8",
+    "node_id": null,
+    "created_at": "T+61.957s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "CC(C)(C)C(=O)Oc1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_f943512afa9259a7b074eee1f0ce13cc",
+    "node_id": null,
+    "created_at": "T+61.993s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(-c2ccc(Cc3ccccc3)cc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_621126306b285bb3954cc7196187521c",
+    "node_id": null,
+    "created_at": "T+62.030s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "O=C(c1ccc(Cc2ccccc2)cc1)N1CCC(OCc2ccccc2)CC1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_be947c9e29285043a79e00f93a0765cb",
+    "node_id": null,
+    "created_at": "T+62.070s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "O=C(CCCC(=O)c1ccc(F)cc1F)Nc1ccc(Cc2ccccc2)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_f6e6c83b8a405aa1b096fe23376d4054",
+    "node_id": null,
+    "created_at": "T+62.110s"
+  }
+]

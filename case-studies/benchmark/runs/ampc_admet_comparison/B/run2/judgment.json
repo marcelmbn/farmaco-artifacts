@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.26978,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "The table and discussion select 11 compounds, exceeding the requested maximum of ten. Consequently, 'the other 40' should be 39.",
+     "Saved prediction records do not identify the ADMET-AI model version, checkpoints, or prediction configuration, limiting reproducibility."
+    ],
+    "rationale": "All 50 JSON records report successful assessments, match the original input SMILES, and contain all eight reported endpoints. Every rounded table value agrees with the artifacts. RDKit checks confirmed 50 distinct valid structures, matching molecular weights and PAINS/BRENK alerts, and the claimed ester groups. The tradeoffs and toxicity caveats are scientifically reasonable, but the shortlist violates the explicit size limit."
+   },
+   "latency_seconds": 84.66,
+   "exit_code": 0,
+   "total_tokens": 115993,
+   "cost_usd": 0.093055
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "The table marks 11 compounds as selected, and the narrative discusses all 11, exceeding the requested maximum of ten. Consequently, 'the other 40' should be 39.",
+     "The saved prediction records omit the model version/checkpoint and preprocessing settings, limiting reproducibility."
+    ],
+    "rationale": "Verified all 50 JSON prediction records against ampc_ligands.csv; the saved input copy is identical. Every input has one matching successful assessment with all eight endpoints present, and all reported table values agree after rounding. PAINS/BRENK claims and the elevated DILI warning are supported. Score directions, prediction caveats, and tradeoffs are scientifically reasonable, but the shortlist requires correction."
+   },
+   "latency_seconds": 73.31,
+   "exit_code": 0,
+   "total_tokens": 103636,
+   "cost_usd": 0.065498
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "The table and discussion select 11 compounds, exceeding the requested maximum of ten. Consequently, the stated ten selected and 40 excluded should be 11 and 39.",
+     "Saved prediction JSONs omit the ADMET-AI model/version and inference configuration, limiting reproducibility."
+    ],
+    "rationale": "The saved input matches the original CSV. All 50 distinct, valid structures have successful prediction JSONs with all eight reported endpoints; all 400 table values match after rounding. PAINS/BRENK alerts, clearance comparisons, DILI extrema and the claimed ester groups are supported. Score interpretation and provisional safety conclusions are appropriately cautious. The work is useful and substantially complete, but the shortlist violates the explicit size limit."
+   },
+   "latency_seconds": 142.5,
+   "exit_code": 0,
+   "total_tokens": 239067,
+   "cost_usd": 0.111227
+  }
+ ]
+}

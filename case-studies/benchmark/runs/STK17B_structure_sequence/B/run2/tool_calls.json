@@ -1,0 +1,92 @@
+[
+  {
+    "tool_name": "raw_pdb_download",
+    "tool_args": {
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_8b799424d7155712ae059e34e7f761d5",
+    "node_id": null,
+    "created_at": "T+4.451s"
+  },
+  {
+    "tool_name": "raw_fetch_fasta",
+    "tool_args": {
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_a78db8cb5d4e58e1859e0525fe2cda76",
+    "node_id": null,
+    "created_at": "T+4.482s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('6ZJF_6zjf_ab5b485f.pdb'); print('exists',p.exists(),'bytes',p.stat().st_size if p.exists() else None)\nif p.exists():\n lines=p.read_text().splitlines()\n for l in lines:\n  if l.startswith(('HEADER','TITLE ','COMPND','SOURCE','EXPDTA','REMARK   2','DBREF','SEQADV','SEQRES','MODRES','HET   ','REMARK 465','REMARK 470')): print(l)\n print('atom chains:',sorted({l[21] for l in lines if l.startswith('ATOM  ')}));print('het residue counts:',sorted({(l[17:20],l[21]) for l in lines if l.startswith('HETATM')}))"
+    },
+    "tool_call_id": "call_540fcb94693f5ea8baa79c391bdb2036",
+    "node_id": null,
+    "created_at": "T+9.713s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom Bio.SeqUtils import seq1\nlines=Path('6ZJF_6zjf_ab5b485f.pdb').read_text().splitlines()\nfasta=''.join(['MHHHHHHSSGVDLGTENLYFQSMENFNNFYILTSKELGRGKFAVVRQCISKSTGQEYAAKFLKKRRRGQDCRAEILHEIAVLELAKSCPRVINLHEVYENTSEIILILEYAAGGEIFSLCLPELAEMVSENDVIRLIKQILEGVYYLHQNNIVHLDLKPQNILLSSIYPLGDIKIVDFGMSRKIGHACELREIMGTPEYLAPEILNYDPITTATDMWNIGIIAYMLLTHTSPFVGEDNQETYLNISQVNVDYSEETFSSVSQLATDFIQSLLVKNPEKRPTAEICLSHSWLQQWDFENLFHPEETSSSSQTQDHSVRSSEDKTSKSS'])\nres={}; atom_counts={}\nfor l in lines:\n if l.startswith('ATOM  ') and l[21]=='A':\n  key=(int(l[22:26]),l[26]);res[key]=seq1(l[17:20],custom_map={'UNK':'X'});atom_counts[key]=atom_counts.get(key,0)+1\npos=sorted(res); print('FASTA length',len(fasta),'SEQRES length',sum(l.startswith('SEQRES') for l in lines));print('ATOM residues',len(pos),'first',pos[:3],'last',pos[-3:]);print('number gaps',sorted(set(range(3,330))-{i for i,_ in pos}));print('mismatches',[(i,a,fasta[i-3]) for (i,ic),a in res.items() if i>=3 and i<=329 and a!=fasta[i-3]]);print('fasta tag 3..24:',fasta[:22]);print('native 25..329 length',len(fasta[22:]));print('native 25..329:',fasta[22:]);print('observed 17..309 sequence:',''.join(res[k] for k in pos));print('native resolved count',sum(25<=i<=329 for i,ic in pos));print('tag observed count',sum(3<=i<=24 for i,ic in pos)); print('res 17 atoms',atom_counts.get((17,' ')))"
+    },
+    "tool_call_id": "call_e2df043150a55f5bb3e060d903dd68e1",
+    "node_id": null,
+    "created_at": "T+16.905s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom Bio.SeqUtils import seq1\nlines=Path('6ZJF_6zjf_ab5b485f.pdb').read_text().splitlines()\nseq=''.join(seq1(x) for line in lines if line.startswith('SEQRES') for x in line[19:70].split())\nres={(int(l[22:26]),l[26]):seq1(l[17:20]) for l in lines if l.startswith('ATOM  ') and l[21]=='A'}\nprint('seqres',len(seq),'atom',len(res),'range',min(res),max(res));print('gaps',sorted(set(range(3,330))-{k[0] for k in res}));print('mismatches',[(i,aa,seq[i-3]) for (i,ic),aa in res.items() if aa!=seq[i-3]]);print('tag',seq[:22]);print('native',seq[22:]);print('native length',len(seq[22:]),'native coords',sum(k[0]>=25 for k in res));print('SEQRES:',seq)"
+    },
+    "tool_call_id": "call_44d8d0040a09505f8643a844459a45be",
+    "node_id": null,
+    "created_at": "T+21.912s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "print('hello')"
+    },
+    "tool_call_id": "call_59d5b2e0e39856319675381e8588c2f2",
+    "node_id": null,
+    "created_at": "T+24.785s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nlines=Path('6ZJF_6zjf_ab5b485f.pdb').read_text().splitlines()\nprint(len(lines))"
+    },
+    "tool_call_id": "call_3d17f57e380f5d1c9724716ce5ac2bfb",
+    "node_id": null,
+    "created_at": "T+27.528s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from Bio.SeqUtils import seq1\nprint(seq1('MET'))"
+    },
+    "tool_call_id": "call_b2cb76562958509ab787c78432e8b7e8",
+    "node_id": null,
+    "created_at": "T+29.902s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nlines=Path('6ZJF_6zjf_ab5b485f.pdb').read_text().splitlines()\nd=dict(zip('ALA ARG ASN ASP CYS GLU GLN GLY HIS ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL'.split(),'ARNDCEQGHILKMFPSTWYV'))\nseq=''.join(d.get(x,'?') for line in lines if line.startswith('SEQRES') for x in line[19:70].split())\nres={(int(l[22:26]),l[26]):d.get(l[17:20],'?') for l in lines if l.startswith('ATOM  ') and l[21]=='A'}\nprint('seqres',len(seq),'atom',len(res),'range',min(res),max(res));print('gaps',sorted(set(range(3,330))-{k[0] for k in res}));print('mismatches',[(i,aa,seq[i-3]) for (i,ic),aa in res.items() if aa!=seq[i-3]]);print('tag',seq[:22]);print('native',seq[22:]);print('native length',len(seq[22:]),'native coords',sum(k[0]>=25 for k in res));print('seqres',seq)"
+    },
+    "tool_call_id": "call_3c581117a48f5e1db73f3abd14aabd85",
+    "node_id": null,
+    "created_at": "T+34.394s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nlines=Path('6ZJF_6zjf_ab5b485f.pdb').read_text().splitlines(); d=dict(zip('ALA ARG ASN ASP CYS GLU GLN GLY HIS ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL'.split(),'ARNDCEQGHILKMFPSTWYV'));seq=''.join(d[x] for l in lines if l.startswith('SEQRES') for x in l[19:70].split());print('A3-16',seq[0:14]);print('A17-24',seq[14:22]);print('A25-309 length',len(seq[22:307]));print('A310-329',seq[307:327]);print('coverage',round(293/327*100,1),round(285/305*100,1))"
+    },
+    "tool_call_id": "call_a1e377cca353507aa6f48f71fdc35c09",
+    "node_id": null,
+    "created_at": "T+41.169s"
+  }
+]

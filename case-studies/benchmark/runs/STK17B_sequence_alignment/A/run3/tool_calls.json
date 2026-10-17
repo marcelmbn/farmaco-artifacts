@@ -1,0 +1,170 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_3222fe9c7b44566dbcbdd0a7ac1fcb59",
+    "node_id": null,
+    "created_at": "T+2.011s"
+  },
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_names": [
+        "msa_search"
+      ]
+    },
+    "tool_call_id": "call_e27bd92ed3e455c084f131122e688df0",
+    "node_id": null,
+    "created_at": "T+2.084s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "target.fasta"
+    },
+    "tool_call_id": "call_fb0d69d53cad5bd5884a0d6f9643a7f1",
+    "node_id": null,
+    "created_at": "T+3.164s"
+  },
+  {
+    "tool_name": "db_get_or_create_target",
+    "tool_args": {
+      "targets": [
+        {
+          "name": "STK17B_sequence_alignment_input_construct",
+          "fasta": ">STK17B_sequence_alignment_input_construct\nMHHHHHHSSGVDLGTENLYFQSMENFNNFYILTSKELGRGKFAVVRQCISKSTGQEYAAK\nFLKKRRRGQDCRAEILHEIAVLELAKSCPRVINLHEVYENTSEIILILEYAAGGEIFSLC\nLPELAEMVSENDVIRLIKQILEGVYYLHQNNIVHLDLKPQNILLSSIYPLGDIKIVDFGM\nSRKIGHACELREIMGTPEYLAPEILNYDPITTATDMWNIGIIAYMLLTHTSPFVGEDNQE\nTYLNISQVNVDYSEETFSSVSQLATDFIQSLLVKNPEKRPTAEICLSHSWLQQWDFENLF\nHPEETSSSSQTQDHSVRSSEDKTSKSS"
+        }
+      ]
+    },
+    "tool_call_id": "call_aa973d35369c556883157f10c44b97e8",
+    "node_id": null,
+    "created_at": "T+8.700s"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "msa_search",
+      "subset_description": "Only the persisted target named STK17B_sequence_alignment_input_construct (target id 1), using its supplied FASTA sequence.",
+      "task_description": "Search homologous protein sequences for the supplied STK17B construct, produce an A3M MSA with a maximum of 100 total sequences (query plus <=99 homologs; never more than 100 homologs). Search all available sequence databases. Use sensible e-value filtering and reasonable timeout; retain provenance of databases, errors or failures and output alignment path. Do not replace the supplied query sequence with a canonical reference.",
+      "workflow_context": "Need report sequence sources, failures, sequence coverage, redundancy, gaps, per-query-position conserved and variable regions; query includes N-terminal affinity tag and likely disordered C-terminal tail."
+    },
+    "tool_call_id": "call_514c1dc8e63f538ab1134e67bc8e61ac",
+    "node_id": null,
+    "created_at": "T+12.576s"
+  },
+  {
+    "tool_name": "db_describe_schema",
+    "tool_args": {},
+    "tool_call_id": "call_18130a934a725e7dba5b687ddee65ca5",
+    "node_id": null,
+    "created_at": "T+62.274s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT r.id, r.data, a.path, a.type FROM result r LEFT JOIN artifact a ON a.result_id=r.id WHERE r.run_id=1 LIMIT 10"
+    },
+    "tool_call_id": "call_15ec7874a0a85964878fc66d9caed845",
+    "node_id": null,
+    "created_at": "T+63.730s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT metric_name, value_float, value_str, value_bool FROM metric WHERE run_id=1 LIMIT 40"
+    },
+    "tool_call_id": "call_f40898e7d8e25d18bb1a88ca701a2842",
+    "node_id": null,
+    "created_at": "T+63.845s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT id, tool, parameters FROM run WHERE id=1 LIMIT 1"
+    },
+    "tool_call_id": "call_3f0ac14497475259949a3cf94e67a822",
+    "node_id": null,
+    "created_at": "T+63.884s"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {
+      "path": "msa_search"
+    },
+    "tool_call_id": "call_175ac35b214a531f9e31859a40a2d722",
+    "node_id": null,
+    "created_at": "T+65.316s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('msa_search/9c9b9481b8bedbe006322291608c0322a3a536cd7b6e9401ce0c082dcb506728-f5f0d15bad448072e1fcf1f801cf5409d2d7e9ad6fd7d85c14aaf158a7cda4d8.a3m')\nprint('exists',p.exists(),'bytes',p.stat().st_size if p.exists() else None)\nif p.exists():\n lines=p.read_text().splitlines();print('lines',len(lines),'header sample',[x[:130] for x in lines if x.startswith('>')][:8]);print('first-sequence',lines[1][:140],len(lines[1]))"
+    },
+    "tool_call_id": "call_ecaa628aa24f501f883229784b550e15",
+    "node_id": null,
+    "created_at": "T+71.048s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\np=next(Path('msa_search').glob('*.a3m')); t=p.read_text().splitlines(); records=[]\nfor l in t:\n if l.startswith('>'):records.append([l,''])\n elif l.strip():records[-1][1]+=l.strip()\nq=records[0][1]; L=len(q)\nprint('records',len(records),'querylen',L,'line lengths',Counter(len(s) for h,s in records).most_common(9))\nprint('headers tail', [h[:115] for h,s in records[-8:]])\nprint('source prefixes',Counter(h.split('|')[0].split('_')[0].split('\\t')[0] for h,s in records[1:]).most_common(15))\nprint('unique exact a3m',len(set(s for h,s in records)),'unique normalized',len(set(''.join(c for c in s if not c.islower()) for h,s in records)))\nprint('lowercase',sum(any(c.islower() for c in s) for h,s in records),'length normalized distribution',Counter(len(''.join(c for c in s if not c.islower())) for h,s in records).most_common(8))\nprint('first and last 3 headers', [h for h,s in records[:3]], [h for h,s in records[-3:]])"
+    },
+    "tool_call_id": "call_7495cbfe736254c7a450db49942d3961",
+    "node_id": null,
+    "created_at": "T+78.374s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=next(Path('msa_search').glob('*.a3m'));r=[]\nfor l in p.read_text().splitlines():\n if l.startswith('>'):r.append([l,''])\n elif l.strip():r[-1][1]+=l.strip()\nq=r[0][1];d=[]\nfor i,(h,s) in enumerate(r[1:],1):\n a=''.join(x for x in s if not x.islower()); coords=[j for j,c in enumerate(a) if c!='-']; cov=len(coords)/len(q); ident=sum(a[j]==q[j] for j in coords)/len(coords) if coords else 0\n d.append((i,h.split('\\t')[0],round(cov,3),round(ident,3),sum(c=='-' for c in a)))\nprint('selected ranks')\nfor ix in [1,10,25,40,50,60,75,90,95,99,100,101,110,120,130,140,150,160,170,180,190,200,201]:print(d[ix-1])\nprint('coverage >=.8',sum(x[2]>=.8 for x in d),'coverage >=.65',sum(x[2]>=.65 for x in d))\nprint('first100 id bins',[(f'{a}-{b}',round(sum(x[3] for x in d[a-1:b])/(b-a+1),3),round(sum(x[2] for x in d[a-1:b])/(b-a+1),3)) for a,b in [(1,25),(26,50),(51,75),(76,100),(101,125),(126,150),(151,175),(176,201)]])"
+    },
+    "tool_call_id": "call_4b1e86d734035e6bb1209859df1a2f93",
+    "node_id": null,
+    "created_at": "T+84.759s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\np=next(Path('msa_search').glob('*.a3m'));r=[]\nfor l in p.read_text().splitlines():\n if l.startswith('>'):r.append([l,''])\n elif l.strip():r[-1][1]+=l.strip()\nq=r[0][1];rows=[]\nfor i,(h,s) in enumerate(r[1:],1):\n a=''.join(c for c in s if not c.islower());present=[j for j,c in enumerate(a) if c!='-']; cov=len(present)/len(q);ident=sum(a[j]==q[j] for j in present)/len(present) if present else 0\n rows.append(dict(i=i,h=h,s=s,a=a,cov=cov,ident=ident))\nfor group,rr in [('uniref',rows[:100]),('env',rows[101:])]:\n x=[v for v in rr if v['cov']>=.75 and v['ident']>=.4 and v['a']!=q]\n print(group,len(rr),'eligible',len(x),'unique',len({v['a'] for v in x}),'sample',[(v['i'],v['h'].split('\\t')[0],round(v['cov'],2),round(v['ident'],2)) for v in x[:5]])\nprint('duplicate query count',sum(v['a']==q for v in rows))"
+    },
+    "tool_call_id": "call_bebdc85fb31159e0b9f726e5416bb080",
+    "node_id": null,
+    "created_at": "T+94.467s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\nimport math, statistics\np=next(Path('msa_search').glob('*.a3m'));r=[]\nfor l in p.read_text().splitlines():\n if l.startswith('>'):r.append([l,''])\n elif l.strip():r[-1][1]+=l.strip()\nq=r[0][1];rows=[]\nfor i,(h,s) in enumerate(r[1:],1):\n a=''.join(c for c in s if not c.islower());pres=[j for j,c in enumerate(a) if c!='-']; cov=len(pres)/len(q);ident=sum(a[j]==q[j] for j in pres)/len(pres) if pres else 0\n rows.append(dict(i=i,h=h,s=s,a=a,cov=cov,ident=ident))\ndef sim(x,y):\n xy=[(a,b) for a,b in zip(x['a'],y['a']) if a!='-' and b!='-'];return sum(a==b for a,b in xy)/len(xy) if xy else 0\nselected=rows[:15];seen={x['a'] for x in selected}\nfor pool,wanted in [(rows[15:100],55),(rows[101:],99)]:\n eligible=[v for v in pool if v['cov']>=.75 and v['ident']>=.4 and v['a']!=q and v['a'] not in seen]\n while len(selected)<wanted:\n  candidate=max(eligible,key=lambda v: (1-max(sim(v,x) for x in selected))*.75+v['cov']*.25)\n  selected.append(candidate);seen.add(candidate['a']);eligible=[x for x in eligible if x['a']!=candidate['a']]\nselected=sorted(selected,key=lambda x:x['i']);out=Path('msa_search/stk17b_query_plus_99_homologs.a3m');out.write_text(''.join(h+'\\n'+s+'\\n' for h,s in [r[0]]+[(v['h'],v['s']) for v in selected]))\nprint('output',out,'query length',len(q),'homologs',len(selected),'uniref block',sum(x['i']<=100 for x in selected),'other block',sum(x['i']>101 for x in selected),'eligible ranges',min(v['cov'] for v in selected),max(v['cov'] for v in selected))\nprint('total symbols gaps',sum(x['a'].count('-') for x in selected),'of',len(selected)*len(q),'lowercase-insertion-containing sequences',sum(any(c.islower() for c in x['s']) for x in selected))\nprint('coverage',[(k,round(sum(x['cov']>=k for x in selected)/len(selected),3)) for k in [.75,.8,.9,.95]],'median coverage',round(statistics.median(v['cov'] for v in selected),3))\nprint('identity to query median min max',*[round(z,3) for z in (statistics.median(x['ident'] for x in selected),min(x['ident'] for x in selected),max(x['ident'] for x in selected))])\nprint('source id types',Counter('UniRef100' if x['h'].startswith('>UniRef100') else 'environmental/metagenomic label' if any(w in x['h'] for w in ['ERR','MGYP','TARA','GraSoi']) else 'other accession' for x in selected))"
+    },
+    "tool_call_id": "call_955be0610de15cbe96a26ebf29f4e32d",
+    "node_id": null,
+    "created_at": "T+103.083s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\nimport math,statistics\np=Path('msa_search/stk17b_query_plus_99_homologs.a3m');r=[]\nfor l in p.read_text().splitlines():\n if l.startswith('>'):r.append([l,''])\n elif l.strip():r[-1][1]+=l.strip()\nq=r[0][1];a=[''.join(c for c in s if not c.islower()) for h,s in r[1:]];N=len(a)\nst=[]\nfor i,z in enumerate(q):\n c=Counter(s[i] for s in a);n=N-c['-']; ident=c[z]/n if n else 0; entropy=-sum(v/n*math.log2(v/n) for k,v in c.items() if k!='-' and n) if n else 0\n st.append((i+1,z,n/N,ident,entropy,c[z]/N))\nfor lo,hi in [(1,10),(11,23),(24,40),(41,65),(66,90),(91,120),(121,150),(151,180),(181,210),(211,240),(241,270),(271,300),(301,327)]:\n sub=st[lo-1:hi];print(f'{lo:3}-{hi:3} query={q[lo-1:hi]:30} cov={statistics.mean(v[2] for v in sub):.2f} queryid={statistics.mean(v[3] for v in sub):.2f} entropy={statistics.mean(v[4] for v in sub):.2f} gaps={1-statistics.mean(v[2] for v in sub):.2f}')\nfor motif in ['HHHHHH','GRGKF','VAIK','HLDLK','DFG','APE','NIGII','HPEET','SSSS']:\n i=q.find(motif);print('motif',motif,i+1 if i>=0 else 'none')\nprint('least covered (position,cov,id)',[(i,round(c,2),round(ident,2)) for i,z,c,ident,e,allid in sorted(st,key=lambda x:x[2])[:25]])\nprint('conserved columns coverage>=.8 identity>=.9',sum(c>=.8 and ident>=.9 for i,z,c,ident,e,u in st),'variable coverage>=.8 identity<.5',sum(c>=.8 and ident<.5 for i,z,c,ident,e,u in st))\nprint('gaps per seq median, 10%-90%',statistics.median(s.count('-') for s in a),sorted(s.count('-') for s in a)[9],sorted(s.count('-') for s in a)[89])"
+    },
+    "tool_call_id": "call_8ffa16e4dfae5dcc8a9d691e05738eb1",
+    "node_id": null,
+    "created_at": "T+130.053s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\nimport statistics\np=Path('msa_search/stk17b_query_plus_99_homologs.a3m');r=[]\nfor l in p.read_text().splitlines():\n if l.startswith('>'):r.append([l,''])\n elif l.strip():r[-1][1]+=l.strip()\nq=r[0][1];a=[''.join(c for c in s if not c.islower()) for h,s in r[1:]];n=len(a);cs=[];ids=[]\nfor i in range(n):\n for j in range(i+1,n):\n  ab=[(u,v) for u,v in zip(a[i],a[j]) if u!='-' and v!='-'];overlap=len(ab)/len(q)\n  if overlap>=.65:cs.append(sum(u==v for u,v in ab)/len(ab))\nprint('pairwise overlaps >= 65%:',len(cs),'of',n*(n-1)//2,'median identity',round(statistics.median(cs),3),'pairs >= .9',sum(v>=.9 for v in cs),'pairs >= .8',sum(v>=.8 for v in cs))\nfor cutoff in [.9,.8]:\n reps=[]\n for s in a:\n  if not any((lambda ab: len(ab)>=.65*len(q) and sum(u==v for u,v in ab)/len(ab)>=cutoff)([(u,v) for u,v in zip(s,t) if u!='-' and v!='-']) for t in reps):reps.append(s)\n print('greedy representatives at',cutoff,len(reps))\nfor start,end in [(24,300),(24,280),(30,290),(301,327)]:\n c=sum(s[i]!='-' for s in a for i in range(start-1,end))/(n*(end-start+1));print('coverage',start,end,round(c,3))\nprint('selected first / last header',r[1][0],r[-1][0])"
+    },
+    "tool_call_id": "call_353a24f5bf0c58fc8aaf4fa1d7e4136b",
+    "node_id": null,
+    "created_at": "T+137.054s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\nimport statistics\np=Path('msa_search/stk17b_query_plus_99_homologs.a3m');r=[]\nfor l in p.read_text().splitlines():\n if l.startswith('>'):r.append([l,''])\n elif l.strip():r[-1][1]+=l.strip()\nq=r[0][1];a=[''.join(c for c in s if not c.islower()) for h,s in r[1:]];st=[]\nfor i,z in enumerate(q):\n col=Counter(s[i] for s in a);cov=(99-col['-'])/99;id=col[z]/(99-col['-']) if 99!=col['-'] else 0;st.append((cov,id))\nfor lo,hi in [(24,37),(38,44),(45,60),(121,145),(150,162),(170,186),(195,205),(215,225),(275,300),(301,310),(311,327)]:\n sub=st[lo-1:hi];print(lo,hi,q[lo-1:hi], 'cov',round(statistics.mean(x for x,y in sub),2),'identity',round(statistics.mean(y for x,y in sub),2))\nprint('core coverage counts','>=.9',sum(c>=.9 for c,i in st[23:300]),'of',277,'gapfree',sum(c==1 for c,i in st[23:300]))\nprint('total identity positions [core]',sum(c>=.8 and i>=.9 for c,i in st[23:300]),'variable',sum(c>=.8 and i<.5 for c,i in st[23:300]))"
+    },
+    "tool_call_id": "call_db76477d617257448e1be3c0fcaf9a63",
+    "node_id": null,
+    "created_at": "T+145.377s"
+  }
+]

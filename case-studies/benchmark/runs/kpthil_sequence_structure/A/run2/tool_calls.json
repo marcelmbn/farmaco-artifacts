@@ -1,0 +1,171 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_bad57619e7545b66af577751fb7146e1",
+    "node_id": null,
+    "created_at": "T+3.281s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "target.fasta"
+    },
+    "tool_call_id": "call_5c607716130e54fdacb406574d861bb7",
+    "node_id": null,
+    "created_at": "T+4.136s"
+  },
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_names": [
+        "openfold2_predict"
+      ]
+    },
+    "tool_call_id": "call_cc851b33c2ff56b6919ad636660e139f",
+    "node_id": null,
+    "created_at": "T+6.318s"
+  },
+  {
+    "tool_name": "db_describe_schema",
+    "tool_args": {},
+    "tool_call_id": "call_b9f6ef944f93596294ef67c5ad829a6b",
+    "node_id": null,
+    "created_at": "T+6.351s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "s='''SLIARYFDRVARLDVETGIGDDCALLHIPEKKTLAISTDTLVAGNHFLPDIDPADLAYKA\nLAVNLSDLAAMGAEPAWLTLALTLPEVDEVWLEAFSDSLFVQLDYYDMQLIGGDTTRGPL\nSMTLGIHGFVPPGRAMKRAGAKPGDWIYVTGTPGDSAAGLAVLQNRLTVDEPSDADYLLA\nRHLRPMPRVLQGQALRDLATSAIDLSDGLISDLGHILKASGCGARIDLDAMPYSDAMLRQ\nVDSEQALRWALAGGEDYELCFTVPELNRGALDVALGHLGARFTCIGQIAPESEGLQFIRD\nGKPVALDLKGYDHFA'''.replace('\\n','');print(len(s));print(s)"
+    },
+    "tool_call_id": "call_ee75c0e54d5957e48cb6f242759dbbc9",
+    "node_id": null,
+    "created_at": "T+9.662s"
+  },
+  {
+    "tool_name": "db_get_or_create_target",
+    "tool_args": {
+      "targets": [
+        {
+          "name": "KpThiL sequence input construct",
+          "fasta": ">kpthil_sequence_structure_input_construct\nSLIARYFDRVARLDVETGIGDDCALLHIPEKKTLAISTDTLVAGNHFLPDIDPADLAYKA\nLAVNLSDLAAMGAEPAWLTLALTLPEVDEVWLEAFSDSLFVQLDYYDMQLIGGDTTRGPL\nSMTLGIHGFVPPGRAMKRAGAKPGDWIYVTGTPGDSAAGLAVLQNRLTVDEPSDADYLLA\nRHLRPMPRVLQGQALRDLATSAIDLSDGLISDLGHILKASGCGARIDLDAMPYSDAMLRQ\nVDSEQALRWALAGGEDYELCFTVPELNRGALDVALGHLGARFTCIGQIAPESEGLQFIRD\nGKPVALDLKGYDHFA"
+        }
+      ]
+    },
+    "tool_call_id": "call_9d13a55c325e55cf8db332e801a2cff4",
+    "node_id": null,
+    "created_at": "T+13.319s"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "openfold2_predict",
+      "subset_description": "Only Target id 1, named KpThiL sequence input construct, with the 315-residue FASTA from target.fasta; do not include any other targets.",
+      "task_description": "Predict exactly one monomer protein structure from the persisted sequence using OpenFold2. Select one model only (selected_models=1 or a one-element model selection); do not run multiple candidates or retry a failed prediction. Return structure path, per-residue confidence and summary confidence metrics if available.",
+      "workflow_context": "User permits at most one protein-structure prediction. Evaluate sequence coverage, low-confidence regions, and suitability for substrate-pocket analysis afterward."
+    },
+    "tool_call_id": "call_f81ba27a49af522b8eaed638d23393bf",
+    "node_id": null,
+    "created_at": "T+20.967s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT m.metric_name,m.value_float,m.value_str,m.unit,m.result_id FROM metric m WHERE m.run_id=1 LIMIT 20"
+    },
+    "tool_call_id": "call_025daccf70625d918e82ab13e0a71118",
+    "node_id": null,
+    "created_at": "T+407.737s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT s.id,s.kind,s.format,s.path,s.rank,s.result_id,r.data FROM structure s JOIN result r ON r.id=s.result_id WHERE s.source_run_id=1 LIMIT 5"
+    },
+    "tool_call_id": "call_e767b3790e245458b6406f8ce7a49299",
+    "node_id": null,
+    "created_at": "T+407.840s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT a.id,a.type,a.path,a.result_id FROM artifact a WHERE a.run_id=1 LIMIT 20"
+    },
+    "tool_call_id": "call_dffdbd4351c753a8805ba0488ebafc2a",
+    "node_id": null,
+    "created_at": "T+407.881s"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {
+      "path": "openfold2"
+    },
+    "tool_call_id": "call_5173b2e449ef5bf9be300a9c1d7ac176",
+    "node_id": null,
+    "created_at": "T+410.289s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "openfold2/KpThiL_sequence_input_construct_openfold2_49e3ad23_rank1_ae6a6df1.pdb",
+      "max_chars": 1800
+    },
+    "tool_call_id": "call_0853a1e0967954f8a7d37769051539f3",
+    "node_id": null,
+    "created_at": "T+412.654s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('openfold2/KpThiL_sequence_input_construct_openfold2_49e3ad23_rank1_ae6a6df1.pdb')\nprint(p.exists());print(p.open().readline()[:120])"
+    },
+    "tool_call_id": "call_d797f3dfa36e58059b5aaa17d52367d3",
+    "node_id": null,
+    "created_at": "T+414.486s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('openfold2/KpThiL_sequence_input_construct_openfold2_49e3ad23_rank1_ae6a6df1.pdb')\nwith p.open() as f:\n for i,line in enumerate(f):\n  if i<12: print(line.rstrip()[:110])\n  else: break"
+    },
+    "tool_call_id": "call_d43ce1c3a25a5a6fb60d963c90cb6a34",
+    "node_id": null,
+    "created_at": "T+425.091s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\np=Path('openfold2/KpThiL_sequence_input_construct_openfold2_49e3ad23_rank1_ae6a6df1.pdb')\nca={}; residues={}; chains=Counter(); nmodels=0\nfor line in p.open():\n if line.startswith('MODEL'): nmodels+=1\n if line.startswith('ATOM'):\n  chains[line[21]]+=1\n  if line[12:16].strip()=='CA':\n   k=int(line[22:26]);ca[k]=float(line[60:66]);residues[k]=line[17:20]\na=list(ca.values())\ndef blocks(t):\n ks=sorted(k for k,v in ca.items() if v<t);o=[]\n for k in ks:\n  if o and k==o[-1][-1]+1:o[-1].append(k)\n  else:o.append([k])\n return [(b[0],b[-1],round(min(ca[k] for k in b),1),round(sum(ca[k] for k in b)/len(b),1)) for b in o]\nprint('models',nmodels,'chains',chains,'CA count',len(ca),'range',min(ca),max(ca),'missing',[k for k in range(1,316) if k not in ca]);print('mean',round(sum(a)/len(a),2),'min',min(a),'max',max(a));print('bands', {s:sum(v<s for v in a) for s in (50,70,90)});print('below70 blocks',blocks(70));print('below90 blocks',blocks(90));print('lowest 20',sorted(ca.items(),key=lambda x:x[1])[:20])"
+    },
+    "tool_call_id": "call_5e60b3fcbd8e5c609145b2ac78e3c75c",
+    "node_id": null,
+    "created_at": "T+431.657s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom Bio.SeqUtils import seq1\nf=Path('target.fasta').read_text().splitlines();seq=''.join(x.strip() for x in f if not x.startswith('>'));ca={}\nfor line in Path('openfold2/KpThiL_sequence_input_construct_openfold2_49e3ad23_rank1_ae6a6df1.pdb').open():\n if line.startswith('ATOM') and line[12:16].strip()=='CA':ca[int(line[22:26])]=seq1(line[17:20].title())\nout=''.join(ca[k] for k in sorted(ca));print('sequence_len',len(seq),'model_len',len(out),'identity',sum(a==b for a,b in zip(seq,out)),'matches_input',seq==out);print('at_least90',sum(1 for k in ca if k<=306))"
+    },
+    "tool_call_id": "call_1bbad475893251e98ac8b2ef13743959",
+    "node_id": null,
+    "created_at": "T+436.662s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom Bio.SeqUtils import seq1\ns=''.join(x.strip() for x in Path('target.fasta').read_text().splitlines() if not x.startswith('>'))\nr={int(l[22:26]):seq1(l[17:20]) for l in Path('openfold2/KpThiL_sequence_input_construct_openfold2_49e3ad23_rank1_ae6a6df1.pdb').open() if l.startswith('ATOM') and l[12:16].strip()=='CA'}\nt=''.join(r[k] for k in sorted(r));print('input',len(s),'modeled',len(t),'identity',sum(x==y for x,y in zip(s,t)),'exact_match',s==t)"
+    },
+    "tool_call_id": "call_31b89815aa5e5a93b2c26dd3e748cff4",
+    "node_id": null,
+    "created_at": "T+441.387s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nnames='ALA ARG ASN ASP CYS GLU GLN GLY HIS ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL'.split();letters='ARNDCEQGHILKMFPSTWYV';dic=dict(zip(names,letters));p=Path('openfold2/KpThiL_sequence_input_construct_openfold2_49e3ad23_rank1_ae6a6df1.pdb');s=''.join(l.strip() for l in Path('target.fasta').read_text().splitlines() if not l.startswith('>')); t=''.join(dic[l[17:20]] for l in p.open() if l.startswith('ATOM') and l[12:16].strip()=='CA');print('input',len(s),'model',len(t),'matches',sum(a==b for a,b in zip(s,t)),'identical',s==t)"
+    },
+    "tool_call_id": "call_2ba8e66833ca503d8724b2d32ca13bc0",
+    "node_id": null,
+    "created_at": "T+446.347s"
+  }
+]

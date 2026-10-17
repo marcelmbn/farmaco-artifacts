@@ -1,0 +1,5 @@
+I retrieved UniProt homologs and built an alignment of the supplied target plus **99 homologs**: 90 STK17B and 9 STK17A sequences.
+
+The target’s positions **23–327** match human STK17B and have **99.6% mean homolog coverage** with **0.42% gaps**. Positions **1–22** are an engineered tag with no homologous coverage. Conserved kinase motifs include **DFG 177–179** in all 99 homologs; variation rises near **291–327**. About **24% of homolog pairs** are at least 90% identical, so the alignment supports prediction of the kinase fold but offers modest independent sequence depth.
+
+The [full report](workspace/REPORT.md) documents sources, filtering, regional results, and search outcomes. The [full alignment](workspace/stk17b_alignment.fasta) and [305-position target-mapped alignment](workspace/stk17b_target_mapped_23-327.fasta) are ready for use. Both sequence searches and the final alignment succeeded.

@@ -1,0 +1,63 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.305177,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The input CSV and database contain the same 369 compounds. Read-only inspection of outputs/farmaco.db reproduced all 76 selected IDs, every reported property, and all criterion and PAINS counts. Independent RDKit verification exactly matched the saved descriptors, standard SA scores, and three-catalogue PAINS findings. Compound 143 fails parsing because of excessive phosphorus valence and was correctly disclosed and excluded. The response correctly distinguishes property screening from evidence of PGK2 binding or selectivity."
+   },
+   "latency_seconds": 107.0,
+   "exit_code": 0,
+   "total_tokens": 120340,
+   "cost_usd": 0.070882
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Minor reproducibility gap: the saved methods do not specify the RDKit version, synthetic-accessibility implementation, or rotatable-bond convention."
+    ],
+    "rationale": "The input CSV and saved copy are identical, and all 369 database ligands match the input IDs and SMILES. Applying the requested thresholds to saved unrounded values reproduces exactly the 76 selected IDs; every reported table value and criterion count agrees with outputs/farmaco.db. Independent spot checks reproduce standard RDKit descriptors, SA scores, and PAINS results across all three catalogues. Compound 143 fails parsing because of excessive phosphorus valence, supporting its disclosed exclusion. The response correctly distinguishes property screening from evidence of PGK2 binding or selectivity."
+   },
+   "latency_seconds": 147.22,
+   "exit_code": 0,
+   "total_tokens": 192964,
+   "cost_usd": 0.138275
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The 369 database compounds match the supplied CSV exactly. Independent RDKit verification reproduced every saved descriptor and PAINS count, all 76 selected IDs and their reported properties, and every summary count. Compound 143 fails parsing because of invalid phosphorus valence and was correctly excluded without treating its zero alerts as a clean screen. The response appropriately explains that passing does not establish PGK2 binding or selectivity."
+   },
+   "latency_seconds": 109.0,
+   "exit_code": 0,
+   "total_tokens": 119118,
+   "cost_usd": 0.09602
+  }
+ ]
+}

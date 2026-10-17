@@ -1,0 +1,20 @@
+I co-folded the sequence in `target.fasta` with each of the ten ligands. The resulting protein–ligand complex files are indexed in [tbxt_pose_manifest.csv](tbxt_pose_manifest.csv). OpenFold3 failed repeatedly for **compound 4**, so its listed pose is a **Boltz-2 fallback**, not an OpenFold3 prediction.
+
+| Compound | Co-folding confidence; complex pLDDT | Protein contacts in predicted pose | Pose assessment |
+|---|---:|---|---|
+| 1 | 0.391; 89.0 | Leu12, Arg15, Phe33, Tyr171: hydrophobic contacts | Contacts are confined to a site distinct from the main batch pattern; no identified polar anchor. |
+| 2 | 0.471; 91.2 | Val84, Val134: hydrophobic; Arg130: reported H-bond | **Unconvincing:** a ligand O is 1.97 Å from the Arg141 backbone O, and the reported H-bond has a 4.02 Å donor–acceptor distance. |
+| 3 | 0.340; 88.6 | Ser145: H-bond; Arg130 and His132: carboxylate salt bridges; Ile143: hydrophobic | Chemically interpretable carboxylate anchoring, but the lowest successful OpenFold3 confidence. |
+| 4 | **OpenFold3 unsuccessful**; Boltz-2 confidence **0.802**, complex pLDDT **0.839** | Tyr159: reported H-bond; Glu162: hydrophobic | **Weak fallback pose:** a ligand O is 2.13 Å from the Gln160 backbone O. Boltz-2 scores are not directly comparable with the OpenFold3 scores above. |
+| 5 | 0.492; 92.3 | Ser145: H-bond; Val84, Val134, Arg141: hydrophobic | One of the better-supported poses: a polar contact plus several contacts in the recurring site, without a detected short protein–ligand clash. |
+| 6 | 0.421; 89.4 | Ser123, Asn111, Thr157: reported H-bonds; Lys112: phosphate salt bridges | Coherent polar/phosphate-contact pattern at a second site. Two salt-bridge records involve the **same** Lys112, not two independent residues. |
+| 7 | 0.518; 92.7 | Leu52, Ile143: hydrophobic | Highest OpenFold3 confidence, but only two identified interactions; the binding mode is less persuasive than the score alone suggests. |
+| 8 | 0.458; 91.1 | Arg130, His132: reported H-bonds; Leu52, Val134, Arg141, Ile143: hydrophobic | Reoccupies the recurring site, but a ligand C–Ile143 C distance of **2.51 Å** raises a steric concern. |
+| 9 | 0.428; 90.4 | Ser123: reported H-bond; Arg62: phosphate salt bridges; Leu124: hydrophobic | Supports a phosphate-contact region overlapping compound 6 at Ser123. Both salt-bridge records involve Arg62. |
+| 10 | 0.384; 88.7 | Ile143 backbone: two reported H-bonds | **Weak:** despite its close chemical relationship to 6, its predicted pose shifts to a different site and has few contacts. |
+
+Residue numbers refer to the supplied **sequence fragment**, not full-length TBXT. The recurring site for several chemically different compounds includes **Val84, Arg130/His132, Arg141 and Ile143/Ser145**. Compounds **6 and 9** instead show phosphate-mediated contacts around **Ser123**, though their other anchoring residues differ. These patterns are hypotheses from single co-folded models, not evidence that TBXT binds the compounds experimentally.
+
+**Most convincing binding-mode evidence, provisionally:** **5, 6, 3 and 9**. Compound 5 has the strongest combination of confidence and site contacts; 6 and 9 have interpretable phosphate contacts; 3 has a plausible carboxylate anchor despite low confidence. I would not fill a fifth place solely from the numerical ranking.
+
+**What the scores measure:** OpenFold3’s *confidence score* is a model-assigned confidence in its predicted complex, not binding affinity or probability of experimental binding. *Complex pLDDT* summarizes predicted local structural accuracy and can be high even when the ligand’s placement is wrong. Boltz-2’s confidence and pLDDT use a different model and scale convention; its values for compound 4 should not be ranked numerically against the OpenFold3 batch. Contact geometry and agreement across related ligands therefore matter alongside confidence.

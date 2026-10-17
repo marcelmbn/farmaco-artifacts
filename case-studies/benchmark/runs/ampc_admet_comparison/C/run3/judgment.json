@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.324879,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Three clearance values are misrounded in the final response: Z6615014498 hepatocyte clearance should be 17.8, Z6615014525 microsomal clearance 11.5, and Z6615022459 microsomal clearance 9.1. The saved report and CSV are correct.",
+     "Saved artifacts do not identify the ADMET-AI version, model checkpoint, or inference configuration, limiting reproducibility."
+    ],
+    "rationale": "Checked the original input, raw prediction JSON, CSV, report, and analysis script. All 50 molecules are valid and distinct, input identities match, and all seven prediction columns are complete and agree exactly with the raw response. Independently recomputed scores reproduce the shortlist and ordering. All report values and toxicity counts are supported. Endpoint units and directions are appropriate, and the report clearly distinguishes heuristic ranking and classifier scores from validated clinical predictions while acknowledging elevated liver-risk scores throughout."
+   },
+   "latency_seconds": 148.46,
+   "exit_code": 0,
+   "total_tokens": 156385,
+   "cost_usd": 0.119436
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The ADMET-AI model version, checkpoint/ensemble configuration, and molecular preprocessing settings are not recorded, limiting reproducibility.",
+     "Three clearance values in the final shortlist are rounded incorrectly: Z6615014498 hepatocyte clearance should be 17.8, Z6615014525 microsomal clearance 11.5, and Z6615022459 microsomal clearance 9.1. The saved CSV and report are correct."
+    ],
+    "rationale": "Checked the original input, raw predictions, CSV, report, and analysis script. All 50 distinct structures are valid, input identities match, and all seven numerical endpoints agree exactly between raw predictions and CSV. Independently recomputed scores reproduce the shortlist and ranking. The reported toxicity counts, extrema, and tradeoffs are supported. Units, favorable directions, heuristic thresholds, and prediction limitations are explained appropriately, including the elevated DILI scores across every compound."
+   },
+   "latency_seconds": 138.95,
+   "exit_code": 0,
+   "total_tokens": 238249,
+   "cost_usd": 0.127522
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The saved artifacts identify ADMET-AI but do not record its model version, checkpoint, or prediction configuration, limiting reproducibility.",
+     "Three clearance values in the final shortlist table are incorrectly rounded: Z6615014498 hepatocyte clearance should be 17.8, Z6615014525 microsomal clearance 11.5, and Z6615022459 microsomal clearance 9.1. The saved CSV and report are correct."
+    ],
+    "rationale": "Checked the input CSV, raw prediction JSON, prediction CSV, report, and analysis script. All 50 distinct molecules have valid RDKit SMILES, preserved inputs, and seven finite endpoint predictions. CSV values exactly match the raw response; recomputation reproduces every balance score and the ranked shortlist. All 50 report rows agree with the predictions, and the toxicity counts are correct. Units, score directions, screening limitations, tradeoffs, and exclusions are explained appropriately, including the elevated DILI scores throughout the set."
+   },
+   "latency_seconds": 89.68,
+   "exit_code": 0,
+   "total_tokens": 115258,
+   "cost_usd": 0.077921
+  }
+ ]
+}

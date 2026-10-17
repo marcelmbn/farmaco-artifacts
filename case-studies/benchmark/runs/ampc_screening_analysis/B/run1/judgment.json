@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.16505,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved CSV is identical to the supplied input. Independent recalculation confirmed all reported score-bin, rank-bin, strategy, and within-range counts and rates; potency summaries; and the score–log10(rank) correlation of 0.9536. The analysis transparently defines quantifiable hits, handles NH/HB without claiming measured inactivity, retains combined and unspecified selection categories, and appropriately limits strategy conclusions to observational associations. All requested analyses are delivered in the final response."
+   },
+   "latency_seconds": 57.06,
+   "exit_code": 0,
+   "total_tokens": 69041,
+   "cost_usd": 0.064098
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved CSV is identical to the input. Independent checks of all 1,521 rows reproduced every reported group count, hit rate, potency summary, within-range comparison, and score–log-rank correlation. The response clearly defines quantifiable hits, handles NH/HB values and unspecified selection labels, preserves the combined category, and appropriately limits strategy conclusions to observational associations."
+   },
+   "latency_seconds": 61.03,
+   "exit_code": 0,
+   "total_tokens": 62331,
+   "cost_usd": 0.041641
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved CSV is byte-identical to the input. Independent checks reproduced all reported score/rank bin counts, selection counts, hit rates, potency summaries, within-range comparisons, and the 0.954 score–log-rank correlation. The response clearly defines quantifiable hits, discloses treatment of NH/HB values and unspecified selection, and appropriately limits strategy conclusions to observational associations."
+   },
+   "latency_seconds": 50.59,
+   "exit_code": 0,
+   "total_tokens": 62906,
+   "cost_usd": 0.059311
+  }
+ ]
+}

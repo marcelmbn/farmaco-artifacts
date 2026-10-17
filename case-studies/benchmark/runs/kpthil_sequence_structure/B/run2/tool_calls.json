@@ -1,0 +1,48 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_e422a2624b1a5a369c9998a9b94f8ba4",
+    "node_id": null,
+    "created_at": "T+3.496s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "target.fasta"
+    },
+    "tool_call_id": "call_9138afcc925d553aa7c2b26e1f98008a",
+    "node_id": null,
+    "created_at": "T+4.472s"
+  },
+  {
+    "tool_name": "raw_openfold2_predict",
+    "tool_args": {
+      "fasta": ">kpthil_sequence_structure_input_construct\nSLIARYFDRVARLDVETGIGDDCALLHIPEKKTLAISTDTLVAGNHFLPDIDPADLAYKA\nLAVNLSDLAAMGAEPAWLTLALTLPEVDEVWLEAFSDSLFVQLDYYDMQLIGGDTTRGPL\nSMTLGIHGFVPPGRAMKRAGAKPGDWIYVTGTPGDSAAGLAVLQNRLTVDEPSDADYLLA\nRHLRPMPRVLQGQALRDLATSAIDLSDGLISDLGHILKASGCGARIDLDAMPYSDAMLRQ\nVDSEQALRWALAGGEDYELCFTVPELNRGALDVALGHLGARFTCIGQIAPESEGLQFIRD\nGKPVALDLKGYDHFA",
+      "selected_models": [
+        1
+      ]
+    },
+    "tool_call_id": "call_ba6bad5c3cb25deab09e3d93afb78dba",
+    "node_id": null,
+    "created_at": "T+8.167s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import defaultdict\np=Path('target_openfold2_99b32fa5_rank1_f3099bcc.pdb')\nseq=''.join(line.strip() for line in Path('target.fasta').read_text().splitlines() if not line.startswith('>'))\nca={}; residue_ids=set(); chains=set();bf=[]\nfor line in p.open():\n if line.startswith('ATOM  '):\n  chain=line[21]; number=int(line[22:26]); ins=line[26]; key=(chain,number,ins)\n  residue_ids.add(key); chains.add(chain)\n  if line[12:16].strip()=='CA': ca[key]=(line[17:20].strip(),float(line[60:66]))\nvals=list(ca.values()); print('sequence_length',len(seq),'chains',sorted(chains),'residues',len(residue_ids),'CA',len(ca),'CA range',min(k[1] for k in ca),max(k[1] for k in ca));print('mean_ca_confidence',round(sum(x[1] for x in vals)/len(vals),3));print('pLDDT bins >=90',sum(v>=90 for _,v in vals),'70-90',sum(70<=v<90 for _,v in vals),'50-70',sum(50<=v<70 for _,v in vals),'<50',sum(v<50 for _,v in vals));\nfor t in [70,90]:\n rows=sorted((k[1],v[1]) for k,v in ca.items()); runs=[];start=None;end=None; scores=[]\n for n,v in rows:\n  if v<t:\n   if start is None: start=n; scores=[]\n   elif n!=end+1: runs.append((start,end,round(min(scores),1),round(sum(scores)/len(scores),1)));start=n;scores=[]\n   end=n;scores.append(v)\n  elif start is not None: runs.append((start,end,round(min(scores),1),round(sum(scores)/len(scores),1)));start=None; scores=[]\n if start is not None:runs.append((start,end,round(min(scores),1),round(sum(scores)/len(scores),1)))\n print('runs below',t, runs)\nprint('lowest 15', sorted([(k[1],v[1]) for k,v in ca.items()],key=lambda x:x[1])[:15])\nprint('pdb header', '\\n'.join(p.read_text().splitlines()[:6]))"
+    },
+    "tool_call_id": "call_02f1c5a0c6d457e5b474acb00c8a051b",
+    "node_id": null,
+    "created_at": "T+61.957s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom Bio.PDB import PDBParser, Polypeptide\nfrom Bio.SeqUtils import seq1\ns=''.join(x.strip() for x in Path('target.fasta').read_text().splitlines() if not x.startswith('>'))\nm=PDBParser(QUIET=True).get_structure('k','target_openfold2_99b32fa5_rank1_f3099bcc.pdb')\nr=list(m.get_residues()); model_seq=''.join(seq1(x.resname,custom_map={'UNK':'X'}) for x in r)\nprint('exact_sequence_match',s==model_seq,'length',len(model_seq),'nonstandard',[(x.id,x.resname) for x in r if seq1(x.resname)=='X'][:10])"
+    },
+    "tool_call_id": "call_bc155f12686c5eaaad13a3c2bacb1b83",
+    "node_id": null,
+    "created_at": "T+71.614s"
+  }
+]

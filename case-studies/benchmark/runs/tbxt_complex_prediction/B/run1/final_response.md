@@ -1,0 +1,24 @@
+## TBXT co-folding results
+
+I co-folded each CSV compound with the **173-residue TBXT sequence in `target.fasta`**. Residue numbers below refer to that fragment, not full-length TBXT. OpenFold3 returned a complex for nine compounds; compound 4 required a Boltz-2 fallback. Contacts are from the predicted coordinates and are **not evidence of experimentally confirmed binding**.
+
+| Compound | Model confidence | Ligand local confidence† | Pose and protein contacts | Assessment |
+|---|---:|---:|---|---|
+| **1** | 0.391 | 54 | Leu12, Arg15, Phe33, Tyr171; mainly hydrophobic contacts at a site not shared by the principal cluster. **26/31** ligand heavy atoms present. | Weak; incomplete ligand. |
+| **2** | 0.471 | 67 | Near Asp54, Arg130, His132, Val84/134; one approximately **1.97 Å protein–ligand overlap**. **25/30** atoms present. | Unconvincing despite a recurring site. |
+| **3** | 0.340 | 47 | His132 and Ser145 hydrogen-bond assignments; Ile143 hydrophobic contact. Also near Arg141 and Asp54. **26/26** atoms present. | Chemically complete, but ligand placement has low local confidence. |
+| **4** | **Boltz-2: 0.825**‡ | 15 | Near Tyr159, Gln160 and Glu162; no PLIP interactions assigned. **32/32** atoms present. | **OpenFold3 unsuccessful** (HTTP 500 twice). Boltz-2 pose is highly uncertain and at a different site. |
+| **5** | 0.492 | 70 | Ser145 hydrogen bond; Val84/134 and Arg141 hydrophobic contacts; near Asp54 and His132. **26/28** atoms present. | Relatively coherent recurring-site pose, but incomplete ligand. |
+| **6** | 0.421 | 58 | Near Asn111, Lys112 and Ser123; predicted polar contacts at a separate site. **26/31** atoms present, including only **two of the input’s three phosphorus atoms**. | **Unsuccessful representation of the requested triphosphate**; do not interpret as its binding pose. |
+| **7** | 0.518 | 75 | Leu52 and Ile143 hydrophobic contacts; near Ser50, Arg141 and His132. **24/27** atoms present. | Highest OpenFold3 summary score, but sparse assigned interactions and incomplete ligand. |
+| **8** | 0.458 | 66 | Asp54 hydrogen bond; contacts with Leu52, His132, Val134, Arg141 and Ile143. One **2.51 Å carbon–carbon contact** warrants geometry review. **27/28** atoms present. | Strong recurring-site pattern, qualified by incomplete ligand and close contact. |
+| **9** | 0.428 | 60 | Arg62 phosphate interaction, with contacts near Ser123 and Leu124. **28/28** atoms present. | Plausible *alternative*, phosphate-associated site; not evidence for the principal site. |
+| **10** | 0.384 | 48 | Limited contacts, principally Ile143 and Arg141. **26/27** atoms present. | Weak pose; unlike 6, does not reproduce the Asn111/Lys112/Ser123 pattern. |
+
+† Mean ligand-atom confidence read from the model coordinates, on an approximately 0–100 pLDDT scale. Atom counts compare coordinates against the supplied SMILES; missing heavy atoms materially limit pose interpretation. PLIP hydrogen-bond assignments are computational geometry assessments, not verified interactions. The complex structures are available as [`tbxt_1_cofold_complex.pdb`](tbxt_1_cofold_complex.pdb) through [`tbxt_10_cofold_complex.pdb`](tbxt_10_cofold_complex.pdb).
+
+**Recurring pattern.** Compounds **2, 3, 5, 7 and 8** occupy a region involving several of Asp54, Val84, Arg130, His132, Val134, Arg141, Ile143 and Ser145; compound 10 makes only limited contacts there. Compound 1 and the fallback pose for 4 are elsewhere. The phosphate-containing compounds **6 and 9** favor different polar regions in these predictions, while 10 does not consistently join them. Recurrence is suggestive, but co-folding can repeatedly favor a modeled surface without establishing a real pocket.
+
+**Most convincing binding-mode evidence, provisionally:** **9, 8, 5, 3 and 7**. Compound 9 and compound 3 are the only members of this shortlist with all requested heavy atoms represented. Compound 8 has the richest assigned contacts in the recurring region; 5 has a coherent Ser145-centered pose; 7 has good local confidence but weaker interaction evidence. **None should be treated as a validated TBXT binder**, particularly because several output ligands are incomplete.
+
+**What the scores mean.** OpenFold3’s reported *confidence score* is a model-level prediction-ranking summary: higher is generally preferred, but it is **not a binding probability, affinity or potency**. Its complex pLDDT values were approximately **89–93/100** across successful runs; they summarize **local structural confidence across the complex** and can look high even when the ligand itself is uncertain or incomplete. The reported complex PDE values were approximately **0.56–0.93**, with lower indicating less predicted distance error; their precise aggregation is not specified here. Compound 4’s **Boltz-2 confidence (0.825) is a different model output and must not be ranked numerically against OpenFold3’s scores**.

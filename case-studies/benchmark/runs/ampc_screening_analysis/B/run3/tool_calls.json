@@ -1,0 +1,36 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_390baeabdf965714a13f45a0f8bcb28e",
+    "node_id": null,
+    "created_at": "T+8.065s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd\np='ampc_beta-lactamase.csv'; d=pd.read_csv(p); print(d.shape); print(d.columns.tolist()); print(d.head(8).to_string(index=False)); print('\\nnull and unique'); print(pd.DataFrame({'null':d.isna().sum(),'unique':d.nunique(dropna=True)}).to_string())"
+    },
+    "tool_call_id": "call_162343c87fe251d6af3fc172ebc0c093",
+    "node_id": null,
+    "created_at": "T+17.269s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd,numpy as np\nx=pd.read_csv('ampc_beta-lactamase.csv'); k=x['Ki (uM)'].astype(str).str.strip(); v=pd.to_numeric(k,errors='coerce'); print('selection:',x['Unnamed: 8'].fillna('<missing>').value_counts().to_string());print('Ki numeric',v.notna().sum(), 'other:',k[v.isna()].value_counts().to_string());print('quantiles score rank Ki');print(x[['DOCK score (kcal/mol)','Global rank']].describe(percentiles=[.1,.25,.5,.75,.9,.95,.99]).to_string());print(v.describe(percentiles=[.01,.1,.25,.5,.75,.9,.95,.99]).to_string());print('non numeric by selection');print(pd.crosstab(x['Unnamed: 8'].fillna('missing'),k.where(v.isna(),'numeric')).to_string());print('First and last 12:\\n',x[['No.','DOCK score (kcal/mol)','Global rank','Ki (uM)','Unnamed: 8']].head(12).to_string(index=False),'\\n',x[['No.','DOCK score (kcal/mol)','Global rank','Ki (uM)','Unnamed: 8']].tail(12).to_string(index=False))"
+    },
+    "tool_call_id": "call_41a4dfa7b3855fb7b52e7ea593904842",
+    "node_id": null,
+    "created_at": "T+23.324s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd,numpy as np\nx=pd.read_csv('ampc_beta-lactamase.csv');x['sel']=x['Unnamed: 8'].fillna('missing').str.strip();x['Ki']=pd.to_numeric(x['Ki (uM)'],errors='coerce');x['hit']=x.Ki.notna();x['sbin']=pd.cut(x['DOCK score (kcal/mol)'],[-np.inf,-85,-80,-70,np.inf],labels=['<=-85','(-85,-80]','(-80,-70]','>-70']);x['rbin']=pd.cut(x['Global rank'],[0,10000,100000,1000000,np.inf],labels=['<=10k','10k-100k','100k-1m','>1m']);\ndef table(group):\n t=x.groupby(group,observed=True).agg(n=('hit','size'),hits=('hit','sum'),medKi=('Ki','median'),strong10=('Ki',lambda k:(k<=10).sum()),strong1=('Ki',lambda k:(k<=1).sum()));t['rate']=100*t.hits/t.n;return t.to_string(float_format=lambda a:f'{a:.1f}')\nfor group in ['sbin','rbin','sel',['sbin','sel'],['rbin','sel']]:print('\\n',group,'\\n',table(group));print('\\nScore/rank crosstab\\n',pd.crosstab(x.sbin,x.rbin).to_string()); print('Hit Ki <= 10:',(x.Ki<=10).sum(),'<1:',(x.Ki<=1).sum())"
+    },
+    "tool_call_id": "call_0abdea0bf1745528878d957b832378b0",
+    "node_id": null,
+    "created_at": "T+29.981s"
+  }
+]

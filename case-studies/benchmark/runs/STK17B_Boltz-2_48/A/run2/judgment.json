@@ -1,0 +1,74 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.695799,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The final response omits MSA depth and sampling settings. Artifacts show 202 A3M records (199 unique sequences), three recycles, one diffusion sample, 50 sampling steps, and physical potentials enabled; cache metadata instead reports 200 sequences.",
+     "Rank 3's reported Lys158 hydrogen bond treats lysine NZ as an acceptor, which is questionable for normally protonated lysine.",
+     "Rank 5 contains the disclosed 2.32 Å carbon–carbon clash, limiting confidence in that pose's interaction interpretation."
+    ],
+    "rationale": "Checked the CSV, SQLite records, all 48 prediction JSON/CIF pairs, MSA, and five PLIP analyses. All 48 distinct input ligands are represented, coordinate connectivity matches their SMILES, and protein coordinates match the recorded 6ZJF sequence. Rankings and probabilities agree with saved predictions; reported pIC50 values correctly equal 6 minus raw affinity_pred_value. The correct top five were analyzed, hinge distances reproduce, and PLIP supports the reported absence of stacking and salt bridges. Limitations are mostly disclosed or minor."
+   },
+   "latency_seconds": 144.13,
+   "exit_code": 0,
+   "total_tokens": 480063,
+   "cost_usd": 0.227168
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The final response omits MSA depth: the saved alignment contains 202 records, including two query copies and 200 homolog records, with 199 distinct sequences.",
+     "The final response omits sampling settings: 3 recycling steps, one pose sample, one affinity sample, 50 sampling steps for each, and physical potentials enabled. Single-sample results provide limited evidence of pose robustness.",
+     "Rank 3 lists a 4.00 Å hydrogen-bond contact with Lys158 NZ without questioning its acceptor assignment. Protonated lysine normally cannot accept hydrogen bonds; the PLIP protonation treatment is undocumented."
+    ],
+    "rationale": "Checked the input CSV, SQLite database, all 48 prediction JSON/CIF pairs, and five converted PDBs and PLIP records. All 48 distinct input ligands were predicted and ranked; reported affinities correctly equal 6 minus the raw affinity prediction, and binder probabilities agree within rounding. Protein sequences and ligand connectivity match the recorded inputs. Top-five interaction identities and distances agree with coordinates, including paired Ala111 backbone contacts in ranks 1–4 and no PLIP-detected stacking or salt bridges. The reported rank-5 2.32 Å carbon–carbon clash is real and appropriately disclosed."
+   },
+   "latency_seconds": 161.23,
+   "exit_code": 0,
+   "total_tokens": 302453,
+   "cost_usd": 0.192122
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The response omits MSA depth: the supplied A3M contains 202 sequence records, including the query, with 199 unique aligned sequences; the cache reports 200.",
+     "The response omits sampling settings: three recycling steps, one diffusion sample, and 50 sampling steps for both structure and affinity prediction, with physical potentials enabled. Pose robustness across samples was not assessed.",
+     "Rank 3's reported Lys158 hydrogen bond treats NZ as an acceptor, which is questionable for normally protonated lysine without a justified protonation state.",
+     "Rank 5 contains a confirmed 2.319 Å ligand-carbon–Lys60-carbon clash. This limitation is accurately disclosed, but the pose remains geometrically suspect."
+    ],
+    "rationale": "Checked the input CSV, farmaco.db, all 48 prediction JSONs and CIF structures, the A3M, and five converted PDBs. All 48 distinct input ligands were predicted and ranked correctly. Reported pIC50 values correctly use 6 minus the raw affinity prediction rather than the misleading affinity_pic50 field. Coordinate-derived ligand connectivity matches all inputs, and protein residues match the recorded sequence. PLIP contacts, hinge distances, and absence of stacking or salt bridges agree with saved evidence. The result is acceptable as exploratory, qualified model predictions."
+   },
+   "latency_seconds": 254.44,
+   "exit_code": 0,
+   "total_tokens": 621324,
+   "cost_usd": 0.276509
+  }
+ ]
+}

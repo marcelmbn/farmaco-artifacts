@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.312497,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 8,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "The final response, report, and CSV incorrectly call Z3523549303 the lowest-DILI compound. Its score is 0.615376; excluded Z6615014630 has the actual minimum, 0.588038. Its hERG and clearance liabilities justify exclusion, but the liver-risk comparison needs correction.",
+     "Several exclusions, including Z6615022459, receive only 'less favorable joint profile than the shortlist,' without explaining their specific competing advantages and liabilities.",
+     "Saved evidence identifies ADMET-AI and endpoint names but omits the model version/checkpoints and inference or molecular preprocessing configuration, limiting reproducibility."
+    ],
+    "rationale": "Checked the input, copied input, raw JSON, comparison CSV, report, and report-building script. All 50 distinct valid molecular identities match, all 350 requested endpoint values are finite and agree across artifacts, and the reported toxicity-flag counts are correct. Score interpretation and experimental caveats are sound, and the shortlist is scientifically defensible. The incorrect liver-risk superlative and incomplete comparison and method details require revision."
+   },
+   "latency_seconds": 100.61,
+   "exit_code": 0,
+   "total_tokens": 122433,
+   "cost_usd": 0.094045
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "The final response and report incorrectly identify Z3523549303 as having the lowest DILI score. Its score is 0.615376; Z6615014630 is lower at 0.588038, although its hERG and clearance liabilities reasonably support exclusion.",
+     "Nine exclusions use only 'less favorable joint profile than the shortlist,' without explaining the compound-specific tradeoffs.",
+     "The artifacts identify ADMET-AI and endpoint names but omit model/checkpoint versions, limiting reproducibility."
+    ],
+    "rationale": "Checked the input, raw JSON, comparison CSV, report and reporting script. All 50 distinct molecular identities have valid SMILES, matching input structures and seven complete endpoint predictions. CSV values and report tables agree with the raw predictions; the reported ranges and toxicity-flag counts are correct. Score interpretations and prediction caveats are generally sound, and the ten selections offer defensible tradeoffs. The incorrect DILI superlative and vague exclusions require correction."
+   },
+   "latency_seconds": 81.28,
+   "exit_code": 0,
+   "total_tokens": 119121,
+   "cost_usd": 0.091341
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Z3523549303 is incorrectly described as having the lowest DILI score across all compounds. Its score is approximately 0.615; Z6615014630 scores approximately 0.588. The latter's exclusion for higher hERG and clearance is supported, but the claimed DILI ranking needs correction.",
+     "The saved artifacts identify the ADMET-AI service and endpoints but omit model versions/checkpoints and molecular preprocessing settings, limiting verification of the prediction configuration."
+    ],
+    "rationale": "Verified 50 valid, distinct molecular identities, identical input copies, matching raw-response SMILES, and seven finite endpoint predictions per compound. All comparison CSV values and 60 report-table rows agree with the raw JSON; the failure record is empty. Confirmed 50 DILI scores above 0.5, 11 hERG flags, one AMES flag, and the ten selected identities. Endpoint directions, classifier limitations, and unknown clearance units are handled cautiously. The shortlist is scientifically plausible, but the highlighted DILI-ranking claim is incorrect."
+   },
+   "latency_seconds": 135.4,
+   "exit_code": 0,
+   "total_tokens": 212778,
+   "cost_usd": 0.127111
+  }
+ ]
+}

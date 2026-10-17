@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "pass",
+  "partial"
+ ],
+ "judge_cost_usd": 0.485629,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "DRUG-023's fallback conformer has severely distorted aromatic geometry: ring torsions reach 52°, maximum displacement from the ring plane is 0.300 Å, and one C–C bond measures 1.669 Å. Its stereochemistry matches the supplied input, but convergence does not resolve this geometric concern. The rank-28 comparison needs a strain/input-quality caveat."
+    ],
+    "rationale": "Verified identical input copies, 660 readable conformers covering all 50 compounds, matching connectivity and coordinate-derived stereochemistry, and a correctly sorted 49-row ranking. Selected overlays preserve their source conformers and exclude seven nonconverged optimizations. Recomputed scores from saved overlays agree within approximately 0.000012. The RDKit method and combined-score calculation are sound; the unqualified use of the distorted DRUG-023 geometry limits acceptance."
+   },
+   "latency_seconds": 224.24,
+   "exit_code": 0,
+   "total_tokens": 391639,
+   "cost_usd": 0.24216
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The fallback comments promise stereochemistry validation, but aspirin_overlay.py contains no such check despite an Open Babel stereocenter warning. Independent inspection confirms the delivered coordinates preserve the specified stereochemistry."
+    ],
+    "rationale": "Verified the unchanged input copy, 660 conformers covering all 50 compounds, 50 saved reference/overlay poses, and the complete, correctly sorted 49-row ranking. Structures retain input connectivity and specified stereochemistry and pass geometry checks. All selected conformers have converged optimization records; seven nonconverged conformers were excluded. Fixed-pose shape/color recomputation agrees within 1.2e-5, consistent with SDF coordinate rounding, and combined scores match the reported means."
+   },
+   "latency_seconds": 174.77,
+   "exit_code": 0,
+   "total_tokens": 195758,
+   "cost_usd": 0.123322
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "DRUG-023’s sole fallback conformer preserves the input stereochemistry but has a severely distorted aromatic ring: maximum deviation from its best-fit plane is 0.300 Å, with an aromatic torsion of 52.3°. Its overlay is ranked without disclosing this geometric concern; convergence alone does not establish a credible conformer."
+    ],
+    "rationale": "Inspected the input, script, log, CSV, and both SDFs. Verified 660 conformers covering all 50 inputs, 49 correctly sorted comparisons, matching connectivity and coordinate-derived stereochemistry, and overlay scores reproduced from saved coordinates. All selected conformers have recorded converged status; seven nonconverged conformers were excluded. The RDKit shape/color method and combined-score definition are sound, but DRUG-023’s questionable geometry limits acceptance."
+   },
+   "latency_seconds": 157.98,
+   "exit_code": 0,
+   "total_tokens": 201539,
+   "cost_usd": 0.120147
+  }
+ ]
+}

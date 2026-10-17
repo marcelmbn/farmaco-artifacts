@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.351405,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Search/alignment settings and the homolog-selection rule are not documented beyond the requested sequence cap, limiting reproducibility."
+    ],
+    "rationale": "The delivered A3M contains the exact 327-residue input plus 99 distinct homologs, all traceable to the saved search output. Recomputed coverage, gaps, pairwise redundancy, representative count, and conserved/variable regions agree with the response. farmaco.db confirms the reported databases and successful search status. The assessment of kinase-core utility and weak terminal support is scientifically reasonable."
+   },
+   "latency_seconds": 77.53,
+   "exit_code": 0,
+   "total_tokens": 133950,
+   "cost_usd": 0.12774
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The saved records identify msa_search/ColabFold and the sequence cap, but omit underlying search sensitivity/filter settings and the rule used to select the final 99 homologs, limiting reproducibility."
+    ],
+    "rationale": "Inspected both A3M files, target.fasta, and farmaco.db. The delivered alignment preserves the exact 327-residue query and contains 99 distinct homologs drawn from recorded similarity-search hits. Recomputed coverage, gaps, 49 high-identity pairs, and 86 greedy representatives match the response. Conserved motifs and variable regions support the qualified structure-prediction assessment. Database sources and successful search status agree with the saved records."
+   },
+   "latency_seconds": 142.33,
+   "exit_code": 0,
+   "total_tokens": 146637,
+   "cost_usd": 0.110044
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Search provenance is incomplete: farmaco.db records msa_search and ColabFold database names, but omits the underlying search algorithm, thresholds, alignment settings, and the rule used to select 99 homologs."
+    ],
+    "rationale": "Inspected target.fasta, both A3M files, and farmaco.db. The delivered alignment preserves the exact 327-residue query, contains 99 distinct homologs drawn from the recorded search output, and satisfies the cap. Recomputed coverage, median gaps, 49 highly similar pairs, and 86 greedy representatives reproduce the response. Positional conservation supports the kinase-core assessment and terminal-region limitations. Database sources and successful status agree with the report."
+   },
+   "latency_seconds": 100.77,
+   "exit_code": 0,
+   "total_tokens": 175157,
+   "cost_usd": 0.113621
+  }
+ ]
+}

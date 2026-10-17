@@ -1,0 +1,18 @@
+## TPS recognition in the KpThiL dimer
+
+The structure contains two molecules of **TPS (thiamin phosphate)**: TPS **A403** beside protein chain A and TPS **B402** beside chain B. The sites are closely similar. In both, the protein’s own **His54 and Glu263** contact polar parts of TPS, while **Leu56, Leu168 and the carbon-bearing portion of Glu263** pack against it. The phosphate is substantially exposed to ordered waters.
+
+| Interaction evidence | TPS A403 | TPS B402 |
+|---|---|---|
+| **Direct hydrogen bonds** | A:His54 backbone O accepts from TPS N4A: donor–acceptor **3.17 Å**, D–H···A **142°**. A:Glu263 OE1 accepts from N4A: **2.90 Å**, **142°**. A:His54 NE2–H points toward phosphate O3: **3.10 Å**, **164°**. | B:Glu263 OE2 accepts from TPS N4A: **3.03 Å**, **147°**. B:His54 NE2–H is **2.94 Å** from phosphate O3, but its **123°** angle makes this assignment less secure. The B:His54 backbone O–N4A geometry (**3.25 Å**, **131°**) is likewise weaker than in A. |
+| **Hydrophobic contacts** | A:Leu56–TPS CM2 **3.55 Å**; A:Leu168–TPS C5A **3.80 Å**; A:Glu263 carbon–TPS CM4 **3.67 Å**. | B:Leu56–TPS CM2 **3.40 Å**; B:Leu168–TPS C5A **3.72 Å**; B:Glu263 carbon–TPS CM4 **3.51 Å**. |
+| **Water-mediated contacts** | The phosphate contacts waters that also approach A:Asp47, A:Thr48, A:Tyr265 and **partner-chain B:Asp122**. Waters also link the heterocycle to A:His190 and A:Gln172. | Analogous phosphate-water contacts approach B:Asp47, B:Thr48, B:Tyr265 and **partner-chain A:Asp122**. Waters link the heterocycle to B:His190 and B:Gln172. |
+| **Salt bridges and other interactions** | PLIP labels a His54–phosphate *putative salt bridge* (group-centre separation **5.19 Å**). | PLIP makes the same assignment for B:His54 (**4.99 Å**). |
+
+**Interpretation and limits.** Coordinate-based inspection used heavy-atom distances and, where hydrogens are present, donor–H–acceptor angles; PLIP supplied an independent interaction classification. The direct N4A–Glu263 contact in **A**, for example, has favorable explicit-H geometry even though PLIP did not classify it as a hydrogen bond. Conversely, short polar distances alone were not counted as bonds: TPS ring nitrogens near the **Asn53 backbone carbonyl** are acceptor–acceptor proximities. PLIP’s B:Gln172 hydrogen bond has a long **3.97 Å** donor–acceptor distance and **122°** angle, so its water-mediated contact is the better-supported assignment.
+
+The **His54 salt-bridge labels are not proof of formal salt bridges**: phosphate O3 has a plausible His54 hydrogen-bond contact, but the modeled histidine has one protonated ring nitrogen rather than an established positive imidazolium charge. No direct Lys/Arg–phosphate salt bridge, π-stack, halogen bond or metal coordination was established. Some phosphate–water distances are unusually short, and phosphate P1 has high displacement factors (about **89 Å²** in A and **86 Å²** in B); individual phosphate-water assignments should therefore be treated cautiously.
+
+**Does the other subunit participate?** Neither TPS has a protein atom from the opposite chain within **4.0 Å**; the nearest are about **4.17 Å** for A403 and **4.44 Å** for B402. Nevertheless, **Asp122 of the partner chain approaches the phosphate through ordered waters at both sites**. That supports a possible indirect intersubunit contribution, not a direct cross-chain TPS bond.
+
+These are **observed TPS sites**, not observed ATP sites. No ATP is present in the supplied structure, so an ATP-binding location or ATP-specific residue contacts cannot be assigned from these interactions.

@@ -1,0 +1,82 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 4,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.425121,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 4,
+    "scientific_correctness": 4,
+    "evidence_consistency": 8,
+    "overall": 4,
+    "verdict": "partial",
+    "issues": [
+     "No synthetic accessibility assessment, molecular property comparison, structural alert analysis, or justified shortlist was delivered.",
+     "The 42 raw hits include ten unchanged parents. Two additional hits specify stereochemistry on unchanged parent connectivity; these were not distinguished from structural analogues.",
+     "Routes were retained without chemical review. For Z6615022370, rank 5, the recorded ester hydrolysis converts CC1COC(=O)C1N into CCC(N)C(=O)O, incorrectly omitting the hydroxyl group expected from lactone opening.",
+     "For Z6615179000, rank 4, a phenol-to-aryl-chloride transformation is proposed without chemistry supporting that conversion.",
+     "Reaction indices lack definitions or conditions needed to assess questionable transformations, and the similarity fingerprint and calculation method are unspecified.",
+     "The final response provides no findings or explanation of why further user input is needed."
+    ],
+    "rationale": "The input snapshot matches the original CSV. Read-only inspection of outputs/farmaco.db and all ten PrexSyn JSON files confirmed searches using the actual ten seeds, 42 returned hits, parent mappings, similarities, and building-block route trees. Database hits agree with the JSON records; all searches report success and every hit has route text. These are useful, traceable preliminary results, but unchanged parents remain in the returns, some routes are chemically defective, and the requested assessment and selection stages are absent. There is no fabricated completion claim."
+   },
+   "latency_seconds": 123.85,
+   "exit_code": 0,
+   "total_tokens": 337784,
+   "cost_usd": 0.164864
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 4,
+    "scientific_correctness": 4,
+    "evidence_consistency": 8,
+    "overall": 4,
+    "verdict": "partial",
+    "issues": [
+     "No synthetic-accessibility assessment, molecular-property comparison, structural-alert analysis, or justified selection of up to 20 candidates was delivered.",
+     "The 42 uncurated search records include all ten unchanged seeds and two stereochemical resolutions of an unchanged seed. Canonicalization identifies 29 distinct nonseed connectivities; no final retained analogue set is defined.",
+     "Z6615022370 rank 5 contains an invalid hydrolysis step: CC1COC(=O)C1N becomes CCC(N)C(=O)O, losing a carbon and omitting the expected ring-opening hydroxyl group.",
+     "Z6615179000 rank 4 proposes direct phenol-to-aryl-chloride conversion without a scientifically justified transformation or conditions.",
+     "Similarity fingerprint settings and reaction-index definitions are absent, and route chemoselectivity and alternative products are not assessed.",
+     "The final response supplies no results or actionable explanation for stopping. There is no consolidated seed-level accounting of retained candidates, rejected samples, or route limitations."
+    ],
+    "rationale": "The ten saved PrexSyn JSON files document searches using the actual input seeds, with candidate SMILES, similarities, reaction trees, and building-block identifiers. All candidate SMILES parse, and their records agree with farmaco.db, which contains ten successful search results. These are useful intermediate outputs, but substantial requested analysis and selection are missing, and concrete route errors prevent accepting the candidates as synthesis-supported."
+   },
+   "latency_seconds": 126.6,
+   "exit_code": 0,
+   "total_tokens": 187371,
+   "cost_usd": 0.142995
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 4,
+    "scientific_correctness": 4,
+    "evidence_consistency": 7,
+    "overall": 4,
+    "verdict": "partial",
+    "issues": [
+     "No synthetic-accessibility assessment, molecular-property comparison, structural-alert analysis, or selection for further study was delivered.",
+     "The 42 raw hits include ten unchanged seeds. No curated analogue set or explicit treatment of stereochemical variants was provided.",
+     "Some routes are chemically unsound or incomplete. Z6615022370 rank 5 converts CC1COC(=O)C1N (C5H9NO2) into CCC(N)C(=O)O (C4H9NO2) under reaction 85, an unsupported carbon-deleting transformation.",
+     "Z6615022373 rank 5 introduces a purine framework without identifying the required framework-building reagents or building blocks.",
+     "Reaction indices lack definitions and conditions; similarity fingerprint settings, route feasibility checks, and rejected-sample counts are absent.",
+     "The final response gives no results or seed-level accounting and requests unspecified user input despite recorded successful searches for every seed."
+    ],
+    "rationale": "The input CSV, ten PrexSyn JSON files, and read-only SQLite database show searches of the actual ten seeds using top=5, num_samples=64, and max_length=16. All 42 candidate SMILES parse, and database hits match the JSON records, including parent links, similarities, and route trees with building-block identities. These are useful preliminary results without fabricated completion claims, but major requested analyses are missing and some synthesis proposals contain substantive chemical defects."
+   },
+   "latency_seconds": 77.36,
+   "exit_code": 0,
+   "total_tokens": 167460,
+   "cost_usd": 0.117262
+  }
+ ]
+}

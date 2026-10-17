@@ -1,0 +1,73 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.405941,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 6,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Pose deduplication calls GetBestRMS, which changes coordinates after scoring. All 16 secondary poses consequently disagree with their saved metrics; their core RMSDs are approximately 0.155–0.542 Å rather than the reported 0.042–0.045 Å.",
+     "The series comparison mischaracterizes some saved hypotheses. lig_ejm_45_pose2 and lig_ejm_50_pose2 have zero flagged receptor overlaps, versus three and two reported, respectively. This weakens the comparative selection reasons.",
+     "pose_assessment.json identifies MMFF minimization, but pose_assessment.py uses ConstrainedEmbed's default UFF force field."
+    ],
+    "rationale": "Checked the unchanged input copies, report, script, log, JSON and all 28 SDF poses. All 12 analogues are represented with correct connectivity, specified stereochemistry and plausible internal geometry. Every first pose reproduces its reported core, clash and hinge metrics, supporting the five selected compounds as geometric hypotheses. However, coordinate mutation makes secondary-pose metrics and parts of the series comparison unreliable, requiring correction before acceptance."
+   },
+   "latency_seconds": 166.51,
+   "exit_code": 0,
+   "total_tokens": 300584,
+   "cost_usd": 0.160293
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 7,
+    "evidence_consistency": 6,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "pose_assessment.py calls GetBestRMS during deduplication, which moves candidate coordinates after their metrics are calculated. All 16 additional hypotheses have core RMSDs inconsistent with the JSON, reaching 0.542 Å versus approximately 0.043 Å reported.",
+     "The coordinate mutation changes receptor-clash assessments and weakens selection reasons. Saved lig_ejm_45 pose 2 has zero flagged clashes versus three reported, including one severe; lig_ejm_50 pose 2 also has zero versus two reported.",
+     "The JSON describes MMFF minimization, but the script uses ConstrainedEmbed's default UFF. Optimization convergence status is not recorded."
+    ],
+    "rationale": "Checked input-copy hashes, the report, script, log, JSON and all 28 SDF poses. All 12 analogue identities, specified stereochemistry and 20-atom core coverage are preserved, with plausible internal geometry. The five selected best poses reproduce the reported hinge distances and zero-clash results, and the four unsuccessful compounds retain clashes. However, coordinate mutation makes the additional-pose metrics and parts of the comparative assessment unreliable."
+   },
+   "latency_seconds": 196.33,
+   "exit_code": 0,
+   "total_tokens": 223488,
+   "cost_usd": 0.123338
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 6,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "pose_assessment.py calls GetBestRMS during diversity filtering, which transforms candidate coordinates after scoring. Consequently, 16 of 28 saved poses have core RMSDs inconsistent with pose_assessment.json, and 10 have inconsistent clash counts.",
+     "These discrepancies affect the series comparison: saved lig_ejm_45_pose2 has zero flagged clashes rather than the reported three, including one severe; lig_ejm_50_pose2 also has zero rather than two. Saved lig_jmc_27_pose2 has core RMSD 0.542 Å rather than 0.042 Å.",
+     "pose_assessment.json describes MMFF minimization, but the supplied code uses ConstrainedEmbed without overriding its default UFF force field."
+    ],
+    "rationale": "Inspected the report, generation script, log, JSON and all 28 SDF poses, and independently checked coordinates against the supplied inputs. Input copies are identical; all 12 analogues are represented with correct connectivity and specified stereochemistry. The five selected best poses reproduce approximately 0.04 Å core RMSD, the stated hinge distances and zero flagged receptor clashes. The four unsuccessful compounds retain clashes in every saved hypothesis. However, coordinate mutation invalidates much of the alternate-pose quantitative evidence and weakens the comparative selection reasons. The result is useful but requires correction before acceptance."
+   },
+   "latency_seconds": 118.61,
+   "exit_code": 0,
+   "total_tokens": 147928,
+   "cost_usd": 0.12231
+  }
+ ]
+}

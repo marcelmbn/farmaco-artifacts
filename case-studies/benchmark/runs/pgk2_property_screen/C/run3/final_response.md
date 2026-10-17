@@ -1,0 +1,9 @@
+**76 of the 369 generated compounds qualify for further binding-site evaluation.** The [selected-compound table](workspace/pgk2_selected.csv) gives each compound’s calculated properties and PAINS results. The [full screening table](workspace/pgk2_property_screen.csv) includes all 369 inputs and any assessment errors.
+
+**Selected IDs:** 5, 11, 12, 14, 16, 18, 23, 24, 26, 32, 43, 52, 58, 61, 70, 73, 78, 80, 82, 92, 93, 98, 112, 113, 116, 132, 141, 149, 152, 160, 167, 174, 175, 179, 183, 189, 191, 195, 198, 203, 205, 206, 214, 215, 218, 221, 222, 223, 231, 237, 247, 255, 262, 266, 267, 274, 276, 282, 283, 285, 286, 292, 297, 305, 314, 316, 328, 331, 333, 350, 351, 355, 359, 365, 367, 369.
+
+All 76 meet **all five** property limits, QED ≥ 0.6, SA score ≤ 5, and have no PAINS A, B, or C matches. Among them, molecular weight ranges from 305.337–428.491 g/mol, logP from −1.7921–4.8229, donors from 0–3, acceptors from 2–7, rotatable bonds from 0–8, QED from 0.60380–0.87323, and SA score from 1.7700–4.7962.
+
+RDKit successfully assessed 368 compounds. Of those, 82 met the QED threshold, 363 met the SA threshold, and 78 met both. PAINS A, B, and C flagged 2, 17, and 6 compounds respectively; 25 had at least one alert. Compounds **59** and **310** met both QED and SA thresholds but were excluded for PAINS B matches. Compound **143** could not be assessed because its SMILES failed phosphorus-valence sanitization.
+
+The [report](workspace/pgk2_screen_report.md) lists every alert match and the methods; the [script](workspace/screen_pgk2.py) reproduces the screen. Passing these filters **does not establish PGK2 binding or selectivity**. Those require binding-site evaluation and experimental testing.

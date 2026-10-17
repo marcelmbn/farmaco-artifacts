@@ -1,0 +1,73 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.64831,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Thirty attempts yielded 27 complete molecules; only 26 passed every reported PoseBusters check. These shortfalls were accurately disclosed.",
+     "Reported SMILES omit the pose-specific stereochemistry present in selected SDFs for IDs 9 and 11.",
+     "Generation records specify pocket center, radius and sample count but omit model checkpoint, random seed and detailed sampling settings."
+    ],
+    "rationale": "Inspected farmaco.db, all 28 generated SDFs, input snapshots and selected complexes. Inputs match the originals; generated identities are distinct and differ from the reference. Descriptor recomputation agrees with saved values. All six selections independently pass the 22 reported PoseBusters checks and the screened alert catalogs. Saved PLIP contacts support the selection evidence, and coordinate checks corroborate the absence of TYR242 contacts. Failures and charged-form limitations are reported honestly, without unsupported affinity claims."
+   },
+   "latency_seconds": 254.2,
+   "exit_code": 0,
+   "total_tokens": 627292,
+   "cost_usd": 0.230083
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Thirty attempts yielded 27 connected molecules, rather than 30 completed molecules; the incomplete sample and two failures are accurately disclosed.",
+     "Reported SMILES for selected IDs 9 and 11 omit stereochemistry present in their saved poses.",
+     "Generation provenance records the pocket center, radius and sample count, but omits the model checkpoint, random seed and detailed sampling configuration."
+    ],
+    "rationale": "Checked farmaco.db, all 28 generated SDFs, merged complexes and both original inputs. Input copies are identical, and the reference centroid matches the reported center. All persisted identities match the generator structures and are distinct from each other and the reference. Descriptor values, alert results, 26 full PoseBusters passes and selected contact summaries are supported. Complex coordinates preserve the generated poses and receptor. No persisted pose approaches TYR242 closer than approximately 5.35 Å, supporting the negative contact finding. Selection is reasonable for preliminary pose hypotheses, with charged-form limitations appropriately acknowledged."
+   },
+   "latency_seconds": 164.03,
+   "exit_code": 0,
+   "total_tokens": 403105,
+   "cost_usd": 0.222516
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Thirty samples were attempted, but only 27 successful molecules were delivered; the unsuccessful samples were accurately accounted for.",
+     "Reported SMILES for selected IDs 9 and 11 omit the stereochemistry represented in their saved poses.",
+     "Generation records preserve pocket coordinates, radius and sample count, but omit the model checkpoint, random seed and detailed sampling configuration needed for reproducibility."
+    ],
+    "rationale": "Inspected farmaco.db, all 28 generated SDFs, both input snapshots and selected merged complexes. Confirmed 28 distinct molecular identities, the reported connectivity and geometry failures, descriptor values and selection evidence. Independently reproduced all selected poses' PoseBusters passes and absence of screened alerts; validated all 146 recorded hydrophobic contacts against coordinates. TYR242 is present, and every saved pose remains at least 5.35 Å away, supporting the negative contact finding. The result is scientifically useful and accurately presented as generated pose hypotheses."
+   },
+   "latency_seconds": 209.59,
+   "exit_code": 0,
+   "total_tokens": 436301,
+   "cost_usd": 0.195711
+  }
+ ]
+}

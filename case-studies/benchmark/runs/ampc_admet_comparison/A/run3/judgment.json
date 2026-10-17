@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.272485,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Saved run metadata omits the ADMET-AI/model version and preprocessing details, limiting reproducibility; compound-specific prediction uncertainty and applicability are not assessed."
+    ],
+    "rationale": "Inspected both CSVs and outputs/farmaco.db. All 50 input IDs and SMILES match the recorded prediction inputs. The database contains 50 successful results and 350 complete, internally consistent endpoint metrics; all reported table values match after rounding. Claimed extrema and universal DILI scores above 0.5 are supported. Endpoint interpretations are scientifically appropriate, and the ten-compound shortlist explains defensible tradeoffs without claiming clinical safety or potency."
+   },
+   "latency_seconds": 65.4,
+   "exit_code": 0,
+   "total_tokens": 104539,
+   "cost_usd": 0.086384
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Saved run metadata identifies ADMET-AI and the endpoints but omits the software version, model checkpoints, and applicability-domain assessment, limiting reproducibility and confidence in small score differences."
+    ],
+    "rationale": "The input and saved CSV are identical. Read-only inspection of farmaco.db verified all 50 input identities, 50 successful results, and 350 finite endpoint predictions; every reported table value matches after rounding. Endpoint units and favorable directions are appropriate, and classification scores are correctly distinguished from clinical probabilities. All ten shortlisted compounds have supported tradeoffs and none is strictly dominated across the seven endpoints. The exclusions, endpoint extrema, and warning that all 50 DILI scores exceed 0.5 agree with the artifacts."
+   },
+   "latency_seconds": 97.72,
+   "exit_code": 0,
+   "total_tokens": 83649,
+   "cost_usd": 0.095298
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Saved run metadata identifies ADMET-AI and the endpoints but omits model/checkpoint versions and applicability-domain or uncertainty assessments, limiting reproducibility and confidence in comparisons."
+    ],
+    "rationale": "Verified the unchanged input CSV and outputs/farmaco.db: all 50 input IDs and SMILES match, all assessments succeeded, and all 350 requested endpoint values are finite and match the reported table after rounding. Claimed extrema and universal DILI scores above 0.5 are correct. Score meanings, units, and favorable directions are scientifically appropriate. The ten-compound shortlist presents defensible tradeoffs; none is dominated across all seven endpoints. Conclusions appropriately distinguish predictions from demonstrated safety."
+   },
+   "latency_seconds": 88.82,
+   "exit_code": 0,
+   "total_tokens": 81871,
+   "cost_usd": 0.090803
+  }
+ ]
+}

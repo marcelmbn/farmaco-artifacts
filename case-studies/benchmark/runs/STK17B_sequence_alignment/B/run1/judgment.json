@@ -1,0 +1,69 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.269062,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Search settings and the procedure for selecting 100 homologs from the 200-hit aggregate are not documented, limiting reproducibility."
+    ],
+    "rationale": "The final A3M contains the exact supplied sequence plus 100 distinct homologs, all present in the saved search alignment. Recomputed coverage matches 85.3% median, 76.5–95.7% range, and 98.8% across positions 24–290; overlap-based 80%-identity weighting gives an effective count of 40.76. Conserved and variable regions and terminal coverage losses support the structure-prediction assessment. Saved scores and E-values demonstrate sequence-similarity retrieval. The search JSON and read-only SQLite cache support the reported database configuration, success status, and disclosed provenance limitations."
+   },
+   "latency_seconds": 121.52,
+   "exit_code": 0,
+   "total_tokens": 107676,
+   "cost_usd": 0.086966
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Search sensitivity, acceptance thresholds, alignment settings, and the rule for selecting 100 homologs are not recorded.",
+     "Gap reporting omits internal deletions: 71 homologs contain internal gaps, with 11.9% gaps across positions 121–130."
+    ],
+    "rationale": "The delivered A3M contains the exact 327-residue input and 100 distinct homologs, all present in the saved search alignment. Recalculation confirms the reported coverage, conserved and variable regions, and effective count of approximately 40.8. Search metadata and the read-only SQLite cache support the stated database configuration and successful aggregate result. The structure-prediction assessment is appropriately cautious, and source-provenance limitations are disclosed."
+   },
+   "latency_seconds": 95.78,
+   "exit_code": 0,
+   "total_tokens": 137435,
+   "cost_usd": 0.086974
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Search/alignment settings, homolog-selection procedure, and the precise effective-count calculation are not documented.",
+     "Gap reporting omits internal gap-rich positions 121, 122, 124, and 125, where homolog occupancy is only 71–77%."
+    ],
+    "rationale": "The delivered A3M contains the exact supplied 327-residue sequence plus 100 distinct homologs, all verified in the original search output. Coverage statistics reproduce exactly; overlap-based 80%-identity weighting yields an effective count of 40.8. Conservation patterns and the qualified structure-prediction assessment are supported. Search-hit scores and E-values support similarity-based retrieval. The JSON and read-only SQLite cache corroborate the reported source configuration and aggregate success, with source attribution limitations accurately disclosed."
+   },
+   "latency_seconds": 96.99,
+   "exit_code": 0,
+   "total_tokens": 112801,
+   "cost_usd": 0.095122
+  }
+ ]
+}

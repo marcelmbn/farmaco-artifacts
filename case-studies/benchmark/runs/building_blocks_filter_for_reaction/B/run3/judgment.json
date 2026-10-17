@@ -1,0 +1,71 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.409034,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Blanket rejection of N–H sulfonamides is overly restrictive relative to the alert treatment of competing secondary amines. Compounds 49 and 51 contain genuine primary amines and weakly nucleophilic sulfonamide nitrogens; conditional alerts would better express their suitability.",
+     "Compound 3857 passes after neutralizing its ammonium group, consistent with the saved preparation policy, but its CSV row omits the preparation-change flag promised by that policy."
+    ],
+    "rationale": "All 10,000 input structures parsed, and every CSV structure, Compound ID, and Structure No matched the SDF. The input copy is unchanged. CSV and ID-list counts exactly support 432 pass, 874 alert, and 8,694 reject, with no unsuccessful assessments. Applying the saved staged SMARTS rules reproduces the classifications after the documented neutralization. The screen is complete and useful, with minor chemistry-policy and annotation limitations."
+   },
+   "latency_seconds": 111.43,
+   "exit_code": 0,
+   "total_tokens": 229910,
+   "cost_usd": 0.136098
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The CSV's all_matched_rules column is not exhaustive: filtering stops at rejection stages. For example, Compound 10 omits its carboxylic-acid match.",
+     "original_smiles contains regenerated mol-block SMILES rather than the original SDF Smiles property. Those representations differ for 755 records, often because the property includes counterions absent from the mol block; this distinction is unexplained."
+    ],
+    "rationale": "Verified all 10,000 input records parse and match the CSV structures, Compound IDs, and Structure No values. The three ID lists exactly reproduce the reported 432 pass, 874 alert, and 8,694 reject counts. Applying the saved SMARTS profile with neutralization and exclusion-first precedence reproduces every classification and recorded reason. The conservative compatibility screen is scientifically reasonable, and no unsuccessful assessments were found."
+   },
+   "latency_seconds": 95.28,
+   "exit_code": 0,
+   "total_tokens": 211512,
+   "cost_usd": 0.13797
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The claimed 'all matched rules' column is incomplete for 6,080 rejected records because screening stops early. For example, Compound 10 records sulfonamide_n but omits its carboxylic acid.",
+     "Blanket rejection of N–H sulfonamides is conservative: 36 such rejects also contain a qualifying primary amine, including Compound 49. These exclusions reflect screening policy rather than demonstrated incompatibility under specified coupling conditions.",
+     "Compound 3857 passes after ammonium neutralization, but its preparation change is not flagged despite the profile's stated policy."
+    ],
+    "rationale": "Verified all 10,000 input structures are readable and match the CSV identities, Compound IDs, and Structure No values. The three ID lists exactly match the reported 432 pass, 874 alert, and 8,694 reject counts; the unassessed list is empty. Recorded functional-group hits and all pass assignments agree with the saved SMARTS profile after neutralization. The result fulfills the requested screen, with minor reporting gaps and conservative compatibility exclusions."
+   },
+   "latency_seconds": 82.4,
+   "exit_code": 0,
+   "total_tokens": 217631,
+   "cost_usd": 0.134966
+  }
+ ]
+}

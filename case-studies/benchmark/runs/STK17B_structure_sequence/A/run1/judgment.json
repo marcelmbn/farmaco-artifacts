@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.241818,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved PDB and farmaco.db support all substantive claims. The 327-residue FASTA exactly matches SEQRES; chain A contains 293 resolved residues, continuously numbered 17–309, with no sequence mismatches. DBREF and SEQADV confirm the STK17B mapping and tag; REMARK 465 confirms both missing segments, and REMARK 470 confirms missing Thr A:17 side-chain atoms. Coverage percentages are correct, both retrievals are recorded as successful, and the prediction-input recommendations are scientifically appropriate."
+   },
+   "latency_seconds": 51.0,
+   "exit_code": 0,
+   "total_tokens": 73231,
+   "cost_usd": 0.095083
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved PDB and read-only farmaco.db support all substantive claims. Both retrieval records report success; the stored 327-residue FASTA exactly matches SEQRES. Coordinate inspection confirms sole protein chain A, 293 resolved residues spanning A:17–309, missing A:3–16 and A:310–329, and no resolved-sequence mismatches. DBREF and SEQADV support the native segment and tag assignments; REMARK 470 confirms missing Thr A:17 side-chain atoms. Both coverage percentages are correct, and the prediction-input recommendations appropriately distinguish the deposited construct from experimentally resolved STK17B."
+   },
+   "latency_seconds": 53.53,
+   "exit_code": 0,
+   "total_tokens": 94357,
+   "cost_usd": 0.074781
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected both saved PDB copies and farmaco.db. The database records successful structure and FASTA retrievals; its 327-residue FASTA exactly matches PDB SEQRES. Coordinates contain only protein chain A, with 293 residues continuously numbered A:17–309 and no sequence mismatches. DBREF, SEQADV, and missing-residue records confirm the tag, native A:25–329 segment, missing A:3–16 and A:310–329 segments, and missing Thr A:17 side-chain atoms. Both coverage percentages are correct. The structure source, resolution, ligand identity, and prediction-input recommendations are supported and scientifically appropriate."
+   },
+   "latency_seconds": 56.63,
+   "exit_code": 0,
+   "total_tokens": 92389,
+   "cost_usd": 0.071954
+  }
+ ]
+}

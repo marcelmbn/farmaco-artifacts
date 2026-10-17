@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.283012,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected the saved script, CSV, report, and all 13 SDFs. Input copies are unchanged; connectivity and coordinate-derived stereochemistry match the CSV identities, and geometry checks found no evident defects. Shared-core RMSDs of 0.013–0.076 Å support comparison in the supplied coordinate frame. All properties, component scores, combined averages, and ranks reproduce exactly, with all 12 comparisons successful. The conclusion correctly identifies lig_ejm_31 and lig_ejm_43 and explicitly limits similarity claims without inferring stronger binding."
+   },
+   "latency_seconds": 78.97,
+   "exit_code": 0,
+   "total_tokens": 99549,
+   "cost_usd": 0.063647
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected the saved script, CSV, report, and all 13 SDFs. Saved inputs match the originals exactly; connectivity and coordinate stereochemistry agree with the CSV identities, and geometries are plausible. Shared-scaffold RMSDs below 0.08 Å support comparison in the supplied coordinate frame. All properties reproduced exactly, representative similarity scores matched exactly, and combined-score arithmetic and descending rankings are correct. All 12 comparisons are accounted for. The method and limitations are disclosed, including that similarity does not establish stronger binding."
+   },
+   "latency_seconds": 150.65,
+   "exit_code": 0,
+   "total_tokens": 204485,
+   "cost_usd": 0.116912
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected the script, reports, all 13 SDFs, CSV identities, and SA implementation. Input copies are unchanged; connectivity and coordinate-derived stereochemistry match the CSV, and geometries are plausible. Independently checked every reported property and similarity score with exact agreement, including the combined-score ranking and 12 successful comparisons. The shared coordinate frame is supported by closely overlapping cores. The stated pose-specific method is valid, and the response correctly distinguishes similarity from stronger binding."
+   },
+   "latency_seconds": 120.27,
+   "exit_code": 0,
+   "total_tokens": 174792,
+   "cost_usd": 0.102453
+  }
+ ]
+}

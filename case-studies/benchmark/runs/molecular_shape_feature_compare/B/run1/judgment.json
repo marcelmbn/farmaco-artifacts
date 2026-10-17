@@ -1,0 +1,71 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.495572,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Conformer-generation and minimization settings, convergence records, reference-selection rationale, and alignment-search parameters are absent.",
+     "The pharmacophore aromaticity model is undocumented. Caffeine and DRUG-038 color scores require MMFF aromaticity perception to reproduce from the saved SDFs."
+    ],
+    "rationale": "Verified the unchanged input copy, 126 conformers covering all 50 compounds, 49 overlays, and the complete correctly sorted ranking. Saved structures preserve input connectivity and specified stereochemistry, with plausible bond lengths and no severe heavy-atom clashes. Table values agree with overlay properties and shape-plus-color sums. Fixed-coordinate rescoring with MMFF aromaticity reproduces all scores within 9e-6, consistent with coordinate rounding."
+   },
+   "latency_seconds": 215.15,
+   "exit_code": 0,
+   "total_tokens": 462357,
+   "cost_usd": 0.189208
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Conformer-generation settings, optimization convergence, alignment parameters, and software version are not recorded.",
+     "Only 1–3 conformers per compound are saved, limiting coverage for flexible molecules.",
+     "Reproducing the color scores requires MMFF aromaticity perception, which is undocumented and affects DRUG-004 and DRUG-038."
+    ],
+    "rationale": "Verified identical input snapshots, 126 conformers covering all 50 compounds, and all 49 overlays. Connectivity and specified stereochemistry match the supplied SMILES; geometry checks found no gross bond defects or severe clashes. The CSV ranking and SDF score properties support the reported table. Fixed-coordinate RDKit scoring with MMFF aromaticity reproduces every shape and color score within 1e-5."
+   },
+   "latency_seconds": 140.13,
+   "exit_code": 0,
+   "total_tokens": 313714,
+   "cost_usd": 0.162004
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Conformer-generation settings, optimization convergence, alignment parameters, and conformer-selection rules are undocumented.",
+     "Reproducing the color scores requires MMFF aromaticity perception, which is not documented; ordinary SDF loading changes the caffeine and rosuvastatin color scores."
+    ],
+    "rationale": "Inspected all 126 conformers, 49 overlays, the aspirin reference, and the ranked CSV. Structures preserve input connectivity and specified stereochemistry, with no obvious geometric defects. Every overlay matches a saved conformer. All 49 scores reproduce within 0.00001 using MMFF aromaticity, and the CSV is correctly sorted with consistent combined scores."
+   },
+   "latency_seconds": 164.02,
+   "exit_code": 0,
+   "total_tokens": 257048,
+   "cost_usd": 0.14436
+  }
+ ]
+}

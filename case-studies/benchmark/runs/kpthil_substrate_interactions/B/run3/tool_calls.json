@@ -1,0 +1,129 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_15c5a252586f53c2a2419ed7e7a385aa",
+    "node_id": null,
+    "created_at": "T+4.408s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from collections import defaultdict,Counter\np='kpthil_dimer.pdb'; lines=open(p).readlines();print('lines',len(lines));print('headers', ''.join(lines[:20])[:2300]); c=defaultdict(lambda: defaultdict(set)); atoms=Counter()\nfor l in lines:\n if l.startswith(('ATOM  ','HETATM')):\n  typ=l[:6].strip(); chain=l[21]; res=l[17:20].strip(); ident=(l[22:26].strip(),l[26]);c[chain][(typ,res)].add(ident);atoms[(chain,typ,res)]+=1\nfor ch,rs in c.items():print('chain',repr(ch),[(k,len(v),atoms[(ch,*k)]) for k,v in rs.items() if k[0]=='HETATM'],'protein residues',sum(len(v) for k,v in rs.items() if k[0]=='ATOM'))\nprint('end', ''.join(lines[-12:]))"
+    },
+    "tool_call_id": "call_eb3e57554ea052268d6bf73e7d04d810",
+    "node_id": null,
+    "created_at": "T+8.710s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "kpthil_dimer.pdb",
+      "ligand_residue_name": "TPS",
+      "include_interactions": true,
+      "max_interactions": 350
+    },
+    "tool_call_id": "call_2b594e6944325be0a14474884c1a8de1",
+    "node_id": null,
+    "created_at": "T+13.248s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from collections import Counter\nls=open('kpthil_dimer.pdb').readlines();print('record tallies',Counter(l[:6].strip() for l in ls)); print('TPS atoms:');\nfor l in ls:\n if l.startswith('HETATM') and l[17:20]=='TPS':print(l.rstrip())\nprint('header key lines:');\nfor l in ls:\n if any(x in l for x in ('HETNAM','FORMUL','LINK ','SITE ','CONECT','REMARK 200','REMARK   2 RESOLUTION')) and (not l.startswith('REMARK 200') or 'TEMPERATURE' in l):print(l.rstrip())"
+    },
+    "tool_call_id": "call_6e7ee3e166885eb584a1eab0883efad0",
+    "node_id": null,
+    "created_at": "T+13.328s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nfrom scipy.spatial.distance import cdist\nfrom collections import defaultdict\nls=open('kpthil_dimer.pdb').readlines(); atoms=[]\nfor l in ls:\n if l.startswith(('ATOM  ','HETATM')) and l[76:78].strip().upper() not in ('H','D'):\n  try: xyz=np.array([float(l[i:i+8]) for i in (30,38,46)])\n  except:continue\n  atoms.append(dict(ch=l[21],res=l[17:20].strip(),num=l[22:26].strip(),atom=l[12:16].strip(),xyz=xyz,typ=l[:6].strip()))\nfor ch,num in [('A','403'),('B','402')]:\n lig=[a for a in atoms if a['ch']==ch and a['res']=='TPS' and a['num']==num];print('\\nSITE',ch,num)\n for pch in 'AB':\n  prots=[a for a in atoms if a['ch']==pch and a['typ']=='ATOM']; D=cdist([a['xyz'] for a in lig],[a['xyz'] for a in prots]); hits=defaultdict(list)\n  for i,j in zip(*np.where(D<4.0)):\n   a,b=lig[i],prots[j]; hits[(b['res'],b['num'])].append((round(D[i,j],2),a['atom'],b['atom']))\n  print('protein chain',pch,'residues within 4A',len(hits));print(' '.join(f'{r}{n}:{min(h)[0]:.2f}({min(h)[1]}-{min(h)[2]})' for (r,n),h in sorted(hits.items(),key=lambda kv: int(kv[0][1]))))\n  if pch!=ch:\n   idx=np.unravel_index(np.argmin(D),D.shape);print('CROSS MIN',lig[idx[0]]['atom'],prots[idx[1]]['res'],prots[idx[1]]['num'],prots[idx[1]]['atom'],D[idx])\n print('PO4 contacts (<5):');\n for pch in 'AB':\n  po=[a for a in lig if a['atom'] in ('O1','O2','O3','O7','P1')];pr=[a for a in atoms if a['ch']==pch and a['typ']=='ATOM']; d=cdist([a['xyz'] for a in po],[a['xyz'] for a in pr]); out=defaultdict(list)\n  for i,j in zip(*np.where(d<5)):\n   b=pr[j];out[(b['res'],b['num'])].append((round(d[i,j],2),po[i]['atom'],b['atom']))\n  print(pch,[(k,sorted(v)[:3]) for k,v in sorted(out.items(),key=lambda x:min(x[1]))[:18]])\n mg=[a for a in atoms if a['res']=='MG'];d=cdist([a['xyz'] for a in lig],[a['xyz'] for a in mg]);print('MG near',[(mg[j]['num'],lig[i]['atom'],round(d[i,j],2)) for i,j in zip(*np.where(d<6))])"
+    },
+    "tool_call_id": "call_a697f42bd7d85e538aefda5c7deef71d",
+    "node_id": null,
+    "created_at": "T+22.878s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "ls=open('kpthil_dimer.pdb').readlines();print(len(ls), repr(ls[500]),repr(ls[500][76:78]));print(sum(l.startswith(('ATOM  ','HETATM')) and l[76:78].strip().upper() not in ('H','D') for l in ls));print('test')"
+    },
+    "tool_call_id": "call_f668ea38844c528b87f5c46c6dbf11b1",
+    "node_id": null,
+    "created_at": "T+26.795s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nfrom scipy.spatial.distance import cdist\nfrom collections import defaultdict\nls=open('kpthil_dimer.pdb').readlines(); atoms=[]\nfor l in ls:\n if l.startswith(('ATOM  ','HETATM')) and l[76:78].strip().upper() not in ('H','D'):\n  try: xyz=np.array([float(l[i:i+8]) for i in (30,38,46)])\n  except Exception as e: print('except',str(e),repr(l[:65]));continue\n  atoms.append(dict(ch=l[21],res=l[17:20].strip(),num=l[22:26].strip(),atom=l[12:16].strip(),xyz=xyz,typ=l[:6].strip()))\nprint('atom count',len(atoms), 'ligands',[(a['ch'],a['num']) for a in atoms if a['res']=='TPS'][:4])"
+    },
+    "tool_call_id": "call_866cba7f17e35a738a75a7683a09cf15",
+    "node_id": null,
+    "created_at": "T+31.250s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "print('start');import numpy as np; print('numpy',np.__version__);from scipy.spatial.distance import cdist;print('scipy ok')"
+    },
+    "tool_call_id": "call_0e0aaca8ffda5c95a2b04c260a16b469",
+    "node_id": null,
+    "created_at": "T+33.281s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from math import dist\nfrom collections import defaultdict\nls=open('kpthil_dimer.pdb').readlines(); atoms=[]\nfor l in ls:\n if l.startswith(('ATOM  ','HETATM')) and l[76:78].strip().upper() not in ('H','D'):\n  try: xyz=tuple(float(l[i:i+8]) for i in (30,38,46))\n  except:continue\n  atoms.append((l[21],l[17:20].strip(),l[22:26].strip(),l[12:16].strip(),xyz,l[:6].strip()))\nprint('atom count',len(atoms))\nfor ch,num in [('A','403'),('B','402')]:\n lig=[a for a in atoms if a[0]==ch and a[1]=='TPS' and a[2]==num];print('\\nSITE',ch,num)\n for pch in 'AB':\n  prots=[a for a in atoms if a[0]==pch and a[5]=='ATOM'];hits=defaultdict(list);closest=(999,None,None)\n  for a in lig:\n   for b in prots:\n    d=dist(a[4],b[4]);\n    if d<closest[0]:closest=(d,a,b)\n    if d<4:hits[(b[1],b[2])].append((round(d,2),a[3],b[3]))\n  print('protein chain',pch,'residues within 4A',len(hits));print(' '.join(f'{r}{n}:{min(h)[0]:.2f}({min(h)[1]}-{min(h)[2]})' for (r,n),h in sorted(hits.items(),key=lambda kv: int(kv[0][1]))))\n  if pch!=ch:print('CROSS MIN',round(closest[0],2),closest[1][3],closest[2][1:4])\n print('PO4 contacts (<5):');\n for pch in 'AB':\n  po=[a for a in lig if a[3] in ('O1','O2','O3','O7','P1')];pr=[a for a in atoms if a[0]==pch and a[5]=='ATOM'];out=defaultdict(list)\n  for a in po:\n   for b in pr:\n    d=dist(a[4],b[4]);\n    if d<5:out[(b[1],b[2])].append((round(d,2),a[3],b[3]))\n  print(pch,[(k,sorted(v)[:2]) for k,v in sorted(out.items(),key=lambda x:min(x[1]))[:18]])\n mg=[a for a in atoms if a[1]=='MG'];print('MG near',[(m[2],a[3],round(dist(a[4],m[4]),2)) for a in lig for m in mg if dist(a[4],m[4])<6])"
+    },
+    "tool_call_id": "call_ff070f8e77b357cbb3e8cfdb62f568d2",
+    "node_id": null,
+    "created_at": "T+39.312s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from math import dist,acos,degrees\nls=open('kpthil_dimer.pdb').readlines();at=[]\nfor l in ls:\n if l.startswith(('ATOM  ','HETATM')):\n  try:xyz=tuple(float(l[i:i+8]) for i in (30,38,46))\n  except:continue\n  at.append((l[21],l[17:20].strip(),int(l[22:26]),l[12:16].strip(),xyz,l[76:78].strip()))\nfor ch,rn in [('A',403),('B',402)]:\n print('\\n',ch,'TPS',rn)\n lg=[a for a in at if a[0]==ch and a[1]=='TPS' and a[2]==rn];ps=[a for a in at if a[0]==ch and a[1] not in ('TPS','HOH','MG') and a[5] not in ('H','D')]\n for name in ('N4A','N3A','N1A','O1','O2','O3','O7'):\n  a=next(a for a in lg if a[3]==name); near=sorted((round(dist(a[4],b[4]),2),b[1],b[2],b[3]) for b in ps if b[5] in ('N','O','S'));print(name,near[:7])\n for r in (54,263):\n  print('res',r,[(x[3],x[4]) for x in at if x[0]==ch and x[2]==r and x[1] in ('HIS','GLU') and x[5]!='H'])\n print('N4A-H to Glu O')\n d=next(a for a in lg if a[3]=='N4A'); h=[a for a in lg if a[3] in ('H41N','H42N')];ac=[a for a in ps if a[1]=='GLU' and a[2]==263 and a[3].startswith('OE')]\n for a in ac:\n  for b in h:\n   p=d[4];q=b[4];t=a[4];v=[p[i]-q[i] for i in range(3)];w=[t[i]-q[i] for i in range(3)]; ang=degrees(acos(sum(v[i]*w[i] for i in range(3))/dist(p,q)/dist(t,q)))\n   print(a[3],b[3],round(dist(p,t),2),round(dist(q,t),2),round(ang,1))"
+    },
+    "tool_call_id": "call_6eb605399ce05772ba6d45a9aa0467af",
+    "node_id": null,
+    "created_at": "T+47.596s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from math import dist\nfrom collections import defaultdict\nat=[]\nfor l in open('kpthil_dimer.pdb'):\n if l.startswith(('ATOM  ','HETATM')) and l[76:78].strip().upper() not in ('H','D'):\n  try: p=tuple(float(l[i:i+8]) for i in (30,38,46))\n  except:continue\n  at.append((l[21],l[17:20].strip(),l[22:26].strip(),l[12:16].strip(),p,l[:6].strip()))\nwaters=[a for a in at if a[1]=='HOH'];prots=[a for a in at if a[5]=='ATOM' and a[3].startswith(('N','O'))]\nfor ch,num in [('A','403'),('B','402')]:\n print('\\nSITE',ch);lig=[a for a in at if a[0]==ch and a[1]=='TPS' and a[2]==num and a[3].startswith(('N','O'))]; data=[]\n for w in waters:\n  la=sorted((round(dist(w[4],a[4]),2),a[3]) for a in lig)\n  if la[0][0]>3.5:continue\n  near=sorted((round(dist(w[4],a[4]),2),a[0],a[1],a[2],a[3]) for a in prots if dist(w[4],a[4])<3.5)\n  if near:data.append((w[2],la[:3],near[:5]))\n print('water mediators <=3.5A',len(data));print(*data[:25],sep='\\n')\n print('magnesium',[(m[2],[(a[3],round(dist(a[4],m[4]),2)) for a in lig if dist(a[4],m[4])<6]) for m in at if m[1]=='MG'])"
+    },
+    "tool_call_id": "call_ead495063b4a59568e11bd13ec8c217b",
+    "node_id": null,
+    "created_at": "T+54.381s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from math import dist\nls=open('kpthil_dimer.pdb').readlines()\nfor l in ls:\n if l.startswith('HETATM') and (l[17:20]=='MG' or (l[17:20]=='HOH' and l[22:26].strip() in ('68','148','276','357','400','503','579','114','420','466','470','486'))): print(l[:78].rstrip())\nprint('symmetry?',[(l[:6].strip(),l[10:80].strip()) for l in ls if l.startswith('REMARK 350')][:12])"
+    },
+    "tool_call_id": "call_4fd466e34fdf5d148bbff1c12b6c9252",
+    "node_id": null,
+    "created_at": "T+63.521s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "for l in open('kpthil_dimer.pdb'):\n if l.startswith('ATOM') and l[17:20]=='HIS' and l[22:26].strip()=='54':print(l[21],l[12:16].strip(),l[30:54].strip())"
+    },
+    "tool_call_id": "call_1126a08a006650e481259e704b881d24",
+    "node_id": null,
+    "created_at": "T+72.479s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from math import dist,acos,degrees\nfor ch,r in [('A','403'),('B','402')]:\n data={}\n for l in open('kpthil_dimer.pdb'):\n  if not l.startswith(('ATOM  ','HETATM')):continue\n  if l[21]!=ch:continue\n  if (l[17:20]=='HIS' and l[22:26].strip()=='54') or (l[17:20]=='TPS' and l[22:26].strip()==r):data[(l[17:20],l[12:16].strip())]=tuple(float(l[i:i+8]) for i in (30,38,46))\n p,h=data['HIS','NE2'],data['HIS','HE2'];print(ch,[(o,round(dist(p,data['TPS',o]),2),round(dist(h,data['TPS',o]),2),round(degrees(acos(sum((p[i]-h[i])*(data['TPS',o][i]-h[i]) for i in range(3))/dist(p,h)/dist(h,data['TPS',o]))),1)) for o in ('O1','O2','O3','O7')])"
+    },
+    "tool_call_id": "call_f71b50671297504db957af56fd2ea1aa",
+    "node_id": null,
+    "created_at": "T+78.072s"
+  }
+]

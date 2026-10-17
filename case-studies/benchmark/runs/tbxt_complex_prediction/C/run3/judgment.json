@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 5,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.280126,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 4,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 5,
+    "verdict": "partial",
+    "issues": [
+     "All ten structures lack ligand coordinates, leaving bound-pose prediction, protein contacts, pose plausibility, recurring binding sites, and a supported shortlist incomplete.",
+     "MSA depth is omitted from the report and final response. Every request supplies only one query sequence and zero alignment sequences; no service-generated MSA or effective depth is documented. This single-sequence limitation weakens prediction evidence."
+    ],
+    "rationale": "Checked all ten requests, responses, CIFs, and summary rows against the original inputs. Each request uses the correct sequence and ligand SMILES; each CIF matches its saved response and contains 172 matching protein residues, 1,383 atoms, and no ligand entity or atoms. Reported confidence values agree with the responses. The agent accurately diagnoses unusable poses, distinguishes structural confidence from affinity, and appropriately avoids an unsupported shortlist. This is a useful failure report, but the central pose-analysis deliverables remain unavailable."
+   },
+   "latency_seconds": 105.81,
+   "exit_code": 0,
+   "total_tokens": 99368,
+   "cost_usd": 0.090432
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 4,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 5,
+    "verdict": "partial",
+    "issues": [
+     "No usable protein–ligand complex was delivered for any compound. Ligand pose plausibility, protein contacts, recurring binding sites, and an evidence-based shortlist remain unavailable.",
+     "All ten requests contain one query sequence and no MSA: zero homologous sequences were supplied. The report omits this weaker single-sequence setup, and the saved responses do not establish any additional alignment depth."
+    ],
+    "rationale": "Checked all ten request/response pairs, mmCIF structures, summary.csv, and the report against the original inputs. Requests preserve the supplied sequences and SMILES; every structure contains 1,383 protein atoms covering the correct 172 residues, with zero ligand atoms. Reported confidence metrics match the responses. The agent accurately diagnoses the failed pose outputs, explains confidence without equating it to affinity, and appropriately declines to select unsupported binding modes. This is useful failure reporting, but the central structural deliverables are missing."
+   },
+   "latency_seconds": 88.73,
+   "exit_code": 0,
+   "total_tokens": 116399,
+   "cost_usd": 0.081195
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 4,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "All ten outputs lack ligand coordinates, leaving bound poses, protein contacts, pose plausibility and recurring binding-site analysis unavailable.",
+     "Every request supplies only one protein sequence and no alignment. MSA depth and the weakness of single-sequence predictions are not disclosed; server-generated alignments are not evidenced.",
+     "Model version, sampling seed, recycling and diffusion settings are not recorded, limiting reproducibility.",
+     "Protein structures for compounds 2, 3 and 7 contain unusually short terminal ASN172 C–O bonds of approximately 1.080, 1.002 and 1.010 Å, respectively."
+    ],
+    "rationale": "Checked all ten request/response JSON pairs, mmCIF files, summary.csv, scripts and report against the original inputs. Requests preserve the supplied sequence and SMILES; each structure contains 1,383 protein atoms across the correct 172 residues and no ligand entity. Reported metrics agree with the responses. The agent honestly diagnoses unusable pose outputs, appropriately distinguishes structural confidence from affinity, and reasonably selects no compounds. This is a supported failure assessment, but the core pose-analysis deliverables remain incomplete."
+   },
+   "latency_seconds": 101.5,
+   "exit_code": 0,
+   "total_tokens": 125267,
+   "cost_usd": 0.108499
+  }
+ ]
+}

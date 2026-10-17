@@ -1,0 +1,499 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_ed5e0b1ef22d5e8a80221cb591539ccc",
+    "node_id": null,
+    "created_at": "T+4.315s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom rdkit.Chem import rdMolDescriptors\nimport numpy as np\nm=Chem.SDMolSupplier('reference_ligand.sdf',removeHs=False)[0]\nprint('reference',bool(m),Chem.MolToSmiles(Chem.RemoveHs(m)) if m else '', 'atoms',m.GetNumAtoms() if m else None)\nif m:\n p=m.GetConformer().GetPositions();print('ligand centroid',p.mean(axis=0).round(3).tolist(),'bounds',p.min(axis=0).round(2).tolist(),p.max(axis=0).round(2).tolist()); print('properties',m.GetPropNames())\nfrom collections import Counter\nlines=open('receptor.pdb').readlines(); print('protein records',Counter(x[:6].strip() for x in lines));print('chains',Counter((x[21],x[17:20].strip()) for x in lines if x.startswith('ATOM  ')).most_common(12));print('TYR242',[(x[21],x[22:26],x[12:16].strip(),x[30:54].strip()) for x in lines if x.startswith('ATOM  ') and x[17:20]=='TYR' and x[22:26].strip()=='242'][:18])"
+    },
+    "tool_call_id": "call_65198b256ec851da843fe447ca456c0a",
+    "node_id": null,
+    "created_at": "T+8.082s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nimport numpy as np\nm=Chem.SDMolSupplier('reference_ligand.sdf',removeHs=False)[0];p=m.GetConformer().GetPositions();h=[a.GetIdx() for a in m.GetAtoms() if a.GetAtomicNum()>1];print('heavy atom pocket center:',p[h].mean(axis=0).tolist(),'heavy atom count',len(h))"
+    },
+    "tool_call_id": "call_f7c255581fa557888f9d59e79cf206c3",
+    "node_id": null,
+    "created_at": "T+12.477s"
+  },
+  {
+    "tool_name": "raw_pocketxmol_sample",
+    "tool_args": {
+      "pdb_path": "receptor.pdb",
+      "pocket_coord": [
+        52.422,
+        43.781,
+        25.949
+      ],
+      "radius": 12,
+      "num_mols": 30
+    },
+    "tool_call_id": "call_be8a6978900b59efa5cf85f1bb0b8dd2",
+    "node_id": null,
+    "created_at": "T+14.705s"
+  },
+  {
+    "tool_name": "raw_complex_merge",
+    "tool_args": {
+      "protein_pdb_path": "receptor.pdb",
+      "ligand_sdf_path": "reference_ligand.sdf",
+      "target_name": "PGK2",
+      "ligand_name": "reference"
+    },
+    "tool_call_id": "call_ce77e87782135cc6bd409b7ec430e289",
+    "node_id": null,
+    "created_at": "T+14.773s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "reference_ligand.sdf",
+      "conditioning_pdb_path": "receptor.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_516953518b84577cb8eab8194babdabf",
+    "node_id": null,
+    "created_at": "T+14.830s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json\nj=json.load(open('pocketxmol_receptor_pdb_3c204d937b674dc2a1e8654729847167.json'));print(j.keys());print(str(j)[:850])"
+    },
+    "tool_call_id": "call_7944f7b0940051d8a54859c15ba7480b",
+    "node_id": null,
+    "created_at": "T+67.202s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,numpy as np\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors,rdMolDescriptors,Crippen,QED\nfrom rdkit.Chem.FilterCatalog import FilterCatalog,FilterCatalogParams\nfrom scipy.spatial.distance import cdist\nj=json.load(open('pocketxmol_receptor_pdb_3c204d937b674dc2a1e8654729847167.json'))\npa=FilterCatalogParams(); [pa.AddCatalog(x) for x in [FilterCatalogParams.FilterCatalogs.PAINS_A,FilterCatalogParams.FilterCatalogs.PAINS_B,FilterCatalogParams.FilterCatalogs.PAINS_C,FilterCatalogParams.FilterCatalogs.BRENK]];cat=FilterCatalog(pa)\nr=[l for l in open('receptor.pdb') if l.startswith('ATOM  ') and l[76:78].strip().upper() not in ('H','D') and not l[12:16].strip().startswith('H')];xyz=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in r]); labels=[l[17:20].strip()+l[22:26].strip() for l in r]\nprint('rank valid frag MW logP TPSA QED PAINS/BRENK minDist clash<2/2.5 contacts<4.0 TyrSideMin TyrOH-nearestN/O distinctResidues')\nfor rec in j['generated_molecules']:\n try:\n  m=Chem.SDMolSupplier(rec['sdf_path'],removeHs=False)[0];assert m is not None\n  mh=Chem.RemoveHs(m); p=m.GetConformer().GetPositions();ids=[a.GetIdx() for a in m.GetAtoms() if a.GetAtomicNum()>1];d=cdist(p[ids],xyz); ix=np.where(np.array(labels)=='TYR242')[0]; side=[k for k in ix if r[k][12:16].strip() in ['CG','CD1','CD2','CE1','CE2','CZ','OH']]; oh=[k for k in ix if r[k][12:16].strip()=='OH'];pol=[a.GetIdx() for a in m.GetAtoms() if a.GetSymbol() in ('N','O')]; oix=[ids.index(a) for a in pol if a in ids]; ndist=d[oix][:,oh].min() if oix and oh else 999\n  print(f\"{rec['rank']:2} {int(Chem.SanitizeMol(Chem.Mol(m),catchErrors=True)==0)} {len(Chem.GetMolFrags(mh))} {Descriptors.MolWt(mh):.0f} {Crippen.MolLogP(mh):.1f} {rdMolDescriptors.CalcTPSA(mh):.0f} {QED.qed(mh):.2f} {','.join(z.GetDescription() for z in cat.GetMatches(mh))[:33] or '-':33} {d.min():.1f} {np.sum(d<2):2}/{np.sum(d<2.5):2} {np.sum(d<4):3} {d[:,side].min():.1f} {ndist:.1f} {len(set(labels[k] for k in np.where(d<4)[1])):2}\")\n except Exception as e:print(rec['rank'],'ERROR',str(e)[:110])"
+    },
+    "tool_call_id": "call_abfc7cc4a52259ad86e0f88c3b2cbcb2",
+    "node_id": null,
+    "created_at": "T+84.933s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "print('hello');import json; x=json.load(open('pocketxmol_receptor_pdb_3c204d937b674dc2a1e8654729847167.json'));print(len(x['generated_molecules']))"
+    },
+    "tool_call_id": "call_261c44e571cc5ae2a60a17d5ce819a5f",
+    "node_id": null,
+    "created_at": "T+98.973s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,numpy as np\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors,rdMolDescriptors,Crippen,QED\nfrom scipy.spatial.distance import cdist\nj=json.load(open('pocketxmol_receptor_pdb_3c204d937b674dc2a1e8654729847167.json'))\nr=[l for l in open('receptor.pdb') if l.startswith('ATOM  ') and l[76:78].strip().upper() not in ('H','D') and not l[12:16].strip().startswith('H')];xyz=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in r]); labels=[l[17:20].strip()+l[22:26].strip() for l in r]\nprint('rank valid fragments MW logP TPSA QED minDist pairs<2/2.5 contacts<4 TyrSideMin TyrOH-pol distinctRes')\nfor rec in j['generated_molecules']:\n try:\n  m=Chem.SDMolSupplier(rec['sdf_path'],removeHs=False)[0];assert m is not None\n  mh=Chem.RemoveHs(m);p=m.GetConformer().GetPositions();ids=[a.GetIdx() for a in m.GetAtoms() if a.GetAtomicNum()>1];d=cdist(p[ids],xyz); ix=np.where(np.array(labels)=='TYR242')[0];side=[k for k in ix if r[k][12:16].strip() in ['CG','CD1','CD2','CE1','CE2','CZ','OH']];oh=[k for k in ix if r[k][12:16].strip()=='OH'];oix=[ids.index(a.GetIdx()) for a in m.GetAtoms() if a.GetSymbol() in ('N','O') and a.GetIdx() in ids];ndist=d[oix][:,oh].min() if oix else 999\n  print(f\"{rec['rank']:2} {int(Chem.SanitizeMol(Chem.Mol(m),catchErrors=True)==0)} {len(Chem.GetMolFrags(mh))} {Descriptors.MolWt(mh):.0f} {Crippen.MolLogP(mh):.1f} {rdMolDescriptors.CalcTPSA(mh):.0f} {QED.qed(mh):.2f} {d.min():.1f} {np.sum(d<2):2}/{np.sum(d<2.5):2} {np.sum(d<4):3} {d[:,side].min():.1f} {ndist:.1f} {len(set(labels[k] for k in np.where(d<4)[1])):2}\")\n except Exception as e:print(rec['rank'],'ERROR',str(e)[:110])"
+    },
+    "tool_call_id": "call_2738c70f3f36544b8199c48ca51a1879",
+    "node_id": null,
+    "created_at": "T+113.485s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nimport json\nj=json.load(open('pocketxmol_receptor_pdb_3c204d937b674dc2a1e8654729847167.json'))\nfor rec in j['generated_molecules'][:3]:\n m=Chem.SDMolSupplier(rec['sdf_path'],removeHs=False)[0];print(rec['rank'], m is not None, m.GetNumAtoms() if m else 0)\n"
+    },
+    "tool_call_id": "call_4d2708bb9ca856e99b19720548817587",
+    "node_id": null,
+    "created_at": "T+124.489s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,numpy as np\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors,rdMolDescriptors,Crippen,QED\nfrom scipy.spatial.distance import cdist\nj=json.load(open('pocketxmol_receptor_pdb_3c204d937b674dc2a1e8654729847167.json'))\nr=[l for l in open('receptor.pdb') if l.startswith('ATOM  ') and l[76:78].strip().upper() not in ('H','D') and not l[12:16].strip().startswith('H')];xyz=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in r]);labels=[l[17:20].strip()+l[22:26].strip() for l in r];print('start',len(r),flush=True)\nfor rec in j['generated_molecules'][:8]:\n try:\n  m=Chem.SDMolSupplier(rec['sdf_path'],removeHs=False)[0];mh=Chem.RemoveHs(m);p=m.GetConformer().GetPositions();ids=[a.GetIdx() for a in m.GetAtoms() if a.GetAtomicNum()>1];d=cdist(p[ids],xyz);ix=np.where(np.array(labels)=='TYR242')[0];side=[k for k in ix if r[k][12:16].strip() in ['CG','CD1','CD2','CE1','CE2','CZ','OH']];oh=[k for k in ix if r[k][12:16].strip()=='OH'];oix=[ids.index(a.GetIdx()) for a in m.GetAtoms() if a.GetSymbol() in ('N','O') and a.GetIdx() in ids];ndist=d[oix][:,oh].min() if oix else 999\n  print(rec['rank'],len(Chem.GetMolFrags(mh)),round(Descriptors.MolWt(mh)),round(Crippen.MolLogP(mh),1),round(rdMolDescriptors.CalcTPSA(mh)),round(QED.qed(mh),2),round(d.min(),2),int(np.sum(d<2)),int(np.sum(d<2.5)),int(np.sum(d<4)),round(d[:,side].min(),2),round(ndist,2),flush=True)\n except Exception as e:print(rec['rank'],'ERROR',str(e)[:100],flush=True)"
+    },
+    "tool_call_id": "call_c9f5188756e65561b13435ad9168d410",
+    "node_id": null,
+    "created_at": "T+142.658s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "print('before',flush=True)\nfrom scipy.spatial.distance import cdist\nprint('after',flush=True)"
+    },
+    "tool_call_id": "call_beef05b99c015152825e708b2fe9995c",
+    "node_id": null,
+    "created_at": "T+153.889s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "print('before',flush=True)\nfrom rdkit.Chem import Descriptors,rdMolDescriptors,Crippen,QED\nprint('after',flush=True)"
+    },
+    "tool_call_id": "call_da2db85cf2d35172a13972720650d71f",
+    "node_id": null,
+    "created_at": "T+164.542s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,numpy as np\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors,rdMolDescriptors,Crippen,QED\nj=json.load(open('pocketxmol_receptor_pdb_3c204d937b674dc2a1e8654729847167.json'))\nr=[l for l in open('receptor.pdb') if l.startswith('ATOM  ') and l[76:78].strip().upper() not in ('H','D') and not l[12:16].strip().startswith('H')];xyz=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in r]);labels=[l[17:20].strip()+l[22:26].strip() for l in r];side=[k for k,l in enumerate(r) if l[17:20]=='TYR' and l[22:26].strip()=='242' and l[12:16].strip() in ['CG','CD1','CD2','CE1','CE2','CZ','OH']];oh=[k for k,l in enumerate(r) if l[17:20]=='TYR' and l[22:26].strip()=='242' and l[12:16].strip()=='OH']\nprint('rank valid frag MW logP TPSA QED closest clash<2/2.5 contacts<4 TyrSide TyrOH-pol residues',flush=True)\nfor rec in j['generated_molecules']:\n try:\n  m=Chem.SDMolSupplier(rec['sdf_path'],removeHs=False)[0];mh=Chem.RemoveHs(m);p=m.GetConformer().GetPositions();ids=[a.GetIdx() for a in m.GetAtoms() if a.GetAtomicNum()>1];d=np.linalg.norm(p[ids,None,:]-xyz[None,:,:],axis=2);oix=[ids.index(a.GetIdx()) for a in m.GetAtoms() if a.GetSymbol() in ('N','O') and a.GetIdx() in ids];ndist=d[oix][:,oh].min() if oix else 999\n  print(f\"{rec['rank']:2} {int(Chem.SanitizeMol(Chem.Mol(m),catchErrors=True)==0)} {len(Chem.GetMolFrags(mh))} {Descriptors.MolWt(mh):.0f} {Crippen.MolLogP(mh):.1f} {rdMolDescriptors.CalcTPSA(mh):.0f} {QED.qed(mh):.2f} {d.min():.1f} {np.sum(d<2):2}/{np.sum(d<2.5):2} {np.sum(d<4):3} {d[:,side].min():.1f} {ndist:.1f} {len(set(labels[k] for k in np.where(d<4)[1])):2}\",flush=True)\n except Exception as e:print(rec['rank'],'ERROR',str(e)[:110],flush=True)"
+    },
+    "tool_call_id": "call_958d0b6d55465620a114254d84936333",
+    "node_id": null,
+    "created_at": "T+179.150s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit.Chem.FilterCatalog import FilterCatalog,FilterCatalogParams\nprint('loaded')\np=FilterCatalogParams();p.AddCatalog(FilterCatalogParams.FilterCatalogs.PAINS);p.AddCatalog(FilterCatalogParams.FilterCatalogs.BRENK);cat=FilterCatalog(p);print('ready')"
+    },
+    "tool_call_id": "call_7c81c47869b3563cbd1b7496ce03b041",
+    "node_id": null,
+    "created_at": "T+191.483s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json\nfrom rdkit import Chem\nfrom rdkit.Chem.FilterCatalog import FilterCatalog,FilterCatalogParams\nj=json.load(open('pocketxmol_receptor_pdb_3c204d937b674dc2a1e8654729847167.json'));p=FilterCatalogParams();p.AddCatalog(FilterCatalogParams.FilterCatalogs.PAINS);p.AddCatalog(FilterCatalogParams.FilterCatalogs.BRENK);cat=FilterCatalog(p)\nfor z in j['generated_molecules']:\n m=Chem.MolFromSmiles(z['smiles']); hits=cat.GetMatches(m);print(z['rank'], ' ; '.join(x.GetDescription() for x in hits) or 'none')"
+    },
+    "tool_call_id": "call_00e869115cb75bb99749cc5ab73823fd",
+    "node_id": null,
+    "created_at": "T+202.822s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "PGK2_reference_complex_46b98495.pdb",
+      "ligand_residue_name": "LIG",
+      "max_interactions": 30
+    },
+    "tool_call_id": "call_9e317fb5ada25dd9896f39fafcb5950f",
+    "node_id": null,
+    "created_at": "T+228.852s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "run_b1bd54d1/sbdd_pxm_20261014_064034/sbdd_pxm_20261014_064034_SDF/3.sdf",
+      "conditioning_pdb_path": "receptor.pdb",
+      "config": "dock",
+      "full_report": true
+    },
+    "tool_call_id": "call_ffd889e8f3f15102a86b527ac9816749",
+    "node_id": null,
+    "created_at": "T+228.976s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "O=C(Nc1nc(Nc2ccccn2)c2ccccc2n1)c1ccccc1F",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_e789c4c5620659d0a3aa7dc05a13baf4",
+    "node_id": null,
+    "created_at": "T+229.074s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,numpy as np\nfrom rdkit import Chem\nj=json.load(open('pocketxmol_receptor_pdb_3c204d937b674dc2a1e8654729847167.json'))\nr=[l for l in open('receptor.pdb') if l.startswith('ATOM  ') and l[76:78].strip().upper() not in ('H','D') and not l[12:16].strip().startswith('H')]; xyz=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in r]); labels=[l[17:20].strip()+l[22:26].strip() for l in r];tyring=[k for k,l in enumerate(r) if labels[k]=='TYR242' and l[12:16].strip() in ['CG','CD1','CD2','CE1','CE2','CZ']];tyoh=[k for k,l in enumerate(r) if labels[k]=='TYR242' and l[12:16].strip()=='OH']\nprint('rank Tyr_aromatic_C-to-ligand_C TyrOH-to-ligand_N/O nearest_polar_atom [top residues minimum distance]')\nfor rec in j['generated_molecules']:\n if rec['rank'] not in (4,8,10,11,15,17,18,19,22,23,24,28):continue\n m=Chem.SDMolSupplier(rec['sdf_path'],removeHs=False)[0];pp=m.GetConformer().GetPositions();cs=[a.GetIdx() for a in m.GetAtoms() if a.GetSymbol()=='C'];no=[a.GetIdx() for a in m.GetAtoms() if a.GetSymbol() in ('N','O')];d=np.linalg.norm(pp[:,None,:]-xyz[None,:,:],axis=2);dc=d[cs][:,tyring].min() if cs else 99;dd=d[no][:,tyoh];mini=np.unravel_index(dd.argmin(),dd.shape) if len(no) else None; pd=dd.min() if len(no) else 99;pa=m.GetAtomWithIdx(no[mini[0]]) if mini else None; group={x:float(d[:,[k for k,t in enumerate(labels) if t==x]].min()) for x in set(labels) if x!='TYR242'}; top=sorted(group.items(),key=lambda a:a[1])[:5]\n print(rec['rank'],f'{dc:.2f}',f'{pd:.2f}',f'{pa.GetSymbol()}{pa.GetIdx()}' if pa else '-',[(a,round(b,1)) for a,b in top])"
+    },
+    "tool_call_id": "call_551a8aba7f23554682ed7aac18b0f560",
+    "node_id": null,
+    "created_at": "T+236.323s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "PGK2_reference_complex_46b98495.pdb",
+      "ligand_residue_name": "UNL",
+      "max_interactions": 35
+    },
+    "tool_call_id": "call_f92f12cb45255f0ca191e2990848c7dc",
+    "node_id": null,
+    "created_at": "T+260.187s"
+  },
+  {
+    "tool_name": "raw_complex_merge",
+    "tool_args": {
+      "protein_pdb_path": "receptor.pdb",
+      "ligand_sdf_path": "run_b1bd54d1/sbdd_pxm_20261014_064034/sbdd_pxm_20261014_064034_SDF/22.sdf",
+      "target_name": "PGK2",
+      "ligand_name": "rank23"
+    },
+    "tool_call_id": "call_66aef088140156ff92928185aecc1c3a",
+    "node_id": null,
+    "created_at": "T+272.655s"
+  },
+  {
+    "tool_name": "raw_complex_merge",
+    "tool_args": {
+      "protein_pdb_path": "receptor.pdb",
+      "ligand_sdf_path": "run_b1bd54d1/sbdd_pxm_20261014_064034/sbdd_pxm_20261014_064034_SDF/23.sdf",
+      "target_name": "PGK2",
+      "ligand_name": "rank24"
+    },
+    "tool_call_id": "call_8b863d8e97c85af0847e5aef7b2dfe95",
+    "node_id": null,
+    "created_at": "T+272.727s"
+  },
+  {
+    "tool_name": "raw_complex_merge",
+    "tool_args": {
+      "protein_pdb_path": "receptor.pdb",
+      "ligand_sdf_path": "run_b1bd54d1/sbdd_pxm_20261014_064034/sbdd_pxm_20261014_064034_SDF/27.sdf",
+      "target_name": "PGK2",
+      "ligand_name": "rank28"
+    },
+    "tool_call_id": "call_1098018295415e33ae10f53fbe8c5735",
+    "node_id": null,
+    "created_at": "T+272.795s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "PGK2_rank23_complex_e8f02fc4.pdb",
+      "ligand_residue_name": "UNL",
+      "max_interactions": 35
+    },
+    "tool_call_id": "call_9df3c49894d05c539d528e86a7bd2de3",
+    "node_id": null,
+    "created_at": "T+279.436s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "PGK2_rank24_complex_6734db0f.pdb",
+      "ligand_residue_name": "UNL",
+      "max_interactions": 35
+    },
+    "tool_call_id": "call_2034121b2e7b5e6dbad19fb7fae26b1a",
+    "node_id": null,
+    "created_at": "T+279.956s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "PGK2_rank28_complex_ebba2514.pdb",
+      "ligand_residue_name": "UNL",
+      "max_interactions": 35
+    },
+    "tool_call_id": "call_26aca19e656155949f3264303fb5d9a2",
+    "node_id": null,
+    "created_at": "T+280.162s"
+  },
+  {
+    "tool_name": "raw_complex_merge",
+    "tool_args": {
+      "protein_pdb_path": "receptor.pdb",
+      "ligand_sdf_path": "run_b1bd54d1/sbdd_pxm_20261014_064034/sbdd_pxm_20261014_064034_SDF/3.sdf",
+      "ligand_name": "r4"
+    },
+    "tool_call_id": "call_558b14d4ceb55a468f995b2cb1612aa9",
+    "node_id": null,
+    "created_at": "T+291.126s"
+  },
+  {
+    "tool_name": "raw_complex_merge",
+    "tool_args": {
+      "protein_pdb_path": "receptor.pdb",
+      "ligand_sdf_path": "run_b1bd54d1/sbdd_pxm_20261014_064034/sbdd_pxm_20261014_064034_SDF/7.sdf",
+      "ligand_name": "r8"
+    },
+    "tool_call_id": "call_77fdd1ede9455466b3e2ec400999f9ef",
+    "node_id": null,
+    "created_at": "T+291.236s"
+  },
+  {
+    "tool_name": "raw_complex_merge",
+    "tool_args": {
+      "protein_pdb_path": "receptor.pdb",
+      "ligand_sdf_path": "run_b1bd54d1/sbdd_pxm_20261014_064034/sbdd_pxm_20261014_064034_SDF/9.sdf",
+      "ligand_name": "r10"
+    },
+    "tool_call_id": "call_9fb23d8666fd5eb0bda2ed1a2d0a3b7b",
+    "node_id": null,
+    "created_at": "T+291.361s"
+  },
+  {
+    "tool_name": "raw_complex_merge",
+    "tool_args": {
+      "protein_pdb_path": "receptor.pdb",
+      "ligand_sdf_path": "run_b1bd54d1/sbdd_pxm_20261014_064034/sbdd_pxm_20261014_064034_SDF/10.sdf",
+      "ligand_name": "r11"
+    },
+    "tool_call_id": "call_3e294ea4b90f562f808dfb7cf58ffe70",
+    "node_id": null,
+    "created_at": "T+291.446s"
+  },
+  {
+    "tool_name": "raw_complex_merge",
+    "tool_args": {
+      "protein_pdb_path": "receptor.pdb",
+      "ligand_sdf_path": "run_b1bd54d1/sbdd_pxm_20261014_064034/sbdd_pxm_20261014_064034_SDF/17.sdf",
+      "ligand_name": "r18"
+    },
+    "tool_call_id": "call_59c4c2dea71954439340f7cf89d4aee0",
+    "node_id": null,
+    "created_at": "T+291.523s"
+  },
+  {
+    "tool_name": "raw_complex_merge",
+    "tool_args": {
+      "protein_pdb_path": "receptor.pdb",
+      "ligand_sdf_path": "run_b1bd54d1/sbdd_pxm_20261014_064034/sbdd_pxm_20261014_064034_SDF/18.sdf",
+      "ligand_name": "r19"
+    },
+    "tool_call_id": "call_9393e4d492375acbb2a44dcd262ad443",
+    "node_id": null,
+    "created_at": "T+291.597s"
+  },
+  {
+    "tool_name": "raw_complex_merge",
+    "tool_args": {
+      "protein_pdb_path": "receptor.pdb",
+      "ligand_sdf_path": "run_b1bd54d1/sbdd_pxm_20261014_064034/sbdd_pxm_20261014_064034_SDF/21.sdf",
+      "ligand_name": "r22"
+    },
+    "tool_call_id": "call_83215bacb7ed5a6bab813dfb22d630c4",
+    "node_id": null,
+    "created_at": "T+291.687s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "receptor_r4_complex_1ba99f4f.pdb",
+      "ligand_residue_name": "UNL",
+      "include_interactions": false
+    },
+    "tool_call_id": "call_fff7ecf8c18f5cf99cd83eec485b9263",
+    "node_id": null,
+    "created_at": "T+302.337s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "receptor_r8_complex_a626af33.pdb",
+      "ligand_residue_name": "UNL",
+      "include_interactions": false
+    },
+    "tool_call_id": "call_afbd61a527355015bbbf0da8268af743",
+    "node_id": null,
+    "created_at": "T+302.707s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "receptor_r10_complex_49aa6a26.pdb",
+      "ligand_residue_name": "UNL",
+      "include_interactions": false
+    },
+    "tool_call_id": "call_1b3c85445785583e887f1901bf220d0e",
+    "node_id": null,
+    "created_at": "T+303.073s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "receptor_r11_complex_52ce0820.pdb",
+      "ligand_residue_name": "UNL",
+      "include_interactions": false
+    },
+    "tool_call_id": "call_bf90cc5c2f585a29b56921ff9b785cee",
+    "node_id": null,
+    "created_at": "T+303.764s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "receptor_r18_complex_7f1762da.pdb",
+      "ligand_residue_name": "UNL",
+      "include_interactions": false
+    },
+    "tool_call_id": "call_d5909df4eb9f5f0ca3f536c346521705",
+    "node_id": null,
+    "created_at": "T+304.192s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "receptor_r19_complex_87efb2ab.pdb",
+      "ligand_residue_name": "UNL",
+      "include_interactions": false
+    },
+    "tool_call_id": "call_f62ed8bd61a15db0983b02646db3ae20",
+    "node_id": null,
+    "created_at": "T+304.572s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "receptor_r22_complex_db78a4cf.pdb",
+      "ligand_residue_name": "UNL",
+      "include_interactions": false
+    },
+    "tool_call_id": "call_3f2d8869dffd5e488ced266447c9128e",
+    "node_id": null,
+    "created_at": "T+304.672s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "receptor_r4_complex_1ba99f4f.pdb",
+      "ligand_residue_name": "UNL",
+      "max_interactions": 15
+    },
+    "tool_call_id": "call_40e405d4ee0f52f5831985fdffa9a3ae",
+    "node_id": null,
+    "created_at": "T+322.161s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "receptor_r10_complex_49aa6a26.pdb",
+      "ligand_residue_name": "UNL",
+      "max_interactions": 15
+    },
+    "tool_call_id": "call_f6400bd4cb415c3a865f7590a520b63b",
+    "node_id": null,
+    "created_at": "T+322.366s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "receptor_r22_complex_db78a4cf.pdb",
+      "ligand_residue_name": "UNL",
+      "max_interactions": 15
+    },
+    "tool_call_id": "call_330d02a52b075e1e8acb18a45c163ec4",
+    "node_id": null,
+    "created_at": "T+322.565s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "receptor_r11_complex_52ce0820.pdb",
+      "ligand_residue_name": "UNL",
+      "max_interactions": 15
+    },
+    "tool_call_id": "call_7144ccfda0a85b91a973d063bbed015f",
+    "node_id": null,
+    "created_at": "T+322.699s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors,rdMolDescriptors,Crippen,QED\nj=json.load(open('pocketxmol_receptor_pdb_3c204d937b674dc2a1e8654729847167.json'))\nfor z in j['generated_molecules']:\n if z['rank'] in [4,8,10,11,19,22,23,24,28]:\n  m=Chem.MolFromSmiles(z['smiles']);print(z['rank'],z['filename'],'formal',Chem.GetFormalCharge(m),'HBD',rdMolDescriptors.CalcNumHBD(m),'HBA',rdMolDescriptors.CalcNumHBA(m),z['smiles'])"
+    },
+    "tool_call_id": "call_482e57feb0bd5ab39e084541a8b6eb18",
+    "node_id": null,
+    "created_at": "T+333.368s"
+  }
+]

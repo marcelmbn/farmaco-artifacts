@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.517117,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Verified all 192 SDF/XYZ pairs across 50 compounds, matching the reported counts and archive contents. Connectivity and coordinate-derived specified stereochemistry match the input SMILES; XYZ coordinates match SDF coordinates. All within-compound symmetry-aware heavy-atom RMSDs exceed 0.5 Å. Independently calculated UFF energies exactly match saved validation energies and support the reported ranking. Database diagnostics record 205 embedded conformers, 13 RMS-pruned, and no optimization or stereochemistry failures. Reproduction settings are documented. PoseBusters confirms 191/192 passes; the sole amlodipine ring-flatness warning is an expected limitation, not evidence of invalid geometry."
+   },
+   "latency_seconds": 114.86,
+   "exit_code": 0,
+   "total_tokens": 261006,
+   "cost_usd": 0.148399
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Verified all 192 SDF/XYZ pairs, manifest, ZIP, SQLite records, and PoseBusters reports. Counts match for all 50 compounds; XYZ coordinates match SDF coordinates exactly. All conformers preserve input connectivity and specified coordinate stereochemistry. Pairwise symmetry-aware heavy-atom RMSDs exceed 0.5 Å, and independently calculated UFF energies agree with rank ordering. Generation records document 205 embedded conformers, 13 RMSD removals, and no optimization or stereochemistry failures. Settings support reproduction. The sole PoseBusters warning concerns amlodipine’s nearly planar dihydropyridine ring and does not establish a geometry defect."
+   },
+   "latency_seconds": 123.76,
+   "exit_code": 0,
+   "total_tokens": 368107,
+   "cost_usd": 0.192176
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Verified all 192 SDF/XYZ pairs, manifest entries, archive contents, and records in outputs/farmaco.db. Counts match the response for all 50 compounds. Every conformer preserves input connectivity and specified stereochemistry in its coordinates; XYZ coordinates match SDF coordinates. Symmetry-aware heavy-atom RMSDs exceed 0.5 Å, and recomputed UFF energies support the reported rankings. Sampled local minimization checks show only negligible changes consistent with coordinate rounding. Database diagnostics record 205 embedded conformers, 13 RMSD removals, and no optimization or stereochemistry failures. PoseBusters reports confirm 191/192 passes; the sole amlodipine ring-planarity warning does not establish a geometry error. Reproduction settings and validation outcomes are documented."
+   },
+   "latency_seconds": 115.35,
+   "exit_code": 0,
+   "total_tokens": 393458,
+   "cost_usd": 0.176542
+  }
+ ]
+}

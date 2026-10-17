@@ -1,0 +1,5 @@
+I built a [100-sequence alignment](workspace/stk17_alignment.fasta) containing the supplied target and 99 UniProtKB homologs. The [report](workspace/STK17B_alignment_report.md) gives the sequence sources, selection method, position-level results, and search status.
+
+In supplied-sequence coordinates, the annotated kinase domain spans **31–291**. Its mean homolog coverage is **98.6%**, with **1.4% gaps**; conserved `DFG` (177–179) and `APE` (201–203) motifs are invariant. The most variable well-covered regions are **122–131**, **180–189**, and **254–263**. Coverage is poor across the expression tag (1–22) and C-terminal tail (292–327).
+
+The alignment supports kinase-domain fold prediction, but its evolutionary depth is limited: the 99 homologs form about **13 groups at 80% identity**. No sequence search or final alignment failed.

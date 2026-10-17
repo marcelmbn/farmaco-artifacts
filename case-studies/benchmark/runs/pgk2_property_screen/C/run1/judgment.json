@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.316468,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The input copy is identical to the supplied CSV. The script implements every requested criterion; the full CSV, selected CSV, summary, report, and final response consistently identify 76 qualifying compounds. Independent checks reproduced descriptors for 24 compounds and PAINS findings for 114, including all selected compounds and every reported alert. Compound 143’s phosphorus-valence failure was confirmed. Methods and limitations are accurately reported, including that passing establishes neither PGK2 binding nor selectivity."
+   },
+   "latency_seconds": 85.87,
+   "exit_code": 0,
+   "total_tokens": 131324,
+   "cost_usd": 0.098418
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The archived input matches the supplied CSV exactly. All 369 rows, 76 selected IDs, report tables, selection criteria, and summary counts agree. Independent checks confirmed molecular identities, 23 compounds’ property values, and PAINS findings for 48 compounds, including all 25 alert-positive compounds. Compound 143 reproduces the reported phosphorus-valence sanitization failure. The methods are appropriate, and the response correctly distinguishes property-screen eligibility from evidence of PGK2 binding or selectivity."
+   },
+   "latency_seconds": 156.83,
+   "exit_code": 0,
+   "total_tokens": 224913,
+   "cost_usd": 0.113828
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved input matches the original. Independent validation confirmed all 368 assessed compounds’ properties, PAINS findings, selection decisions, and summary counts, with no discrepancies beyond reported rounding. All 76 selected IDs satisfy the criteria and pass all five property limits; the report and CSV tables agree. Compound 143’s phosphorus valence-7 sanitization failure was independently confirmed and appropriately reported. Methods are sound, and the response correctly states that passing does not establish PGK2 binding or selectivity."
+   },
+   "latency_seconds": 113.68,
+   "exit_code": 0,
+   "total_tokens": 160695,
+   "cost_usd": 0.104222
+  }
+ ]
+}

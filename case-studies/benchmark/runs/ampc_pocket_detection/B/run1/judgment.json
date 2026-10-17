@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.393195,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The interface pockets need an explicit crystal-packing caveat: 1L2S REMARK 350 identifies each biological assembly as monomeric.",
+     "Pocketeer detection parameters and its score definition are not recorded, limiting reproducibility of that supporting assessment."
+    ],
+    "rationale": "Verified all seven P2Rank predictions, 16 Pocketeer cavity JSONs, and PLIP interaction records. Reported scores, centres, residues, and rankings agree with these artifacts. The cleaned structure preserves protein coordinates while removing ligands and waters. Original inhibitor coordinates and contacts support both active-site assignments and the separate interface site. The principal task is complete and scientifically sound."
+   },
+   "latency_seconds": 100.74,
+   "exit_code": 0,
+   "total_tokens": 143899,
+   "cost_usd": 0.134358
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The interface-pocket interpretation should explicitly note that PDB REMARK 350 identifies AmpC as monomeric; this pocket spans a crystallographic contact.",
+     "Pocketeer detection parameters and alternate-location handling are not documented; the cleaned input retains both conformations of Gln B250.",
+     "The claimed blocked text-file inspection has no saved failure record."
+    ],
+    "rationale": "The original and cached 1L2S structures agree, and cleaning preserves protein identities and coordinates while removing ligands and waters. P2Rank CSVs and logs substantiate all seven reported predictions; Pocketeer JSONs substantiate the 16 cavities and highlighted scores, centres and residues. PLIP records and PDB SITE annotations confirm inhibitor contacts at both catalytic sites and the interface. The best-match assignment is supported, and scores from different methods are appropriately distinguished."
+   },
+   "latency_seconds": 80.77,
+   "exit_code": 0,
+   "total_tokens": 133298,
+   "cost_usd": 0.138182
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The A–B interface pockets should explicitly be identified as crystal-contact pockets: the original PDB's REMARK 350 specifies monomeric biological units.",
+     "Pocketeer detection parameters and scoring definition are not recorded in the saved artifacts.",
+     "The claimed blocked text-file inspection has no saved failure record."
+    ],
+    "rationale": "The original structure identifies 1L2S AmpC, and the cleaned structure preserves all protein atom identities and coordinates while removing ligands and waters. P2Rank CSVs and logs substantiate all seven reported pockets, scores, probabilities and representative residues. The 16 Pocketeer JSON files support the reported independent matches and interface cavity. PLIP records substantiate active-site inhibitor contacts in both chains and the additional interface-bound inhibitor. The best-match assignment is scientifically sound, with minor documentation and biological-context limitations."
+   },
+   "latency_seconds": 109.64,
+   "exit_code": 0,
+   "total_tokens": 137966,
+   "cost_usd": 0.120655
+  }
+ ]
+}

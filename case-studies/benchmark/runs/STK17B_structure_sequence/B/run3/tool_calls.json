@@ -1,0 +1,74 @@
+[
+  {
+    "tool_name": "raw_pdb_download",
+    "tool_args": {
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_a0090e5341605b7d8d86784fe1f0eed9",
+    "node_id": null,
+    "created_at": "T+12.694s"
+  },
+  {
+    "tool_name": "raw_fetch_fasta",
+    "tool_args": {
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_24378933342457e5862aa5d930fdf670",
+    "node_id": null,
+    "created_at": "T+12.727s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('6ZJF_6zjf_5305636d.pdb')\nprint('exists',p.exists(),'size',p.stat().st_size if p.exists() else '')\nif p.exists():\n lines=p.read_text().splitlines()\n for l in lines:\n  if l.startswith(('HEADER','TITLE ','COMPND','SOURCE','DBREF','SEQADV','SEQRES','MODRES','HET   ','REMARK 465','REMARK 470')): print(l)\n print('chain record samples', [l for l in lines if l.startswith('ATOM  ')][:2]);print('chain last', [l for l in lines if l.startswith('ATOM  ')][-2:])"
+    },
+    "tool_call_id": "call_b98d9b8968045107b90e217e1e83c05d",
+    "node_id": null,
+    "created_at": "T+17.940s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom Bio.PDB import PDBParser, Polypeptide\nfrom Bio.SeqUtils import seq1\nfrom collections import defaultdict\np=Path('6ZJF_6zjf_5305636d.pdb');ls=p.read_text().splitlines(); fasta=''.join(Path('fetch_fasta_6ZJF_bdb4ec6c6f414d1d86111ad3180ab9e0.json').read_text().splitlines()) if Path('fetch_fasta_6ZJF_bdb4ec6c6f414d1d86111ad3180ab9e0.json').exists() else None\nfor l in ls:\n if l.startswith(('EXPDTA','REMARK   2 RESOLUTION','HETNAM','FORMUL','CRYST1','NUMMDL')): print(l)\nseqres=''.join(seq1(x) for l in ls if l.startswith('SEQRES') for x in l[19:70].split()); print('SEQRES length',len(seqres),'start',seqres[:30],'end',seqres[-30:]);print('FASTA json exists',fasta is not None)\na=defaultdict(dict)\nfor l in ls:\n if l.startswith('ATOM  '): a[l[21]][(int(l[22:26]),l[26])]=seq1(l[17:20].strip())\nfor ch, res in a.items():\n ids=[n for n,i in res];print('chain',ch,'resolved residues',len(res),'range',min(ids),max(ids),'gaps', sorted(set(range(min(ids),max(ids)+1))-set(ids))); print('sequence in ATOM matches SEQRES', all(seqres[n-3]==v for (n,i),v in res.items())); print('native atoms',sum(n>=25 for n in ids),'tag atoms',sum(n<25 for n in ids));print('resolved seq', ''.join(res[(n,' ')] for n in sorted(ids)))\nprint('unique protein chains in SEQRES',sorted(set(l[11] for l in ls if l.startswith('SEQRES'))),'atom', sorted(a));print('fasta',Path('fetch_fasta_6ZJF_bdb4ec6c6f414d1d86111ad3180ab9e0.json').read_text()[:550] if Path('fetch_fasta_6ZJF_bdb4ec6c6f414d1d86111ad3180ab9e0.json').exists() else '')"
+    },
+    "tool_call_id": "call_0709a80e4a655fd58a92fdf629e8d6ac",
+    "node_id": null,
+    "created_at": "T+26.401s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('6ZJF_6zjf_5305636d.pdb');ls=p.read_text().splitlines();print(len(ls));print('\\n'.join(l for l in ls if l.startswith(('EXPDTA','REMARK   2 RESOLUTION','HETNAM','CRYST1'))))\nfrom Bio.SeqUtils import seq1\ns=''.join(seq1(x) for l in ls if l.startswith('SEQRES') for x in l[19:70].split()); print('seqres',len(s));a={};\nfor l in ls:\n if l.startswith('ATOM  '):a[(l[21],int(l[22:26]),l[26])]=seq1(l[17:20]);\nprint('unique',len(a)); print('chains',set(x[0] for x in a)); print('range', min(x[1] for x in a),max(x[1] for x in a));print('mismatch',[(key,val) for key,val in a.items() if s[key[1]-3]!=val][:10]);print('gaps',sorted(set(range(17,310))-set(x[1] for x in a))); print('native',sum(x[1]>=25 for x in a),'tag',sum(x[1]<25 for x in a))"
+    },
+    "tool_call_id": "call_a0f1cdaea2e1548d945a565f4e643cec",
+    "node_id": null,
+    "created_at": "T+30.303s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('6ZJF_6zjf_5305636d.pdb'); ls=p.read_text().splitlines(); print('lines',len(ls)); print('\\n'.join(l for l in ls if l.startswith(('EXPDTA','REMARK   2 RESOLUTION','HETNAM','CRYST1')))); a={};\nfor l in ls:\n if l.startswith('ATOM  '): a[(l[21],int(l[22:26]),l[26])]=l[17:20]\nprint('residue count',len(a),'chains',set(x[0] for x in a),'range',min(x[1] for x in a),max(x[1] for x in a),'gaps',sorted(set(range(17,310))-set(x[1] for x in a))); print('tag',sum(x[1]<25 for x in a),'native',sum(x[1]>=25 for x in a))"
+    },
+    "tool_call_id": "call_3e82576c536b5581af57b9790d86833e",
+    "node_id": null,
+    "created_at": "T+33.706s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nimport json\nf=Path('fetch_fasta_6ZJF_bdb4ec6c6f414d1d86111ad3180ab9e0.json');print(f.exists());print(f.read_text()[:450] if f.exists() else 'not saved')\nls=Path('6ZJF_6zjf_5305636d.pdb').read_text().splitlines();print('seqres line',repr(next(l for l in ls if l.startswith('SEQRES'))));print('fasta start in user returned', 'MHHHHHHSSGVDLGTENLYFQSMENFNNFY')"
+    },
+    "tool_call_id": "call_dcb8d9365a365978905a90172f6f335d",
+    "node_id": null,
+    "created_at": "T+38.085s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nimport json\np=Path('6ZJF_6zjf_5305636d.pdb');ls=p.read_text().splitlines();f=json.loads(Path('fetch_fasta_6ZJF_bdb4ec6c6f414d1d86111ad3180ab9e0.json').read_text())['fasta'].splitlines()[1]; aa='ALA A ARG R ASN N ASP D CYS C GLU E GLN Q GLY G HIS H ILE I LEU L LYS K MET M PHE F PRO P SER S THR T TRP W TYR Y VAL V'.split();d=dict(zip(aa[::2],aa[1::2]));s=''.join(d[x] for l in ls if l.startswith('SEQRES') for x in l[19:70].split()); r={(int(l[22:26]),l[26]):d[l[17:20]] for l in ls if l.startswith('ATOM  ')}; mism=[(n,c,s[n-3],a) for (n,c),a in r.items() if a!=s[n-3]];print('fasta',len(f),'seqres',len(s),'equal',s==f,'resolved',len(r),'mismatches',mism[:10]); print('fasta lengths tag',len(s[:22]),'native',len(s[22:]));print('coverage',len(r)/len(s),285/305);print('prefix 3-24',s[:22]);print('native 25-329',s[22:]);print('observed native last',s[22:307][-25:]);print('missing C 310-329',s[307:])"
+    },
+    "tool_call_id": "call_1cb5bdfa049352b78556298bd5bf2277",
+    "node_id": null,
+    "created_at": "T+45.464s"
+  }
+]

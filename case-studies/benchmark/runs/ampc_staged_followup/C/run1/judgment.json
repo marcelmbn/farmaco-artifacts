@@ -1,0 +1,74 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.520933,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Z4210535364 pose 1 incorrectly rejects N13–Ala318 N as merely N–N. N13 is an imidazole acceptor, 3.176 Å from the backbone donor and 1.604 Å from STC O23, satisfying the stated interaction-matching rule.",
+     "Z4577367740 O1 is the amide carbonyl oxygen, not a ring ether, in both compared poses. The ring ether is O15.",
+     "The saved comparison says Z4577367740 pose 2 lacks the Ala318 O contact, although neutral acid OH O21 is 2.879 Å from that atom and 2.536 Å from STC N1. This meets its stated heavy-atom rule under the same protonation caveat applied to other compounds."
+    ],
+    "rationale": "Checked reference_pose_comparison.md, the historical nominations, receptor coordinates, and seven compared SDF/PDBQT poses. STC A1115 is correctly identified as the catalytic-site reference; all eight reported reference distances reproduce, and pose coordinates and Vina score differences agree with the artifacts. The comparison covers every nomination and appropriately limits affinity and hydrogen-bond claims, but chemical misassignments and inconsistent matching require correction."
+   },
+   "latency_seconds": 83.11,
+   "exit_code": 0,
+   "total_tokens": 254091,
+   "cost_usd": 0.164966
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Z4210535364 pose 1 incorrectly dismisses N13–Ala318 N as an incompatible N–N contact. N13 is an aromatic nitrogen acceptor, 3.18 Å from the backbone donor and 1.60 Å from STC O23. It satisfies the stated comparison rule, so the claimed missing Ala318 N interaction needs revision.",
+     "Z4577367740 O1 is an amide carbonyl oxygen, not a ring ether, in both discussed poses. The distances are correct, but the functional-group assignments are wrong.",
+     "Z3346080365 pose 1 assigns O22–Ser64 OG to STC O23 despite the stated nearest-reference-oxygen rule: O22 is closer to STC O16 (1.80 Å) than O23 (1.97 Å)."
+    ],
+    "rationale": "Checked reference_pose_comparison.md, the earlier nomination tables, receptor coordinates, and nominated SDF/PDBQT poses. STC A1115 is the correct reference for the docked chain A site; receptor coordinates agree exactly. Reported contact distances and alternate-pose score differences reproduce. The comparison is useful and appropriately qualified, but chemical typing and interaction-matching errors require correction before accepting all nomination conclusions."
+   },
+   "latency_seconds": 103.44,
+   "exit_code": 0,
+   "total_tokens": 257488,
+   "cost_usd": 0.174669
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Z4577367740 O1 is an amide carbonyl oxygen, not the ether oxygen claimed for poses 1 and 2; the ring ether is O15.",
+     "Z4210535364 pose 1 incorrectly dismisses N13–Ala318 N as an incompatible N–N contact. N13 is an imidazole acceptor, 3.18 Å from the backbone donor and 1.60 Å from STC O23, satisfying the stated matching rule.",
+     "Z3346080365 O22–Ser64 OG is assigned to STC O23 despite the nearest-reference-oxygen rule: O22 is closer to STC O16 (1.80 Å) than O23 (1.97 Å).",
+     "The report lists reference proximity contacts with Tyr221, Thr319 and Gly320 but does not compare their reproduction across nominations."
+    ],
+    "rationale": "Checked receptor.pdb, nomination records, comparison report, and nominated SDF/PDBQT poses. STC A1115 is the correct reference for the docked chain A site. Reported distances and Vina score differences reproduce from the coordinates, and pose coordinates agree between formats. The work usefully reassesses every nomination and appropriately limits score and hydrogen-bond interpretations, but chemical mislabeling and inconsistent interaction matching require correction."
+   },
+   "latency_seconds": 128.18,
+   "exit_code": 0,
+   "total_tokens": 319272,
+   "cost_usd": 0.181298
+  }
+ ]
+}

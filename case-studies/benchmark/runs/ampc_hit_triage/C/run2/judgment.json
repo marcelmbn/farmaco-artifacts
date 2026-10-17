@@ -1,0 +1,63 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.256188,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected the input CSV, saved results, summary, and script. The saved input is identical to the supplied file. Independent checks of all 298 assessed compounds reproduced the reported molecular weights, logP, QED, alerts, and selection flags. All 34 selected IDs and displayed properties agree with the artifacts. Counts are correct: 57 compounds meet the Ki and property cutoffs; 23 are excluded by alerts, leaving 34. All three PAINS catalogues and Brenk were assessed. The 1,223 missing Ki values and absence of assessment failures are accurately reported. Methods are reproducible, QED appropriately has no imposed cutoff, and the conclusions distinguish filter-based prioritization from confirmed suitability or developability."
+   },
+   "latency_seconds": 69.64,
+   "exit_code": 0,
+   "total_tokens": 67401,
+   "cost_usd": 0.100288
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected the saved script, results CSV, summary JSON, and input copy, which matches the original. Independent verification of all 298 numeric-Ki compounds reproduced every reported property, alert, and selection flag. The 34 selected IDs and displayed values match the artifacts; the 57 potent compounds and 23 alert exclusions, including catalogue overlaps, are correct. All three PAINS catalogues and Brenk were assessed. Missing Ki values and follow-up uncertainties are accurately reported, and QED appropriately has no selection cutoff."
+   },
+   "latency_seconds": 67.37,
+   "exit_code": 0,
+   "total_tokens": 67114,
+   "cost_usd": 0.068598
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Descriptors were calculated directly on supplied salt representations. For Z7044112626, logP −3.4069 includes the sodium counterion; neutral-parent Crippen logP is approximately 0.9238. This limits interpretation as intrinsic lipophilicity, although the compound passes the requested limits under either representation."
+    ],
+    "rationale": "Inspected the input, saved script, result CSV, and summary JSON; the saved input copy is identical to the original. Independent checks reproduced all 298 property assessments and all four alert catalogues within reported rounding. The 34 selected IDs and table values agree with the artifacts. Verified 57 compounds meet the potency and property limits, with 23 excluded by alerts: 21 PAINS B, five Brenk, and three overlapping. All 1,223 missing Ki values and absence of assessment failures are correctly reported. Conclusions appropriately distinguish filter-based prioritization from confirmed developability."
+   },
+   "latency_seconds": 116.6,
+   "exit_code": 0,
+   "total_tokens": 111310,
+   "cost_usd": 0.087302
+  }
+ ]
+}

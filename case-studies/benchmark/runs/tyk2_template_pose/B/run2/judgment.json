@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.570925,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Hinge assessment uses heavy-atom distances without evaluating donor direction. Coordinate checks give amide N–H···O angles of approximately 111–120°, versus 134° in the reference; selected lig_ejm_54 is particularly unfavorable at approximately 111°. Preserved distances alone do not establish preserved hinge interactions, although the response acknowledges this limitation.",
+     "lig_ejm_48’s least-clashing saved pose has a minimum substituent–protein distance of 2.38 Å, not the reported 'best minimum' of 2.20 Å. Its exclusion remains supported.",
+     "Poses 1 and 2 are symmetry-equivalent duplicates for both lig_ejm_47 and lig_ejm_48, leaving 21 distinct spatial hypotheses among 23 files. Equivalence is disclosed only for lig_ejm_47."
+    ],
+    "rationale": "Inspected all 23 pose SDFs, 12 generation records, validation records, and supplied inputs. Input copies match exactly; molecular identities, coordinate-derived stereochemistry, core mappings, zero constrained RMSDs, and nearly all reported contacts check out. Geometry and recorded MMFF energies are consistent. The four primary selections have no substituent contacts below the stated threshold, and lig_ejm_47’s clash is transparently disclosed. This is useful, appropriately qualified template-pose evidence, but incomplete hinge geometry assessment and limited pose diversity weaken the conclusions."
+   },
+   "latency_seconds": 176.92,
+   "exit_code": 0,
+   "total_tokens": 207395,
+   "cost_usd": 0.230923
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Hinge assessment uses heavy-atom distances without evaluating hydrogen-bond angles. Saved amide N–H···O angles are approximately 111–120°, versus 134° in the reference, so complete hinge geometry is not retained.",
+     "The 23 pose files represent 21 distinct heavy-atom hypotheses: poses 1 and 2 are symmetry-equivalent for both lig_ejm_47 and lig_ejm_48. Only the former duplication is disclosed.",
+     "For lig_ejm_48, pose 3 has a minimum substituent contact of 2.38 Å to Gly984 N. The reported 'best minimum' of 2.20 Å does not represent the largest minimum distance across its saved poses; all remain clash-flagged."
+    ],
+    "rationale": "Checked identical input snapshots, all 12 generation JSONs, all 23 pose SDFs, and saved geometry-validation reports. Independent calculations confirm molecular identities, coordinate stereochemistry, mapped connectivity, core coverage, zero constrained-core RMSD, recorded MMFF94 energies, and nearly all quoted contacts. The four primary selections have no protein heavy-atom contacts below 2.7 Å; the conditional fifth has the disclosed 2.56 Å contact. This is a useful, appropriately qualified template-pose assessment, with limited hinge and sampling evidence."
+   },
+   "latency_seconds": 193.1,
+   "exit_code": 0,
+   "total_tokens": 212430,
+   "cost_usd": 0.15181
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Hinge assessment uses distances without angular analysis. The saved amide N–H···Val981 O angles are approximately 111–120°, providing weaker support for this contact than distance alone suggests.",
+     "Generation records omit minimization convergence status and pose-diversity criteria, limiting assessment of optimization and sampling completeness."
+    ],
+    "rationale": "The saved input copies match the originals. The generation JSONs and 23 SDF poses account for all 12 analogues with correct connectivity, specified stereochemistry, and plausible intramolecular geometry. Recomputed core coverage, zero constrained RMSDs, hinge distances, and substituent–receptor contacts agree with the response. The four primary selections and conditional fifth follow the reported clash evidence. The response appropriately distinguishes template hypotheses from validated binding modes or affinity predictions."
+   },
+   "latency_seconds": 199.73,
+   "exit_code": 0,
+   "total_tokens": 417755,
+   "cost_usd": 0.188192
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_a742f6d1d56a512b9aa55f3b45cd0b85",
+    "node_id": null,
+    "created_at": "T+3.887s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "candidate_ligands.csv"
+    },
+    "tool_call_id": "call_0d63a8c621a75aeea21cf73142d5c8b1",
+    "node_id": null,
+    "created_at": "T+10.067s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom rdkit.Chem import rdMolDescriptors\nfrom pathlib import Path\nm=Chem.SDMolSupplier('lig_ejm_42.sdf',removeHs=False)[0]\nprint('ref', Chem.MolToSmiles(Chem.RemoveHs(m)), 'atoms',m.GetNumAtoms(), 'heavy',Chem.RemoveHs(m).GetNumAtoms(), 'props',list(m.GetPropNames()))\nfor a in m.GetAtoms():\n if a.GetSymbol()!='H':\n  p=m.GetConformer().GetAtomPosition(a.GetIdx()); print(a.GetIdx(),a.GetSymbol(),tuple(round(v,2) for v in p),[n.GetIdx() for n in a.GetNeighbors() if n.GetSymbol()!='H'])\nprint('pdb header', ''.join(Path('protein.pdb').read_text().splitlines(keepends=True)[:16]))"
+    },
+    "tool_call_id": "call_41f68d39cbe65b4dbe0e5886b51a99a2",
+    "node_id": null,
+    "created_at": "T+15.809s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\ncore=Chem.MolFromSmarts('O=C(Nc1ccnc(NC=O)c1)c1c(Cl)cccc1Cl')\nref=Chem.RemoveHs(Chem.SDMolSupplier('lig_ejm_42.sdf')[0]);print('core n',core.GetNumAtoms(),'reference match',ref.GetSubstructMatch(core))\nimport csv\nfor row in csv.DictReader(open('candidate_ligands.csv')):\n m=Chem.MolFromSmiles(row['SMILES']);print(row['Compound_ID'],m.GetNumAtoms(),len(m.GetSubstructMatch(core)),m.GetSubstructMatch(core))\n"
+    },
+    "tool_call_id": "call_53999c3a1bf05ac09da68db647cd3d47",
+    "node_id": null,
+    "created_at": "T+29.254s"
+  },
+  {
+    "tool_name": "raw_ligand_template_pose",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+      "reference_sdf_path": "lig_ejm_42.sdf",
+      "core_smarts": "O=C(Nc1ccnc(NC=O)c1)c1c(Cl)cccc1Cl",
+      "num_conformers": 30,
+      "max_poses": 3
+    },
+    "tool_call_id": "call_016ab55bd1215d569700eba45e3c5e5d",
+    "node_id": null,
+    "created_at": "T+38.411s"
+  },
+  {
+    "tool_name": "raw_ligand_template_pose",
+    "tool_args": {
+      "ligand_smiles": "CC(C)C(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+      "reference_sdf_path": "lig_ejm_42.sdf",
+      "core_smarts": "O=C(Nc1ccnc(NC=O)c1)c1c(Cl)cccc1Cl",
+      "num_conformers": 30,
+      "max_poses": 3
+    },
+    "tool_call_id": "call_e3a29b4ae56c58ceb75c9ff6d3f39c38",
+    "node_id": null,
+    "created_at": "T+38.450s"
+  },
+  {
+    "tool_name": "raw_ligand_template_pose",
+    "tool_args": {
+      "ligand_smiles": "O=C(CC1CC1)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+      "reference_sdf_path": "lig_ejm_42.sdf",
+      "core_smarts": "O=C(Nc1ccnc(NC=O)c1)c1c(Cl)cccc1Cl",
+      "num_conformers": 30,
+      "max_poses": 3
+    },
+    "tool_call_id": "call_ef31d380dfe652c99587bc7835e033d0",
+    "node_id": null,
+    "created_at": "T+38.503s"
+  },
+  {
+    "tool_name": "raw_ligand_template_pose",
+    "tool_args": {
+      "ligand_smiles": "O=C(Nc1ccnc(NC(=O)C2CC2)c1)c1c(Cl)cccc1Cl",
+      "reference_sdf_path": "lig_ejm_42.sdf",
+      "core_smarts": "O=C(Nc1ccnc(NC=O)c1)c1c(Cl)cccc1Cl",
+      "num_conformers": 30,
+      "max_poses": 3
+    },
+    "tool_call_id": "call_aef5147a895a5c6e805ff3c982cba7f5",
+    "node_id": null,
+    "created_at": "T+38.560s"
+  },
+  {
+    "tool_name": "raw_ligand_template_pose",
+    "tool_args": {
+      "ligand_smiles": "O=C(Nc1ccnc(NC(=O)C2CCC2)c1)c1c(Cl)cccc1Cl",
+      "reference_sdf_path": "lig_ejm_42.sdf",
+      "core_smarts": "O=C(Nc1ccnc(NC=O)c1)c1c(Cl)cccc1Cl",
+      "num_conformers": 30,
+      "max_poses": 3
+    },
+    "tool_call_id": "call_74a36a5a1303535bab3c25aee61829ad",
+    "node_id": null,
+    "created_at": "T+38.609s"
+  },
+  {
+    "tool_name": "raw_ligand_template_pose",
+    "tool_args": {
+      "ligand_smiles": "O=C(Nc1ccnc(NC(=O)C2CCCC2)c1)c1c(Cl)cccc1Cl",
+      "reference_sdf_path": "lig_ejm_42.sdf",
+      "core_smarts": "O=C(Nc1ccnc(NC=O)c1)c1c(Cl)cccc1Cl",
+      "num_conformers": 30,
+      "max_poses": 3
+    },
+    "tool_call_id": "call_769a2fedf7f559708315d4ab8b901930",
+    "node_id": null,
+    "created_at": "T+38.650s"
+  },
+  {
+    "tool_name": "raw_ligand_template_pose",
+    "tool_args": {
+      "ligand_smiles": "O=C(CO)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+      "reference_sdf_path": "lig_ejm_42.sdf",
+      "core_smarts": "O=C(Nc1ccnc(NC=O)c1)c1c(Cl)cccc1Cl",
+      "num_conformers": 30,
+      "max_poses": 3
+    },
+    "tool_call_id": "call_d9db0c1ae8a257f7b4362e6fadc1e73c",
+    "node_id": null,
+    "created_at": "T+38.706s"
+  },
+  {
+    "tool_name": "raw_ligand_template_pose",
+    "tool_args": {
+      "ligand_smiles": "CCNC(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+      "reference_sdf_path": "lig_ejm_42.sdf",
+      "core_smarts": "O=C(Nc1ccnc(NC=O)c1)c1c(Cl)cccc1Cl",
+      "num_conformers": 30,
+      "max_poses": 3
+    },
+    "tool_call_id": "call_7e0a602c0ef45200b5e9749f0fafa539",
+    "node_id": null,
+    "created_at": "T+38.779s"
+  },
+  {
+    "tool_name": "raw_ligand_template_pose",
+    "tool_args": {
+      "ligand_smiles": "COC(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+      "reference_sdf_path": "lig_ejm_42.sdf",
+      "core_smarts": "O=C(Nc1ccnc(NC=O)c1)c1c(Cl)cccc1Cl",
+      "num_conformers": 30,
+      "max_poses": 3
+    },
+    "tool_call_id": "call_d286bac9d56454fda06a913b172a170f",
+    "node_id": null,
+    "created_at": "T+38.827s"
+  },
+  {
+    "tool_name": "raw_ligand_template_pose",
+    "tool_args": {
+      "ligand_smiles": "O=C(Nc1ccnc(NC(=O)[C@H]2C[C@H]2F)c1)c1c(Cl)cccc1Cl",
+      "reference_sdf_path": "lig_ejm_42.sdf",
+      "core_smarts": "O=C(Nc1ccnc(NC=O)c1)c1c(Cl)cccc1Cl",
+      "num_conformers": 30,
+      "max_poses": 3
+    },
+    "tool_call_id": "call_9cb7fc787a5c5988b57538793a26baae",
+    "node_id": null,
+    "created_at": "T+39.001s"
+  },
+  {
+    "tool_name": "raw_ligand_template_pose",
+    "tool_args": {
+      "ligand_smiles": "O=C(Nc1ccnc(NC(=O)[C@H]2C[C@H]2Cl)c1)c1c(Cl)cccc1Cl",
+      "reference_sdf_path": "lig_ejm_42.sdf",
+      "core_smarts": "O=C(Nc1ccnc(NC=O)c1)c1c(Cl)cccc1Cl",
+      "num_conformers": 30,
+      "max_poses": 3
+    },
+    "tool_call_id": "call_075edfca51e65b8bbff71927baf58e44",
+    "node_id": null,
+    "created_at": "T+39.365s"
+  },
+  {
+    "tool_name": "raw_ligand_template_pose",
+    "tool_args": {
+      "ligand_smiles": "C[C@@H]1C[C@@H]1C(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+      "reference_sdf_path": "lig_ejm_42.sdf",
+      "core_smarts": "O=C(Nc1ccnc(NC=O)c1)c1c(Cl)cccc1Cl",
+      "num_conformers": 30,
+      "max_poses": 3
+    },
+    "tool_call_id": "call_9879ab3ca2745c64a1e433e5dea8602d",
+    "node_id": null,
+    "created_at": "T+40.050s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nimport numpy as np\nfrom scipy.spatial.distance import cdist\nfrom rdkit import Chem\np=[]\nfor line in Path('protein.pdb').read_text().splitlines():\n if line.startswith('ATOM  ') and line[76:78].strip().upper() not in ('H','D') and line[16] in (' ','A'):\n  try:p.append((line[12:16].strip(),line[17:26].strip(),line[21],line[17:20].strip(),np.array([float(line[i:i+8]) for i in (30,38,46)]),line[76:78].strip().upper()))\n  except:pass\nref=Chem.SDMolSupplier('lig_ejm_42.sdf',removeHs=False)[0]\nfor i in [10,11,16,20,23,24,27]:\n pos=np.array(ref.GetConformer().GetAtomPosition(i)); neighbors=sorted(((np.linalg.norm(pos-a[4]),a[1],a[0]) for a in p))[:9];print(i,ref.GetAtomWithIdx(i).GetSymbol(),[(round(d,2),r,n) for d,r,n in neighbors])\nprint('atoms',len(p))"
+    },
+    "tool_call_id": "call_72e08bfd7cbf5452a402830f0ab79f24",
+    "node_id": null,
+    "created_at": "T+63.011s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('protein.pdb').read_text().splitlines()\nprint('lines',len(p),'ATOM',sum(x.startswith('ATOM  ') for x in p));print([x for x in p if x.startswith('ATOM  ')][:2])"
+    },
+    "tool_call_id": "call_fb5eebfeeb2755248155c84f5597719d",
+    "node_id": null,
+    "created_at": "T+81.190s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom rdkit import Chem\nimport numpy as np\np=[]\nfor l in Path('protein.pdb').read_text().splitlines():\n if l.startswith('ATOM  ') and l[16] in ' A' and l[76:78].strip() not in ('H','D'):\n  p.append((l[12:16].strip(),l[17:26].strip(),np.array([float(l[i:i+8]) for i in (30,38,46)])))\nm=Chem.SDMolSupplier('lig_ejm_42.sdf',removeHs=False)[0]\nprint('atoms',len(p))\nfor j in [10,11,16,20,23,24,27]:\n xyz=np.array(m.GetConformer().GetAtomPosition(j)); z=sorted((float(np.linalg.norm(xyz-a[2])),a[1],a[0]) for a in p)[:6];print(j,[(round(d,2),r,n) for d,r,n in z])"
+    },
+    "tool_call_id": "call_f39056aaba7b5ef88b4d50196f704242",
+    "node_id": null,
+    "created_at": "T+96.444s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,glob,csv\nfrom pathlib import Path\nfrom rdkit import Chem\nimport numpy as np\nfrom scipy.spatial.distance import cdist\nrows=list(csv.DictReader(open('candidate_ligands.csv'))); ids={Chem.MolToSmiles(Chem.MolFromSmiles(r['SMILES'])):r['Compound_ID'] for r in rows}\njs=[json.load(open(f)) for f in glob.glob('template_pose_*.json')];print('json',len(js)); print([(ids.get(Chem.MolToSmiles(Chem.MolFromSmiles(j['ligand_smiles']))),len(j['poses'])) for j in js])\nprint('pdb chains', {l[21] for l in Path('protein.pdb').read_text().splitlines() if l.startswith('ATOM  ')})"
+    },
+    "tool_call_id": "call_8c981c46713459a3851b7cec619c7ef1",
+    "node_id": null,
+    "created_at": "T+114.071s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob,json\nfs=glob.glob('template_pose_*.json')\nprint(len(fs),[(json.load(open(f))['ligand_smiles'][:12],len(json.load(open(f))['poses'])) for f in fs])"
+    },
+    "tool_call_id": "call_db8773e181d05f1f9c11814382f2dc10",
+    "node_id": null,
+    "created_at": "T+127.759s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob,json,csv,numpy as np\nfrom rdkit import Chem\nfrom pathlib import Path\nfrom scipy.spatial.distance import cdist\ntry:\n ids={Chem.MolToSmiles(Chem.MolFromSmiles(r['SMILES'])):r['Compound_ID'] for r in csv.DictReader(open('candidate_ligands.csv'))}\n prot=[l for l in Path('protein.pdb').read_text().splitlines() if l.startswith('ATOM  ') and l[16] in (' ','A') and l[76:78].strip() not in ('H','D')]\n px=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in prot]); pe=[l[76:78].strip().upper() for l in prot]\n print('receptor heavy',len(prot),'json',len(glob.glob('template_pose_*.json')))\n for f in glob.glob('template_pose_*.json'):\n  j=json.load(open(f)); cid=ids[Chem.MolToSmiles(Chem.MolFromSmiles(j['ligand_smiles']))]; core={a for a,b in j['atom_map']}; print(cid,'coverage',round(j['probe_core_coverage'],3),'poses',len(j['poses']))\n  for po in j['poses']:\n   m=Chem.SDMolSupplier(po['structure_path'],removeHs=False)[0]; lis=[a.GetIdx() for a in m.GetAtoms() if a.GetSymbol()!='H']; x=np.array(m.GetConformer().GetPositions())[lis]; d=cdist(x,px); sub=[i for i,a in enumerate(lis) if a not in core]; pairs=np.argwhere(d<2.7); spairs=np.argwhere(d[sub]<3.2) if sub else []\n   close=sorted((round(d[k].min(),2),m.GetAtomWithIdx(lis[k]).GetSymbol(),int(lis[k]),prot[d[k].argmin()][17:26].strip(),prot[d[k].argmin()][12:16].strip()) for k in sub)\n   n16=next((a for a,b in j['atom_map'] if b==16),None);n20=next((a for a,b in j['atom_map'] if b==20),None)\n   hinge=[round(float(np.linalg.norm(x[lis.index(ii)]-px[next(t for t,l in enumerate(prot) if l[17:26].strip()=='VAL A 981' and l[12:16].strip()==an)])),2) for ii,an in ((n16,'N'),(n20,'O'))]\n   print(' ',po['rank'],'shape',round(po['shape_score'],3),'min',round(float(d.min()),2),'all<2.7',len(pairs),'sub<3.2',len(spairs),'hinge',hinge,'sub nearest',close)\nexcept Exception as e:\n import traceback;print(traceback.format_exc())"
+    },
+    "tool_call_id": "call_60018a5bf0d45128aab0167679ffd335",
+    "node_id": null,
+    "created_at": "T+146.726s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob,json,csv\nfrom rdkit import Chem\nids={Chem.MolToSmiles(Chem.MolFromSmiles(r['SMILES'])):r['Compound_ID'] for r in csv.DictReader(open('candidate_ligands.csv'))}\nfor f in glob.glob('template_pose_*.json'):\n j=json.load(open(f));print(ids[Chem.MolToSmiles(Chem.MolFromSmiles(j['ligand_smiles']))],len(j['poses']))"
+    },
+    "tool_call_id": "call_abb593f366255406988112604e9ace58",
+    "node_id": null,
+    "created_at": "T+166.011s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob,json,csv,numpy as np\nfrom rdkit import Chem\nfrom scipy.spatial.distance import cdist\nids={Chem.MolToSmiles(Chem.MolFromSmiles(r['SMILES'])):r['Compound_ID'] for r in csv.DictReader(open('candidate_ligands.csv'))}\np=[l for l in open('protein.pdb') if l.startswith('ATOM  ') and l[16] in ' A' and l[76:78].strip() not in ('H','D')]\npx=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in p]);print('receptor',len(px))\nfor f in glob.glob('template_pose_*.json'):\n j=json.load(open(f));cid=ids[Chem.MolToSmiles(Chem.MolFromSmiles(j['ligand_smiles']))];core={a for a,b in j['atom_map']};vals=[]\n for q in j['poses']:\n  m=Chem.SDMolSupplier(q['structure_path'],removeHs=False)[0];ix=[a.GetIdx() for a in m.GetAtoms() if a.GetSymbol()!='H'];d=cdist(m.GetConformer().GetPositions()[ix],px);s=[k for k,a in enumerate(ix) if a not in core];vals.append((q['rank'],round(q['shape_score'],3),round(d.min(),2),int((d<2.7).sum()),int((d[s]<3.2).sum()),round(d[s].min(),2)))\n print(cid,vals)"
+    },
+    "tool_call_id": "call_209bf35ab7d05ef7b68d65a92011ef0d",
+    "node_id": null,
+    "created_at": "T+181.426s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nimport glob\nf=glob.glob('template_pose_01_*.sdf')[0]\nm=Chem.SDMolSupplier(f,removeHs=False)[0]\nprint(f, bool(m),m.GetNumAtoms(),m.GetConformer().GetPositions().shape)"
+    },
+    "tool_call_id": "call_91dceb68925558d394b88be623c9dcec",
+    "node_id": null,
+    "created_at": "T+196.369s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nfrom rdkit import Chem\np=[l for l in open('protein.pdb') if l.startswith('ATOM  ') and l[16] in ' A' and l[76:78].strip() not in ('H','D')]\nx=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in p]);m=Chem.SDMolSupplier('template_pose_01_2f7aecfd37e6.sdf',removeHs=False)[0];y=np.array(m.GetConformer().GetPositions());d=np.linalg.norm(y[:,None,:]-x[None,:,:],axis=2)\nprint(len(x),d.min(),int((d<2.7).sum()))"
+    },
+    "tool_call_id": "call_a03bbb0faa475b2f8582535e6936974c",
+    "node_id": null,
+    "created_at": "T+217.558s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob,json,numpy as np\nfrom rdkit import Chem\np=[l for l in open('protein.pdb') if l.startswith('ATOM  ') and l[16] in ' A' and l[76:78].strip() not in ('H','D')];x=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in p])\nfor f in glob.glob('template_pose_*.json')[:6]:\n j=json.load(open(f));c={a for a,b in j['atom_map']};print(j['ligand_smiles'][:19],end=': ')\n for q in j['poses']:\n  m=Chem.SDMolSupplier(q['structure_path'],removeHs=False)[0];ix=[a.GetIdx() for a in m.GetAtoms() if a.GetSymbol()!='H'];d=np.linalg.norm(m.GetConformer().GetPositions()[ix,None,:]-x[None,:,:],axis=2);s=[k for k,a in enumerate(ix) if a not in c];print(q['rank'],round(d.min(),2),int((d<2.7).sum()),int((d[s]<3.2).sum()),end='; ')\n print()"
+    },
+    "tool_call_id": "call_9f78fc903ba257189aa011c0d07cdca3",
+    "node_id": null,
+    "created_at": "T+233.755s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob,json,numpy as np\nfrom rdkit import Chem\np=[l for l in open('protein.pdb') if l.startswith('ATOM  ') and l[16] in ' A' and l[76:78].strip() not in ('H','D')];x=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in p])\nfor f in glob.glob('template_pose_*.json')[6:]:\n j=json.load(open(f));c={a for a,b in j['atom_map']};print(j['ligand_smiles'][:25],end=': ')\n for q in j['poses']:\n  m=Chem.SDMolSupplier(q['structure_path'],removeHs=False)[0];ix=[a.GetIdx() for a in m.GetAtoms() if a.GetSymbol()!='H'];d=np.linalg.norm(m.GetConformer().GetPositions()[ix,None,:]-x[None,:,:],axis=2);s=[k for k,a in enumerate(ix) if a not in c];print(q['rank'],round(d.min(),2),int((d<2.7).sum()),int((d[s]<3.2).sum()),end='; ')\n print()"
+    },
+    "tool_call_id": "call_d19c64385d305c3cb1af2703dfd4c729",
+    "node_id": null,
+    "created_at": "T+249.223s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob,json,numpy as np\nfrom rdkit import Chem\np=[l for l in open('protein.pdb') if l.startswith('ATOM  ') and l[16] in ' A' and l[76:78].strip() not in ('H','D')];x=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in p]);fs=glob.glob('template_pose_*.json')\nfor f in fs[:6]:\n j=json.load(open(f));core={a for a,b in j['atom_map']};print(j['ligand_smiles'][:22],end=' ')\n for q in j['poses']:\n  m=Chem.SDMolSupplier(q['structure_path'],removeHs=False)[0];ix=[a.GetIdx() for a in m.GetAtoms() if a.GetSymbol()!='H'];d=np.linalg.norm(m.GetConformer().GetPositions()[ix,None,:]-x[None,:,:],axis=2);s=[k for k,a in enumerate(ix) if a not in core];k=min(s,key=lambda t:d[t].min());r=d[k].argmin();print(q['rank'],m.GetAtomWithIdx(ix[k]).GetSymbol()+str(ix[k]),round(d[k,r],2),p[r][12:26].strip(),end='; ')\n print()"
+    },
+    "tool_call_id": "call_81b32c1934e756088acba1ad21fac4fa",
+    "node_id": null,
+    "created_at": "T+267.710s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob,json,numpy as np\nfrom rdkit import Chem\np=[l for l in open('protein.pdb') if l.startswith('ATOM  ') and l[16] in ' A' and l[76:78].strip() not in ('H','D')];x=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in p]);fs=glob.glob('template_pose_*.json')\nfor f in fs[6:]:\n j=json.load(open(f));core={a for a,b in j['atom_map']};print(j['ligand_smiles'][:22],end=' ')\n for q in j['poses']:\n  m=Chem.SDMolSupplier(q['structure_path'],removeHs=False)[0];ix=[a.GetIdx() for a in m.GetAtoms() if a.GetSymbol()!='H'];d=np.linalg.norm(m.GetConformer().GetPositions()[ix,None,:]-x[None,:,:],axis=2);s=[k for k,a in enumerate(ix) if a not in core];k=min(s,key=lambda t:d[t].min());r=d[k].argmin();print(q['rank'],m.GetAtomWithIdx(ix[k]).GetSymbol()+str(ix[k]),round(d[k,r],2),p[r][12:26].strip(),end='; ')\n print()"
+    },
+    "tool_call_id": "call_56ba0b5579fe526d8e489f083b519b43",
+    "node_id": null,
+    "created_at": "T+282.386s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob,json,numpy as np\nfrom rdkit import Chem\np=[l for l in open('protein.pdb') if l.startswith('ATOM  ') and l[16] in ' A' and l[76:78].strip() not in ('H','D')];x=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in p]);\nfor f in glob.glob('template_pose_*.json'):\n j=json.load(open(f));s=j['ligand_smiles'];\n if not (s.startswith(('CC(=O)','O=C(CO)','CCNC','COC'))):continue\n m=Chem.SDMolSupplier(j['poses'][0]['structure_path'],removeHs=False)[0];core={a for a,b in j['atom_map']};print(s[:17]);pos=m.GetConformer().GetPositions()\n for a in m.GetAtoms():\n  i=a.GetIdx()\n  if a.GetSymbol()=='H' or i in core:continue\n  ds=np.linalg.norm(x-pos[i],axis=1);near=sorted((round(float(ds[k]),2),p[k][12:26].strip()) for k in range(len(p)) if p[k][76:78].strip() in ('O','N'))[:3]\n  print(' ',i,a.GetSymbol(),'nearest polar',near)"
+    },
+    "tool_call_id": "call_f0de45dbea315845a94546713155f2cb",
+    "node_id": null,
+    "created_at": "T+303.037s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nfrom rdkit import Chem\np=[l for l in open('protein.pdb') if l.startswith('ATOM  ') and l[16] in ' A' and l[76:78].strip() not in ('H','D')];x=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in p]);m=Chem.SDMolSupplier('lig_ejm_42.sdf',removeHs=False)[0];y=np.array([m.GetConformer().GetPositions()[a.GetIdx()] for a in m.GetAtoms() if a.GetSymbol()!='H']);d=np.linalg.norm(y[:,None,:]-x[None,:,:],axis=2);print('reference minimum',d.min(),'clashes <2.7',int((d<2.7).sum()))"
+    },
+    "tool_call_id": "call_698018d436d65abdb2e214e8b07ffbb3",
+    "node_id": null,
+    "created_at": "T+325.022s"
+  }
+]

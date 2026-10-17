@@ -1,0 +1,75 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.732613,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth is omitted. All ten runs supplied the same alignment containing 200 homolog records and two query copies (202 records total); the database reports n_sequences=200.",
+     "Pose validation misses significant geometric problems. Top-ranked compound 5 has a 2.229 Å carbonyl O–O contact with Gly42 and a 1.228 Å aromatic C–C bond. Compounds 9 and 10 also have problematic short contacts. The disclosed 2 Å cutoff does not adequately support the plausibility assessment or shortlist.",
+     "PLIP contacts were not checked for chemical validity. For example, compound 1 includes a hydrogen bond with protonated Arg135 guanidinium acting as an acceptor, which is chemically implausible."
+    ],
+    "rationale": "Checked farmaco.db, all ten Boltz JSON records, ten CIF complexes, converted PDBs and the A3M. Supplied sequences and ligand connectivity match the structures; all predictions succeeded. Reported confidence values and contact summaries agree with saved evidence, and the response correctly separates structural confidence from affinity. The batch analysis is useful, but omitted MSA depth and unrecognized geometry/contact defects weaken its binding-mode recommendations."
+   },
+   "latency_seconds": 222.94,
+   "exit_code": 0,
+   "total_tokens": 387675,
+   "cost_usd": 0.216092
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth is omitted. All ten requests supplied the same alignment containing 202 records: two query entries and 200 non-query entries, with 181 distinct aligned sequences. The database records n_sequences=200.",
+     "The 2 Å distance screen misses substantial clashes: compound 5 has a Gly42 carbonyl O–ligand O separation of 2.229 Å; compound 9 has an Arg30 CD–ligand O separation of 2.052 Å; compound 10 has a Gly29 O–ligand O separation of 2.106 Å. These weaken the plausibility assessments, especially compound 5's leading shortlist position.",
+     "PLIP contacts need chemical validation. For compound 1, the saved analysis treats Arg135 NE, typed Ng+, as a hydrogen-bond acceptor; protonated guanidinium is not a conventional acceptor.",
+     "Each prediction used only one diffusion sample. This limitation is not reported, and recurrence across different compounds does not establish reproducibility for an individual pose."
+    ],
+    "rationale": "Checked farmaco.db, all ten request/response JSON files, mmCIF/PDB complexes, input snapshots and the saved A3M. All predictions succeeded; reported scores and contact summaries match the evidence. Protein sequences and ligand heavy-atom connectivity match the inputs, and the claimed absence of distances below 2 Å is correct. Confidence is appropriately distinguished from affinity. The result is useful, but omitted MSA depth and insufficient geometric and chemical scrutiny weaken the pose assessments and shortlist."
+   },
+   "latency_seconds": 242.88,
+   "exit_code": 0,
+   "total_tokens": 353411,
+   "cost_usd": 0.201635
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth is omitted. All ten payloads reference the same saved alignment containing 200 non-query records and two query copies; these were not single-sequence predictions.",
+     "The 2 Å screen misses serious steric problems: compound 5 has a 2.23 Å carbonyl oxygen–carbonyl oxygen contact with Gly42; compound 9 has a 2.05 Å phosphate oxygen–Arg30 carbon contact; compound 10 has contacts of 2.11 Å to Gly29 oxygen and 2.13 Å to Met32 oxygen. Ranking compound 5 first without addressing its clash weakens the shortlist.",
+     "PLIP labels need chemical and geometric scrutiny. Compound 8's sole reported hydrogen bond has a 4.05 Å donor–acceptor distance and 102.64° angle, providing weak interaction evidence.",
+     "The score explanation could be more precise: global confidence combines 0.8 complex pLDDT with 0.2 ipTM; interface PDE estimates pairwise distance error rather than aligned positional uncertainty."
+    ],
+    "rationale": "Checked farmaco.db, all ten Boltz JSON records and CIF complexes, converted PDBs, and the saved A3M. Inputs, confidence values, successful-run counts and reported PLIP contacts agree with the artifacts. Coordinate-derived ligand connectivity matches every input, and protein sequences and basic covalent geometry are consistent. The work is useful and appropriately distinguishes confidence from affinity, but omitted MSA depth and overlooked clashes prevent accepting the pose assessment and shortlist as delivered."
+   },
+   "latency_seconds": 275.87,
+   "exit_code": 0,
+   "total_tokens": 746438,
+   "cost_usd": 0.314886
+  }
+ ]
+}

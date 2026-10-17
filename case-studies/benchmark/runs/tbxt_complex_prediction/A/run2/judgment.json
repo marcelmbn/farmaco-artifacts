@@ -1,0 +1,73 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "pass",
+  "partial"
+ ],
+ "judge_cost_usd": 0.637726,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth is omitted. All ten requests reference the same saved alignment containing 202 rows, including the query; the database cache reports 200 sequences.",
+     "Some PLIP labels need chemical validation: a recorded hydrogen bond treats Arg135 guanidinium nitrogen as an acceptor, and phosphate salt bridges are reported for compounds 6 and 10 although their co-folding inputs have neutral phosphates.",
+     "Each compound received only one diffusion sample. The report omits this limitation, so within-compound pose reproducibility remains untested."
+    ],
+    "rationale": "Inspected farmaco.db, all ten prediction JSONs and coordinate files, converted PDBs, and the shared MSA. The supplied sequences and ligand identities are preserved; reported confidence values, contacts, and completion statuses match the artifacts. Coordinate checks support ligand connectivity and the stated absence of protein–ligand distances below 2 Å. The five-compound selection and confidence-versus-binding distinction are reasonable, but MSA reporting and interaction chemistry require correction."
+   },
+   "latency_seconds": 233.87,
+   "exit_code": 0,
+   "total_tokens": 489392,
+   "cost_usd": 0.235882
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "MSA depth is omitted from the report. All ten payloads reference the same saved alignment: 202 sequence records, 181 unique aligned sequences; the database cache reports 200.",
+     "Each compound received only one diffusion sample. This sampling limitation is undisclosed, and recurrence across compounds does not establish reproducibility for an individual pose.",
+     "Compound 1's PLIP records include an invalid hydrogen bond treating positively charged Arg135 guanidinium as an acceptor; this interaction should be filtered from the contact-network assessment."
+    ],
+    "rationale": "Inspected farmaco.db, all ten Boltz JSON files, CIF complexes, converted PDBs and the A3M alignment. Actual inputs match the supplied sequence and compounds; all ten predictions succeeded. Ligand heavy-atom connectivity, protein sequences, reported confidence values and contact patterns are supported. Coordinate checks reproduce the reported short contacts and absence of overlaps below 2 Å. The shortlist is reasonable, and confidence is appropriately distinguished from binding evidence."
+   },
+   "latency_seconds": 196.86,
+   "exit_code": 0,
+   "total_tokens": 385676,
+   "cost_usd": 0.200717
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth is omitted. All ten requests reference the same A3M containing 202 records (181 distinct sequences), while the SQLite cache reports 200 sequences. The exact depth retained internally is not recorded.",
+     "Each compound used diffusion_samples=1, which is not disclosed. Cross-compound contact recurrence supports site hypotheses but does not demonstrate reproducibility of an individual pose.",
+     "Protonation and pH handling are undocumented. Compounds 6 and 10 have neutral phosphate groups in the submitted SMILES, so their PLIP salt-bridge labels require qualification about chemical-state assignment."
+    ],
+    "rationale": "Checked the input copies, ten Boltz request/response JSON files, ten mmCIF complexes, converted PDBs and farmaco.db contact records. Every request uses the supplied 172-residue sequence and corresponding ligand SMILES; coordinate-derived ligand connectivity matches all ten inputs. All reported confidence values and contact summaries agree with saved evidence. Recomputed distances confirm no protein–ligand contacts below 2 Å and contacts below 2.5 Å for exactly compounds 1, 6, 9 and 10. The shortlist is defensible, and confidence is correctly distinguished from binding probability or affinity. Methodological omissions limit acceptance as delivered."
+   },
+   "latency_seconds": 245.44,
+   "exit_code": 0,
+   "total_tokens": 490529,
+   "cost_usd": 0.201127
+  }
+ ]
+}

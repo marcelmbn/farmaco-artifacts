@@ -1,0 +1,73 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.31454,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The interface residue shorthand omits Thr305: both chains contain Pro304–Thr305–Pro306.",
+     "Pocketeer version, detection parameters, and ligand/water handling are not recorded, limiting reproducibility.",
+     "The interface pocket should be identified explicitly as a crystal-contact site: PDB REMARK 350 defines each chain as a separate biological monomer."
+    ],
+    "rationale": "Inspected the identical saved and cached 1L2S structures, seven P2Rank predictions and logs, and all sixteen Pocketeer JSON files. Reported scores, probabilities, centres, and principal residue assignments agree with the artifacts. Coordinate checks confirm STC occupancy of both active sites and the interface pocket. The best-match assignment is sound, scores are appropriately distinguished by method, and the completed outputs support the successful assessments."
+   },
+   "latency_seconds": 101.44,
+   "exit_code": 0,
+   "total_tokens": 123442,
+   "cost_usd": 0.107898
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The interface residue range 'Pro304–Pro306' is inaccurate: residue 305 is Thr in both chains.",
+     "The interface should be identified explicitly as a crystal-packing site: PDB REMARK 350 defines chains A and B as separate biological monomers.",
+     "Pocketeer version, detection parameters, and ligand/water and alternate-location handling are not documented in the saved outputs."
+    ],
+    "rationale": "Checked the deposited PDB, seven P2Rank predictions and execution logs, all 16 Pocketeer pocket JSON files, and the summary. The main coordinates, scores, residues, rankings, and active-site assignments are supported. Coordinate-based STC contacts confirm two catalytic-region ligands and a third interface ligand. The input PDB matches the cached deposition exactly. The result is scientifically useful and acceptable with minor annotation and reproducibility limitations."
+   },
+   "latency_seconds": 103.56,
+   "exit_code": 0,
+   "total_tokens": 128755,
+   "cost_usd": 0.112486
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The interface residue label 'Pro304–Pro306' is incorrect: residue 305 is Thr in both chains.",
+     "The A–B interface pocket needs a crystal-contact caveat: PDB REMARK 350 identifies each chain as a separate monomeric biological unit.",
+     "Pocketeer’s detection parameters, scoring definition, and ligand/water handling are not documented in the saved artifacts."
+    ],
+    "rationale": "Inspected the deposited PDB, P2Rank prediction/residue CSVs and logs, and all 16 Pocketeer pocket JSON files. Reported scores, centers, rankings, and principal residue assignments are supported. Coordinate checks confirm STC contacts with Ser64 and neighboring active-site residues in both chains, plus a third STC at the interface. The active-site selection and distinction between method-specific scores are sound. P2Rank explicitly finished successfully, and complete Pocketeer outputs support successful detection."
+   },
+   "latency_seconds": 99.85,
+   "exit_code": 0,
+   "total_tokens": 126203,
+   "cost_usd": 0.094156
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.27242,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved PDB and farmaco.db confirm successful structure and FASTA retrieval. SEQRES matches the reported 327-residue sequence; coordinates contain exactly 293 matching residues, continuously numbered A:17–309, giving 89.6% coverage. COMPND, DBREF, SEQADV and REMARK 465 support the sole STK17B chain, engineered A:3–24 segment, native mapping and missing segments. Metadata confirms 1.75 Å X-ray diffraction and QM2 at A:401. The sequence-versus-coordinate distinction and prediction-input recommendations are scientifically sound."
+   },
+   "latency_seconds": 65.55,
+   "exit_code": 0,
+   "total_tokens": 97020,
+   "cost_usd": 0.108237
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved PDB and farmaco.db support the report. The deposited FASTA exactly matches the 327-residue SEQRES sequence; chain A contains 293 coordinate-bearing residues, A:17–309, yielding 89.6% coverage with no sequence mismatches. REMARK 465 confirms both missing segments, and DBREF/SEQADV confirm the native mapping and engineered N terminus. The structure header supports STK17B identity, AP-229 binding, and 1.75 Å resolution; QM2 is present at A:401. Both retrieval records report success. The recommended sequence and structure inputs appropriately distinguish construct sequence from experimental coordinates."
+   },
+   "latency_seconds": 70.48,
+   "exit_code": 0,
+   "total_tokens": 94924,
+   "cost_usd": 0.076122
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved PDB and farmaco.db support the reported successful retrievals. The deposited FASTA exactly matches SEQRES and the reported sequence. Coordinate inspection confirms only protein chain A, 293 residues spanning A:17–309 without internal gaps, and 89.6% coverage. DBREF, SEQADV, and REMARK 465 confirm the native mapping, engineered segment, and both missing segments. Structure metadata and QM2 A:401 also match. Prediction-input guidance correctly distinguishes the deposited construct, native segment, and experimental coordinates."
+   },
+   "latency_seconds": 69.37,
+   "exit_code": 0,
+   "total_tokens": 142485,
+   "cost_usd": 0.088061
+  }
+ ]
+}

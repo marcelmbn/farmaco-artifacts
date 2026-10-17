@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.397524,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Pocketeer detection parameters, ligand/water handling and scoring definition are not recorded, limiting methodological verification.",
+     "The interface cavity should be identified as a crystal-contact site: 1L2S REMARK 350 specifies separate monomeric biological assemblies.",
+     "The reported residue ranges are overinclusive; for example, B282–296 includes residues absent from both detectors' corresponding pocket lists."
+    ],
+    "rationale": "Checked the SQLite database, matching cached and analyzed 1L2S structures, P2Rank parameters/logs and CSV tables, and all 16 Pocketeer JSON outputs and sphere counts. Reported rankings, scores, centers and volumes agree with the artifacts. PDB SITE records and coordinate checks support the two catalytic-site assignments and the third interface STC site. Both detectors produced results, and the response appropriately distinguishes detector scores from affinity estimates."
+   },
+   "latency_seconds": 126.81,
+   "exit_code": 0,
+   "total_tokens": 212967,
+   "cost_usd": 0.146459
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The A/B interface is a crystal-contact cavity: PDB REMARK 350 identifies each biological assembly as monomeric. Its biological relevance should be qualified.",
+     "Residue ranges are overinclusive; A282–296 includes A290–292, explicitly absent from the structural model.",
+     "Saved Pocketeer artifacts lack its version, configuration and score definition, limiting reproducibility."
+    ],
+    "rationale": "Checked the PDB coordinates and SITE records, P2Rank predictions and successful execution logs, all 16 Pocketeer JSON outputs, and the SQLite database. Reported rankings, centers, scores and volumes agree with the artifacts. Coordinate checks confirm STC at both catalytic sites and the interface. The active-site assignments are sound, detector scores are appropriately distinguished, and unavailable assessments are disclosed."
+   },
+   "latency_seconds": 103.51,
+   "exit_code": 0,
+   "total_tokens": 150961,
+   "cost_usd": 0.140679
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The A/B interface cavity should be qualified as a crystal-contact site: 1L2S REMARK 350 identifies the biological assemblies as separate monomers.",
+     "Pocketeer settings and score definition are not preserved, limiting reproducibility and interpretation of its scores."
+    ],
+    "rationale": "Checked the SQLite records, identical cached and analyzed 1L2S structures, P2Rank predictions and logs, and all 16 Pocketeer JSON outputs. Reported rankings, centers, scores and volumes agree with the artifacts. STC coordinates and PDB SITE records support both active-site assignments and the interface ligand site; Pocketeer sphere geometry matches the protein coordinates. The active-site selection is sound, detector scores are appropriately distinguished, and the limitations are honestly reported."
+   },
+   "latency_seconds": 139.22,
+   "exit_code": 0,
+   "total_tokens": 170973,
+   "cost_usd": 0.110386
+  }
+ ]
+}

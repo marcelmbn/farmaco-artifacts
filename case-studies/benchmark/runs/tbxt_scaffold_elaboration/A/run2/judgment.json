@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.382859,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Some saved alert catalog assignments are incorrect: IDs 14 and 29 attribute Dundee and LINT aniline matches to BRENK; IDs 2 and 26 similarly misattribute BMS matches to NIH. Aggregate counts and shortlist eligibility remain correct.",
+     "Generation provenance records prompts, scaffold constraints, QED scoring and linked molecules, but omits model/version and sampling settings needed for reproducibility."
+    ],
+    "rationale": "Inspected outputs/farmaco.db and independently verified 33 distinct, connected scaffold-retaining elaborations, including all 30 reported molecules. MW, MolLogP, QED and SA calculations reproduce exactly; reported alert totals agree with saved metrics, and all ten selections have zero matches. The two unchanged scaffolds and two scaffold mismatches are correctly accounted for. Chemical-change labels and selection reasons satisfy the task without unsupported TBXT activity claims."
+   },
+   "latency_seconds": 133.0,
+   "exit_code": 0,
+   "total_tokens": 155726,
+   "cost_usd": 0.107188
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "ID 12 is mislabeled cyclopropylethyl; its SMILES contains a cyclopropylmethyl substituent.",
+     "Generation provenance is incomplete: saved records include QED scoring and generation templates, but model version and sampling settings are not preserved.",
+     "Properties were calculated for mixed charged and neutral forms, including imidic-acid tautomers. These representation-dependent comparisons would benefit from an explicit standardization policy."
+    ],
+    "rationale": "Inspected outputs/farmaco.db and independently verified 33 distinct, connected, scaffold-retaining elaborations and all four rejection reasons. For the 30 reported molecules, recomputed MW, MolLogP, QED and SA exactly matched saved values; aggregate alert counts also matched. All ten selections had zero alerts, and their stated property/diversity rationale is reasonable. Minor naming and methodological-reporting limitations do not undermine the delivered series."
+   },
+   "latency_seconds": 171.04,
+   "exit_code": 0,
+   "total_tokens": 224151,
+   "cost_usd": 0.147113
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "ID 12 is labeled cyclopropylethyl, but its SMILES contains a cyclopropylmethyl substituent.",
+     "Generation records preserve prompts, scaffold parameters and run-linked molecules, but omit model version, seed and effective sampling settings, limiting reproducibility.",
+     "Saved per-catalog alert assignments differ from installed RDKit for several shared rules, although total match counts reproduce; catalog versions and attribution logic are undocumented."
+    ],
+    "rationale": "Inspected outputs/farmaco.db read-only. RDKit verified 33 distinct, connected elaborations retaining the complete scaffold. All 30 reported MW, MolLogP, QED and SA values reproduce, as do total alert counts using individual filter matches. All ten selected molecules have zero alerts. The two unchanged scaffolds and two scaffold mismatches independently validate the rejection accounting. The selection balances properties and chemical variation without unsupported TBXT activity claims."
+   },
+   "latency_seconds": 149.57,
+   "exit_code": 0,
+   "total_tokens": 171546,
+   "cost_usd": 0.128558
+  }
+ ]
+}

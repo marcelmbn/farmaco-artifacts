@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.539457,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The saved generator record omits the pocket center/radius and reference-ligand conditioning parameters, limiting verification of the exact generation setup.",
+     "The reported SMILES for poses 3 and 27 omit stereochemistry implied by their saved coordinates."
+    ],
+    "rationale": "Input copies are identical to the originals. The generator record and SDFs substantiate 29 distinct, readable molecules and one unsuccessful sample: missing 18.sdf corresponds to one-based sample 19. Recomputed properties, zero PAINS hits, 15 Brenk-positive molecules, shortlist distances and clash screening agree with the response. All nine shortlisted poses have saved 12/12 molecule-only PoseBusters results. PLIP contacts and merged-complex coordinates support TYR242 hydrophobic contacts for poses 26 and 28 and the GLY313 hydrogen bond for pose 17. The response appropriately limits claims about affinity and geometric proximity."
+   },
+   "latency_seconds": 160.56,
+   "exit_code": 0,
+   "total_tokens": 192001,
+   "cost_usd": 0.156765
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The saved PocketXMol record omits the conditioning center, radius and generation configuration, so the claimed 12.5 Å region cannot be independently verified.",
+     "Candidate 1 has a compressed aminomethyl C–N single bond of 1.222 Å, warranting a geometry warning despite its recorded PoseBusters passes."
+    ],
+    "rationale": "The input copies are unchanged. All 29 saved molecules have distinct identities and connectivity matching the generator record; missing rank 19 corresponds to absent 18.sdf. Recomputed molecular properties, zero PAINS matches, 15 Brenk-positive molecules, shortlisted TYR242 distances and absence of heavy-atom overlaps above 0.65 Å agree with the response. The nine shortlisted PoseBusters reports record 12 molecule-only passes each. Merged complexes preserve receptor and ligand coordinates, and PLIP supports the reported TYR242 hydrophobic contacts for 26 and 28 and GLY313 hydrogen bond for 17. The shortlist is reasonable, and the response appropriately limits contact and affinity claims."
+   },
+   "latency_seconds": 266.69,
+   "exit_code": 0,
+   "total_tokens": 344405,
+   "cost_usd": 0.202056
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The saved generator record omits the conditioning center, radius and model configuration, leaving the claimed 12.5 Å setup incompletely documented.",
+     "Reported SMILES for poses 3 and 27 omit stereochemistry present in their saved SDF structures."
+    ],
+    "rationale": "Input copies match the originals. Inspection confirmed 29 distinct, readable generated molecules, with 18.sdf missing—the nineteenth attempt. Recomputed properties, zero PAINS matches, 15 Brenk-positive molecules, shortlisted TYR242 distances and receptor clash results agree with the response. Independent molecule validation reproduced all 12 passes for each shortlisted pose. Saved complexes and PLIP reports support the stated TYR242 hydrophobic contacts for poses 26 and 28 and GLY313 hydrogen bond for pose 17. Conclusions appropriately distinguish contact hypotheses from stronger pose evidence and avoid affinity claims."
+   },
+   "latency_seconds": 214.46,
+   "exit_code": 0,
+   "total_tokens": 387817,
+   "cost_usd": 0.180636
+  }
+ ]
+}

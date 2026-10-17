@@ -1,0 +1,63 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.329119,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected outputs/farmaco.db and confirmed all 369 imported structures match the original CSV. Independent RDKit verification reproduced every saved descriptor, standard synthetic-accessibility score, and PAINS count. The 76 selected IDs, all 532 reported property values, and every summary count agree with the artifacts. All selected compounds satisfy all five property limits. Compound 143 has invalid phosphorus valence and was correctly excluded without interpreting its zero alert counts as clearance. The response correctly states that passing establishes neither PGK2 binding nor selectivity."
+   },
+   "latency_seconds": 169.72,
+   "exit_code": 0,
+   "total_tokens": 170864,
+   "cost_usd": 0.136435
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected outputs/farmaco.db and confirmed all 369 imported identities match the original CSV. Independent descriptor, standard RDKit SA-score, and PAINS_A/B/C checks reproduced the saved results exactly. The 76 selected IDs, every reported property value, and all aggregate counts agree with the evidence and requested selection rule. Compound 143 fails sanitization because of excessive phosphorus valence and was correctly excluded without treating its zero alert counts as clearance. The response correctly states that passing establishes neither PGK2 binding nor selectivity."
+   },
+   "latency_seconds": 58.19,
+   "exit_code": 0,
+   "total_tokens": 93742,
+   "cost_usd": 0.078225
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The methods and saved run parameters do not explicitly identify the synthetic-accessibility algorithm, although all scores reproduce RDKit’s standard SA implementation."
+    ],
+    "rationale": "Checked both CSVs and outputs/farmaco.db, independently recomputed all seven properties and PAINS_A/B/C assessments, and verified every reported table value and selected ID. The 76 selections and all aggregate counts match exactly. Compound 143 fails RDKit sanitization because of excessive phosphorus valence and was correctly excluded without treating its zero alerts as clearance. The conclusion that passing establishes neither PGK2 binding nor selectivity is scientifically sound."
+   },
+   "latency_seconds": 181.66,
+   "exit_code": 0,
+   "total_tokens": 165863,
+   "cost_usd": 0.114459
+  }
+ ]
+}

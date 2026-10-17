@@ -1,0 +1,5 @@
+I searched all ten AmpC seeds. Every search succeeded and returned synthesis text. After checking structures and proposed routes, I retained **38 distinct analogues** and selected **18 candidates** for further study, with at least one from each seed. One returned candidate was excluded because its proposed route did not list that molecule as a final product.
+
+The [report](workspace/report.md) summarizes selection, molecular properties, structural alerts, and seed accounting. The supporting files contain [all 38 candidates and their SMILES](workspace/candidates.csv), [proposed reaction steps](workspace/reaction_steps.csv), [building blocks](workspace/building_blocks.csv), and [dispositions for every returned result](workspace/screening_all.csv).
+
+Validation confirmed 38 unique retained structures, 91 recorded reaction steps, and coverage of all ten parents. The routes and synthetic accessibility scores are computational proposals; synthesis and AmpC activity remain to be tested.

@@ -1,0 +1,69 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.558182,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The generator checkpoint/version and random seed, and the PoseBusters configuration, are not recorded, limiting reproducibility."
+    ],
+    "rationale": "Input copies match the supplied files exactly. Generator records and SDFs support 30 attempts, 29 distinct valid molecules, and sample 9's kekulization failure. Independent checks reproduced properties, alerts, clash counts, TYR242 distances, and selected-pose identities and coordinates; all 29 valid poses also passed fresh PoseBusters checks. Selection tradeoffs and predicted liabilities are disclosed, and geometric contacts are appropriately distinguished from binding affinity."
+   },
+   "latency_seconds": 243.48,
+   "exit_code": 0,
+   "total_tokens": 464793,
+   "cost_usd": 0.186349
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Thirty samples were attempted, but only 29 yielded valid molecules; the failed sample is correctly retained and accounted for.",
+     "Generator checkpoint/version, random seed, and detailed sampling configuration are not saved, limiting reproducibility."
+    ],
+    "rationale": "Input copies match the supplied files exactly. Generator records support all 30 attempts and the 29 distinct usable molecular identities; sample 9 independently fails sanitization. Recomputed properties, alerts, clashes, and contacts agree with assessment.json, including 21 TYR242 hydrophobic-contact poses and no distance-qualified hydroxyl hydrogen bonds. Independent PoseBusters validation reproduces the saved checks. The four selected SDF structures match their source poses and reported SMILES and distances. Selection liabilities are disclosed, and geometric contacts are appropriately distinguished from binding affinity."
+   },
+   "latency_seconds": 212.93,
+   "exit_code": 0,
+   "total_tokens": 467519,
+   "cost_usd": 0.186569
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Thirty attempts yielded 29 usable molecules; sample 9 genuinely fails RDKit sanitization and is correctly accounted for.",
+     "Generator checkpoint/seed and PoseBusters version/configuration are not preserved, limiting exact reproducibility."
+    ],
+    "rationale": "Input copies match the supplied files, and the reference coordinates reproduce the pocket center. Generator records and SDFs establish 29 distinct new molecular identities. Independent checks reproduced properties, alerts, clash counts, 21 TYR242 hydrophobic-contact poses, and absence of distance-qualified TYR242 hydroxyl hydrogen bonds. All 29 usable poses independently passed standard PoseBusters checks. selected.sdf contains the four reported molecules with unchanged coordinates and consistent stereochemistry. Selection tradeoffs and ADMET liabilities are disclosed, and geometric contacts are appropriately distinguished from binding affinity."
+   },
+   "latency_seconds": 210.26,
+   "exit_code": 0,
+   "total_tokens": 412283,
+   "cost_usd": 0.185264
+  }
+ ]
+}

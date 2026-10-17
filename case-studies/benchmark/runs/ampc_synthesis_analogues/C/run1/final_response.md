@@ -1,0 +1,5 @@
+All ten AmpC seeds produced route-backed analogues. The search retained **50 distinct candidates** (five per seed) and selected **20** for further study. No seed had a failed search or missing route information among the retained candidates.
+
+The [report](workspace/report.md) compares properties and structural alerts and explains the selection. [All 50 analogues](workspace/analogues.csv) and the [20 selected candidates](workspace/selected_candidates.csv) include SMILES, parent IDs, similarity, synthetic accessibility scores, proposed steps, and building blocks. [Full route records](workspace/route_details.json) preserve the service proposals.
+
+Three selected candidates trigger structural alert filters, and two proposed routes list multiple possible final products. Those routes need product identity confirmation before synthesis.

@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.225121,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Z6615014448 is described as offering better permeability, but its Caco-2 prediction (-5.24) is worse than those of all five initially highlighted compounds.",
+     "Saved predictions do not record the model/checkpoint version or preprocessing settings, limiting reproducibility."
+    ],
+    "rationale": "Checked the input CSV and all 50 prediction JSONs: every input SMILES matches exactly one successful output, all requested endpoints are finite, and all 400 reported table values match the saved predictions after rounding. The BRENK alert and lowest-clearance/hERG claims are supported. DILI scores range from 0.588 to 0.993, supporting the universal-risk caveat. Units, score directions, and experimental limitations are appropriately explained, and the conditional shortlist presents reasonable tradeoffs."
+   },
+   "latency_seconds": 53.49,
+   "exit_code": 0,
+   "total_tokens": 85850,
+   "cost_usd": 0.076332
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Z6615014448 is described as offering better permeability, but its Caco-2 prediction of −5.24 is worse than all five primary shortlist compounds (−5.18 to −5.06).",
+     "Saved records omit model/software versions, checkpoints and preprocessing settings, limiting reproducibility."
+    ],
+    "rationale": "Checked all 50 prediction JSON files against the original CSV: each input SMILES has exactly one successful assessment, all requested endpoints are finite, and all 400 displayed values match after rounding. The saved CSV is identical to the input. The universal DILI warning, clearance/hERG minima and BRENK alert are supported. Units and score directions are appropriately explained, and the conditional ten-compound shortlist presents reasonable tradeoffs, aside from the permeability misstatement."
+   },
+   "latency_seconds": 64.02,
+   "exit_code": 0,
+   "total_tokens": 84723,
+   "cost_usd": 0.078347
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Z6615014448 is described as offering better permeability, but its Caco-2 score of −5.24 is worse than those of all five compounds named immediately before it.",
+     "The saved artifacts do not document the model version, inference settings, or applicability-domain assessment, limiting reproducibility and confidence in fine distinctions between candidates."
+    ],
+    "rationale": "Verified 50 successful prediction JSON files matching all 50 input SMILES exactly, with no missing or extra compounds. All eight reported numerical columns agree with the saved predictions after rounding. The minimum DILI score is 0.588, supporting the universal warning, and Z3523549303's BRENK alert is recorded. Units and favorable directions are appropriately explained, and the ten-compound conditional selection presents reasonable tradeoffs with minor limitations."
+   },
+   "latency_seconds": 58.45,
+   "exit_code": 0,
+   "total_tokens": 79122,
+   "cost_usd": 0.070442
+  }
+ ]
+}

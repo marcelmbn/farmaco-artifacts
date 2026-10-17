@@ -1,0 +1,74 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.672744,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth is omitted. All ten requests reference the same A3M containing 202 records, including two query copies; the database cache reports 200 sequences. This discrepancy should be reconciled and the depth reported.",
+     "The phosphate salt-bridge interpretation lacks protonation validation. Submitted compounds 6 and 10 have neutral phosphate groups, and compound 9 has net charge +1; PLIP classifications alone do not establish modeled anionic phosphate interactions.",
+     "Mean ligand confidence is slightly misreported: compound 3 averages 72.45/100 and compound 5 averages 35.46/100, which round to 72 and 35 rather than 73 and 36."
+    ],
+    "rationale": "Checked the SQLite requests/results, ten raw prediction JSONs, ten mmCIF complexes, converted PDBs and saved MSA. All ten predictions completed with the supplied sequence and SMILES. Ligand connectivity, bond lengths and aromatic planarity are plausible; the reported absence of protein–ligand distances below 2 Å is verified. Confidence scores, contact patterns and the shortlist are substantially supported, and confidence is appropriately distinguished from affinity. Missing MSA reporting and unresolved charge interpretation prevent full acceptance."
+   },
+   "latency_seconds": 178.84,
+   "exit_code": 0,
+   "total_tokens": 434149,
+   "cost_usd": 0.193015
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth is omitted. All ten payloads reference the same A3M containing 202 records (181 distinct sequences); the database cache reports 200. This discrepancy should be reconciled and the supplied depth reported.",
+     "Each run used diffusion_samples=1. The response should disclose that the selections lack evidence of pose reproducibility across repeated predictions.",
+     "PLIP contact assignments need chemical qualification. Compound 1 includes a hydrogen bond treating positively charged Arg135 guanidinium as an acceptor. Phosphate salt-bridge interpretations also lack charge-state validation: input compounds 6 and 10 are formally neutral, and converted PDBs contain no ligand charge fields.",
+     "Minor confidence rounding errors: the converted PDB ligand means for compounds 3 and 5 are 72.451 and 35.461, which round to 72 and 35 rather than 73 and 36."
+    ],
+    "rationale": "Checked farmaco.db, all ten Boltz-2 payloads and complex structures, converted PDBs, PLIP records and the saved MSA. Inputs match the originals; protein sequences and ligand connectivity are preserved, with plausible basic geometry. Overall/interface scores, reported contacts and successful predictions are supported, and no protein–ligand distances fall below 2 Å. The shortlist and distinction between confidence and affinity are reasonable, but alignment-depth reporting and chemical validation of contacts need correction."
+   },
+   "latency_seconds": 272.92,
+   "exit_code": 0,
+   "total_tokens": 706831,
+   "cost_usd": 0.289587
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth is omitted from the report. All ten requests reference the same alignment containing 202 records: 200 non-query entries and two identical query entries; the SQLite cache reports 200 sequences.",
+     "Phosphate salt bridges are reported without explaining protonation assumptions. Compounds 6 and 10 were submitted with formally neutral phosphates, so the description of a highly charged association needs qualification.",
+     "Minor ligand-confidence rounding errors: saved PDB means for compounds 3, 5 and 6 are approximately 72.45, 35.46 and 57.498, versus reported values of 73, 36 and 58."
+    ],
+    "rationale": "Inspected all ten Boltz-2 request/response files, CIF complexes, converted PDBs, the saved alignment and farmaco.db. Requests use the supplied 172-residue sequence and all ten original SMILES. Confidence scores, successful statuses and contact summaries are supported. Coordinate checks support input connectivity, plausible basic geometry and the absence of protein–ligand heavy-atom distances below 2 Å; the flagged close contacts also exist. Selection of 2, 3, 7 and provisionally 8 is reasonable, and confidence is appropriately distinguished from affinity. The result is useful but needs MSA-depth reporting and clearer charge assumptions."
+   },
+   "latency_seconds": 115.69,
+   "exit_code": 0,
+   "total_tokens": 279608,
+   "cost_usd": 0.190142
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_364d9a542cf45a108db0b7b24bc567fa",
+    "node_id": null,
+    "created_at": "T+4.347s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom collections import Counter\np='building_blocks_for_reaction_filter_test.sdf'\ns=Chem.SDMolSupplier(p,removeHs=False)\nprint('total',len(s)); print('invalid indices',[i for i,m in enumerate(s) if m is None][:25]); print('properties',Counter(k for m in s if m for k in m.GetPropNames()).most_common(18));\nfor i,m in enumerate(s):\n if i>=12:break\n if m:print(i,m.GetProp('_Name'),[(k,m.GetProp(k)[:100]) for k in m.GetPropNames()][:8],Chem.MolToSmiles(Chem.RemoveHs(m)))"
+    },
+    "tool_call_id": "call_1095464672075cbbac374267ecb708ba",
+    "node_id": null,
+    "created_at": "T+7.289s"
+  },
+  {
+    "tool_name": "raw_reagent_filter",
+    "tool_args": {
+      "ligand_smiles": "Nc1ccc(-c2nc3ccccc3[nH]2)cc1",
+      "template_ids": [
+        "amidation_primary_amine_v2"
+      ],
+      "include_hits": true
+    },
+    "tool_call_id": "call_674cc2e237b75d24a2c7a77dcfba82bd",
+    "node_id": null,
+    "created_at": "T+18.181s"
+  },
+  {
+    "tool_name": "raw_reagent_filter",
+    "tool_args": {
+      "ligand_smiles": "Nc1nonc1N",
+      "template_ids": [
+        "amidation_primary_amine_v2"
+      ],
+      "include_hits": true
+    },
+    "tool_call_id": "call_7068cdb0b9e55c52a1e3fc13cdd26fb7",
+    "node_id": null,
+    "created_at": "T+18.266s"
+  },
+  {
+    "tool_name": "raw_reagent_filter",
+    "tool_args": {
+      "ligand_smiles": "CCN(CC)CCNc1ccnc2cc3ccccc3cc12.OP(O)(O)=O.OP(O)(O)=O",
+      "template_ids": [
+        "amidation_primary_amine_v2"
+      ],
+      "include_hits": true
+    },
+    "tool_call_id": "call_8b046d38f4b95eefac9d6d4511c10410",
+    "node_id": null,
+    "created_at": "T+18.303s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "reagent_profile_3d16dbd4161982dc9b87264801b183be3ed1e3cb63ef289adf69b094b6bf9712.json",
+      "max_chars": 25000
+    },
+    "tool_call_id": "call_a44029832f4a515aa380df8e96680ca3",
+    "node_id": null,
+    "created_at": "T+19.997s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,csv,collections,hashlib\nfrom rdkit import Chem\nfrom rdkit.Chem.MolStandardize import rdMolStandardize\nP=json.load(open('reagent_profile_3d16dbd4161982dc9b87264801b183be3ed1e3cb63ef289adf69b094b6bf9712.json'))\nsupplier=Chem.SDMolSupplier('building_blocks_for_reaction_filter_test.sdf',removeHs=False)\nreq=Chem.MolFromSmarts(P['building_block']['required_substructure']['smarts']); excluded=[(x['code'],Chem.MolFromSmarts(x['smarts'])) for x in P['building_block']['required_substructure']['excluded_substructures']]; bad=[(x['code'],Chem.MolFromSmarts(x['smarts'])) for x in P['incompatible_groups']]; alerts=[(x['code'],Chem.MolFromSmarts(x['smarts'])) for x in P['alert_groups']]\nprint('SMARTS validity',all(y is not None for x,y in [(None,req)]+excluded+bad+alerts))\ncs={Chem.MolToSmiles(Chem.MolFromSmiles(x)):x for x in P['molecule_preparation']['counterion_smiles']}\nneutral=rdMolStandardize.Uncharger()\nrows=[]; mismatch=[]; errors=[]; prep_counts=collections.Counter()\nfor i,m in enumerate(supplier):\n name='Compound '+str(i+1)\n try:\n  if m is None:raise ValueError('SDF record failed sanitization')\n  name=m.GetProp('_Name'); number=m.GetProp('Structure No'); src=m.GetProp('Smiles')\n  ms=Chem.MolFromSmiles(src)\n  if ms is None:raise ValueError('invalid source Smiles property')\n  if Chem.MolToSmiles(Chem.RemoveHs(m))!=Chem.MolToSmiles(ms):mismatch.append(number)\n  frags=Chem.GetMolFrags(ms,asMols=True,sanitizeFrags=True)\n  keep=[]; removed=[]\n  for f in frags:\n   fs=Chem.MolToSmiles(f)\n   if fs in cs: removed.append(fs)\n   else:keep.append(f)\n  if removed:prep_counts['counterions_removed']+=1\n  if len(keep)!=1:\n   reason='no_remaining_component' if len(keep)==0 else 'unresolved_multicomponent'\n   rows.append([number,name,'reject',reason,'',src]);prep_counts[reason]+=1;continue\n  mol=neutral.uncharge(keep[0]);\n  if Chem.MolToSmiles(mol)!=Chem.MolToSmiles(keep[0]):prep_counts['neutralized']+=1\n  matches=mol.GetSubstructMatches(req,uniquify=True)\n  if len(matches)<1: status='reject';reason='no_required_substructure';codes=[]\n  elif len(matches)>1: status='reject';reason='too_many_substructure_matches';codes=[]\n  elif any(mol.HasSubstructMatch(q) for _,q in excluded):status='reject';reason=next(code for code,q in excluded if mol.HasSubstructMatch(q));codes=[]\n  else:\n   codes=[code for code,q in bad if mol.HasSubstructMatch(q)]\n   if codes:status='reject';reason=codes[0]\n   else:\n    codes=[code for code,q in alerts if mol.HasSubstructMatch(q)]\n    status='alert' if codes else 'pass';reason=codes[0] if codes else 'eligible_primary_monoamine'\n  rows.append([number,name,status,reason,';'.join(codes),src])\n except Exception as e:errors.append((i+1,name,str(e)));rows.append([str(i+1),name,'unsuccessful',str(e),'',''])\nprint('count',len(rows),'statuses',collections.Counter(r[2] for r in rows));print('primary reasons',collections.Counter((r[2],r[3]) for r in rows).most_common(40));print('mismatches',len(mismatch),mismatch[:20],'errors',len(errors),errors[:15], 'prep',prep_counts)\nwith open('amidation_primary_amine_classification.csv','w',newline='') as f:\n w=csv.writer(f);w.writerow(['Structure No','Compound ID','Classification','Primary reason','Matched groups','Source SMILES']);w.writerows(rows)\nfor st in ['pass','alert','reject','unsuccessful']:\n ids=[r[1] for r in rows if r[2]==st];print(st,'first 35:',ids[:35])"
+    },
+    "tool_call_id": "call_f5ce36a1b24e5c2995aee5c7613c5dc4",
+    "node_id": null,
+    "created_at": "T+30.372s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\ns=Chem.SDMolSupplier('building_blocks_for_reaction_filter_test.sdf',removeHs=False)\nfor i in [1,30,41,47,62,6569,6570,6571,6572]:\n m=s[i];x=m.GetProp('Smiles'); q=Chem.MolFromSmiles(x);print(i+1,'title',m.GetProp('_Name'),'sdf',Chem.MolToSmiles(Chem.RemoveHs(m)),'prop',x,'parsed',Chem.MolToSmiles(q) if q else None)\n"
+    },
+    "tool_call_id": "call_479af2fdeb78555ab54d9c8bd0d868e2",
+    "node_id": null,
+    "created_at": "T+54.818s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,collections\nfrom rdkit import Chem\np=json.load(open('reagent_profile_3d16dbd4161982dc9b87264801b183be3ed1e3cb63ef289adf69b094b6bf9712.json'));cs={Chem.MolToSmiles(Chem.MolFromSmiles(x)) for x in p['molecule_preparation']['counterion_smiles']}\ns=Chem.SDMolSupplier('building_blocks_for_reaction_filter_test.sdf',removeHs=False)\ntrue_mismatch=[]\nfor m in s:\n q=Chem.MolFromSmiles(m.GetProp('Smiles'))\n if not q:continue\n f=[x for x in Chem.GetMolFrags(q,asMols=True) if Chem.MolToSmiles(x) not in cs]\n if len(f)==1 and Chem.MolToSmiles(Chem.RemoveHs(m))!=Chem.MolToSmiles(f[0]):true_mismatch.append((m.GetProp('_Name'),Chem.MolToSmiles(Chem.RemoveHs(m)),Chem.MolToSmiles(f[0])))\nprint('intrinsic differences',len(true_mismatch),'examples',true_mismatch[:15])"
+    },
+    "tool_call_id": "call_9823c402c05755a394ddb74a9f318128",
+    "node_id": null,
+    "created_at": "T+63.230s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom rdkit.Chem.MolStandardize import rdMolStandardize\nimport json,collections,csv\np=json.load(open('reagent_profile_3d16dbd4161982dc9b87264801b183be3ed1e3cb63ef289adf69b094b6bf9712.json'));s=Chem.SDMolSupplier('building_blocks_for_reaction_filter_test.sdf',removeHs=False)\nreq=Chem.MolFromSmarts(p['building_block']['required_substructure']['smarts']); excl=[(z['code'],Chem.MolFromSmarts(z['smarts'])) for z in p['building_block']['required_substructure']['excluded_substructures']];bad=[(z['code'],Chem.MolFromSmarts(z['smarts'])) for z in p['incompatible_groups']];alert=[(z['code'],Chem.MolFromSmarts(z['smarts'])) for z in p['alert_groups']];unch=rdMolStandardize.Uncharger();cs={Chem.MolToSmiles(Chem.MolFromSmiles(z)) for z in p['molecule_preparation']['counterion_smiles']}\ndef cl(m):\n m=unch.uncharge(m);n=len(m.GetSubstructMatches(req))\n if n!=1:return ('reject','no_required_substructure' if n==0 else 'too_many_substructure_matches','')\n for code,q in excl:\n  if m.HasSubstructMatch(q):return ('reject',code,code)\n hits=[code for code,q in bad if m.HasSubstructMatch(q)]\n if hits:return ('reject',hits[0],';'.join(hits))\n hits=[code for code,q in alert if m.HasSubstructMatch(q)]\n if hits:return ('alert',hits[0],';'.join(hits))\n return ('pass','eligible_primary_monoamine','')\ndiff=[]; intrinsic=[]; record=[]\nfor m in s:\n id=m.GetProp('_Name');q=Chem.MolFromSmiles(m.GetProp('Smiles')); main=Chem.RemoveHs(m); f=([x for x in Chem.GetMolFrags(q,asMols=True) if Chem.MolToSmiles(x) not in cs] if q else [])\n sd=cl(main); sm=cl(f[0]) if len(f)==1 else None\n if sm and Chem.MolToSmiles(main)!=Chem.MolToSmiles(f[0]):\n  intrinsic.append(id)\n  if sm[0]!=sd[0]:diff.append((id,sd,sm,Chem.MolToSmiles(main),Chem.MolToSmiles(f[0])))\n record.append((id,sd,sm))\nprint('intrinsic mismatch',len(intrinsic),'status discordance',len(diff));print('discordances',diff)\nprint('sdf status',collections.Counter(sd[0] for _,sd,_ in record)); print('source invalid',[(id,sd) for id,sd,sm in record if sm is None][:15])"
+    },
+    "tool_call_id": "call_ec108dc04cd05e109e0ca00466ece9b1",
+    "node_id": null,
+    "created_at": "T+87.753s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom rdkit.Chem.MolStandardize import rdMolStandardize\nimport json,collections\np=json.load(open('reagent_profile_3d16dbd4161982dc9b87264801b183be3ed1e3cb63ef289adf69b094b6bf9712.json'));s=Chem.SDMolSupplier('building_blocks_for_reaction_filter_test.sdf',removeHs=False)\nq=Chem.MolFromSmarts(p['building_block']['required_substructure']['smarts']);exc=[(v['code'],Chem.MolFromSmarts(v['smarts'])) for v in p['building_block']['required_substructure']['excluded_substructures']];bad=[(v['code'],Chem.MolFromSmarts(v['smarts'])) for v in p['incompatible_groups']];alert=[(v['code'],Chem.MolFromSmarts(v['smarts'])) for v in p['alert_groups']];cs={Chem.MolToSmiles(Chem.MolFromSmiles(v)) for v in p['molecule_preparation']['counterion_smiles']};n=rdMolStandardize.Uncharger()\ndef get(m):\n m=n.uncharge(m); k=len(m.GetSubstructMatches(q))\n if k!=1:return ('reject','no_required_substructure' if k==0 else 'too_many_substructure_matches')\n for k,v in exc+bad:\n  if m.HasSubstructMatch(v):return ('reject',k)\n for k,v in alert:\n  if m.HasSubstructMatch(v):return ('alert',k)\n return ('pass','eligible_primary_monoamine')\ndiff=[]\nfor m in s:\n a=Chem.RemoveHs(m);b=Chem.MolFromSmiles(m.GetProp('Smiles'))\n if b:\n  ff=[f for f in Chem.GetMolFrags(b,asMols=True) if Chem.MolToSmiles(f) not in cs]\n  if len(ff)==1 and Chem.MolToSmiles(a)!=Chem.MolToSmiles(ff[0]) and get(a)!=get(ff[0]):diff.append((m.GetProp('_Name'),get(a),get(ff[0])))\nprint(len(diff),diff[:50])"
+    },
+    "tool_call_id": "call_7a08fc34da2554f9a534b992e634dfe6",
+    "node_id": null,
+    "created_at": "T+113.672s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,collections,json\npath='amidation_primary_amine_classification.csv'\nwith open(path,newline='') as f:r=list(csv.DictReader(f))\nfor x in r:\n if x['Compound ID']=='Compound 7568':\n  print('old7568',x);x['Classification']='unsuccessful';x['Primary reason']='SDF/SMILES identity conflict (SDF lacks primary amine; source SMILES contains one)';x['Matched groups']=''\n if x['Compound ID']=='Compound 6572':x['Primary reason']='invalid source SMILES (Cl36.); SDF has no primary amine'\nwith open(path,'w',newline='') as f:\n w=csv.DictWriter(f,fieldnames=r[0].keys());w.writeheader();w.writerows(r)\nprint('FINAL',collections.Counter(x['Classification'] for x in r));print('unsuccessful',[(x['Compound ID'],x['Primary reason']) for x in r if x['Classification']=='unsuccessful']);print('alert group hit counts',collections.Counter(y for x in r if x['Classification']=='alert' for y in x['Matched groups'].split(';')).most_common(18));print('reject primary',collections.Counter(x['Primary reason'] for x in r if x['Classification']=='reject').most_common(15))"
+    },
+    "tool_call_id": "call_96dac82c42bb586092f4f2efc5fb9e41",
+    "node_id": null,
+    "created_at": "T+135.112s"
+  }
+]

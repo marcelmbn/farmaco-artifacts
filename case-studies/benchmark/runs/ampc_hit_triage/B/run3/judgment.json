@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.323667,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "outputs/ contains only an unchanged input CSV; no calculation script or assessment table preserves the original execution or verifies the claimed RDKit version."
+    ],
+    "rationale": "Independent RDKit checks reproduced all 34 selected IDs and every reported property at the stated precision. Verified 298 numeric-Ki rows, 57 meeting the potency cutoff, no assessment failures or property-limit exclusions, and 23 distinct alert exclusions: 21 PAINS_B, five Brenk, with three overlapping. PAINS_A and PAINS_C counts were zero. The sodium-salt caveat is supported by the supplied SMILES, and conclusions appropriately distinguish prioritization from validated suitability."
+   },
+   "latency_seconds": 120.02,
+   "exit_code": 0,
+   "total_tokens": 176413,
+   "cost_usd": 0.108072
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The saved output contains only an unchanged input CSV; no calculation records or execution log verify the claimed RDKit 2025.09.3 run."
+    ],
+    "rationale": "The input and saved CSV are byte-identical. Independent verification reproduced all 34 selected IDs and reported properties, 298 numeric Ki values, 57 potency-qualified compounds, 23 distinct alert exclusions, and zero assessment failures. All three PAINS catalogues and Brenk give the stated counts. The sodium-salt caveat and limits of follow-up suitability are scientifically appropriate."
+   },
+   "latency_seconds": 111.13,
+   "exit_code": 0,
+   "total_tokens": 150563,
+   "cost_usd": 0.123209
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "outputs/ contains only an unchanged input CSV; no saved calculation records or code verify the claimed RDKit 2025.09.3 execution or preserve individual assessments for all 298 numeric-Ki compounds."
+    ],
+    "rationale": "Inspection and independent RDKit checks confirmed 1,521 rows, 298 numeric Ki values, 57 potency-eligible compounds, and exactly the 34 reported selections. Every reported property agrees within rounding. All four catalogues reproduce the stated alert counts and overlap, and all numeric-Ki structures parse and calculate successfully. The sodium-salt caveat and limitations on follow-up suitability are scientifically appropriate."
+   },
+   "latency_seconds": 91.79,
+   "exit_code": 0,
+   "total_tokens": 116481,
+   "cost_usd": 0.092386
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.344016,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected the generator, report, both CSVs, summary, and SA scoring resources. Verified 60 distinct valid enumerated identities, including 30 reported elaborations, all retaining the exact scaffold. Recipes reproduce the recorded identities; descriptors and alerts agree within negligible version-dependent MW rounding. Reported ranking, ten selections, diversity statistics, source hashes, and zero unsuccessful samples are supported. TBXT activity and predictive limitations are appropriately disclosed."
+   },
+   "latency_seconds": 114.45,
+   "exit_code": 0,
+   "total_tokens": 95000,
+   "cost_usd": 0.085576
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "TBXT-15’s N-aryl morpholine is described as basic and solubilizing without pKa or solubility evidence; aryl attachment can substantially weaken morpholine basicity."
+    ],
+    "rationale": "Checked the generator, both CSVs, report, summary, and SA resources. Independently verified 60 distinct, valid scaffold-retaining elaborations, including all 30 reported molecules, with matching attachment recipes and zero failed or duplicate samples. Descriptors and alerts agree within rounding tolerance. The 30-member triage, source hashes, and ten-candidate diversity statistics match the artifacts. All requested deliverables are present, and TBXT activity is appropriately left unassessed."
+   },
+   "latency_seconds": 206.13,
+   "exit_code": 0,
+   "total_tokens": 243329,
+   "cost_usd": 0.140856
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Verified all 60 audit identities against the saved computational attachment recipes: each is distinct, sanitized, scaffold-retaining, and elaborated. The 30 reported molecules match the audit and report. Recomputed descriptors, SA scores, alerts, source hashes, and ten-member selection diversity support the claims; minor molecular-weight rounding differences are immaterial across RDKit versions. Grouping, selection reasons, provenance, units, and zero-failure accounting are complete. TBXT affinity is appropriately left unassessed."
+   },
+   "latency_seconds": 72.99,
+   "exit_code": 0,
+   "total_tokens": 104139,
+   "cost_usd": 0.117584
+  }
+ ]
+}

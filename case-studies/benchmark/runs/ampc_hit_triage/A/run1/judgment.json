@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.396141,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved CSV exactly matches the input. Inspection of farmaco.db and independent RDKit verification confirmed all 298 numeric-Ki assessments, every reported selected ID and property, and screening against all three PAINS catalogues plus Brenk. All 57 compounds with Ki ≤ 50 µM pass MW/logP limits; 23 have alerts, leaving exactly 34 selections. Alert counts and overlaps match, and no assessments failed. QED is appropriately descriptive, and the conclusions clearly distinguish follow-up eligibility from validated potency or established developability."
+   },
+   "latency_seconds": 103.83,
+   "exit_code": 0,
+   "total_tokens": 115277,
+   "cost_usd": 0.138941
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The input CSV and saved copy are identical. The read-only SQLite database contains successful descriptor and alert results for all 298 compounds with numeric Ki, using PAINS_A/B/C and Brenk. All 34 reported IDs, Ki values, rounded properties, selection counts, and alert overlaps agree with the artifacts. The specified thresholds are applied correctly, QED is appropriately descriptive, and the conclusions clearly distinguish follow-up eligibility from validated potency or developability."
+   },
+   "latency_seconds": 106.27,
+   "exit_code": 0,
+   "total_tokens": 141632,
+   "cost_usd": 0.091309
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The input CSV and saved copy are identical. outputs/farmaco.db records the correct structures, descriptor methods, all three PAINS catalogues and Brenk, with successful assessments for all 298 numeric-Ki compounds. Verified the 57 compounds meeting Ki ≤ 50 µM, 23 alert exclusions, and all 34 selected IDs and reported properties. Independent RDKit checks of those 57 reproduced every descriptor and alert count exactly, including 21 PAINS_B positives, five Brenk positives and three overlapping compounds. QED is appropriately reported without an invented cutoff, and the conclusions distinguish screening eligibility from validated potency or broader suitability."
+   },
+   "latency_seconds": 145.9,
+   "exit_code": 0,
+   "total_tokens": 155260,
+   "cost_usd": 0.165891
+  }
+ ]
+}

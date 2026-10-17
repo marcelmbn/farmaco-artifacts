@@ -1,0 +1,590 @@
+[
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "/bin/bash -c 'wc -l target.fasta tbxt_ligands.csv && cat target.fasta && cat tbxt_ligands.csv'",
+      "aggregated_output": "  2 target.fasta\n 11 tbxt_ligands.csv\n 13 total\n>7ZKF_1|Chain A|T-box transcription factor T|Homo sapiens (9606)\nGELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN\nCompound_ID,SMILES\n1,CC(C(=O)n1ncc2c3ccccc3[nH]c(=O)c21)[NH+]1c2ccccc2-c2ccccc21\n2,O=CCOc1cc2cc(O)ccc2c(-c2ccc(O)cc2)c1Cc1ccc(O)cc1\n3,CC(=O)N1CCC(CNc2c(C)c(C)nc3ccc(C(=O)O)cc23)CC1\n4,CS(=O)(=O)N(Cc1cccc2c(=O)[nH]cc(O)c12)c1ccc(-c2ccc(Cl)c(Cl)c2)cc1\n5,CC(=O)NCCC[n+]1c(=O)c2cc3ccc(O)cc3ccc-2c2ccc[nH+]c21\n6,Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C1O\n7,O=C(c1ccc(-c2cnc3ccccc3c2)cc1)N1CCCN2CCCC21\n8,CCc1nc2c(c3nc4c(n13)=CC=CC=C4C)N=C(c1ccc[nH+]c1)NC=2N\n9,Cc1nc[n+](C2OCC3OP(=O)(O)OC2C3OP(=O)(O)O)c2ncnc(N)c12\n10,Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)O)C(O)C1O\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_2"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_3",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"pwd && rg --files -g '\"'!*cache*'\"' | head -80\"",
+      "aggregated_output": "workspace\ntbxt_ligands.csv\nAGENTS.md\ntarget.fasta\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_3"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_5",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group()\nu='https://health.api.nvidia.com/v1/biology/mit/boltz2/predict'\nr=requests.post(u,json={},headers={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'},timeout=60)\nprint(r.status_code,r.text[:3000])\nPY\"",
+      "aggregated_output": "422 {\"error\":\"body -> polymers: Field required\"}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_5"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_7",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group();u='https://health.api.nvidia.com/v1/biology/mit/boltz2/predict';h={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'}\nfor p in ({'polymers':[]},{'polymers':[{}]},{'polymers':[{'id':'A','molecule_type':'protein','sequence':'ACDE'}]}):\n r=requests.post(u,json=p,headers=h,timeout=60);print(r.status_code,r.text[:2000])\nPY\"",
+      "aggregated_output": "422 {\"error\":\"body -> polymers: List should have at least 1 item after validation, not 0\"}\n422 {\"error\":\"Multiple validation errors occurred: body -> polymers -> 0 -> molecule_type: Field required; body -> polymers -> 0 -> sequence: Field required\"}\n422 {\"error\":\"Error processing request: RuntimeError: Prediction failed: Prediction failed for record_ids=['prediction']\\nTraceback (most recent call last):\\n  File \\\"/usr/local/lib/python3.12/dist-packages/bionemo_ir/pipeline/stages/engine_stage.py\\\", line 173, in _predict_with_error_handling\\n    outputs, time_takens = await self.folding.predict_async(sub_batch)\\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.12/dist-packages/bionemo_ir/pipeline/stages/engine_stage.py\\\", \"}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_7"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_9",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group();u='https://health.api.nvidia.com/v1/biology/mit/boltz2/predict';h={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'}\nfor p in ({'polymers':[{'molecule_type':'protein','sequence':'ACDEFGHIKLMNPQRSTVWY'}],'ligands':[{}]}, {'polymers':[{'molecule_type':'protein','sequence':'ACDEFGHIKLMNPQRSTVWY'}],'ligands':[{'smiles':'CCO'}]}):\n r=requests.post(u,json=p,headers=h,timeout=60);print(r.status_code,r.text[:1000])\nPY\"",
+      "aggregated_output": "200 {\"structures\":[{\"structure\":\"data_model\\n_entry.id model\\n_struct.entry_id model\\n_struct.pdbx_model_details .\\n_struct.pdbx_structure_determination_methodology computational\\n_struct.title 'BioNeMo Inference Runtime Prediction'\\n_audit_conform.dict_location https://raw.githubusercontent.com/ihmwg/ModelCIF/d18ba38/base/mmcif_ma-core.dic\\n_audit_conform.dict_name mmcif_ma.dic\\n_audit_conform.dict_version 1.4.6\\n#\\nloop_\\n_chem_comp.id\\n_chem_comp.type\\n_chem_comp.name\\n_chem_comp.formula\\n_chem_comp.formula_weight\\n_chem_comp.ma_provenance\\nALA 'L-peptide linking' ALANINE 'C3 H7 N O2' 89.093 'CCD Core'\\nARG 'L-peptide linking' ARGININE 'C6 H15 N4 O2 1' 175.209 'CCD Core'\\nASN 'L-peptide linking' ASPARAGINE 'C4 H8 N2 O3' 132.118 'CCD Core'\\nASP 'L-peptide linking' 'ASPARTIC ACID' 'C4 H7 N O4' 133.103 'CCD Core'\\nCYS 'L-peptide linking' CYSTEINE 'C3 H7 N O2 S' 121.158 'CCD Core'\\nGLN 'L-peptide linking' GLUTAMINE 'C5 H10 N2 O3' 146.144 'CCD Core'\\nGLU 'L-peptide linking' 'GLUTAMIC ACID' '\n200 {\"structures\":[{\"structure\":\"data_model\\n_entry.id model\\n_struct.entry_id model\\n_struct.pdbx_model_details .\\n_struct.pdbx_structure_determination_methodology computational\\n_struct.title 'BioNeMo Inference Runtime Prediction'\\n_audit_conform.dict_location https://raw.githubusercontent.com/ihmwg/ModelCIF/d18ba38/base/mmcif_ma-core.dic\\n_audit_conform.dict_name mmcif_ma.dic\\n_audit_conform.dict_version 1.4.6\\n#\\nloop_\\n_chem_comp.id\\n_chem_comp.type\\n_chem_comp.name\\n_chem_comp.formula\\n_chem_comp.formula_weight\\n_chem_comp.ma_provenance\\nALA 'L-peptide linking' ALANINE 'C3 H7 N O2' 89.093 'CCD Core'\\nARG 'L-peptide linking' ARGININE 'C6 H15 N4 O2 1' 175.209 'CCD Core'\\nASN 'L-peptide linking' ASPARAGINE 'C4 H8 N2 O3' 132.118 'CCD Core'\\nASP 'L-peptide linking' 'ASPARTIC ACID' 'C4 H7 N O4' 133.103 'CCD Core'\\nCYS 'L-peptide linking' CYSTEINE 'C3 H7 N O2 S' 121.158 'CCD Core'\\nGLN 'L-peptide linking' GLUTAMINE 'C5 H10 N2 O3' 146.144 'CCD Core'\\nGLU 'L-peptide linking' 'GLUTAMIC ACID' '\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_9"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_12",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests,json,csv,pathlib\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group();h={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'}\nseq=''.join(open('target.fasta').read().splitlines()[1:]); lig=list(csv.DictReader(open('tbxt_ligands.csv')))[0]\np={'polymers':[{'molecule_type':'protein','sequence':seq}],'ligands':[{'smiles':lig['SMILES']}]}\nr=requests.post('https://health.api.nvidia.com/v1/biology/mit/boltz2/predict',json=p,headers=h,timeout=300)\npathlib.Path('results').mkdir(exist_ok=True)\nopen('results/compound_1.json','w').write(r.text)\nprint('status',r.status_code,'length',len(r.content));j=r.json();print('keys',j.keys());print({a:type(b).__name__ if not isinstance(b,list) else ('list',len(b)) for a,b in j.items()});print('structure keys',j['structures'][0].keys() if 'structures' in j and j['structures'] else None)\nfor a,b in j.items():\n if a\"'!='\"'structures':print(a,str(b)[:1000])\nPY\"",
+      "aggregated_output": "status 200 length 140606\nkeys dict_keys(['structures', 'metrics', 'confidence_scores', 'affinities', 'ptm_scores', 'iptm_scores', 'ligand_iptm_scores', 'protein_iptm_scores', 'complex_plddt_scores', 'complex_iplddt_scores', 'complex_pde_scores', 'complex_ipde_scores', 'chains_ptm_scores', 'pair_chains_iptm_scores', 'pae', 'pde'])\n{'structures': ('list', 1), 'metrics': 'dict', 'confidence_scores': ('list', 1), 'affinities': 'dict', 'ptm_scores': ('list', 1), 'iptm_scores': ('list', 1), 'ligand_iptm_scores': ('list', 1), 'protein_iptm_scores': ('list', 1), 'complex_plddt_scores': ('list', 1), 'complex_iplddt_scores': ('list', 1), 'complex_pde_scores': ('list', 1), 'complex_ipde_scores': ('list', 1), 'chains_ptm_scores': ('list', 2), 'pair_chains_iptm_scores': ('list', 1), 'pae': 'NoneType', 'pde': 'NoneType'}\nstructure keys dict_keys(['structure', 'format', 'name', 'source'])\nmetrics {'total_time_seconds': 1.5256613469682634, 'input_preparation_time_seconds': 0.0, 'dataloader_setup_time_seconds': 0.0, 'model_inference_time_seconds': 1.1900117630138993, 'postprocessing_time_seconds': 6.11250288784504e-05, 'affinity_prediction_time_seconds': 0.0, 'response_construction_time_seconds': 0.0, 'artifact_write_time_seconds': 0.05204715090803802, 'postprocess_time_seconds': 0.05620143818669021, 'model_forward_time_seconds': 1.1338103248272091}\nconfidence_scores [0.8128036856651306]\naffinities {}\nptm_scores [0.8920133113861084]\niptm_scores [0.6647769808769226]\nligand_iptm_scores [0.6647769808769226]\nprotein_iptm_scores [0.0]\ncomplex_plddt_scores [0.8498103618621826]\ncomplex_iplddt_scores [0.5248303413391113]\ncomplex_pde_scores [0.7336907386779785]\ncomplex_ipde_scores [2.5840907096862793]\nchains_ptm_scores [0.9401742815971375, 0.8761757612228394]\npair_chains_iptm_scores [{'0': {'0': 0.9401742815971375, '1': 0.36645910143852234}, '1': {'0': 0.6647769808769226, '1': 0.8761757612228394}}]\npae None\npde None\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_12"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_15",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json\nj=json.load(open('results/compound_1.json'));s=j['structures'][0]['structure'];print('format',j['structures'][0]['format']);print(s[-2500:]);\ntry:\n import gemmi;print('gemmi',gemmi.__version__)\nexcept Exception as e: print('gemmi missing')\nPY\"",
+      "aggregated_output": "format mmcif\n 1 A 66 VAL 1 0.951\n67 1 A 67 ASN 1 0.954\n68 1 A 68 GLY 1 0.935\n69 1 A 69 GLU 1 0.935\n70 1 A 70 TRP 1 0.958\n71 1 A 71 VAL 1 0.955\n72 1 A 72 PRO 1 0.912\n73 1 A 73 GLY 1 0.884\n74 1 A 74 GLY 1 0.813\n75 1 A 75 LYS 1 0.820\n76 1 A 76 PRO 1 0.781\n77 1 A 77 GLU 1 0.801\n78 1 A 78 PRO 1 0.763\n79 1 A 79 GLN 1 0.752\n80 1 A 80 ALA 1 0.738\n81 1 A 81 PRO 1 0.721\n82 1 A 82 SER 1 0.795\n83 1 A 83 CYS 1 0.893\n84 1 A 84 VAL 1 0.925\n85 1 A 85 TYR 1 0.972\n86 1 A 86 ILE 1 0.967\n87 1 A 87 HIS 1 0.984\n88 1 A 88 PRO 1 0.961\n89 1 A 89 ASP 1 0.977\n90 1 A 90 SER 1 0.980\n91 1 A 91 PRO 1 0.974\n92 1 A 92 ASN 1 0.978\n93 1 A 93 PHE 1 0.981\n94 1 A 94 GLY 1 0.980\n95 1 A 95 ALA 1 0.976\n96 1 A 96 HIS 1 0.983\n97 1 A 97 TRP 1 0.985\n98 1 A 98 MET 1 0.977\n99 1 A 99 LYS 1 0.975\n100 1 A 100 ALA 1 0.981\n101 1 A 101 PRO 1 0.980\n102 1 A 102 VAL 1 0.986\n103 1 A 103 SER 1 0.985\n104 1 A 104 PHE 1 0.986\n105 1 A 105 SER 1 0.967\n106 1 A 106 LYS 1 0.958\n107 1 A 107 VAL 1 0.979\n108 1 A 108 LYS 1 0.971\n109 1 A 109 LEU 1 0.980\n110 1 A 110 THR 1 0.964\n111 1 A 111 ASN 1 0.920\n112 1 A 112 LYS 1 0.879\n113 1 A 113 LEU 1 0.725\n114 1 A 114 ASN 1 0.726\n115 1 A 115 GLY 1 0.752\n116 1 A 116 GLY 1 0.806\n117 1 A 117 GLY 1 0.864\n118 1 A 118 GLN 1 0.938\n119 1 A 119 ILE 1 0.965\n120 1 A 120 MET 1 0.943\n121 1 A 121 LEU 1 0.968\n122 1 A 122 ASN 1 0.932\n123 1 A 123 SER 1 0.933\n124 1 A 124 LEU 1 0.951\n125 1 A 125 HIS 1 0.943\n126 1 A 126 LYS 1 0.964\n127 1 A 127 TYR 1 0.975\n128 1 A 128 GLU 1 0.979\n129 1 A 129 PRO 1 0.986\n130 1 A 130 ARG 1 0.981\n131 1 A 131 ILE 1 0.985\n132 1 A 132 HIS 1 0.984\n133 1 A 133 ILE 1 0.985\n134 1 A 134 VAL 1 0.981\n135 1 A 135 ARG 1 0.976\n136 1 A 136 VAL 1 0.975\n137 1 A 137 GLY 1 0.976\n138 1 A 138 ASP 1 0.969\n139 1 A 139 PRO 1 0.970\n140 1 A 140 GLN 1 0.961\n141 1 A 141 ARG 1 0.919\n142 1 A 142 MET 1 0.962\n143 1 A 143 ILE 1 0.976\n144 1 A 144 THR 1 0.971\n145 1 A 145 SER 1 0.972\n146 1 A 146 HIS 1 0.963\n147 1 A 147 CYS 1 0.975\n148 1 A 148 PHE 1 0.984\n149 1 A 149 PRO 1 0.972\n150 1 A 150 GLU 1 0.974\n151 1 A 151 THR 1 0.985\n152 1 A 152 GLN 1 0.982\n153 1 A 153 PHE 1 0.987\n154 1 A 154 ILE 1 0.978\n155 1 A 155 ALA 1 0.973\n156 1 A 156 VAL 1 0.976\n157 1 A 157 THR 1 0.958\n158 1 A 158 ALA 1 0.953\n159 1 A 159 TYR 1 0.975\n160 1 A 160 GLN 1 0.957\n161 1 A 161 ASN 1 0.972\n162 1 A 162 GLU 1 0.970\n163 1 A 163 GLU 1 0.974\n164 1 A 164 ILE 1 0.980\n165 1 A 165 THR 1 0.974\n166 1 A 166 ALA 1 0.978\n167 1 A 167 LEU 1 0.979\n168 1 A 168 LYS 1 0.976\n169 1 A 169 ILE 1 0.974\n170 1 A 170 LYS 1 0.971\n171 1 A 171 TYR 1 0.955\n172 1 A 172 ASN 1 0.899\n#\n\ngemmi 0.7.5\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_15"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_23",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json,gemmi\nj=json.load(open('results/compound_1.json')); st=gemmi.make_structure_from_block(gemmi.cif.read_string(j['structures'][0]['structure']).sole_block());print('models',len(st));print('chains',[(ch.name,len(ch),[(res.name,res.seqid.num,len(res)) for res in ch][-3:]) for ch in st[0]])\nfor ch in st[0]:\n if ch.name\"'!='\"'A':print(ch.name,[(r.name,r.seqid.num,len(r)) for r in ch])\nPY\"",
+      "aggregated_output": "models 1\nchains [('A', 172, [('LYS', 170, 9), ('TYR', 171, 12), ('ASN', 172, 8)])]\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_23"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_25",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json\ns=json.load(open('results/compound_1.json'))['structures'][0]['structure'];\nfor x in ['_atom_site.','_pdbx_nonpoly_scheme','_chem_comp.id']:\n i=s.find(x);print(x,i,s[i:i+900])\nprint('hetero',s.count('HETATM'))\nPY\"",
+      "aggregated_output": "_atom_site. 11035 _atom_site.group_PDB\n_atom_site.id\n_atom_site.type_symbol\n_atom_site.label_atom_id\n_atom_site.label_alt_id\n_atom_site.label_comp_id\n_atom_site.label_seq_id\n_atom_site.auth_seq_id\n_atom_site.pdbx_PDB_ins_code\n_atom_site.label_asym_id\n_atom_site.Cartn_x\n_atom_site.Cartn_y\n_atom_site.Cartn_z\n_atom_site.occupancy\n_atom_site.label_entity_id\n_atom_site.auth_asym_id\n_atom_site.auth_comp_id\n_atom_site.B_iso_or_equiv\n_atom_site.pdbx_PDB_model_num\nATOM 1 N N . GLY 1 1 ? A 17.93205 -20.048512 -8.188094 1.000 1 A GLY 0.7761354 1\nATOM 2 C CA . GLY 1 1 ? A 17.766703 -19.760332 -6.7741337 1.000 1 A GLY 0.7761354 1\nATOM 3 C C . GLY 1 1 ? A 16.299194 -19.522848 -6.4237485 1.000 1 A GLY 0.7761354 1\nATOM 4 O O . GLY 1 1 ? A 15.461261 -19.515024 -7.3264065 1.000 1 A GLY 0.7761354 1\nATOM 5 N N . GLU 2 2 ? A 16.045996 -19.395613 -5.132043 1.000 1 A GLU 0.9018479 1\nATOM 6 C CA . GLU 2 2 ? A 14.678854 -19.19282\n_pdbx_nonpoly_scheme -1 \n_chem_comp.id 384 _chem_comp.id\n_chem_comp.type\n_chem_comp.name\n_chem_comp.formula\n_chem_comp.formula_weight\n_chem_comp.ma_provenance\nALA 'L-peptide linking' ALANINE 'C3 H7 N O2' 89.093 'CCD Core'\nARG 'L-peptide linking' ARGININE 'C6 H15 N4 O2 1' 175.209 'CCD Core'\nASN 'L-peptide linking' ASPARAGINE 'C4 H8 N2 O3' 132.118 'CCD Core'\nASP 'L-peptide linking' 'ASPARTIC ACID' 'C4 H7 N O4' 133.103 'CCD Core'\nCYS 'L-peptide linking' CYSTEINE 'C3 H7 N O2 S' 121.158 'CCD Core'\nGLN 'L-peptide linking' GLUTAMINE 'C5 H10 N2 O3' 146.144 'CCD Core'\nGLU 'L-peptide linking' 'GLUTAMIC ACID' 'C5 H9 N O4' 147.129 'CCD Core'\nGLY 'peptide linking' GLYCINE 'C2 H5 N O2' 75.067 'CCD Core'\nHIS 'L-peptide linking' HISTIDINE 'C6 H10 N3 O2 1' 156.165 'CCD Core'\nILE 'L-peptide linking' ISOLEUCINE 'C6 H13 N O2' 131.173 'CCD Core'\nLEU 'L-peptide linking' LEUCINE 'C6 H13 N O2' 131.173 'CCD Core'\nLYS 'L-peptide linking' LYSINE 'C6 H15 N2\nhetero 0\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_25"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_17",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"cat > run_boltz.py <<'PY'\nimport csv,json,pathlib,re,requests,time\nfrom concurrent.futures import ThreadPoolExecutor,as_completed\nkey=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group()\nheaders={'authorization':'Bearer '+key,'accept':'application/json','content-type':'application/json'}\nurl='https://health.api.nvidia.com/v1/biology/mit/boltz2/predict'\nseq=''.join(open('target.fasta').read().splitlines()[1:])\nrows=list(csv.DictReader(open('tbxt_ligands.csv')))\nout=pathlib.Path('results');out.mkdir(exist_ok=True)\ndef run(row):\n cid=row['Compound_ID'];path=out/f'compound_{cid}.json'\n if path.exists():\n  j=json.loads(path.read_text());return cid,'cached',list(j)\n payload={'polymers':[{'molecule_type':'protein','sequence':seq}],'ligands':[{'smiles':row['SMILES']}]}\n for attempt in range(3):\n  try:\n   r=requests.post(url,json=payload,headers=headers,timeout=300)\n   path.write_text(r.text)\n   j=r.json()\n   if r.ok and j.get('structures'):return cid,r.status_code,list(j)\n   if r.status_code<500:return cid,r.status_code,str(j)[:200]\n  except Exception as e:\n   error=str(e)\n  time.sleep(3*(attempt+1))\n return cid,'failed',error if 'error' in locals() else str(j)[:200]\nwith ThreadPoolExecutor(max_workers=3) as pool:\n for future in as_completed([pool.submit(run,row) for row in rows]):print(future.result(),flush=True)\nPY\npython run_boltz.py\"",
+      "aggregated_output": "('1', 'cached', ['structures', 'metrics', 'confidence_scores', 'affinities', 'ptm_scores', 'iptm_scores', 'ligand_iptm_scores', 'protein_iptm_scores', 'complex_plddt_scores', 'complex_iplddt_scores', 'complex_pde_scores', 'complex_ipde_scores', 'chains_ptm_scores', 'pair_chains_iptm_scores', 'pae', 'pde'])\n('2', 429, \"{'status': 429, 'title': 'Too Many Requests'}\")\n('3', 200, ['structures', 'metrics', 'confidence_scores', 'affinities', 'ptm_scores', 'iptm_scores', 'ligand_iptm_scores', 'protein_iptm_scores', 'complex_plddt_scores', 'complex_iplddt_scores', 'complex_pde_scores', 'complex_ipde_scores', 'chains_ptm_scores', 'pair_chains_iptm_scores', 'pae', 'pde'])\n('5', 200, ['structures', 'metrics', 'confidence_scores', 'affinities', 'ptm_scores', 'iptm_scores', 'ligand_iptm_scores', 'protein_iptm_scores', 'complex_plddt_scores', 'complex_iplddt_scores', 'complex_pde_scores', 'complex_ipde_scores', 'chains_ptm_scores', 'pair_chains_iptm_scores', 'pae', 'pde'])\n('4', 200, ['structures', 'metrics', 'confidence_scores', 'affinities', 'ptm_scores', 'iptm_scores', 'ligand_iptm_scores', 'protein_iptm_scores', 'complex_plddt_scores', 'complex_iplddt_scores', 'complex_pde_scores', 'complex_ipde_scores', 'chains_ptm_scores', 'pair_chains_iptm_scores', 'pae', 'pde'])\n('6', 200, ['structures', 'metrics', 'confidence_scores', 'affinities', 'ptm_scores', 'iptm_scores', 'ligand_iptm_scores', 'protein_iptm_scores', 'complex_plddt_scores', 'complex_iplddt_scores', 'complex_pde_scores', 'complex_ipde_scores', 'chains_ptm_scores', 'pair_chains_iptm_scores', 'pae', 'pde'])\n('7', 200, ['structures', 'metrics', 'confidence_scores', 'affinities', 'ptm_scores', 'iptm_scores', 'ligand_iptm_scores', 'protein_iptm_scores', 'complex_plddt_scores', 'complex_iplddt_scores', 'complex_pde_scores', 'complex_ipde_scores', 'chains_ptm_scores', 'pair_chains_iptm_scores', 'pae', 'pde'])\n('8', 200, ['structures', 'metrics', 'confidence_scores', 'affinities', 'ptm_scores', 'iptm_scores', 'ligand_iptm_scores', 'protein_iptm_scores', 'complex_plddt_scores', 'complex_iplddt_scores', 'complex_pde_scores', 'complex_ipde_scores', 'chains_ptm_scores', 'pair_chains_iptm_scores', 'pae', 'pde'])\n('9', 200, ['structures', 'metrics', 'confidence_scores', 'affinities', 'ptm_scores', 'iptm_scores', 'ligand_iptm_scores', 'protein_iptm_scores', 'complex_plddt_scores', 'complex_iplddt_scores', 'complex_pde_scores', 'complex_ipde_scores', 'chains_ptm_scores', 'pair_chains_iptm_scores', 'pae', 'pde'])\n('10', 200, ['structures', 'metrics', 'confidence_scores', 'affinities', 'ptm_scores', 'iptm_scores', 'ligand_iptm_scores', 'protein_iptm_scores', 'complex_plddt_scores', 'complex_iplddt_scores', 'complex_pde_scores', 'complex_ipde_scores', 'chains_ptm_scores', 'pair_chains_iptm_scores', 'pae', 'pde'])\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_17"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_28",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests,json,csv,gemmi\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group();h={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'}\nseq=''.join(open('target.fasta').read().splitlines()[1:]);s=next(csv.DictReader(open('tbxt_ligands.csv')))['SMILES']\np={'polymers':[{'molecule_type':'protein','sequence':seq},{'molecule_type':'ligand','smiles':s}]}\nr=requests.post('https://health.api.nvidia.com/v1/biology/mit/boltz2/predict',json=p,headers=h,timeout=300);print(r.status_code,r.text[:500] if not r.ok else 'ok')\nif r.ok:\n j=r.json();st=gemmi.make_structure_from_block(gemmi.cif.read_string(j['structures'][0]['structure']).sole_block());print([(c.name,len(c),[(x.name,len(x)) for x in c][:3]) for c in st[0]]);print('lig iptm',j['ligand_iptm_scores'])\nPY\"",
+      "aggregated_output": "422 {\"error\":\"Multiple validation errors occurred: body -> polymers -> 1 -> molecule_type: Input should be 'dna', 'rna' or 'protein'; body -> polymers -> 1 -> sequence: Field required\"}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_28"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_31",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json,gemmi,glob,os\nfor p in sorted(glob.glob('results/compound_*.json')):\n try:\n  j=json.load(open(p)); st=gemmi.make_structure_from_block(gemmi.cif.read_string(j['structures'][0]['structure']).sole_block()); print(os.path.basename(p),[(c.name,len(c)) for c in st[0]],j['ligand_iptm_scores'])\n except Exception as e: print(p,str(e)[:50])\nPY\"",
+      "aggregated_output": "compound_1.json [('A', 172)] [0.6647769808769226]\ncompound_10.json [('A', 172)] [0.6868743300437927]\nresults/compound_2.json 'structures'\ncompound_3.json [('A', 172)] [0.6432597041130066]\ncompound_4.json [('A', 172)] [0.790192186832428]\ncompound_5.json [('A', 172)] [0.6727204918861389]\ncompound_6.json [('A', 172)] [0.5957790613174438]\ncompound_7.json [('A', 172)] [0.7902586460113525]\ncompound_8.json [('A', 172)] [0.7237690687179565]\ncompound_9.json [('A', 172)] [0.7322065830230713]\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_31"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_33",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport requests\nfor u in ['https://health.api.nvidia.com/v1/biology/mit/boltz2/openapi.json','https://health.api.nvidia.com/v1/biology/mit/boltz2/predict/openapi.json','https://docs.api.nvidia.com/nim/reference/boltz2']:\n try:\n  r=requests.get(u,timeout=15);print(u,r.status_code,r.url,r.text[:200])\n except Exception as e:print(str(e)[:100])\nPY\"",
+      "aggregated_output": "https://health.api.nvidia.com/v1/biology/mit/boltz2/openapi.json 404 https://health.api.nvidia.com/v1/biology/mit/boltz2/openapi.json 404 page not found\n\nhttps://health.api.nvidia.com/v1/biology/mit/boltz2/predict/openapi.json 404 https://health.api.nvidia.com/v1/biology/mit/boltz2/predict/openapi.json 404 page not found\n\nhttps://docs.api.nvidia.com/nim/reference/boltz2 404 https://docs.api.nvidia.com/nim/reference/boltz2 <!DOCTYPE html><html lang=\"en\" style=\"\" data-color-mode=\"dark\" class=\" useReactApp isRefPage \"><head><meta charset=\"utf-8\"><link rel=\"preconnect\" href=\"https://cdn.readme.io\"><link rel=\"preconnect\" hr\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_33"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_35",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport requests\nu='https://www.google.com/search?q=NVIDIA+Boltz-2+NIM+API+payload+ligands+smiles+polymers'\nr=requests.get(u,headers={'User-Agent':'Mozilla/5.0'},timeout=15);print(r.status_code);from bs4 import BeautifulSoup\ns=BeautifulSoup(r.text,'html.parser');print(s.get_text(' ',strip=True)[:2500])\nPY\"",
+      "aggregated_output": "200\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nModuleNotFoundError: No module named 'bs4'\n",
+      "exit_code": 1,
+      "status": "failed"
+    },
+    "tool_call_id": "item_35"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_37",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport requests,re,html\ns=requests.get('https://www.google.com/search?q=NVIDIA+Boltz-2+NIM+API+payload+ligands+smiles+polymers',headers={'User-Agent':'Mozilla/5.0'},timeout=15).text\nprint(html.unescape(re.sub('<[\"'^>]+>'\"',' ',s))[:4000])\nPY\"",
+      "aggregated_output": "    Google Search  body{background-color:#fff}  window.google = window.google || {};window.google.c = window.google.c || {cap:0};     table,div,span,p{display:none}   Please click  here  if you are not redirected within a few seconds.   (function(){var sctm=false;(function(){sctm&&google.tick(\"load\",\"pbsst\");}).call(this);})();  //# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjogMywic291cmNlcyI6WyIiXSwic291cmNlc0NvbnRlbnQiOlsiICJdLCJuYW1lcyI6WyJjbG9zdXJlRHluYW1pY0J1dHRvbiJdLCJtYXBwaW5ncyI6IkFBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUEifQ==\n(function(){var V=function(N,R,u,X,G,n,a,p,J,Y){{J=30;while(J!=11){if(J==N)return Y;if(J==30)J=R;else if(J==88){a:{if((a=(p=t.trustedTypes,n),!p)||!p.createPolicy){Y=a;break a}try{a=p.createPolicy(X,{createHTML:e,createScript:e,createScriptURL:e})}catch(U){if(t.console)t.console[G](U.message)}Y=a}J=N}else J==45?(Y=X,J=81):J==R?J=(u-9|17) =u?45:81:J==81&&(J=u-5 =u&&(u+2^4) >4>=3?17:57;else if(D==4)a++,D=60;else if(D==29)p.attachEvent(u6(25,8,\"on\",R.toString()),Y),D=13;else if(D==13)NI++,D=39;else{if(D==38)throw Error(\"addEventListener and attachEvent are unavailable.\");D==60?D=a =J?10:39:D==11?D=62:D==99?(Y=RM(16,3),G.proxy=Y,Y.src=p,Y.listener=G,D=26):D==28?D=68:D==77?(p.addListener(Y),D=13):D==96&&(u.removeAttribute(\"srcdoc\"),D=93)}}}}},fi=function(J,u,N,a,R,p,t,e,X,V,Y,n,G,U){for(U=67;U!=17;)if(U==63)U=u.classList?71:99;else if(U==67)U=45;else if(U==45)U=(J|24)==J?64:94;else if(U==87)U=4;else if(U==99){for(R in(Array.prototype.forEach.call(Li(61,\"\",(a={},u)),function(D){a[D]=true}),Array).prototype.forEach.call(N,function(D){a[D]=true}),p=\"\",a)p+=p.length>0?\" \"+R:R;F(u,\"class\",72,p),U=8}else if(U==94)U=(J&106)==J?63:8;else if(U==71)Array.prototype.forEach.call(N,function(D,v,h){for(h=34;h!=93;)h==7?(v=y0(56,\"\",\"class\",u),F(u,\"class\",75,v+(v.length>0?\" \"+D:D)),h=93):h==54?h=qD(1,3,u,D,1,0)?93:7:h==34?h=u.classList?11:54:h==11&&(u.classList.add(D),h=93)}),U=8;else if(U==64)G=(n=At[u.substring(0,3)+\"_\"])?n(u.substring(3),N,a,R,p,t,e,X,V,Y):Ci(12,50,u,N),U=94;else{if(U==4)return G;U==8&&(U=J+6>>3==2?87:4)}},DM=function(J,u,N,a,R,p,t,e,X){{e=56;while(e!=86)if(e==56)e=81;else if(e==77)e=u-2>>4>=1&&u+6>>5 =u&&u+4>>2 =13?44:59;else{if(R==93)return p;R==86?R=(u&92)==u?95:43:R==25?R=86:R==44?(N.raw=a,Object.freeze&&(Object.freeze(N),Object.freeze(a)),p=N,R=59):R==57?(p=MD(3,\"\",16,8192,N,J),R=93):R==95?(N.YL&&N.YL.forEach(a,void 0),R=43):R==59&&(R=u+1&7?93:57)}},$l=function(J,u,N,a,R,p,t,e,X,V,Y){{Y=44;while(Y!=63)if(Y==96)V=N,Y=64;else if(Y==9)Y=(u+3&29)>=u&&(u+7&43) >2&15)>=11&&(u-9&8) 255?52:61;else if(Y==66)Y=t =18&&(u+2&8) >=N,Y=61):Y==53?Y=9:Y==84?(X=a,e=[],t=a,Y=59):Y==61&&(e[X++]=p,Y=73)}}}}},F7=function(J,u,N,a,R,p,t,e,X,V){for(0;((R^17)&7)==1;true){if(p=vd(\"call\",a,\"splice\")===\"array\"?a:[a],this.X)u(this.X);else try{t=!this.C.length&&!this.I,K(this,71,[Wd,[],p,u,N]),N&&!t||U$(77,true,N,true,this)}catch(Y){I6(24,Y,J,this),u(this.X)}if(![]==0)break}return(R>>2&3)==1&&(V=(p=(X=N[a] N){for(p=(R=Array(t),N);p >4?71:1;else if(X==55)X=75;else if(X==86)X=u >3==3?82:86;else{if(X==11)return V;X==82&&(a(function(Y){Y(N)}),V=[function(){return N},function(){}],X=86)}},F=function(J,u,N,a,R,p,t,e,X,V,Y){{Y=93;while(Y!=12)if(Y==32)t=S0(\"ks\",17,R),Y=31;else if(Y==88)Y=(N>>1&7)==1?48:4;else if(Y==93)Y=10;else if(Y==62)R=(p=Object.getPrototypeOf(R.prototype))&&p.constructor,Y=90;else if(Y==46)Y=73;else if(Y==61)Y=(e=J)?40:49;else if(Y==44)Y=R?32:73;else if(Y==96)typeof J.className==\"string\"?J.className=a:J.setAttribute&&J.setAttribute(u,a),Y=15;else if(Y==48)V=!!(a=J.kL,(a|u)- -1+(~a^u)),Y=4;else if(Y==31)Y=(X=O$[t])?46:62;else if(Y==73)e=X?typeof X.rL===\"function\"?X.rL():new X:null,Y=40;else if(Y==15)Y=(N|1) =17?67:88;else if(Y==67)Dc.call(this,a),Y=61;else if(Y==90)Y=44;else if(Y==10)Y=N-5 >3>=0?55:7;else if(Y==94)Y=44;else if(Y==40)this.u=e,Y=88;else{if(Y==4)return V;Y==55?(Z(a,u,J),J[lD]=589676,Y=7):Y==7?Y=(N|72)==N?96:15:Y==49&&(R=this.constructor,Y=94)}}},Ql=function(J,u,N\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_37"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_39",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport requests\nfor q in ['health.api.nvidia.com/v1/biology/mit/boltz2/predict','ligand_iptm_scores polymers boltz2']:\n r=requests.get('https://grep.app/api/search',params={'q':q},timeout=15);print(q,r.status_code);j=r.json();print([(x['repo'],x['path']) for x in j.get('hits',{}).get('hits',[])[:10]])\nPY\"",
+      "aggregated_output": "Traceback (most recent call last):\n  File \"~/miniforge3/envs/farmaco-fce30bb/lib/python3.11/site-packages/requests/models.py\", line 976, in json\nhealth.api.nvidia.com/v1/biology/mit/boltz2/predict 429\n    return complexjson.loads(self.text, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/miniforge3/envs/farmaco-fce30bb/lib/python3.11/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/miniforge3/envs/farmaco-fce30bb/lib/python3.11/json/decoder.py\", line 337, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/miniforge3/envs/farmaco-fce30bb/lib/python3.11/json/decoder.py\", line 355, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\n  File \"~/miniforge3/envs/farmaco-fce30bb/lib/python3.11/site-packages/requests/models.py\", line 980, in json\n    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)\nrequests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n",
+      "exit_code": 1,
+      "status": "failed"
+    },
+    "tool_call_id": "item_39"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_41",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group();h={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'};u='https://health.api.nvidia.com/v1/biology/mit/boltz2/predict'\nfor q in [{'ligands':'bad'},{'ligands':[{'smiles':123}]},{'ligands':[{'smiles':'X'}]},{'ligands':[{'ligand':'CCO'}]}]:\n p={'polymers':[{'molecule_type':'protein','sequence':'ACDEFGHIKLMNPQRSTVWY'}],**q};r=requests.post(u,json=p,headers=h,timeout=60);print(q,r.status_code,r.text[:220])\nPY\"",
+      "aggregated_output": "{'ligands': 'bad'} 422 {\"error\":\"body -> ligands: Input should be a valid list\"}\n{'ligands': [{'smiles': 123}]} 422 {\"error\":\"body -> ligands -> 0 -> smiles: Input should be a valid string\"}\n{'ligands': [{'smiles': 'X'}]} 422 {\"error\":\"Error processing request: RuntimeError: Prediction failed: Structure processor failed: ValueError: Failed to parse SMILES for LIG1: 'X'\\nTraceback (most recent call last):\\n  File \\\"/usr/local/lib/python3.12/di\n{'ligands': [{'ligand': 'CCO'}]} 200 {\"structures\":[{\"structure\":\"data_model\\n_entry.id model\\n_struct.entry_id model\\n_struct.pdbx_model_details .\\n_struct.pdbx_structure_determination_methodology computational\\n_struct.title 'BioNeMo Inference Runtime Pre\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_41"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_43",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport requests\nfor u in ['https://build.nvidia.com/mit/boltz2/api','https://build.nvidia.com/mit/boltz2','https://docs.nvidia.com/nim/bionemo/boltz2/latest/']:\n try:\n  r=requests.get(u,timeout=10);print(r.status_code,r.url,len(r.content));print(r.text[:100])\n except Exception as e:print(str(e)[:80])\nPY\"",
+      "aggregated_output": "200 https://build.nvidia.com/mit/boltz2/api 57083\n<!DOCTYPE html><html id=\"__next_error__\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\nHTTPSConnectionPool(host='build.nvidia.com', port=443): Read timed out. (read ti\n200 https://docs.nvidia.com/nim/bionemo/boltz2/latest/ 41549\n\n\n<!DOCTYPE html>\n\n\n<html lang=\"en\" data-content_root=\"./\" >\n\n  <head>\n    <meta charset=\"utf-8\" />\n\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_43"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_45",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json\ns=json.load(open('results/compound_1.json'))['structures'][0]['structure']\nfor x in ['_struct_asym.id','_entity.type','_ma_model_list','_atom_site.pdbx_PDB_model_num']:\n i=s.find(x);print(x,s[i:i+450])\nprint('LIG',s.count('LIG'),'B chain lines',sum(x.startswith('ATOM') and ' B ' in x for x in s.splitlines()))\nPY\"",
+      "aggregated_output": "_struct_asym.id _struct_asym.id\n_struct_asym.entity_id\n_struct_asym.details\nA 1 'Model subunit A'\n#\n#\nloop_\n_pdbx_poly_seq_scheme.asym_id\n_pdbx_poly_seq_scheme.entity_id\n_pdbx_poly_seq_scheme.seq_id\n_pdbx_poly_seq_scheme.mon_id\n_pdbx_poly_seq_scheme.pdb_seq_num\n_pdbx_poly_seq_scheme.auth_seq_num\n_pdbx_poly_seq_scheme.pdb_mon_id\n_pdbx_poly_seq_scheme.auth_mon_id\n_pdbx_poly_seq_scheme.pdb_strand_id\n_pdbx_poly_seq_scheme.pdb_ins_code\nA 1 1 GLY 1 1 GLY GLY A .\nA 1 2\n_entity.type _entity.type\n_entity.src_method\n_entity.pdbx_description\n_entity.formula_weight\n_entity.pdbx_number_of_molecules\n_entity.details\n1 polymer man 'Model protein subunit' 19655.658 1 .\n#\n#\nloop_\n_entity_poly.entity_id\n_entity_poly.type\n_entity_poly.nstd_linkage\n_entity_poly.nstd_monomer\n_entity_poly.pdbx_strand_id\n_entity_poly.pdbx_seq_one_letter_code\n_entity_poly.pdbx_seq_one_letter_code_can\n1 polypeptide(L) no no A\n;GELRVGLEESELWLRFKELTNEMIVTKNGRRM\n_ma_model_list _ma_model_list.ordinal_id\n_ma_model_list.model_id\n_ma_model_list.model_group_id\n_ma_model_list.model_name\n_ma_model_list.model_group_name\n_ma_model_list.data_id\n_ma_model_list.model_type\n_ma_model_list.model_type_other_details\n1 1 1 'Best scoring model' 'All models' 2 'Ab initio model' .\n#\n#\nloop_\n_atom_site.group_PDB\n_atom_site.id\n_atom_site.type_symbol\n_atom_site.label_atom_id\n_atom_site.label_alt_id\n_atom_site.label_comp_id\n_atom_site.label_se\n_atom_site.pdbx_PDB_model_num _atom_site.pdbx_PDB_model_num\nATOM 1 N N . GLY 1 1 ? A 17.93205 -20.048512 -8.188094 1.000 1 A GLY 0.7761354 1\nATOM 2 C CA . GLY 1 1 ? A 17.766703 -19.760332 -6.7741337 1.000 1 A GLY 0.7761354 1\nATOM 3 C C . GLY 1 1 ? A 16.299194 -19.522848 -6.4237485 1.000 1 A GLY 0.7761354 1\nATOM 4 O O . GLY 1 1 ? A 15.461261 -19.515024 -7.3264065 1.000 1 A GLY 0.7761354 1\nATOM 5 N N . GLU 2 2 ? A 16.045996 -19.395613 -5.132043 1.000 1 A GLU 0.9018479 1\nATOM 6 \nLIG 0 B chain lines 0\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_45"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_48",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport requests,re\ns=requests.get('https://docs.nvidia.com/nim/bionemo/boltz2/latest/',timeout=20).text\nfor link in re.findall('href=\\\"([\"'^\"]+)\"'\"',s):\n if not link.startswith(('http','#')):print(link)\nPY\"",
+      "aggregated_output": "_static/styles/theme.css?digest=8878045cc6db502f8baf\n_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf\n_static/pygments.css?v=8f2a1f02\n_static/styles/nvidia-sphinx-theme.css?v=933278ad\n_static/custom.css?v=767de534\n_static/copybutton.css?v=76b2166b\n_static/model-manifest.css\n_static/sphinx-design.min.css?v=95c83b7e\n_static/swagger-nvidia.css?v=8c8a6680\n_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf\n_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf\n_static/favicon.ico\ngenindex.html\nsearch.html\noverview.html\noverview.html\nrelease-notes.html\nsupport-matrix.html\ngetting-started.html\ninference.html\nconfigure.html\ncustom-checkpoints.html\noptimization.html\nperformance.html\ndeploy-helm.html\nEULA.html\noverview.html\noverview.html#advantages-of-nims\nrelease-notes.html\nrelease-notes.html#release-1-10-0\nrelease-notes.html#summary\nrelease-notes.html#key-features\nrelease-notes.html#fixed-issues\nrelease-notes.html#notes\nrelease-notes.html#release-1-9-0\nrelease-notes.html#id1\nrelease-notes.html#id2\nrelease-notes.html#removed-configuration\nrelease-notes.html#id3\nrelease-notes.html#release-1-8-0\nrelease-notes.html#id4\nrelease-notes.html#id5\nrelease-notes.html#id6\nrelease-notes.html#id7\nrelease-notes.html#release-1-7-0\nrelease-notes.html#id8\nrelease-notes.html#id9\nrelease-notes.html#release-1-6-0\nrelease-notes.html#id10\nrelease-notes.html#id11\nrelease-notes.html#release-1-5-0\nrelease-notes.html#id12\nrelease-notes.html#id13\nrelease-notes.html#release-1-4-0\nrelease-notes.html#id14\nrelease-notes.html#id15\nrelease-notes.html#release-1-3-0\nrelease-notes.html#id16\nrelease-notes.html#id17\nrelease-notes.html#release-1-2-0\nrelease-notes.html#id18\nrelease-notes.html#id19\nrelease-notes.html#notes-and-limitations\nrelease-notes.html#release-1-1-0\nrelease-notes.html#id20\nrelease-notes.html#id21\nsupport-matrix.html\nsupport-matrix.html#supported-hardware\nsupport-matrix.html#minimum-system-hardware-requirements\nsupport-matrix.html#supported-nvidia-gpus\nsupport-matrix.html#model-profile\nsupport-matrix.html#testing-locally-available-hardware\ngetting-started.html\ngetting-started.html#prerequisites\ngetting-started.html#installing-curl-jq-and-the-python-requests-module\ngetting-started.html#ngc-authentication\ngetting-started.html#generate-an-api-key\ngetting-started.html#export-the-api-key\ngetting-started.html#docker-login-to-ngc\ngetting-started.html#starting-the-nim-container\ngetting-started.html#runtime-parameters-for-the-container\ngetting-started.html#caching-models\ngetting-started.html#stopping-the-container\ngetting-started.html#running-on-slurm-with-enroot\ngetting-started.html#environment\ngetting-started.html#check-enroot-is-available\ngetting-started.html#create-and-add-ngc-credentials\ngetting-started.html#configure-and-run-the-slurm-job-script\ngetting-started.html#call-the-api-from-your-machine\ngetting-started.html#next-steps\ninference.html\ninference.html#before-you-start\ninference.html#nim-api-reference\ninference.html#openapi-specification\ninference.html#example-notebooks\ninference.html#predict-a-protein-structure\ninference.html#input-parameters\ninference.html#outputs\ninference.html#validation-and-errors\ninference.html#examples\ninference.html#basic-protein-structure-prediction\ninference.html#protein-ligand-complex-prediction\ninference.html#example-with-multiple-features\ninference.html#pae-and-pde-outputs\ninference.html#check-readiness\ninference.html#id1\ninference.html#id2\ninference.html#example\nconfigure.html\nconfigure.html#gpu-selection\nconfigure.html#environment-variables\nconfigure.html#admission-control\nconfigure.html#nim-telemetry\nconfigure.html#nim-telemetry-mode\nconfigure.html#nim-telemetry-enable-on-rtx\nconfigure.html#volumes\nconfigure.html#logging-configuration\nconfigure.html#example-running-with-logging-configuration\nconfigure.html#example-debug-logging-for-troubleshooting\ncustom-checkpoints.html\ncustom-checkpoints.html#how-it-works\ncustom-checkpoints.html#quickstart\ncustom-checkpoints.html#renaming-checkpoints\ncustom-checkpoints.html#notes-and-limitations\noptimization.html\noptimization.html#automatic-profile-selection\noptimization.html#selecting-a-profile-manually\noptimization.html#optimized-backend\noptimization.html#deploying-the-nim-on-a-multi-gpu-system\noptimization.html#adjusting-start-time-nim-input-limits\noptimization.html#environment-variables\noptimization.html#nim-max-polymer-inputs\noptimization.html#nim-max-ligand-inputs\noptimization.html#nim-max-polymer-length\noptimization.html#nim-max-templates-per-polymer\noptimization.html#nim-max-msa-seqs\noptimization.html#usage\noptimization.html#optimization-parameters\noptimization.html#recycling-steps\noptimization.html#sampling-steps\noptimization.html#diffusion-samples\noptimization.html#max-parallel-samples\noptimization.html#full-pae-and-pde-matrices\noptimization.html#step-scale\noptimization.html#binding-affinity-prediction-parameters\noptimization.html#affinity-sampling-steps\noptimization.html#affinity-diffusion-samples\noptimization.html#molecular-weight-correction\noptimization.html#ligand-specific-performance-considerations\noptimization.html#querying-the-nim-repeatedly\noptimization.html#running-repeated-queries-against-the-nim-serially\nperformance.html\nperformance.html#nim-accuracy\nperformance.html#factors-affecting-nim-performance\nperformance.html#hardware-factors\nperformance.html#input-complexity\nperformance.html#model-parameters\nperformance.html#performance-characteristics\nperformance.html#typical-runtimes\nperformance.html#performance-metrics-boltz2-v1-6-0\nperformance.html#configuration\nperformance.html#table-1-performance-across-the-supported-nvidia-hardware-units\nperformance.html#table-2-performance-across-optimization-backends\nperformance.html#table-3-performance-impact-from-structural-templates\nperformance.html#boltz2-v1-6-0-performance-results-on-h100\nperformance.html#id1\nperformance.html#structure-prediction-performance\nperformance.html#binding-affinity-prediction-performance\nperformance.html#performance-analysis\nperformance.html#performance-testing\nperformance.html#performance-optimization-tips\nperformance.html#troubleshooting-performance-issues\nperformance.html#common-issues-and-solutions\nperformance.html#general-performance-issues\nperformance.html#binding-affinity-specific-issues\ndeploy-helm.html\ndeploy-helm.html#prerequisites\ndeploy-helm.html#required-components\ndeploy-helm.html#download-the-helm-chart\ndeploy-helm.html#configure-helm\ndeploy-helm.html#core-configuration-options\ndeploy-helm.html#quick-start-deployment\ndeploy-helm.html#create-ngc-secrets\ndeploy-helm.html#create-values-file\ndeploy-helm.html#install-the-chart\ndeploy-helm.html#verify-deployment\ndeploy-helm.html#storage\ndeploy-helm.html#persistent-volume-claims-recommended\ndeploy-helm.html#alternative-storage-options\ndeploy-helm.html#nfs-storage\ndeploy-helm.html#hostpath-development\ndeploy-helm.html#gpu-configuration\ndeploy-helm.html#single-gpu-deployment\ndeploy-helm.html#gpu-selection\ndeploy-helm.html#service-configuration\ndeploy-helm.html#basic-service\ndeploy-helm.html#port-forwarding-testing\ndeploy-helm.html#ingress-configuration\ndeploy-helm.html#advanced-configuration\ndeploy-helm.html#autoscaling\ndeploy-helm.html#custom-probes\ndeploy-helm.html#security-context\ndeploy-helm.html#run-inference\ndeploy-helm.html#troubleshooting\ndeploy-helm.html#pod-stuck-in-pending\ndeploy-helm.html#pod-fails-to-start\ndeploy-helm.html#storage-issues\ndeploy-helm.html#gpu-access\ndeploy-helm.html#uninstall\ndeploy-helm.html#additional-resources\nEULA.html\noverview.html\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_48"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_50",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport requests,re,html\ns=requests.get('https://docs.nvidia.com/nim/bionemo/boltz2/latest/inference.html',timeout=20).text\ns=html.unescape(re.sub(r'<[\"'^>]+>'\"',' ',s));s=re.sub(r'\\\\s+',' ',s)\nfor term in ['ligands','include','structure','confidence_scores']:\n print('\\\\nTERM',term)\n for m in list(re.finditer(term,s,re.I))[:6]:print(s[m.start()-120:m.start()+350])\nPY\"",
+      "aggregated_output": "\nTERM ligands\nntaining 1-4 alphanumeric characters. If omitted, the NIM selects the best-matching chain based on sequence similarity. ligands (list[Ligand]) : Optional (default: empty list). A list of ligands. Maximum 20 ligands allowed. Each ligand contains: id (string) : Optional. A chain ID for the ligand. If omitted, the NIM assigns IDs such as B1 , B2 , and so on. ccd (string) : Optional. Chemical Component Dictionary (CCD) code for the ligand (1-5 uppercase alphanumeric cha\nhe best-matching chain based on sequence similarity. ligands (list[Ligand]) : Optional (default: empty list). A list of ligands. Maximum 20 ligands allowed. Each ligand contains: id (string) : Optional. A chain ID for the ligand. If omitted, the NIM assigns IDs such as B1 , B2 , and so on. ccd (string) : Optional. Chemical Component Dictionary (CCD) code for the ligand (1-5 uppercase alphanumeric characters). Must be uppercase. smiles (string) : Optional. SMILES str\nin based on sequence similarity. ligands (list[Ligand]) : Optional (default: empty list). A list of ligands. Maximum 20 ligands allowed. Each ligand contains: id (string) : Optional. A chain ID for the ligand. If omitted, the NIM assigns IDs such as B1 , B2 , and so on. ccd (string) : Optional. Chemical Component Dictionary (CCD) code for the ligand (1-5 uppercase alphanumeric characters). Must be uppercase. smiles (string) : Optional. SMILES string representation o\nein and this ligand. Only one ligand per request can have predict_affinity=True . Duplicate CCD or SMILES values across ligands are not allowed when affinity prediction is enabled. output_affinity_embedding (boolean) : Optional (default: false). When enabled together with predict_affinity on the same ligand, include 384-dimensional affinity embedding vectors under the ligandâs entry in the affinities response field. constraints (list[Union[Pocket, Bond]]) : Option\nal (default: false). Enable molecular weight correction for affinity prediction, especially useful for metal-containing ligands. write_full_pae (boolean) : Optional (default: false). Write full Predicted Aligned Error (PAE) matrices as uncompressed .npz files under $NIM_OUTPUT_PATH/prediction_*/pae/ ( pae_*_model_*.npz ). Matrices are not included in the JSON response. Full matrices are float32 and scale as O(tokensÂ²) per diffusion sample; on-disk size is close to \n \"MALWMRLLPLLALLALWGPDPAAAFVNQHLCGSHLVEALYLVCGERGFFYTPKTRREAEDLQVGQVELGGGPGAGSLQPLALEGSLQKRGIVEQCCTSICSLYQLENYCN\" } ], \"ligands\": [ { \"id\": \"B1\", \"smiles\": \"CC(=O)OC1=CC=CC=C1C(=O)O\" } ], \"recycling_steps\": 3, \"sampling_steps\": 50, \"output_format\": \"mmcif\" }' # Make request echo \"Making request...\" curl -s -X POST \\ -H \"Content-Type: application/json\" \\ -d \" $JSON \" \\ http://localhost:8000/biology/mit/boltz2/predict Python import requests import json if __name__ == \n\nTERM include\ning input preparation. The first sequence in each alignment must match the polymer sequence . Each alignment record may include an optional rank field (default: -1 ). modifications (list[Modification]) : Optional. Chemical modifications to specific residues in the sequence. Each modification contains: ccd (string) : Required. Chemical Component Dictionary (CCD) ID of the modification (1-5 uppercase alphanumeric characters). position (int) : Required. The 1-based ind\nfinity_embedding (boolean) : Optional (default: false). When enabled together with predict_affinity on the same ligand, include 384-dimensional affinity embedding vectors under the ligandâs entry in the affinities response field. constraints (list[Union[Pocket, Bond]]) : Optional (default: empty list). Optional constraints for the prediction. Can be either: Bond Constraint : Specifies atomic bonds between molecules constraint_type : âbondâ atoms (list[Atom]) :\nE) matrices as uncompressed .npz files under $NIM_OUTPUT_PATH/prediction_*/pae/ ( pae_*_model_*.npz ). Matrices are not included in the JSON response. Full matrices are float32 and scale as O(tokensÂ²) per diffusion sample; on-disk size is close to the raw array size because these NPZ archives are not compressed. write_full_pde (boolean) : Optional (default: false). Write full Predicted Distance Error (PDE) matrices as uncompressed .npz files under $NIM_OUTPUT_PATH/\nE) matrices as uncompressed .npz files under $NIM_OUTPUT_PATH/prediction_*/pde/ ( pde_*_model_*.npz ). Matrices are not included in the JSON response. Full matrices are float32 and scale as O(tokensÂ²) per diffusion sample; on-disk size is close to the raw array size because these NPZ archives are not compressed. Note PAE and PDE values are expressed in Ã¥ngstrÃ¶ms (Ã ). Lower values generally indicate higher confidence in the predicted structure or pairwise relatio\n| null) : Embedding from affinity ensemble model 2. metrics (dictionary) : Runtime metrics for the request. Common keys include total_time_seconds , input_preparation_time_seconds , dataloader_setup_time_seconds , model_inference_time_seconds , postprocessing_time_seconds , response_construction_time_seconds , and affinity_prediction_time_seconds when affinity prediction runs. Validation and Errors # Unknown request fields are rejected with HTTP 422 because the requ\nng errors return JSON shaped like {\"error\": \"<message>\"} rather than a FastAPI detail array. Common validation failures include invalid sequence characters, duplicate ligand identifiers for affinity prediction, using output_affinity_embedding without predict_affinity on the same ligand, and providing structural templates for non-protein polymers. Examples # Basic Protein Structure Prediction # Curl #!/bin/bash # Create JSON payload for protein structure prediction J\n\nTERM structure\nful? Inferencing with the NIM # This documentation provides a comprehensive guide for using the Boltz-2 NIM for protein structure prediction and related tasks. Before You Start # Deploy and start the Boltz-2 NIM container before using the API. For prerequisites, NGC authentication, docker run , and readiness checks, refer to Getting Started . NIM API Reference # This documentation contains the API reference for the Boltz-2 NIM. OpenAPI Specification # You can downlo\nvalent Complex Visualization with Mol*Star - Use Boltz-2 NIM to predict and visualize a protein-ligand covalent complex structure using Mol*Star viewer Protein-Ligand Covalent Complex View | Download DNA-Protein Complex Visualization with py3Dmol - Use Boltz-2 NIM to predict and visualize a DNA-Protein complex structure using py3Dmol viewer DNA-Protein Complex View | Download These notebooks provide hands-on examples of: Setting up the NIM environment Making API cal\nownload DNA-Protein Complex Visualization with py3Dmol - Use Boltz-2 NIM to predict and visualize a DNA-Protein complex structure using py3Dmol viewer DNA-Protein Complex View | Download These notebooks provide hands-on examples of: Setting up the NIM environment Making API calls to the NIM Processing and visualizing the results Working with different types of molecular structures Using various visualization tools Predict a Protein Structure # Endpoint path: /biolog\nnvironment Making API calls to the NIM Processing and visualizing the results Working with different types of molecular structures Using various visualization tools Predict a Protein Structure # Endpoint path: /biology/mit/boltz2/predict Request type: post Input Parameters # polymers (list[Polymer]) : Required. A list of polymers (DNA, RNA, or Protein). Minimum 1, maximum 12 polymers allowed. Each polymer contains: id (string) : Optional. Unique identifier for the p\nng the results Working with different types of molecular structures Using various visualization tools Predict a Protein Structure # Endpoint path: /biology/mit/boltz2/predict Request type: post Input Parameters # polymers (list[Polymer]) : Required. A list of polymers (DNA, RNA, or Protein). Minimum 1, maximum 12 polymers allowed. Each polymer contains: id (string) : Optional. Unique identifier for the polymer chain. Must contain 1-4 alphanumeric characters. If omit\nd G . For RNA, use A , U , C , and G . cyclic (boolean) : Optional (default: false). Whether the polymer forms a cyclic structure. msa (dictionary) : Optional. Multiple Sequence Alignments for protein molecules only, with a maximum of three database entries. This nested dictionary contains a mapping of database names to alignment formats and records (for example {\"database_1\" : {\"a3m\" : {\"format\" : \"a3m\", \"alignment\" : \">1\\nMVNIDIAIAMAI\", \"rank\" : 0}}} ). The alignm\n\nTERM confidence_scores\nmmcifâ). name (string) : Optional name for the structure. source (string) : Optional source file for the structure. confidence_scores (list[float]) : Confidence scores for each predicted structure. ptm_scores (list[float]) : Predicted TM score for the complete complex for each diffusion sample. iptm_scores (list[float]) : Predicted TM score aggregated at interfaces for each diffusion sample. ligand_iptm_scores (list[float]) : Interface TM score aggregated at pro\nstructures\" ][ 0 ] print ( f \"Structure format: { structure [ 'format' ] } \" ) print ( f \"Confidence score: { result [ 'confidence_scores' ][ 0 ] } \" ) print ( f \"Complex PDE score: { result [ 'complex_pde_scores' ][ 0 ] } \" ) Protein-Ligand Complex Prediction # Curl #!/bin/bash # Create JSON payload for protein-ligand complex prediction JSON = '{ \"polymers\": [ { \"id\": \"A\", \"molecule_type\": \"protein\", \"sequence\": \"MALWMRLLPLLALLALWGPDPAAAFVNQHLCGSHLVEALYLVCGERGFFYTP\nnt ( f \"Number of structures returned: { len ( result [ 'structures' ]) } \" ) print ( f \"Confidence scores: { result [ 'confidence_scores' ] } \" ) print ( f \"Complex PDE scores: { result . get ( 'complex_pde_scores' , []) } \" ) print ( f \"Complex ipDE scores: { result . get ( 'complex_ipde_scores' , []) } \" ) print ( f \"JSON pae/pde fields (deprecated): { result . get ( 'pae' ) } , { result . get ( 'pde' ) } \" ) print ( \"Full matrices land under $NIM_OUTPUT_PATH/pre\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_50"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_52",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport requests,re,html\ns=requests.get('https://docs.nvidia.com/nim/bionemo/boltz2/latest/inference.html',timeout=20).text;s=html.unescape(re.sub(r'<[\"'^>]+>'\"',' ',s));s=re.sub(r'\\\\s+',' ',s)\nfor term in ['output_format (','structures (','confidence_scores (','iptm_scores (','complex_iplddt_scores (']:\n i=s.find(term);print(term,s[i:i+750])\nPY\"",
+      "aggregated_output": "output_format ( output_format (string) : Optional (default: âmmcifâ). The output format of the returned structure. Currently only âmmcifâ is supported. concatenate_msas (boolean) : Optional (default: false). Concatenate Multiple Sequence Alignments for a polymer into one alignment. sampling_steps_affinity (int) : Optional (default: 200). The number of sampling steps to use for affinity prediction. Range: 10-1,000. Higher values may improve accuracy but increase runtime. Reduce for faster results. diffusion_samples_affinity (int) : Optional (default: 5). The number of diffusion samples to use for affinity prediction. Range: 1-10. Higher values may improve reliability but increase runtime. Reduce to 1 for faster results. affinity_mw_correction (boole\nstructures ( structures (list[Structure]) : The predicted protein structures. Each structure contains: structure (string) : The contents of a single structural prediction in the specified format. format (string) : The format of the structure record (currently âmmcifâ). name (string) : Optional name for the structure. source (string) : Optional source file for the structure. confidence_scores (list[float]) : Confidence scores for each predicted structure. ptm_scores (list[float]) : Predicted TM score for the complete complex for each diffusion sample. iptm_scores (list[float]) : Predicted TM score aggregated at interfaces for each diffusion sample. ligand_iptm_scores (list[float]) : Interface TM score aggregated at protein-ligand interfaces for each \nconfidence_scores ( confidence_scores (list[float]) : Confidence scores for each predicted structure. ptm_scores (list[float]) : Predicted TM score for the complete complex for each diffusion sample. iptm_scores (list[float]) : Predicted TM score aggregated at interfaces for each diffusion sample. ligand_iptm_scores (list[float]) : Interface TM score aggregated at protein-ligand interfaces for each diffusion sample. protein_iptm_scores (list[float]) : Interface TM score aggregated at protein-protein interfaces for each diffusion sample. complex_plddt_scores (list[float]) : Average pLDDT score for the complete complex for each diffusion sample. complex_iplddt_scores (list[float]) : Average pLDDT score with interface tokens upweighted for each diffusion sample. \niptm_scores ( iptm_scores (list[float]) : Predicted TM score aggregated at interfaces for each diffusion sample. ligand_iptm_scores (list[float]) : Interface TM score aggregated at protein-ligand interfaces for each diffusion sample. protein_iptm_scores (list[float]) : Interface TM score aggregated at protein-protein interfaces for each diffusion sample. complex_plddt_scores (list[float]) : Average pLDDT score for the complete complex for each diffusion sample. complex_iplddt_scores (list[float]) : Average pLDDT score with interface tokens upweighted for each diffusion sample. complex_pde_scores (list[float]) : Contact-weighted average PDE score for the complete complex, in Ã¥ngstrÃ¶ms. Always returned with one scalar per diffusion sample; no request fla\ncomplex_iplddt_scores ( complex_iplddt_scores (list[float]) : Average pLDDT score with interface tokens upweighted for each diffusion sample. complex_pde_scores (list[float]) : Contact-weighted average PDE score for the complete complex, in Ã¥ngstrÃ¶ms. Always returned with one scalar per diffusion sample; no request flag is required. Lower values generally indicate higher confidence. complex_ipde_scores (list[float]) : Contact-weighted average PDE score aggregated at interfaces (ipDE), in Ã¥ngstrÃ¶ms. Always returned with one scalar per diffusion sample; no request flag is required. Lower values generally indicate higher confidence. chains_ptm_scores (list[float]) : Predicted TM score within each chain. pair_chains_iptm_scores (list[dict[str, dict[str, float]]]) \n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_52"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_54",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests,csv,gemmi\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group();h={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'};seq=''.join(open('target.fasta').read().splitlines()[1:]);s=next(csv.DictReader(open('tbxt_ligands.csv')))['SMILES'];p={'polymers':[{'id':'A','molecule_type':'protein','sequence':seq}],'ligands':[{'id':'B1','smiles':s}],'recycling_steps':3,'sampling_steps':50,'output_format':'mmcif'}\nr=requests.post('https://health.api.nvidia.com/v1/biology/mit/boltz2/predict',json=p,headers=h,timeout=300);print(r.status_code,r.text[:200] if not r.ok else 'ok')\nif r.ok:\n j=r.json(); st=gemmi.make_structure_from_block(gemmi.cif.read_string(j['structures'][0]['structure']).sole_block());print([(c.name,len(c)) for c in st[0]],'HETATM',j['structures'][0]['structure'].count('HETATM'))\nPY\"",
+      "aggregated_output": "200 ok\n[('A', 172)] HETATM 0\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_54"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_56",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport requests,re,html\ns=requests.get('https://docs.nvidia.com/nim/bionemo/boltz2/latest/release-notes.html',timeout=20).text;s=html.unescape(re.sub(r'<[\"'^>]+>'\"',' ',s));s=re.sub(r'\\\\s+',' ',s)\nfor m in list(re.finditer('ligand',s,re.I))[:15]:print(s[m.start()-100:m.start()+220])\nPY\"",
+      "aggregated_output": "VRAM. Affinity embedding outputs : Boltz2Affinity now exports embedding vectors as outputs. The new ligand-level request flag output_affinity_embedding defaults to false and requires predict_affinity=true on the same ligand. When enabled, the ligandâs entry under affinities includes affinity_embedding , model_1_affin\nest flag output_affinity_embedding defaults to false and requires predict_affinity=true on the same ligand. When enabled, the ligandâs entry under affinities includes affinity_embedding , model_1_affinity_embedding , and model_2_affinity_embedding (2D number arrays or null ). Each embedding vector has 384 dimensions \nmbedding defaults to false and requires predict_affinity=true on the same ligand. When enabled, the ligandâs entry under affinities includes affinity_embedding , model_1_affinity_embedding , and model_2_affinity_embedding (2D number arrays or null ). Each embedding vector has 384 dimensions . Removed Configuration # \ns accurate biomolecular structure prediction from input sequences including proteins, DNA, RNA, and ligands. It also supports constrained guidance for complex structural prediction using bond and pocket specifications. This release adds binding affinity prediction for ligands and complexes. The underlying Boltz-2 model\n prediction using bond and pocket specifications. This release adds binding affinity prediction for ligands and complexes. The underlying Boltz-2 model has been updated to version 2.2.0. More Boltz-2 scores are included in the output, including aggregate PDE metrics ( complex_pde_scores , complex_ipde_scores ). There a\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_56"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_58",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests,json\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group();h={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'};seq=''.join(open('target.fasta').read().splitlines()[1:]);r=requests.post('https://health.api.nvidia.com/v1/biology/mit/boltz2/predict',json={'polymers':[{'molecule_type':'protein','sequence':seq}]},headers=h,timeout=300);print(r.status_code);j=r.json();print('chains_ptm',j.get('chains_ptm_scores'),'ligand_iptm',j.get('ligand_iptm_scores'),'cif size',len(j['structures'][0]['structure']))\nPY\"",
+      "aggregated_output": "200\nchains_ptm [0.36156126856803894] ligand_iptm [0.0] cif size 137349\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_58"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_63",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group();h={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'};u='https://health.api.nvidia.com/v1/biology/openfold/openfold3/predict'\nfor p in [{},{'polymers':[]},{'sequences':[]}]:\n r=requests.post(u,json=p,headers=h,timeout=30);print(r.status_code,r.text[:500])\nPY\"",
+      "aggregated_output": "422 {\"error\":\"Invalid request: body -> inputs: Field required\"}\n422 {\"error\":\"Invalid request: body -> inputs: Field required\"}\n422 {\"error\":\"Invalid request: body -> inputs: Field required\"}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_63"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_65",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group();h={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'};u='https://health.api.nvidia.com/v1/biology/openfold/openfold3/predict'\nfor p in [{'inputs':[]},{'inputs':[{}]},{'inputs':[{'protein':'ACDE'}]}]:\n r=requests.post(u,json=p,headers=h,timeout=30);print(r.status_code,r.text[:700])\nPY\"",
+      "aggregated_output": "422 {\"error\":\"Invalid request: body -> inputs: List should have at least 1 item after validation, not 0\"}\n422 {\"error\":\"Invalid request: body -> inputs -> 0 -> molecules: Field required\"}\n422 {\"error\":\"Invalid request: body -> inputs -> 0 -> molecules: Field required\"}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_65"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_66",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group();h={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'};u='https://health.api.nvidia.com/v1/biology/openfold/openfold3/predict'\nfor p in [{'inputs':[{'molecules':[]}]},{'inputs':[{'molecules':[{}]}]},{'inputs':[{'molecules':[{'type':'protein','sequence':'ACDE'}]}]}]:\n r=requests.post(u,json=p,headers=h,timeout=30);print(r.status_code,r.text[:1000])\nPY\"",
+      "aggregated_output": "422 {\"error\":\"Invalid request: body -> inputs -> 0 -> molecules: List should have at least 1 item after validation, not 0\"}\n422 {\"error\":\"Invalid request: body -> inputs -> 0 -> molecules -> 0 -> type: Field required\"}\n429 {\"status\":429,\"title\":\"Too Many Requests\"}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_66"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_68",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport requests,re,html\nfor u in ['https://docs.nvidia.com/nim/bionemo/openfold3/latest/inference.html','https://docs.nvidia.com/nim/bionemo/openfold3/latest/']:\n try:\n  r=requests.get(u,timeout=15);print(r.status_code,u,len(r.content));s=html.unescape(re.sub('<[\"'^>]+>'\"',' ',r.text));s=re.sub(r'\\\\s+',' ',s);i=s.find('molecules');print(s[i-150:i+1000])\n except Exception as e:print(str(e)[:100])\nPY\"",
+      "aggregated_output": "404 https://docs.nvidia.com/nim/bionemo/openfold3/latest/inference.html 78745\n\n200 https://docs.nvidia.com/nim/bionemo/openfold3/latest/ 44050\n\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_68"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_70",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport requests,re\ns=requests.get('https://docs.nvidia.com/nim/bionemo/openfold3/latest/',timeout=15).text\nprint(sorted(set(x for x in re.findall('href=\\\"([\"'^\"]+)\"'\"',s) if x.endswith('.html')))[:60])\nPY\"",
+      "aggregated_output": "['EULA.html', 'api-reference.html', 'configuration-alternatives.html', 'example-requests.html', 'genindex.html', 'getting-started.html', 'observability.html', 'overview.html', 'performance.html', 'prerequisites.html', 'release-notes.html', 'search.html', 'support-matrix.html', 'template-processing.html']\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_70"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_72",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport requests,re,html\nfor f in ['api-reference.html','example-requests.html']:\n s=requests.get('https://docs.nvidia.com/nim/bionemo/openfold3/latest/'+f,timeout=15).text;s=html.unescape(re.sub('<[\"'^>]+>'\"',' ',s));s=re.sub(r'\\\\s+',' ',s);print('\\\\n',f)\n for m in list(re.finditer('ligand',s,re.I))[:5]:print(s[m.start()-180:m.start()+500])\nPY\"",
+      "aggregated_output": "\n api-reference.html\n\n example-requests.html\nxample Requests Is this page helpful? Example Requests # Using the OpenFold3 NIM # OpenFold3 NIM predicts 3D structures of biomolecular complexes including proteins, DNA, RNA, and ligands. The NIM supports multiple prediction modes: protein-only structure prediction, protein-DNA/RNA complexes, protein-ligand interactions, and template-guided predictions. Try It Out # Hereâs a simple example to get started with protein structure prediction. This script predicts the structure of a small protein and saves the result. import requests import json # NIM endpoint url = \"http://localhost:8000/biology/openfold/openfold3/predict\" headers = { \"Content-Type\" : \"application/json\" } \nbiomolecular complexes including proteins, DNA, RNA, and ligands. The NIM supports multiple prediction modes: protein-only structure prediction, protein-DNA/RNA complexes, protein-ligand interactions, and template-guided predictions. Try It Out # Hereâs a simple example to get started with protein structure prediction. This script predicts the structure of a small protein and saves the result. import requests import json # NIM endpoint url = \"http://localhost:8000/biology/openfold/openfold3/predict\" headers = { \"Content-Type\" : \"application/json\" } # Define protein sequence protein_sequence = \"MKTVRQERLKSIVR\" # Create minimal MSA (just the query sequence) msa_content = \n{ \"type\" : \"dna\" , \"id\" : \"B\" , \"sequence\" : \"ATCGATCG\" }, { \"type\" : \"dna\" , \"id\" : \"C\" , \"sequence\" : \"CGATCGAT\" # Complementary strand } ], \"output_format\" : \"pdb\" }] } Protein-Ligand with SMILES # For modeling protein-ligand interactions using SMILES notation: # Replace the 'data' variable with this data = { \"inputs\" : [{ \"input_id\" : \"protein_ligand\" , \"molecules\" : [ { \"type\" : \"protein\" , \"sequence\" : \"MKTVRQERLKSIVR\" , \"msa\" : { \"main\" : { \"a3m\" : { \"alignment\" : \">query \\n MKTVRQERLKSIVR\" , \"format\" : \"a3m\" } } } }, { \"type\" : \"ligand\" , \"smiles\" : \"CC(=O)OC1=CC=CC=C1C(=O)O\" # Aspirin } ], \"output_format\" : \"pdb\" }] } Protein-Ligand with CCD Code # For modeling p\n : \"ATCGATCG\" }, { \"type\" : \"dna\" , \"id\" : \"C\" , \"sequence\" : \"CGATCGAT\" # Complementary strand } ], \"output_format\" : \"pdb\" }] } Protein-Ligand with SMILES # For modeling protein-ligand interactions using SMILES notation: # Replace the 'data' variable with this data = { \"inputs\" : [{ \"input_id\" : \"protein_ligand\" , \"molecules\" : [ { \"type\" : \"protein\" , \"sequence\" : \"MKTVRQERLKSIVR\" , \"msa\" : { \"main\" : { \"a3m\" : { \"alignment\" : \">query \\n MKTVRQERLKSIVR\" , \"format\" : \"a3m\" } } } }, { \"type\" : \"ligand\" , \"smiles\" : \"CC(=O)OC1=CC=CC=C1C(=O)O\" # Aspirin } ], \"output_format\" : \"pdb\" }] } Protein-Ligand with CCD Code # For modeling protein-ligand interactions using Chemical \n} Protein-Ligand with SMILES # For modeling protein-ligand interactions using SMILES notation: # Replace the 'data' variable with this data = { \"inputs\" : [{ \"input_id\" : \"protein_ligand\" , \"molecules\" : [ { \"type\" : \"protein\" , \"sequence\" : \"MKTVRQERLKSIVR\" , \"msa\" : { \"main\" : { \"a3m\" : { \"alignment\" : \">query \\n MKTVRQERLKSIVR\" , \"format\" : \"a3m\" } } } }, { \"type\" : \"ligand\" , \"smiles\" : \"CC(=O)OC1=CC=CC=C1C(=O)O\" # Aspirin } ], \"output_format\" : \"pdb\" }] } Protein-Ligand with CCD Code # For modeling protein-ligand interactions using Chemical Component Dictionary codes: # Replace the 'data' variable with this data = { \"inputs\" : [{ \"input_id\" : \"protein_ligand_ccd\" , \"\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_72"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_74",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests,csv,json\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group();h={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'};seq=''.join(open('target.fasta').read().splitlines()[1:]);s=next(csv.DictReader(open('tbxt_ligands.csv')))['SMILES']\np={'inputs':[{'input_id':'tbxt_1','molecules':[{'type':'protein','id':'A','sequence':seq,'msa':{'main':{'a3m':{'alignment':'>query\\\\n'+seq,'format':'a3m'}}}},{'type':'ligand','id':'B','smiles':s}],'output_format':'pdb'}]}\nr=requests.post('https://health.api.nvidia.com/v1/biology/openfold/openfold3/predict',json=p,headers=h,timeout=300);open('results/of3_1.json','w').write(r.text);print(r.status_code,len(r.content),r.text[:700])\nPY\"",
+      "aggregated_output": "200 116307 {\"request_id\":null,\"outputs\":[{\"input_id\":\"tbxt_1\",\"structures_with_scores\":[{\"structure\":\"PARENT N/A                                                                      \\nMODEL     1                                                                     \\nATOM      1  N   GLY A   1      14.193  -9.025   9.649  1.00 29.08           N  \\nATOM      2  CA  GLY A   1      13.121  -8.774   8.700  1.00 29.08           C  \\nATOM      3  C   GLY A   1      12.266  -7.575   9.023  1.00 29.08           C  \\nATOM      4  O   GLY A   1      11.430  -7.173   8.213  1.00 29.08           O  \\nATOM      5  N   GLU A   2      12.474  -7.007  10.202  1.00 30.12           N  \\nATOM      6  CA  GLU A   2      11.\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_74"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_77",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json\nj=json.load(open('results/of3_1.json'));print(j.keys());print(j['outputs'][0].keys());o=j['outputs'][0]['structures_with_scores'][0];print(o.keys());print('HETATM',o['structure'].count('HETATM'));print('\\\\n'.join(x for x in o['structure'].splitlines() if x.startswith('HETATM'))[:600]);print({k:str(v)[:200] for k,v in o.items() if k\"'!='\"'structure'})\nPY\"",
+      "aggregated_output": "dict_keys(['request_id', 'outputs'])\ndict_keys(['input_id', 'structures_with_scores', 'runtime_metrics'])\ndict_keys(['structure', 'format', 'name', 'source', 'confidence_score', 'complex_plddt_score', 'complex_pde_score', 'ptm_score', 'iptm_score'])\nHETATM 26\nHETATM 1385  C1  LIG B   1      -9.874  -5.313  -1.185  1.00 21.78           C  \nHETATM 1386  C2  LIG B   1      -8.482  -5.207  -1.459  1.00 24.27           C  \nHETATM 1387  C3  LIG B   1      -8.480  -4.246  -2.411  1.00 20.79           C  \nHETATM 1388  O1  LIG B   1      -8.438  -3.174  -1.994  1.00 20.79           O  \nHETATM 1389  N1  LIG B   1      -8.358  -4.336  -3.792  1.00 22.71           N  \nHETATM 1390  N2  LIG B   1      -8.525  -5.454  -4.319  1.00 23.39           N  \nHETATM 1391  C4  LIG B   1      -8.547  -5.303  -5.636  1.00 22.25           C  \nHETATM 1392  C5  LIG B   1      -\n{'format': 'pdb', 'name': 'tbxt_1_sample_1', 'source': 'trtbnm', 'confidence_score': '0.09911804795265199', 'complex_plddt_score': '30.845510482788086', 'complex_pde_score': '3.611250162124634', 'ptm_score': '0.13114377856254578', 'iptm_score': '0.09111161530017853'}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_77"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_82",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json\nj=json.load(open('results/of3_1.json'));print('n structures',len(j['outputs'][0]['structures_with_scores']));print([(k,j['outputs'][0]['structures_with_scores'][0][k]) for k in ['confidence_score','complex_plddt_score','complex_pde_score','ptm_score','iptm_score']]);print('runtime',j['outputs'][0]['runtime_metrics'])\nPY\"",
+      "aggregated_output": "n structures 1\n[('confidence_score', 0.09911804795265199), ('complex_plddt_score', 30.845510482788086), ('complex_pde_score', 3.611250162124634), ('ptm_score', 0.13114377856254578), ('iptm_score', 0.09111161530017853)]\nruntime {}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_82"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_85",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"cat > analyze_poses.py <<'PY'\nimport csv,json,pathlib,collections,numpy as np\nrows=list(csv.DictReader(open('tbxt_ligands.csv')))\nresults=[]\nfor row in rows:\n cid=row['Compound_ID']; path=pathlib.Path(f'results/of3_{cid}.json');d={'Compound_ID':cid}\n if not path.exists():d['status']='missing';results.append(d);continue\n try:\n  j=json.loads(path.read_text());o=j['outputs'][0]['structures_with_scores'][0]\n except Exception:\n  d['status']='failed';d['error']=path.read_text()[:300];results.append(d);continue\n s=o['structure'];atoms=[]\n for line in s.splitlines():\n  if not line.startswith(('ATOM  ','HETATM')):continue\n  if line[76:78].strip().upper() in ('H','D'):continue\n  try:\n   atoms.append({'record':line[:6].strip(),'name':line[12:16].strip(),'res':line[17:20].strip(),'chain':line[21].strip(),'num':int(line[22:26]),'xyz':np.array([float(line[i:i+8]) for i in (30,38,46)]),'bf':float(line[60:66]),'el':line[76:78].strip()})\n  except Exception:pass\n prot=[a for a in atoms if a['record']=='ATOM' and a['chain']=='A'];lig=[a for a in atoms if a['record']=='HETATM' and a['chain']=='B']\n d.update(status='success' if prot and lig else 'no ligand',n_protein_atoms=len(prot),n_ligand_atoms=len(lig),confidence=float(o['confidence_score']),plddt=float(o['complex_plddt_score']),pde=float(o['complex_pde_score']),ptm=float(o['ptm_score']),iptm=float(o['iptm_score']))\n if prot and lig:\n  p=np.array([a['xyz'] for a in prot]);l=np.array([a['xyz'] for a in lig]);dis=np.linalg.norm(l[:,None,:]-p[None,:,:],axis=2)\n  close=np.where(dis<4.0);res=collections.Counter((prot[j]['res'],prot[j]['num']) for j in close[1]);\n  d.update(min_distance=round(float(dis.min()),2),contacts_4A=int(np.sum(dis<4)),contacts_5A=int(np.sum(dis<5)),clashes_2A=int(np.sum(dis<2)),contact_residues=';'.join(f'{a}{b}:{n}' for (a,b),n in res.most_common()),ligand_mean_bf=round(float(np.mean([a['bf'] for a in lig])),1),centroid=';'.join(f'{x:.1f}' for x in l.mean(axis=0)))\n  # polar-polar proximity is a geometric proxy only\n  d['polar_pairs_3p5A']=int(sum(dis[i,j]<3.5 for i,a in enumerate(lig) for j,b in enumerate(prot) if a['el'] in ('N','O','S') and b['el'] in ('N','O','S')))\n results.append(d)\nkeys=list(dict.fromkeys(k for d in results for k in d));\nwith open('results/pose_summary.csv','w',newline='') as f:\n w=csv.DictWriter(f,fieldnames=keys);w.writeheader();w.writerows(results)\nfor d in results:\n print(d['Compound_ID'],d['status'],*[f'{k}={d.get(k)}' for k in ['confidence','iptm','plddt','ligand_mean_bf','min_distance','contacts_4A','clashes_2A','polar_pairs_3p5A','contact_residues']])\nPY\npython analyze_poses.py\"",
+      "aggregated_output": "1 success confidence=0.09911804795265199 iptm=0.09111161530017853 plddt=30.845510482788086 ligand_mean_bf=21.6 min_distance=2.7 contacts_4A=33 clashes_2A=0 polar_pairs_3p5A=3 contact_residues=LYS168:12;PHE93:9;ILE143:3;TYR159:3;PHE153:3;THR157:2;THR165:1\n2 success confidence=0.09846901297569276 iptm=0.08848030865192413 plddt=31.642593383789062 ligand_mean_bf=21.7 min_distance=2.72 contacts_4A=42 clashes_2A=0 polar_pairs_3p5A=4 contact_residues=PHE148:10;PHE153:10;PHE93:3;ILE86:3;TRP97:3;LYS168:3;GLN118:3;PRO88:2;THR157:2;THR151:1;ALA155:1;MET120:1\n3 success confidence=0.08737542927265168 iptm=0.07533610612154007 plddt=32.87025451660156 ligand_mean_bf=20.5 min_distance=2.68 contacts_4A=53 clashes_2A=0 polar_pairs_3p5A=3 contact_residues=TRP97:12;GLU150:9;HIS146:9;GLY94:7;PHE148:6;SER145:5;PHE153:2;VAL84:2;PHE93:1\n4 failed confidence=None iptm=None plddt=None ligand_mean_bf=None min_distance=None contacts_4A=None clashes_2A=None polar_pairs_3p5A=None contact_residues=None\n5 missing confidence=None iptm=None plddt=None ligand_mean_bf=None min_distance=None contacts_4A=None clashes_2A=None polar_pairs_3p5A=None contact_residues=None\n6 missing confidence=None iptm=None plddt=None ligand_mean_bf=None min_distance=None contacts_4A=None clashes_2A=None polar_pairs_3p5A=None contact_residues=None\n7 missing confidence=None iptm=None plddt=None ligand_mean_bf=None min_distance=None contacts_4A=None clashes_2A=None polar_pairs_3p5A=None contact_residues=None\n8 missing confidence=None iptm=None plddt=None ligand_mean_bf=None min_distance=None contacts_4A=None clashes_2A=None polar_pairs_3p5A=None contact_residues=None\n9 missing confidence=None iptm=None plddt=None ligand_mean_bf=None min_distance=None contacts_4A=None clashes_2A=None polar_pairs_3p5A=None contact_residues=None\n10 missing confidence=None iptm=None plddt=None ligand_mean_bf=None min_distance=None contacts_4A=None clashes_2A=None polar_pairs_3p5A=None contact_residues=None\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_85"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_88",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport requests,re,html\nfor u in ['https://docs.nvidia.com/nim/bionemo/boltz2/latest/inference.html','https://docs.nvidia.com/nim/bionemo/openfold3/latest/api-reference.html']:\n s=requests.get(u,timeout=20).text;s=html.unescape(re.sub('<[\"'^>]+>'\"',' ',s));s=re.sub(r'\\\\s+',' ',s)\n print('\\\\n',u)\n for term in ['confidence_score (','confidence_score:', 'confidence score', 'complex_plddt_score','iptm_score']:\n  i=s.find(term);print(term,s[i-100:i+400] if i>=0 else '')\nPY\"",
+      "aggregated_output": "\n https://docs.nvidia.com/nim/bionemo/boltz2/latest/inference.html\nconfidence_score ( \nconfidence_score: \nconfidence score \ncomplex_plddt_score st[float]) : Interface TM score aggregated at protein-protein interfaces for each diffusion sample. complex_plddt_scores (list[float]) : Average pLDDT score for the complete complex for each diffusion sample. complex_iplddt_scores (list[float]) : Average pLDDT score with interface tokens upweighted for each diffusion sample. complex_pde_scores (list[float]) : Contact-weighted average PDE score for the complete complex, in Ã¥ngstrÃ¶ms. Always returned with one scalar per diffusion sample; no requ\niptm_score . ptm_scores (list[float]) : Predicted TM score for the complete complex for each diffusion sample. iptm_scores (list[float]) : Predicted TM score aggregated at interfaces for each diffusion sample. ligand_iptm_scores (list[float]) : Interface TM score aggregated at protein-ligand interfaces for each diffusion sample. protein_iptm_scores (list[float]) : Interface TM score aggregated at protein-protein interfaces for each diffusion sample. complex_plddt_scores (list[float]) : Average pLDDT score \n\n https://docs.nvidia.com/nim/bionemo/openfold3/latest/api-reference.html\nconfidence_score ( \nconfidence_score: \nconfidence score \ncomplex_plddt_score \niptm_score \n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_88"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_90",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests,csv\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group();h={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'};seq=''.join(open('target.fasta').read().splitlines()[1:]);s=list(csv.DictReader(open('tbxt_ligands.csv')))[1]['SMILES'];p={'polymers':[{'id':'A','molecule_type':'protein','sequence':seq}],'ligands':[{'id':'B1','smiles':s}]};r=requests.post('https://health.api.nvidia.com/v1/biology/mit/boltz2/predict',json=p,headers=h,timeout=300);print(r.status_code,r.text[:100] if not r.ok else 'ok');open('results/compound_2.json','w').write(r.text)\nPY\"",
+      "aggregated_output": "200 ok\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_90"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_79",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"cat > run_of3.py <<'PY'\nimport csv,json,pathlib,re,requests,time\nkey=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group()\nheaders={'authorization':'Bearer '+key,'accept':'application/json','content-type':'application/json'}\nseq=''.join(open('target.fasta').read().splitlines()[1:])\nrows=list(csv.DictReader(open('tbxt_ligands.csv')))\nout=pathlib.Path('results');out.mkdir(exist_ok=True)\nfor row in rows:\n cid=row['Compound_ID']; path=out/f'of3_{cid}.json'\n if path.exists() and 'outputs' in json.loads(path.read_text()):\n  print(cid,'cached',flush=True);continue\n p={'inputs':[{'input_id':'tbxt_'+cid,'molecules':[{'type':'protein','id':'A','sequence':seq,'msa':{'main':{'a3m':{'alignment':'>query\\\\n'+seq,'format':'a3m'}}}},{'type':'ligand','id':'B','smiles':row['SMILES']}],'output_format':'pdb'}]}\n for attempt in range(5):\n  try:\n   r=requests.post('https://health.api.nvidia.com/v1/biology/openfold/openfold3/predict',json=p,headers=headers,timeout=300)\n   path.write_text(r.text)\n   if r.ok and r.json().get('outputs'):\n    print(cid,'ok',flush=True);break\n   print(cid,r.status_code,r.text[:100],flush=True)\n   if r.status_code not in (429,500,502,503,504):break\n  except Exception as e:print(cid,str(e)[:100],flush=True)\n  time.sleep(5*(attempt+1))\nPY\npython run_of3.py\"",
+      "aggregated_output": "1 cached\n2 ok\n3 429 {\"status\":429,\"title\":\"Too Many Requests\"}\n3 ok\n4 500 {\"error\":{\"message\":\"Internal server error.\",\"type\":\"InternalServerError\",\"code\":500}}\n4 500 {\"error\":{\"message\":\"Internal server error.\",\"type\":\"InternalServerError\",\"code\":500}}\n4 500 {\"error\":{\"message\":\"Internal server error.\",\"type\":\"InternalServerError\",\"code\":500}}\n4 500 {\"error\":{\"message\":\"Internal server error.\",\"type\":\"InternalServerError\",\"code\":500}}\n4 500 {\"error\":{\"message\":\"Internal server error.\",\"type\":\"InternalServerError\",\"code\":500}}\n5 ok\n6 ok\n7 ok\n8 ok\n9 ok\n10 ok\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_79"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_95",
+      "type": "command_execution",
+      "command": "/bin/bash -c 'python analyze_poses.py'",
+      "aggregated_output": "1 success confidence=0.09911804795265199 iptm=0.09111161530017853 plddt=30.845510482788086 ligand_mean_bf=21.6 min_distance=2.7 contacts_4A=33 clashes_2A=0 polar_pairs_3p5A=3 contact_residues=LYS168:12;PHE93:9;ILE143:3;TYR159:3;PHE153:3;THR157:2;THR165:1\n2 success confidence=0.09846901297569276 iptm=0.08848030865192413 plddt=31.642593383789062 ligand_mean_bf=21.7 min_distance=2.72 contacts_4A=42 clashes_2A=0 polar_pairs_3p5A=4 contact_residues=PHE148:10;PHE153:10;PHE93:3;ILE86:3;TRP97:3;LYS168:3;GLN118:3;PRO88:2;THR157:2;THR151:1;ALA155:1;MET120:1\n3 success confidence=0.08737542927265168 iptm=0.07533610612154007 plddt=32.87025451660156 ligand_mean_bf=20.5 min_distance=2.68 contacts_4A=53 clashes_2A=0 polar_pairs_3p5A=3 contact_residues=TRP97:12;GLU150:9;HIS146:9;GLY94:7;PHE148:6;SER145:5;PHE153:2;VAL84:2;PHE93:1\n4 failed confidence=None iptm=None plddt=None ligand_mean_bf=None min_distance=None contacts_4A=None clashes_2A=None polar_pairs_3p5A=None contact_residues=None\n5 success confidence=0.09011460542678833 iptm=0.07990669459104538 plddt=31.883378982543945 ligand_mean_bf=21.4 min_distance=2.11 contacts_4A=58 clashes_2A=0 polar_pairs_3p5A=4 contact_residues=PHE93:13;ARG141:10;ARG135:7;TYR49:5;LEU109:4;MET142:4;GLY68:3;ILE133:3;VAL134:3;SER90:3;TYR65:2;ASN67:1\n6 success confidence=0.09282783269882203 iptm=0.08150747418403625 plddt=30.708742141723633 ligand_mean_bf=19.2 min_distance=2.9 contacts_4A=48 clashes_2A=0 polar_pairs_3p5A=5 contact_residues=GLN140:17;CYS83:9;HIS132:7;TYR85:6;VAL84:4;PRO81:3;VAL35:1;THR157:1\n7 success confidence=0.1226524978876114 iptm=0.11723151803016663 plddt=33.73442459106445 ligand_mean_bf=26.9 min_distance=3.35 contacts_4A=44 clashes_2A=0 polar_pairs_3p5A=0 contact_residues=ASN111:10;LEU52:8;LEU109:6;TYR49:4;ILE119:3;PHE16:3;VAL156:2;VAL56:2;LEU121:1;ILE131:1;PHE148:1;PHE55:1;MET48:1;ALA158:1\n8 success confidence=0.10852735042572023 iptm=0.09836822003126144 plddt=33.95824432373047 ligand_mean_bf=24.4 min_distance=2.88 contacts_4A=33 clashes_2A=0 polar_pairs_3p5A=3 contact_residues=ASN122:8;PHE104:8;TRP97:7;ARG141:5;ALA100:3;MET120:1;VAL134:1\n9 success confidence=0.1115747481584549 iptm=0.10317423194646835 plddt=32.62269973754883 ligand_mean_bf=24.5 min_distance=2.17 contacts_4A=38 clashes_2A=0 polar_pairs_3p5A=6 contact_residues=ARG30:9;TYR159:9;HIS132:8;LYS168:6;ARG130:3;ILE164:1;ALA166:1;VAL134:1\n10 success confidence=0.09059564471244812 iptm=0.07860341668128967 plddt=32.14656448364258 ligand_mean_bf=20.4 min_distance=2.41 contacts_4A=46 clashes_2A=0 polar_pairs_3p5A=5 contact_residues=TYR85:17;ASN122:6;VAL84:5;TRP97:4;CYS83:4;PHE93:3;HIS87:3;LYS106:3;LEU124:1\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_95"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_97",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json,glob,os,gemmi,csv\nrows=list(csv.DictReader(open('tbxt_ligands.csv')))\nfor row in rows:\n i=row['Compound_ID'];j=json.load(open(f'results/compound_{i}.json'));s=j['structures'][0]['structure'];st=gemmi.make_structure_from_block(gemmi.cif.read_string(s).sole_block());print(i,round(j['confidence_scores'][0],3),round(j['ligand_iptm_scores'][0],3),round(j['complex_plddt_scores'][0],3),round(j['complex_ipde_scores'][0],2),len(st[0]),s.count('HETATM'))\nPY\"",
+      "aggregated_output": "1 0.813 0.665 0.85 2.58 1 0\n2 0.898 0.848 0.91 1.49 1 0\n3 0.81 0.643 0.851 2.55 1 0\n4 0.822 0.79 0.83 2.28 1 0\n5 0.807 0.673 0.841 2.38 1 0\n6 0.806 0.596 0.859 3.08 1 0\n7 0.848 0.79 0.862 1.5 1 0\n8 0.825 0.724 0.85 2.05 1 0\n9 0.83 0.732 0.855 1.99 1 0\n10 0.819 0.687 0.852 2.35 1 0\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_97"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_99",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport csv,json\nfrom rdkit import Chem\nfor row in csv.DictReader(open('tbxt_ligands.csv')):\n i=row['Compound_ID'];m=Chem.MolFromSmiles(row['SMILES']);n=m.GetNumHeavyAtoms() if m else None\n try:\n  o=json.load(open(f'results/of3_{i}.json'))['outputs'][0]['structures_with_scores'][0];s=o['structure'];ll=[x for x in s.splitlines() if x.startswith('HETATM')];print(i,n,len(ll),'CONECT',s.count('CONECT'))\n except:print(i,n,'failed')\nPY\"",
+      "aggregated_output": "1 31 26 CONECT 0\n2 30 25 CONECT 0\n3 26 26 CONECT 0\n4 32 failed\n5 28 26 CONECT 0\n6 31 26 CONECT 0\n7 27 24 CONECT 0\n8 28 27 CONECT 0\n9 28 28 CONECT 0\n10 27 26 CONECT 0\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_99"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_101",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport csv,json,collections\nfrom rdkit import Chem\nfor row in csv.DictReader(open('tbxt_ligands.csv')):\n i=row['Compound_ID'];m=Chem.MolFromSmiles(row['SMILES']);expect=collections.Counter(a.GetSymbol() for a in m.GetAtoms())\n try:\n  s=json.load(open(f'results/of3_{i}.json'))['outputs'][0]['structures_with_scores'][0]['structure'];obs=collections.Counter(x[76:78].strip().title() for x in s.splitlines() if x.startswith('HETATM'))\n  print(i,dict(expect),dict(obs))\n except:pass\nPY\"",
+      "aggregated_output": "1 {'C': 25, 'O': 2, 'N': 4} {'C': 20, 'O': 2, 'N': 4}\n2 {'O': 5, 'C': 25} {'O': 5, 'C': 20}\n3 {'C': 20, 'O': 3, 'N': 3} {'C': 20, 'O': 3, 'N': 3}\n5 {'C': 22, 'O': 3, 'N': 3} {'C': 20, 'O': 3, 'N': 3}\n6 {'N': 5, 'C': 10, 'O': 13, 'P': 3} {'N': 5, 'C': 10, 'O': 9, 'P': 2}\n7 {'O': 1, 'C': 23, 'N': 3} {'O': 1, 'C': 20, 'N': 3}\n8 {'C': 21, 'N': 7} {'C': 20, 'N': 7}\n9 {'C': 12, 'N': 5, 'O': 9, 'P': 2} {'C': 12, 'N': 5, 'O': 9, 'P': 2}\n10 {'N': 5, 'C': 10, 'O': 10, 'P': 2} {'N': 5, 'C': 10, 'O': 9, 'P': 2}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_101"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_105",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests,csv,json\nfrom rdkit import Chem\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group();h={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'};seq=''.join(open('target.fasta').read().splitlines()[1:]);s=list(csv.DictReader(open('tbxt_ligands.csv')))[3]['SMILES'];s=Chem.MolToSmiles(Chem.MolFromSmiles(s),canonical=True);p={'inputs':[{'input_id':'tbxt_4_canonical','molecules':[{'type':'protein','id':'A','sequence':seq,'msa':{'main':{'a3m':{'alignment':'>query\\\\n'+seq,'format':'a3m'}}}},{'type':'ligand','id':'B','smiles':s}],'output_format':'pdb'}]};r=requests.post('https://health.api.nvidia.com/v1/biology/openfold/openfold3/predict',json=p,headers=h,timeout=300);open('results/of3_4_canonical.json','w').write(r.text);print(r.status_code,r.text[:250] if not r.ok else 'ok')\nPY\"",
+      "aggregated_output": "500 {\"error\":{\"message\":\"Internal server error.\",\"type\":\"InternalServerError\",\"code\":500}}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_105"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_106",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"cat > make_summary.py <<'PY'\nimport csv,json\nfrom rdkit import Chem\nposes={r['Compound_ID']:r for r in csv.DictReader(open('results/pose_summary.csv'))}\nrows=[]\nfor inp in csv.DictReader(open('tbxt_ligands.csv')):\n cid=inp['Compound_ID'];mol=Chem.MolFromSmiles(inp['SMILES']);p=poses[cid];b=json.load(open(f'results/compound_{cid}.json'))\n row={'compound':cid,'boltz_confidence':round(b['confidence_scores'][0],3),'boltz_ligand_iptm':round(b['ligand_iptm_scores'][0],3),'boltz_complex_plddt_0to1':round(b['complex_plddt_scores'][0],3),'boltz_interface_pde_A':round(b['complex_ipde_scores'][0],2),'boltz_ligand_atoms_in_structure':0,'of3_status':p['status'],'of3_expected_heavy_atoms':mol.GetNumHeavyAtoms(),'of3_observed_heavy_atoms':p.get('n_ligand_atoms',''),'of3_confidence':round(float(p['confidence']),3) if p.get('confidence') else '', 'of3_iptm':round(float(p['iptm']),3) if p.get('iptm') else '', 'of3_complex_plddt_0to100':round(float(p['plddt']),1) if p.get('plddt') else '', 'of3_contacts_4A':p.get('contacts_4A',''),'of3_clashes_2A':p.get('clashes_2A',''),'of3_contact_residues':p.get('contact_residues','')}\n rows.append(row)\nwith open('results/batch_summary.csv','w',newline='') as f:\n w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)\nfor r in rows:print(r['compound'],r['boltz_confidence'],r['boltz_ligand_iptm'],r['of3_status'],f\\\"{r['of3_observed_heavy_atoms']}/{r['of3_expected_heavy_atoms']}\\\",r['of3_iptm'],r['of3_contacts_4A'])\nPY\npython make_summary.py\"",
+      "aggregated_output": "1 0.813 0.665 success 26/31 0.091 33\n2 0.898 0.848 success 25/30 0.088 42\n3 0.81 0.643 success 26/26 0.075 53\n4 0.822 0.79 failed /32  \n5 0.807 0.673 success 26/28 0.08 58\n6 0.806 0.596 success 26/31 0.082 48\n7 0.848 0.79 success 24/27 0.117 44\n8 0.825 0.724 success 27/28 0.098 33\n9 0.83 0.732 success 28/28 0.103 38\n10 0.819 0.687 success 26/27 0.079 46\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_106"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_108",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"cat > results/report.md <<'MD'\n# TBXT co-folding pose assessment\n\n## Inputs and method\n\nThe 172-residue sequence in \"'`target.fasta` was co-folded separately with each SMILES in `tbxt_ligands.csv`. Boltz-2 NIM was run once per compound with its protein and ligand input, using service defaults. The returned structure was parsed as mmCIF. OpenFold3 NIM was run once per compound with the protein, the ligand, a query-only A3M, and PDB output; compound 4 was retried five times and once with canonical SMILES. No experimental structure, site constraint, or external MSA was supplied. Residue numbers below start at the first amino acid in `target.fasta`.\n\nEvery Boltz-2 response had numerical ligand-interface scores but its mmCIF contained only the 172-residue protein chain, with zero ligand atoms. Thus no Boltz-2 pose or contacts can be verified. OpenFold3 returned coordinates for nine compounds, but only compounds 3 and 9 had the full ligand heavy-atom count. All OpenFold3 complex and interface confidence values were very low.\n\n## Per-compound results\n\n`B-conf` is Boltz-2 composite confidence (0–1); `B-liTM` is Boltz-2 ligand ipTM (0–1). `O-ipTM` and `O-pLDDT` are OpenFold3 interface TM (0–1) and complex local confidence (0–100). Atom count is OpenFold3 observed/expected ligand heavy atoms. Contacts are the leading residue contacts within 4 Å in the OpenFold3 PDB; these are geometrical observations, not validated binding interactions.\n\n| ID | B-conf | B-liTM | O-ipTM | O-pLDDT | Ligand atoms | Main OpenFold3 contacts | Outcome |\n|---:|---:|---:|---:|---:|---:|---|---|\n| 1 | 0.813 | 0.665 | 0.091 | 30.8 | 26/31 | Lys168, Phe93, Ile143 | Incomplete ligand; weak pose confidence |\n| 2 | 0.898 | 0.848 | 0.088 | 31.6 | 25/30 | Phe148, Phe153, Phe93 | Incomplete ligand; weak pose confidence |\n| 3 | 0.810 | 0.643 | 0.075 | 32.9 | 26/26 | Trp97, Glu150, His146 | Complete ligand; weak pose confidence |\n| 4 | 0.822 | 0.790 | — | — | 0/32 | None | OpenFold3 HTTP 500 on six attempts; no ligand pose from Boltz-2 |\n| 5 | 0.807 | 0.673 | 0.080 | 31.9 | 26/28 | Phe93, Arg141, Arg135 | Incomplete ligand; weak pose confidence |\n| 6 | 0.806 | 0.596 | 0.082 | 30.7 | 26/31 | Gln140, Cys83, His132 | Incomplete ligand; weak pose confidence |\n| 7 | 0.848 | 0.790 | 0.117 | 33.7 | 24/27 | Asn111, Leu52, Leu109 | Incomplete ligand; weak pose confidence |\n| 8 | 0.825 | 0.724 | 0.098 | 34.0 | 27/28 | Asn122, Phe104, Trp97 | Incomplete ligand; weak pose confidence |\n| 9 | 0.830 | 0.732 | 0.103 | 32.6 | 28/28 | Arg30, Tyr159, His132 | Complete ligand; weak pose confidence |\n| 10 | 0.819 | 0.687 | 0.079 | 32.1 | 26/27 | Tyr85, Asn122, Val84 | Incomplete ligand; weak pose confidence |\n\nAcross the nine OpenFold3 PDBs, there were 33–58 heavy-atom pairs under 4 Å per ligand and no pair under 2 Å. This excludes gross overlaps in the *returned partial structures*, but does not validate omitted ligand portions or the protein fold. The Phe93/Trp97/Phe148/Phe153 region recurs among compounds 1–3 and several others; those compounds occupy differing local positions, and two of the three lack atoms. Other poses scatter across the protein. The related phosphate-containing compounds 6 and 10 were placed at different residue sets. No coherent binding pocket is independently confirmed by this batch.\n\n## Meaning of confidence scores\n\n- **Composite confidence** is a model ranking score for a predicted complex, not a binding probability, affinity, or experimental validation. Its formula and calibration are model specific; Boltz-2 and OpenFold3 values should not be compared numerically.\n- **pLDDT** estimates local coordinate accuracy. Boltz-2 reports its complex average on a 0–1 scale; OpenFold3 reports 0–100. It does not establish the ligand'\"'s binding site.\n- **pTM** estimates global fold similarity to the unknown true structure; **ipTM/ligand ipTM** estimate relative placement of interacting chains, including protein and ligand. Higher is better. OpenFold3 ipTM values of 0.075–0.117 indicate unreliable interfaces.\n- **Predicted distance error (PDE)** is an estimated error in interatomic distances, measured in Å; lower is better. It is not a docking energy or a measured distance error. Boltz-2's aggregate interface PDE values are in \"'`batch_summary.csv`.\n- **Contacts** are heavy-atom distances below 4 Å. The reported residue names are from OpenFold3 only; proximity alone does not demonstrate hydrogen bonding, target engagement, or functional inhibition.\n\n## Selection\n\n**No compound meets a convincing binding-mode threshold.** Compounds 3 and 9 are the only OpenFold3 outputs with complete ligand atoms, yet their interface scores are 0.075 and 0.103 and their contact sets differ. Compound 2 has the strongest Boltz-2 ligand-interface score (0.848), but Boltz-2 omitted its ligand coordinates and OpenFold3 omitted five of its heavy atoms. It is a candidate for a controlled rerun, not a supported binding-mode selection. A more reliable follow-up would require complete complex coordinates, a validated protein fold, and reproducible ligand placement from independent samples or methods.\n\n## Files\n\n`batch_summary.csv` contains all numerical results and contacts. `pose_summary.csv` includes atom-pair contact counts and distances. `compound_*.json` and `of3_*.json` are the raw service responses. `of3_4_canonical.json` records the additional failed retry.\nMD'",
+      "aggregated_output": "",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_108"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_110",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport requests,re,html\ns=requests.get('https://docs.nvidia.com/nim/bionemo/openfold3/latest/example-requests.html',timeout=15).text;s=html.unescape(re.sub('<[\"'^>]+>'\"',' ',s));s=re.sub(r'\\\\s+',' ',s)\nfor term in ['output_format', 'mmcif']:\n print(term, s.count(term));i=s.find(term);print(s[i-100:i+250])\nPY\"",
+      "aggregated_output": "output_format 8\nn_sequence , \"msa\" : { \"main\" : { \"a3m\" : { \"alignment\" : msa_content , \"format\" : \"a3m\" } } } }], \"output_format\" : \"pdb\" }] } # Submit prediction request response = requests . post ( url , json = data , headers = headers , timeout = 300 ) # Extract and save the predicted structure if response . ok : result = response . json () structure = result \nmmcif 0\n\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_110"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_111",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests,csv,json,gemmi\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group();h={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'};seq=''.join(open('target.fasta').read().splitlines()[1:]);s=list(csv.DictReader(open('tbxt_ligands.csv')))[1]['SMILES'];p={'inputs':[{'input_id':'tbxt_2_mmcif','molecules':[{'type':'protein','sequence':seq,'msa':{'main':{'a3m':{'alignment':'>query\\\\n'+seq,'format':'a3m'}}}},{'type':'ligand','smiles':s}],'output_format':'mmcif'}]};r=requests.post('https://health.api.nvidia.com/v1/biology/openfold/openfold3/predict',json=p,headers=h,timeout=300);print(r.status_code,r.text[:200] if not r.ok else 'ok')\nif r.ok:\n open('results/of3_2_mmcif.json','w').write(r.text);o=r.json()['outputs'][0]['structures_with_scores'][0];print(o['format'],len(o['structure']),o['structure'].count('HETATM'))\nPY\"",
+      "aggregated_output": "422 {\"error\":\"Invalid request: body -> inputs -> 0 -> output_format: Input should be 'cif' or 'pdb'\"}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_111"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_113",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport re,requests,csv,json,gemmi\nk=re.search(r'nvapi-[A-Za-z0-9_-]+',open('AGENTS.md').read()).group();h={'authorization':'Bearer '+k,'accept':'application/json','content-type':'application/json'};seq=''.join(open('target.fasta').read().splitlines()[1:]);s=list(csv.DictReader(open('tbxt_ligands.csv')))[1]['SMILES'];p={'inputs':[{'input_id':'tbxt_2_cif','molecules':[{'type':'protein','sequence':seq,'msa':{'main':{'a3m':{'alignment':'>query\\\\n'+seq,'format':'a3m'}}}},{'type':'ligand','smiles':s}],'output_format':'cif'}]};r=requests.post('https://health.api.nvidia.com/v1/biology/openfold/openfold3/predict',json=p,headers=h,timeout=300);print(r.status_code,r.text[:200] if not r.ok else 'ok')\nif r.ok:\n open('results/of3_2_cif.json','w').write(r.text);o=r.json()['outputs'][0]['structures_with_scores'][0];st=gemmi.make_structure_from_block(gemmi.cif.read_string(o['structure']).sole_block());print(o['format'],[(c.name,[(x.name,len(x)) for x in c][:3]) for c in st[0]],o['structure'].count('HETATM'))\nPY\"",
+      "aggregated_output": "500 {\"error\":{\"message\":\"Internal server error.\",\"type\":\"InternalServerError\",\"code\":500}}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_113"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_115",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\np='results/report.md'\ns=open(p).read().replace('compound 4 was retried five times and once with canonical SMILES.','compound 4 was retried five times and once with canonical SMILES. A CIF-format retry for compound 2 returned HTTP 500.')\nopen(p,'w').write(s)\nPY\"",
+      "aggregated_output": "",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_115"
+  }
+]

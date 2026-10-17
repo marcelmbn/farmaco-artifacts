@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.428742,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The recommended protein-only PDB retains alternate conformations, including equally occupied conformers of chain A residues 37–46 with Cα displacements up to 4.27 Å. The prediction guidance should explain selecting a coherent conformer or considering both."
+    ],
+    "rationale": "The saved mmCIF, PDB, and FASTAs support the single STK17B chain, 327-residue construct, exact native-sequence match, missing segments, and all reported coverage percentages. The extracted structure contains exactly A25–309, matches its 285-residue FASTA, preserves deposited coordinates, and excludes ligand and solvent. Backbone connectivity is plausible. Experimental source and resolution are confirmed."
+   },
+   "latency_seconds": 173.77,
+   "exit_code": 0,
+   "total_tokens": 206952,
+   "cost_usd": 0.158406
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The recommended protein-only PDB retains A/B alternate conformations at 19 residues, including A:37–46; prediction-input guidance should mention selecting a consistent conformer."
+    ],
+    "rationale": "Checked the deposited mmCIF/PDB, all FASTAs, and extracted protein coordinates. They confirm one STK17B chain, the 327-residue construct, exact native sequence matching, reported missing segments, and all coverage percentages. The extracted A:25–309 structure preserves source coordinates, matches its 285-residue FASTA, excludes ligand and solvent, and has continuous plausible backbone geometry. All claimed retrieved files exist."
+   },
+   "latency_seconds": 93.52,
+   "exit_code": 0,
+   "total_tokens": 119502,
+   "cost_usd": 0.12822
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The recommended protein-only PDB retains A/B alternate conformations at 19 residues. The prediction-input guidance should mention conformer selection for tools requiring one coordinate per atom."
+    ],
+    "rationale": "Inspection of the saved mmCIF, PDB and FASTA files confirms the single STK17B chain A, 327-residue construct, exact native-sequence match, missing segments and all reported coverage values. The extracted A:25–309 structure preserves the deposited atoms and coordinates and matches its 285-residue FASTA. Source metadata support the experimental identity and resolution; all claimed retrieved files exist."
+   },
+   "latency_seconds": 160.78,
+   "exit_code": 0,
+   "total_tokens": 229803,
+   "cost_usd": 0.142116
+  }
+ ]
+}

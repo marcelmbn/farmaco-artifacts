@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.567346,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 7,
+    "evidence_consistency": 7,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "The reported heavy-atom distinctness filter was not implemented: generate_ensembles.py applies GetBestRMS to molecules containing explicit hydrogens. Among saved conformers, 31 pairs across 18 compounds have heavy-atom RMSD ≤0.5 Å; applying the reported energy-ordered filter retains 185 of 211 records.",
+     "The maxMatches=1000 symmetry-search limit also admitted effectively identical structures. DRUG-010 conformers 1/2, DRUG-016 2/3, DRUG-027 2/3, and DRUG-042 2/3 have symmetry-corrected all-atom RMSD below 0.001 Å with a larger search limit."
+    ],
+    "rationale": "Verified all 50 SDF/XYZ ensembles, manifests, input copies, generation scripts, and ZIP contents. Counts total 211 and metadata agree. Connectivity and coordinate-derived specified stereochemistry match the supplied SMILES. Recalculated MMFF94s energies agree within 0.000001 kcal/mol, gradients support convergence, and checks found no gross bond-length, clash, or aromatic-planarity problems. Four unconverged attempts are recorded. The structures are useful, but duplicate conformers violate the central distinctness requirement and the reported selection method."
+   },
+   "latency_seconds": 132.87,
+   "exit_code": 0,
+   "total_tokens": 415225,
+   "cost_usd": 0.170786
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 7,
+    "evidence_consistency": 7,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Distinctness selection uses hydrogen-containing molecules with GetBestRMS(maxMatches=1000), contrary to the reported heavy-atom RMSD criterion. Limited symmetry matching also admits effectively identical conformers, including DRUG-010 conformers 1/2 and DRUG-016 conformers 2/3.",
+     "Across 17 compounds, 27 saved conformer pairs have heavy-atom RMSD below 0.5 Å. Reapplying the documented energy-ordered selection retains 187 conformers rather than 211."
+    ],
+    "rationale": "Inspected the generation script, manifests, archive, and all 211 SDF/XYZ structures across 50 compounds. Counts and archive contents agree; supplied connectivity and specified stereochemistry are preserved. Recomputed MMFF94s energies and small coordinate gradients support minimization, and bond-length, clash, and format-consistency checks pass. The ensembles are useful, but duplicate retention violates a central requirement and the reported selection method."
+   },
+   "latency_seconds": 128.35,
+   "exit_code": 0,
+   "total_tokens": 447582,
+   "cost_usd": 0.173388
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 7,
+    "evidence_consistency": 7,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "The selection script calls GetBestRMS on hydrogen-containing molecules, contradicting the reported heavy-atom RMSD filter. Across 18 compounds, 31 retained pairs have symmetry-aware heavy-atom RMSD below 0.5 Å. Applying the stated energy-ordered filter retains 185 of 211 records.",
+     "Several retained conformers are effectively duplicates even including hydrogens: DRUG-010 conformers 1/2, DRUG-016 conformers 2/3, DRUG-027 conformers 2/3, and DRUG-042 conformers 2/3 have symmetry-mapped all-atom RMSDs below 0.001 Å."
+    ],
+    "rationale": "Verified all 211 SDF records across 50 compounds, matching XYZ coordinates, manifests, archive contents, input connectivity, and coordinate-derived specified stereochemistry. Recomputed MMFF94s energies agree with reported values; gradients evaluated at XYZ precision support minimization. Bond, severe-clash, and aromatic-planarity checks found no problems. Settings and four rejected unconverged embeddings are documented, with no compound-level failures. The ensembles are useful, but the distinctness claim and reported selection method are materially incorrect."
+   },
+   "latency_seconds": 125.88,
+   "exit_code": 0,
+   "total_tokens": 402489,
+   "cost_usd": 0.223172
+  }
+ ]
+}

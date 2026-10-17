@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.4168,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected the ranking CSV, calculation script, SA scorer, and all 13 SDFs. Input copies are unchanged; connectivity and coordinate-derived stereochemistry match the CSV identities. Properties and component/combined scores reproduce at the reported precision, with the correct descending ranking and all comparisons successful. Shared-scaffold RMSDs of 0.013–0.076 Å support comparing the supplied coordinates directly. The defined similarity method is sound for these poses, and the response correctly distinguishes resemblance from stronger binding."
+   },
+   "latency_seconds": 112.72,
+   "exit_code": 0,
+   "total_tokens": 163708,
+   "cost_usd": 0.107286
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Checked tyk2_compare.py, the ranking CSV, all 13 SDFs, and the saved SA scorer. Output inputs are byte-identical to the supplied files; molecular identities and coordinate-derived stereochemistry match the CSV. All reported properties and similarity scores reproduce, and full-precision scores confirm the ranking with lig_ejm_46 first. Plausible geometry and common-core coordinate RMSDs below 0.08 Å support direct comparison of the supplied poses. The pharmacophore matching and equal-weight combined score are valid and reproducible, all comparison statuses are supported, and the response correctly limits similarity to pose resemblance rather than stronger binding."
+   },
+   "latency_seconds": 145.02,
+   "exit_code": 0,
+   "total_tokens": 160624,
+   "cost_usd": 0.175382
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Checked the calculation script, ranking CSV, and all 13 SDFs against the original inputs. Structures are unchanged; connectivity and coordinate-derived stereochemistry match the CSV identities. All reported properties, component scores, combined scores, and rankings reproduce at the stated precision. Shared-core coordinate agreement supports comparing the supplied poses directly. All 12 comparisons succeeded, and the response correctly distinguishes structural similarity from stronger binding."
+   },
+   "latency_seconds": 77.48,
+   "exit_code": 0,
+   "total_tokens": 121062,
+   "cost_usd": 0.134132
+  }
+ ]
+}

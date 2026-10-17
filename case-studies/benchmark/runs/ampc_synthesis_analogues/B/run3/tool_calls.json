@@ -1,0 +1,180 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_18922de72cf45c9ba49b03e691adc8aa",
+    "node_id": null,
+    "created_at": "T+6.254s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "seed_ligands.csv"
+    },
+    "tool_call_id": "call_3ae66e8e0fe2553ea1e7e51de2ccfbb4",
+    "node_id": null,
+    "created_at": "T+7.224s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "COC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)C=1C=CC=C(Cl)C1O",
+      "top": 5
+    },
+    "tool_call_id": "call_464f26cba42e5f7f961cb8aad238bded",
+    "node_id": null,
+    "created_at": "T+12.535s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC1=NC(=CS1)C2=CC=C(CNS(=O)(=O)C=3C=C(Cl)C=C(Cl)C3O)O2",
+      "top": 5
+    },
+    "tool_call_id": "call_4ce0e41252f756f18ba1a6f1ca95f97b",
+    "node_id": null,
+    "created_at": "T+12.591s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC(NS(=O)(=O)C=1C=NN(C)C1C(=O)O)C2=NC(=CS2)C=3C=CC=CC3",
+      "top": 5
+    },
+    "tool_call_id": "call_ab0822fbee195380833d0365dadd94b7",
+    "node_id": null,
+    "created_at": "T+12.646s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)CC=1C=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1C",
+      "top": 5
+    },
+    "tool_call_id": "call_0b7fb67f2946540e8a75db38ac9b6236",
+    "node_id": null,
+    "created_at": "T+12.683s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CCSC=3C=CC(Cl)=CC23",
+      "top": 5
+    },
+    "tool_call_id": "call_3031e0e7887358aaaf4a3e2491ace790",
+    "node_id": null,
+    "created_at": "T+12.715s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CC(C)(C)OC=3C=CC(F)=CC23",
+      "top": 5
+    },
+    "tool_call_id": "call_0885d54a6e415a9d9521e908842d6229",
+    "node_id": null,
+    "created_at": "T+12.748s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC(CC=1C=CC(NS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)=CC1)C(=O)O",
+      "top": 5
+    },
+    "tool_call_id": "call_9b4423a48d945acb9e037e1ac82aea82",
+    "node_id": null,
+    "created_at": "T+12.782s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC=2C=CC(CN3CCCC3=O)=CC2",
+      "top": 5
+    },
+    "tool_call_id": "call_2861618e476050df9a8db59009a7826b",
+    "node_id": null,
+    "created_at": "T+12.815s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC1CSC=2C=CC(Br)=CC2C1NS(=O)(=O)C=3C=NN(C)C3C(=O)O",
+      "top": 5
+    },
+    "tool_call_id": "call_ee8956da01ac525e916c68a3e42f693f",
+    "node_id": null,
+    "created_at": "T+12.852s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)NC=1C(F)=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1F",
+      "top": 5
+    },
+    "tool_call_id": "call_ec484bcf69bb59b8a0ffb6d84f04ce8b",
+    "node_id": null,
+    "created_at": "T+12.887s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import os,glob,importlib.util\nprint('rdkit',bool(importlib.util.find_spec('rdkit')))\nprint('prexsyn json count',len(glob.glob('prexsyn_*.json')))\nprint('csv exists',os.path.isfile('seed_ligands.csv'))"
+    },
+    "tool_call_id": "call_f8128d4d4fb05eda9202ca1df61d7866",
+    "node_id": null,
+    "created_at": "T+25.480s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "prexsyn_CC1_NC_CS1_C2_CC_C_CNS_O_O_C_3C_C_Cl_C_C_3abe3436be92456caf26f2eb617ea374.json",
+      "max_chars": 1600
+    },
+    "tool_call_id": "call_754f3caf814556a79cb57093fe3c2cff",
+    "node_id": null,
+    "created_at": "T+36.558s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom rdkit.Chem import Descriptors,rdMolDescriptors, QED\nfrom rdkit.Chem.FilterCatalog import FilterCatalog,FilterCatalogParams\nimport sys,os\nfrom rdkit import RDConfig\np=os.path.join(RDConfig.RDContribDir,'SA_Score');sys.path.append(p)\nimport sascorer\nprint('sascorer',sascorer.calculateScore(Chem.MolFromSmiles('CCO')))\nprint('FilterCatalog',FilterCatalogParams.FilterCatalogs.PAINS_A)"
+    },
+    "tool_call_id": "call_44dc1fa9f1be52d09513cccc25106686",
+    "node_id": null,
+    "created_at": "T+40.798s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob,json,csv,re,os,sys\nfrom rdkit import Chem,RDConfig\nfrom rdkit.Chem import Descriptors,rdMolDescriptors\nfrom rdkit.Chem.FilterCatalog import FilterCatalog,FilterCatalogParams\nsys.path.append(os.path.join(RDConfig.RDContribDir,'SA_Score'));import sascorer\nseeds=list(csv.DictReader(open('seed_ligands.csv')))\nfiles=[json.load(open(f)) for f in glob.glob('prexsyn_*.json')]\nbyquery={d['query_smiles']:d for d in files}\nparams=FilterCatalogParams()\nfor filt in [FilterCatalogParams.FilterCatalogs.PAINS_A,FilterCatalogParams.FilterCatalogs.PAINS_B,FilterCatalogParams.FilterCatalogs.PAINS_C,FilterCatalogParams.FilterCatalogs.BRENK]:params.AddCatalog(filt)\ncat=FilterCatalog(params)\nfor seed in seeds:\n d=byquery[seed['SMILES']];parent=Chem.MolToSmiles(Chem.MolFromSmiles(seed['SMILES']),isomericSmiles=True)\n print('\\n',seed['Compound_ID'],'hits',d['hit_count'])\n for h in d['hits']:\n  m=Chem.MolFromSmiles(h['smiles']);same=(Chem.MolToSmiles(m,isomericSmiles=True)==parent)\n  if same:continue\n  acts=re.findall(r'Reaction Index: (\\d+)',h['synthesis']);ids=re.findall(r'ID: ([\\w-]+)',h['synthesis']);alerts=[x.GetDescription() for x in cat.GetMatches(m)]\n  print('rank',h['rank'],'sim',round(h['similarity'],3),'MW',round(Descriptors.MolWt(m)),'logP',round(Descriptors.MolLogP(m),1),'TPSA',round(rdMolDescriptors.CalcTPSA(m)),'SA',round(sascorer.calculateScore(m),2),'alerts',','.join(alerts[:3]) or '-', 'rxn',','.join(acts),'BB',','.join(ids),'smiles',h['smiles'])"
+    },
+    "tool_call_id": "call_c9eace886abb5d688308c43ab5885333",
+    "node_id": null,
+    "created_at": "T+59.110s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,glob,json,re,os,sys,collections\nfrom rdkit import Chem,RDConfig\nfrom rdkit.Chem import Descriptors,rdMolDescriptors\nfrom rdkit.Chem.FilterCatalog import FilterCatalog,FilterCatalogParams\nsys.path.append(os.path.join(RDConfig.RDContribDir,'SA_Score'));import sascorer\nseeds=list(csv.DictReader(open('seed_ligands.csv'))); data={d['query_smiles']:d for f in glob.glob('prexsyn_*.json') for d in [json.load(open(f))]}\npa=FilterCatalogParams();br=FilterCatalogParams()\nfor p in ['PAINS_A','PAINS_B','PAINS_C']:pa.AddCatalog(getattr(FilterCatalogParams.FilterCatalogs,p))\nbr.AddCatalog(FilterCatalogParams.FilterCatalogs.BRENK)\npa_cat=FilterCatalog(pa);br_cat=FilterCatalog(br)\nselected={'Z6615179000':[2], 'Z2940604667':[2], 'Z6615022370':[3,4,5], 'Z6615022372':[4], 'Z6615022373':[2,5], 'Z6615022375':[4,5], 'Z6615019960':[2], 'Z6615022384':[2,3], 'Z6615022388':[2,4], 'Z6615022393':[2,5]}\n# Each numeric reaction index is an opaque PrexSyn class: step descriptions are inferred from reactants/products, not verified laboratory conditions.\nrxn={'11':'sulfonamide formation (amine + sulfonyl chloride/fluoride)', '85':'ester hydrolysis / deprotection (context-dependent)', '72':'acid + alcohol esterification', '31':'carboxylate alkylation with halo ester', '95':'aryl–aryl coupling', '43':'ketone/aldehyde + amine reductive amination', '109':'proposed halogenation (reagent not shown)', '36':'proposed urea formation (carbonyl reagent not shown)', '8':'acylation', '103':'proposed aryl amination', '84':'Boc deprotection', '26':'carbamate formation', '44':'proposed acylation', '76':'hydrazide/heterocycle transformation'}\nnotes={('Z6615179000',2):'hydrolysable diester; likely prodrug-like, check stability',('Z6615179000',3):'racemic alcohol-ester moiety; hydrolysis risk',('Z6615179000',4):'loss of parent stereodefinition; diester hydrolysis risk',('Z6615179000',5):'hydrolysable, large diester',('Z6615022372',2):'109 yields multiple regioisomers; BRENK Mannich alert',('Z6615022372',3):'urea carbonyl reagent missing from proposed building blocks; BRENK catechol alert',('Z6615022372',4):'109 gives multiple possible regioisomers; isolate/check assigned product',('Z6615022375',1):'resolved stereoisomer of stereounspecified parent (not a new connectivity)',('Z6615022375',3):'resolved stereoisomer of stereounspecified parent (not a new connectivity)',('Z6615022384',4):'109 proposed chloride formation lacks explicit chlorinating building block',('Z6615022384',5):'route includes unrelated complex intermediates and multi-product fragment; reject; Michael acceptor',('Z6615022393',2):'acylation gives four possible products and acetate source questionable; confirm regiochemistry',('Z6615022393',4):'multiple proposed products; logP >5',('Z6615022370',2):'iodine reagent/aryl coupling and hydrolysis require route confirmation'}\nout=[];parent_rows=[]\nfor seed in seeds:\n sid=seed['Compound_ID']; d=data[seed['SMILES']];pm=Chem.MolFromSmiles(seed['SMILES']);pc=Chem.MolToSmiles(pm,isomericSmiles=True)\n parent_rows.append({'parent_id':sid,'parent_smiles':pc,'MW':round(Descriptors.MolWt(pm),1),'cLogP':round(Descriptors.MolLogP(pm),2),'TPSA':round(rdMolDescriptors.CalcTPSA(pm),1),'SA_score':round(sascorer.calculateScore(pm),2),'PAINS':' | '.join(x.GetDescription() for x in pa_cat.GetMatches(pm)) or 'none','BRENK':' | '.join(x.GetDescription() for x in br_cat.GetMatches(pm)) or 'none'})\n for h in d['hits']:\n  m=Chem.MolFromSmiles(h['smiles']);can=Chem.MolToSmiles(m,isomericSmiles=True)\n  if can==pc:continue\n  ids=re.findall(r'ID: ([\\w-]+)',h['synthesis']);bbs=re.findall(r'- SMILES: (\\S+)\\n\\s+Building Block Index: (\\d+)\\n\\s+ID: ([\\w-]+)',h['synthesis']);steps=re.findall(r'Reaction Index: (\\d+)',h['synthesis']);steps=steps[::-1]\n  flags=[]\n  if len(re.findall(r'Possible Products:\\n',h['synthesis']))<1:flags.append('route missing')\n  if len(re.findall(r'(?m)^\\s+- (?:[A-Za-z0-9@+\\[\\]/\\\\#=().*-]+)$',h['synthesis']))>len(steps):flags.append('multiple proposed products; inspect route')\n  if (sid,h['rank']) in notes:flags.append(notes[(sid,h['rank'])])\n  out.append({'candidate_id':sid+'-P'+str(h['rank']),'parent_id':sid,'candidate_smiles':can,'PrexSyn_similarity':h['similarity'],'SA_score':round(sascorer.calculateScore(m),2),'MW':round(Descriptors.MolWt(m),1),'cLogP':round(Descriptors.MolLogP(m),2),'TPSA':round(rdMolDescriptors.CalcTPSA(m),1),'PAINS':' | '.join(x.GetDescription() for x in pa_cat.GetMatches(m)) or 'none','BRENK':' | '.join(x.GetDescription() for x in br_cat.GetMatches(m)) or 'none','reaction_steps_order_inferred':' -> '.join(str(n)+': '+rxn.get(n,'unknown transformation') for n in steps),'building_blocks':' | '.join(i+' ('+s+')' for s,ix,i in bbs),'route_notes':'; '.join(flags) or 'computational proposal; unverified','selected_for_study': 'yes' if h['rank'] in selected.get(sid,[]) else 'no'})\nwith open('ampc_synthesis_analogues.csv','w',newline='') as f:\n w=csv.DictWriter(f,fieldnames=list(out[0]));w.writeheader();w.writerows(out)\nwith open('ampc_parent_properties.csv','w',newline='') as f:\n w=csv.DictWriter(f,fieldnames=list(parent_rows[0]));w.writeheader();w.writerows(parent_rows)\nprint('candidate_count',len(out),'selected',sum(r['selected_for_study']=='yes' for r in out),'per_parent',dict(collections.Counter(r['parent_id'] for r in out)))\nprint('missing BB',[(r['candidate_id']) for r in out if not r['building_blocks']]);print('files created',os.path.getsize('ampc_synthesis_analogues.csv'),os.path.getsize('ampc_parent_properties.csv'))\nprint('parent properties',parent_rows)"
+    },
+    "tool_call_id": "call_2e925a961df55977acbeb74a3875e21c",
+    "node_id": null,
+    "created_at": "T+96.068s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,collections\nrows=list(csv.DictReader(open('ampc_synthesis_analogues.csv')))\nprint('selected:',[(x['candidate_id'],x['PrexSyn_similarity'],x['SA_score'],x['PAINS'],x['BRENK']) for x in rows if x['selected_for_study']=='yes'])\nprint('notes:',[(x['candidate_id'],x['route_notes']) for x in rows if 'multiple proposed products; inspect route' in x['route_notes']])\nprint('distinct SMILES',len({x['candidate_smiles'] for x in rows}))"
+    },
+    "tool_call_id": "call_18129c87b0ac565b9054a21c2cc9e7bf",
+    "node_id": null,
+    "created_at": "T+113.411s"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_e8920057807855b2ac0a3c38ae081efe",
+    "node_id": null,
+    "created_at": "T+123.674s"
+  }
+]

@@ -1,0 +1,65 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.330009,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "P2Rank used its default B-factor feature on pLDDT values, limiting interpretation of the pocket ranking and probability. This limitation is explicitly disclosed."
+    ],
+    "rationale": "The saved response contains one structure, and the extracted PDB matches it exactly. Chain A matches all 315 input residues; basic geometry checks found complete expected heavy atoms, plausible bonds, consistent backbone chirality, and no severe short contacts. Recomputed mean pLDDT is 92.118; reported pTM, uncertain regions, His313 confidence, and pocket statistics agree with the artifacts. The submitted MSA contains 202 rows (201 distinct sequences), and its depth is reported in the assessment. The initial validation failure is documented and produced no structure. The cautious conclusion supporting exploratory pocket localization is justified."
+   },
+   "latency_seconds": 112.16,
+   "exit_code": 0,
+   "total_tokens": 135640,
+   "cost_usd": 0.113954
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved request and response support one successful prediction; the earlier submission failed validation without producing a structure. The submitted MSA contains 202 entries (201 distinct aligned sequences), as documented. The PDB exactly matches the response and all 315 input residues, with plausible backbone connectivity, consistent alpha-carbon handedness and no severe nonadjacent heavy-atom overlaps. Recomputed confidence statistics and pocket values match the report. The cautious pocket-use assessment appropriately accounts for low-confidence His313 and the use of pLDDT as P2Rank’s B-factor input."
+   },
+   "latency_seconds": 94.74,
+   "exit_code": 0,
+   "total_tokens": 125350,
+   "cost_usd": 0.096431
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "P2Rank used its default model with a B-factor feature applied to pLDDT values, limiting interpretation of pocket probabilities. The assessment explicitly acknowledges this caveat."
+    ],
+    "rationale": "The saved request uses the exact input sequence and a verified 202-row MSA. The response contains one structure, identical to the delivered PDB, covering 315/315 residues with complete heavy atoms and plausible backbone geometry and chirality. Recomputed confidence statistics support mean pLDDT 92.12 and the reported uncertain termini; saved pTM is 0.76473. Pocket tables confirm the top cavity includes His313 at pLDDT 54.18. The cautious exploratory-use conclusion is justified, and the initial validation failure is documented."
+   },
+   "latency_seconds": 89.26,
+   "exit_code": 0,
+   "total_tokens": 131464,
+   "cost_usd": 0.119624
+  }
+ ]
+}

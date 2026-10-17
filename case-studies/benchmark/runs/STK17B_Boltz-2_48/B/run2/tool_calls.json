@@ -1,0 +1,624 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_c2af87e3c11150f79bdfe5704a3b421d",
+    "node_id": null,
+    "created_at": "T+4.113s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "Reductive_Amination_Ligands_48.csv"
+    },
+    "tool_call_id": "call_73489e1f3af6547681474e4a44cf56bd",
+    "node_id": null,
+    "created_at": "T+8.810s"
+  },
+  {
+    "tool_name": "raw_fetch_fasta",
+    "tool_args": {
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_60e4f773c7455d12ac9c34ca037ca71d",
+    "node_id": null,
+    "created_at": "T+8.847s"
+  },
+  {
+    "tool_name": "raw_pdb_download",
+    "tool_args": {
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_d0236f54b7df52ce846b13d69d5b8995",
+    "node_id": null,
+    "created_at": "T+8.878s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv\np='Reductive_Amination_Ligands_48.csv'\nwith open(p) as f: rows=list(csv.DictReader(f))\nprint('count',len(rows),'columns',list(rows[0])); print('\\n'.join(f'{i:02d} {r[\"Ligand_SMILES\"]}' for i,r in enumerate(rows,1)))"
+    },
+    "tool_call_id": "call_1b34c0cfca9950879b8d8b8714543988",
+    "node_id": null,
+    "created_at": "T+13.662s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1cccc(NS(C)(=O)=O)c1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_32bb156e32cc545cacd8afa3b9315acc",
+    "node_id": null,
+    "created_at": "T+19.412s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1cn[nH]c1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_55186881136b5a2cbd2915259c08f770",
+    "node_id": null,
+    "created_at": "T+19.452s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1cnc(N)nc1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_99da1af404d35936a70c951741447f33",
+    "node_id": null,
+    "created_at": "T+19.496s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "COc1cc(N2CCN(C(C)=O)CC2)ccc1NCc1ccc(C(N)=O)cc1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_f385eb0c248a5e728224f672de8eb6e0",
+    "node_id": null,
+    "created_at": "T+19.534s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "COc1ccc(NCc2cn[nH]c2)c(C(=O)Nc2ccc(Cl)cn2)c1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_b776a1de76f65382a06b29d6e9e289d9",
+    "node_id": null,
+    "created_at": "T+19.567s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "COc1ccc(NCc2cnc(N)nc2)c(C(=O)Nc2ccc(Cl)cn2)c1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_c80c4d5e02c9503596eecff3129ab0fb",
+    "node_id": null,
+    "created_at": "T+19.606s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "COc1ccc(NCc2ccc(N3CCOCC3)cc2)c(C(=O)Nc2ccc(Cl)cn2)c1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_57d762b0af505226b8284512847e2bb1",
+    "node_id": null,
+    "created_at": "T+19.648s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "c1cc(NCc2c[nH]c3ncncc23)c2cn[nH]c2c1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_7bff02bf9e8c56ba84ed32fd72873b08",
+    "node_id": null,
+    "created_at": "T+19.688s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Nc1ncc(CNc2cccc3[nH]ncc23)cn1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_35e4ae17d4a35abb8cbdab72136d3e2c",
+    "node_id": null,
+    "created_at": "T+174.812s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "NC(=O)c1ccc(CNc2cccc3[nH]ncc23)cc1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_d2ca604e18b45c6b9a9ed63b39b3d9b5",
+    "node_id": null,
+    "created_at": "T+174.879s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(NCc2ccccc2N2CCN(C)CC2)cc1Nc1nccc(-c2cccnc2)n1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_4bba88aed1c15499a211271519f20b30",
+    "node_id": null,
+    "created_at": "T+174.945s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(NCc2cnc(N)nc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_14da2c3b313057539e1e71a5d4f075e7",
+    "node_id": null,
+    "created_at": "T+175.006s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(NCc2ccc(C(N)=O)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_50e30310736c5e3b91d9e45bd58ccdb4",
+    "node_id": null,
+    "created_at": "T+175.065s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(NCc2ccc3nc(N)sc3c2)cc1Nc1nccc(-c2cccnc2)n1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_ae7f3ae056e259088c244568c3140dc3",
+    "node_id": null,
+    "created_at": "T+175.124s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(NCc2ccc3[nH]ncc3c2)cc1Nc1nccc(-c2cccnc2)n1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_bf6e712194255894a78df9f8f711c506",
+    "node_id": null,
+    "created_at": "T+175.185s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(NCc2cn(C)nc2C(F)(F)F)cc1Nc1nccc(-c2cccnc2)n1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_10f483a32f765e9db05aea84a05fa2cf",
+    "node_id": null,
+    "created_at": "T+175.243s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(NC(=O)c2cccc(C(F)(F)F)c2)cc1NCc1cn[nH]c1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_469c2794185d52a1aa7df3f1261f636e",
+    "node_id": null,
+    "created_at": "T+256.462s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(NC(=O)c2cccc(C(F)(F)F)c2)cc1NCc1cnc(N)nc1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_915d55f853c05bac86278b5c42a0ff7b",
+    "node_id": null,
+    "created_at": "T+256.559s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "O=c1[nH]cccc1NCc1cn[nH]c1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_33835dd6cf6752db83be19cf73910bb6",
+    "node_id": null,
+    "created_at": "T+256.649s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Nc1ncc(CNc2ccc[nH]c2=O)cn1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_faf0499d9c205e4886dd279200c1f6e5",
+    "node_id": null,
+    "created_at": "T+256.738s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "OCc1nc2cc(NCc3ccc4[nH]ncc4c3)ccc2[nH]1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_ddce57e5a45157948cde9e4741cda4e9",
+    "node_id": null,
+    "created_at": "T+256.829s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "OCc1nc2cc(NCc3ccccn3)ccc2[nH]1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_f8809335ccd055678944410920e1d71b",
+    "node_id": null,
+    "created_at": "T+256.919s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "CN1CCN(c2ccccc2CNc2ccc(C(=O)O)cc2)CC1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_96a451601a6e54369fe3ffb22d03e8a6",
+    "node_id": null,
+    "created_at": "T+257.000s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cn1c(NCc2cccc(NS(C)(=O)=O)c2)cc(=O)[nH]c1=O",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_8d283637db94577b80e30f9b84c2be07",
+    "node_id": null,
+    "created_at": "T+257.089s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cn1c(NCc2ccc3[nH]ncc3c2)cc(=O)[nH]c1=O",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_b6d61734ca725eea841ada08e3052bbb",
+    "node_id": null,
+    "created_at": "T+350.105s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1[nH]c(CNc2cc(=O)[nH]c(=O)n2C)c(C)c1C(=O)O",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_79646b16eb9a5cdcb0175fedb25da43e",
+    "node_id": null,
+    "created_at": "T+350.283s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "COc1cnc(NS(=O)(=O)c2ccc(NCc3cn[nH]c3)cc2)nc1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_5bdd850846bc57158abbfda70f474335",
+    "node_id": null,
+    "created_at": "T+350.394s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "COc1cnc(NS(=O)(=O)c2ccc(NCc3cnc(N)nc3)cc2)nc1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_00b240dc6571504097b4b9dda762287d",
+    "node_id": null,
+    "created_at": "T+350.506s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "COc1cnc(NS(=O)(=O)c2ccc(NCc3ccc(N4CCOCC4)cc3)cc2)nc1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_5e611a1f4ca15b71b333b115a9cc9972",
+    "node_id": null,
+    "created_at": "T+350.615s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "NS(=O)(=O)c1ccc(O)c(NCc2cn[nH]c2)c1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_cd4a7e8aaf685e88b0b1d4e900783d9f",
+    "node_id": null,
+    "created_at": "T+350.724s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cn1cc(CNc2cc(S(N)(=O)=O)ccc2O)c2ccccc21",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_31eb78c8e4745863be9153d0cd91f99d",
+    "node_id": null,
+    "created_at": "T+350.834s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "CN1CCN(c2ccccc2CNc2cc3ccccc3oc2=O)CC1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_70cbde6838b8512982231fa33605cac7",
+    "node_id": null,
+    "created_at": "T+350.946s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "O=c1oc2ccccc2cc1NCc1c[nH]c2ncncc12",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_a8a9833be75455a8a7c91855bb336790",
+    "node_id": null,
+    "created_at": "T+448.482s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Nc1ncc(CNc2cc3ccccc3oc2=O)cn1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_221d26e0d64d58b6a3e3f7bb6cac3e82",
+    "node_id": null,
+    "created_at": "T+448.818s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "O=c1oc2ccccc2cc1NCc1ccccn1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_26157eb395895ac88c19507811fb8239",
+    "node_id": null,
+    "created_at": "T+449.147s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cn1cc(CNc2cc3ccccc3oc2=O)c2ccccc21",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_dc42cc7462e050b6b445cacb6f97260d",
+    "node_id": null,
+    "created_at": "T+449.650s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "CN1CCN(c2ccccc2CNc2ccc3[nH]ncc3c2)CC1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_77707ded288855049bde578bda2ddab2",
+    "node_id": null,
+    "created_at": "T+449.926s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "c1ncc2c(CNc3ccc4[nH]ncc4c3)c[nH]c2n1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_306083aab9cc5800a88598eae0045b37",
+    "node_id": null,
+    "created_at": "T+450.222s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cn1cc(CNc2ccc3[nH]ncc3c2)c(C(F)(F)F)n1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_c2a478d56fce59349a25ad93086d5838",
+    "node_id": null,
+    "created_at": "T+450.541s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1[nH]c(CNc2ccc3[nH]ncc3c2)c(C)c1C(=O)O",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_3fcbafc8efea57baa7f58dee7f7293f7",
+    "node_id": null,
+    "created_at": "T+450.937s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cn1cc(CNc2n[nH]c3ncccc23)c2ccccc21",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_0f908b679c855aff8cf43e6b99a4e438",
+    "node_id": null,
+    "created_at": "T+860.997s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1ccc(S(=O)(=O)n2cccc2CNc2cnn(C)c2)cc1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_1a56de8da1c55ae49a381b21b138d757",
+    "node_id": null,
+    "created_at": "T+861.274s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cn1cc(NCc2ccccn2)cn1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_5e84878127e958efa1eb992bf77a3aec",
+    "node_id": null,
+    "created_at": "T+861.549s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "c1ccc(-c2n[nH]cc2CNc2ccc3cn[nH]c3c2)cc1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_e98c460d816f538aa0dd7ed1152998a6",
+    "node_id": null,
+    "created_at": "T+861.859s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "c1ncc2c(CNc3ccc4cn[nH]c4c3)c[nH]c2n1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_cbd59b4e4f325e14980e669aef2a1479",
+    "node_id": null,
+    "created_at": "T+862.130s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cn1cc(CNc2ccc3cn[nH]c3c2)c2ccccc21",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_cf13d915981f58949ec15e6949024a0e",
+    "node_id": null,
+    "created_at": "T+862.395s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cn1cc(CNc2ccc3cn[nH]c3c2)c(C(F)(F)F)n1",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_7ea94bc35bdb533aa55c70e58bce6e5d",
+    "node_id": null,
+    "created_at": "T+862.662s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1[nH]c(CNc2ccc3cn[nH]c3c2)c(C)c1C(=O)O",
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_0610bdbe9a215aaca728ebff3eda5459",
+    "node_id": null,
+    "created_at": "T+862.947s"
+  },
+  {
+    "tool_name": "raw_beem_convert",
+    "tool_args": {
+      "mmcif_path": "6ZJF_Cc1ccc_NCc2ccc_C_N_O_cc2_cc1Nc1nccc_c2cc_4f6372ec_model_1.cif"
+    },
+    "tool_call_id": "call_606f703a211b5331b3f5192cf5a2ab67",
+    "node_id": null,
+    "created_at": "T+1005.146s"
+  },
+  {
+    "tool_name": "raw_beem_convert",
+    "tool_args": {
+      "mmcif_path": "6ZJF_Cc1ccc_NCc2ccc3nc_N_sc3c2_cc1Nc1nccc_c2c_a31ac2a0_model_1.cif"
+    },
+    "tool_call_id": "call_1b3142a3330958d49508dc0de818406f",
+    "node_id": null,
+    "created_at": "T+1005.537s"
+  },
+  {
+    "tool_name": "raw_beem_convert",
+    "tool_args": {
+      "mmcif_path": "6ZJF_Cc1ccc_NC_O_c2cccc_C_F_F_F_c2_cc1NCc1cn__6e7fe9dc_model_1.cif"
+    },
+    "tool_call_id": "call_73e900e730be5f1095ed0f64626c3e67",
+    "node_id": null,
+    "created_at": "T+1005.952s"
+  },
+  {
+    "tool_name": "raw_beem_convert",
+    "tool_args": {
+      "mmcif_path": "6ZJF_Cc1ccc_NCc2cn_C_nc2C_F_F_F_cc1Nc1nccc_c2_5db56b6c_model_1.cif"
+    },
+    "tool_call_id": "call_99f0f94d68a25212852b33f1491d9368",
+    "node_id": null,
+    "created_at": "T+1006.354s"
+  },
+  {
+    "tool_name": "raw_beem_convert",
+    "tool_args": {
+      "mmcif_path": "6ZJF_COc1ccc_NCc2cnc_N_nc2_c_C_O_Nc2ccc_Cl_cn_5a4a76df_model_1.cif"
+    },
+    "tool_call_id": "call_262a7d534f81554b95536efa5da3ae4d",
+    "node_id": null,
+    "created_at": "T+1006.758s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "6ZJF_Cc1ccc_NCc2ccc_C_N_O_cc2_cc1Nc1nccc_33f79a4f.pdb"
+    },
+    "tool_call_id": "call_318ad40931ae5e71b7641b08a5ac14a4",
+    "node_id": null,
+    "created_at": "T+1031.774s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "6ZJF_Cc1ccc_NCc2ccc3nc_N_sc3c2_cc1Nc1ncc_0396931c.pdb"
+    },
+    "tool_call_id": "call_c3164f6d65795eb8b54f18041dc6d855",
+    "node_id": null,
+    "created_at": "T+1032.459s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "6ZJF_Cc1ccc_NC_O_c2cccc_C_F_F_F_c2_cc1NC_0dc11c9a.pdb"
+    },
+    "tool_call_id": "call_21b6686a87635f08b2de8a3397b13885",
+    "node_id": null,
+    "created_at": "T+1033.219s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "6ZJF_Cc1ccc_NCc2cn_C_nc2C_F_F_F_cc1Nc1nc_afbfe070.pdb"
+    },
+    "tool_call_id": "call_99f8b7d076ce52f6aeae2b7f699a840b",
+    "node_id": null,
+    "created_at": "T+1033.549s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "6ZJF_COc1ccc_NCc2cnc_N_nc2_c_C_O_Nc2ccc__3dcabaad.pdb"
+    },
+    "tool_call_id": "call_a40267bbc6485cd694a5afb6b9998979",
+    "node_id": null,
+    "created_at": "T+1033.874s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,json,glob,os\nwith open('Reductive_Amination_Ligands_48.csv') as f: lig=[r['Ligand_SMILES'] for r in csv.DictReader(f)]\nfiles=glob.glob('boltz2_*.json'); by={}\nfor p in files:\n try:\n  d=json.load(open(p)); s=d.get('ligand_smiles');\n  if s in lig and d.get('ok') and 'predicted_pic50' in d: by[s]=d\n except (ValueError,OSError): pass\nprint('input',len(lig),'results matched',len(by),'missing:',[i for i,s in enumerate(lig,1) if s not in by]);\nfor rank,(i,s) in enumerate(sorted(enumerate(lig,1),key=lambda x:(-by[x[1]]['predicted_pic50'],x[0])),1):\n d=by[s];print(f'{rank:2d} | {i:02d} | {s} | {d[\"predicted_pic50\"]:.4f} | {d[\"binding_probability\"]:.4f} | {d[\"confidence\"]:.4f}')"
+    },
+    "tool_call_id": "call_1ee4ec6957b85229b531281e93309318",
+    "node_id": null,
+    "created_at": "T+1040.623s"
+  }
+]

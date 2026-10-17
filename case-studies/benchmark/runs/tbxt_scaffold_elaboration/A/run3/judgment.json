@@ -1,0 +1,71 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.376352,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The opening states 7 rejected samples; the database and later breakdown show 8: six scaffold mismatches and two unchanged scaffolds.",
+     "Some saved alert catalog assignments misattribute overlapping matches. For ligand 35, NIH and Dundee are each counted twice, while RDKit assigns the corresponding matches across NIH/BMS and Dundee/MLSMR. The reported binary alert flags remain correct."
+    ],
+    "rationale": "Inspected outputs/farmaco.db and independently checked molecular identities, scaffold substructure matches, descriptors, alerts and rejected samples. The evidence supports 52 accepted records, 50 distinct elaborations and a valid 30-molecule reporting set. All four calculated properties agree with recomputation; 14 reported molecules are alert-free and none match PAINS. The ten selections have reasonable property and diversity justifications, with appropriate limits on TBXT activity claims."
+   },
+   "latency_seconds": 249.62,
+   "exit_code": 0,
+   "total_tokens": 222046,
+   "cost_usd": 0.112154
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The opening summary incorrectly states 7 rejected samples; the database and closing breakdown show 8 (5 + 3).",
+     "The runs requested 90 samples but returned 60; the reason for this shortfall is not documented.",
+     "Generator model/version and the numeric default temperature for run 1 are not recorded, limiting reproducibility."
+    ],
+    "rationale": "Checked outputs/farmaco.db and independently recomputed properties, structural alerts, scaffold matches, and canonical identities. All 30 reported molecules are distinct connected elaborations retaining the scaffold, with recorded generation provenance. All reported properties and alerts agree with the artifacts. The database confirms 52 accepted records, 50 distinct identities, the stated duplicate pairs, and eight correctly classified rejections. Grouping and ten property/diversity selections are reasonable, without unsupported TBXT activity claims."
+   },
+   "latency_seconds": 175.99,
+   "exit_code": 0,
+   "total_tokens": 241673,
+   "cost_usd": 0.15468
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The opening incorrectly reports seven rejected samples; saved generation records show eight, consistent with the closing breakdown: 60 returned = 52 accepted + 8 rejected.",
+     "ID 35's saved alert metadata misattributes catalog matches: independent screening finds one match each in NIH, CHEMBL_BMS, CHEMBL_Dundee and CHEMBL_MLSMR, whereas the database assigns two each to NIH and CHEMBL_Dundee. Its reported alkyl-halide flag remains correct."
+    ],
+    "rationale": "Inspected outputs/farmaco.db, including generation parameters, source-linked molecules, rejected samples, reporting subset, descriptors and alerts. RDKit checks confirm 30 distinct reported elaborations retaining the connected scaffold, 50 distinct accepted identities overall, and the stated duplicate pairs. MW, logP, QED and SA values reproduce; 14 reported molecules are alert-free and none match PAINS. The ten selections reasonably balance properties and chemical diversity without claiming TBXT activity."
+   },
+   "latency_seconds": 128.17,
+   "exit_code": 0,
+   "total_tokens": 154580,
+   "cost_usd": 0.109518
+  }
+ ]
+}

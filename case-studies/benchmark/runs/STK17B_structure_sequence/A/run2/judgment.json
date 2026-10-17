@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.290099,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Minor preparation omission: PDB REMARK 470 identifies missing side-chain atoms OG1 and CG2 in Thr A:17. These should be completed if retaining that residue for prediction, or avoided by using the recommended native-only A:25–309 input."
+    ],
+    "rationale": "Inspected both saved PDB files and farmaco.db. The files are identical and identify experimental human STK17B chain A at 1.75 Å. The database FASTA exactly matches the 327-residue SEQRES sequence. Coordinates contain 293 consecutive residues A:17–309 with no sequence mismatches; REMARK 465 confirms missing A:3–16 and A:310–329. DBREF and SEQADV support the native/tag boundaries and both reported coverage percentages. Database results record successful sequence and structure retrievals without errors. The prediction-input guidance is scientifically sound."
+   },
+   "latency_seconds": 52.85,
+   "exit_code": 0,
+   "total_tokens": 75968,
+   "cost_usd": 0.077906
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Minor omission: chain A Thr17 lacks side-chain atoms OG1 and CG2, as documented in REMARK 470. Using A:17–309 for prediction may require completing this residue; the suggested native-only A:25–309 input avoids it."
+    ],
+    "rationale": "Inspected both identical PDB files and the read-only SQLite retrieval records. The reported FASTA exactly matches the 327-residue SEQRES sequence. Coordinates contain only protein chain A, with 293 matching residues spanning A:17–309 and no internal gaps. Missing segments, engineered/native boundaries, and both coverage percentages are correct. PDB metadata confirms human STK17B, AP-229, and 1.75 Å X-ray diffraction; both recorded retrievals succeeded. Prediction-input guidance is sound apart from the minor missing-atom omission."
+   },
+   "latency_seconds": 71.24,
+   "exit_code": 0,
+   "total_tokens": 97160,
+   "cost_usd": 0.080766
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Minor preparation omission: REMARK 470 identifies missing side-chain atoms OG1 and CG2 in Thr A:17. The recommendation to use A:17–309 should mention rebuilding these atoms if required."
+    ],
+    "rationale": "The saved PDB and SQLite records support successful structure and sequence retrieval. Independent parsing confirms one STK17B protein chain, the exact reported 327-residue sequence, 293 resolved residues spanning A:17–309 without internal gaps, both missing terminal segments, and the stated coverage percentages. DBREF and SEQADV support the native/tag boundaries. Experimental method, resolution, ligand identity, and prediction-input guidance are accurate."
+   },
+   "latency_seconds": 63.38,
+   "exit_code": 0,
+   "total_tokens": 108036,
+   "cost_usd": 0.131427
+  }
+ ]
+}

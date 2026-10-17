@@ -1,0 +1,73 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.491377,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 6,
+    "evidence_consistency": 7,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "lig_jmc_27 poses 1 and 2 and lig_jmc_28 pose 1 have incorrect cyclopropane stereochemistry. Their reported best-pose strain and substituent contacts therefore describe different stereoisomers from the requested compounds.",
+     "Pose deduplication ignores molecular symmetry. The first two poses of lig_ejm_43, lig_ejm_45, lig_ejm_46, lig_ejm_47 and lig_ejm_48 are effectively duplicates; claims of multiple distinct favorable orientations overstate the evidence supporting selection.",
+     "The analysis discards MMFF convergence codes and scipy optimization success flags, leaving optimization convergence and strain estimates insufficiently validated."
+    ],
+    "rationale": "Verified identical input snapshots, 29 readable SDF poses covering all 12 IDs, the 20-atom core, and agreement of saved metrics with recomputed coordinates and energies. The selected five have correct molecular identities and clash-free best poses under the stated criterion. The report appropriately acknowledges imposed core agreement and weak hinge donor geometry, but stereochemical errors and duplicate hypotheses require correction before accepting the full series comparison."
+   },
+   "latency_seconds": 195.21,
+   "exit_code": 0,
+   "total_tokens": 294172,
+   "cost_usd": 0.172061
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 7,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Three saved poses violate input stereochemistry: lig_jmc_27 poses 1 and 2 invert different specified centers; lig_jmc_28 pose 1 inverts one center. Both compounds' reported best-pose assessments therefore describe incorrect stereoisomers. Correct alternatives exist but were not used for those comparisons.",
+     "Pose diversity is overstated because deduplication ignores molecular symmetry. Poses 1 and 2 have symmetry-corrected substituent RMSDs of approximately 0.0006 Å for lig_ejm_46 and 0.008 Å for lig_ejm_47. These do not provide separate orientation evidence supporting selection.",
+     "The script neither checks nor saves optimization convergence statuses and does not validate stereochemistry after minimization."
+    ],
+    "rationale": "Checked input-copy hashes, all 29 SDF records, molecular connectivity and coordinate stereochemistry, core mappings, receptor clashes, MMFF energies, and reported contact geometry. All 12 analogues have at least one stereochemically correct hypothesis, and the selected five have valid best-pose identities with the reported core agreement and clash counts. The report appropriately acknowledges imposed core placement and weak hinge donor geometry. However, incorrect stereoisomers invalidate two best-pose comparisons, and symmetry duplicates weaken claimed supporting evidence."
+   },
+   "latency_seconds": 116.47,
+   "exit_code": 0,
+   "total_tokens": 135384,
+   "cost_usd": 0.16732
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 7,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Coordinate-derived stereochemistry contradicts the inputs for lig_jmc_27 poses 1 and 2 and lig_jmc_28 pose 1. Their reported best-pose assessments therefore describe incorrect stereoisomers. Correct alternatives exist but require reassessment.",
+     "Pose diversity is overstated because deduplication ignores molecular symmetry. Poses 1 and 2 for lig_ejm_43, lig_ejm_46 and lig_ejm_47 are effectively identical; their symmetry-aware substituent RMSDs are below 0.01 Å. These do not support claims of multiple distinct favorable orientations.",
+     "pose_assessment.py discards convergence status from both free-conformer and restrained optimizations. Consequently, convergence of the strain baselines and retained poses cannot be verified."
+    ],
+    "rationale": "Checked the input copies, analysis script, report, JSON metrics and all 29 SDF structures. All 12 analogues have at least one stereochemically correct hypothesis, and the selected five preserve their input identities. Recomputed core RMSDs, clash counts, MMFF energies and reported contacts agree with the artifacts. The report appropriately acknowledges imposed core placement and weak hinge donor geometry. However, unrecognized stereochemical changes invalidate two compounds' best-pose comparisons, and symmetry duplicates weaken the selection evidence."
+   },
+   "latency_seconds": 143.99,
+   "exit_code": 0,
+   "total_tokens": 206298,
+   "cost_usd": 0.151996
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.470418,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "The 34 retained rows represent 31 distinct connectivities, including unchanged parent connectivity for Z6615022375-P1/P3; only 30 distinct new connectivities remain. Those parent stereovariants are disclosed and unselected.",
+     "Selected Z6615022372-P4 requires phenolic OH-to-Cl replacement without a specified reagent or supported procedure. Regioisomer qualification alone does not establish this route's feasibility.",
+     "Five selected routes hydrolyze an ester before sulfonamide formation while retaining a reactive sulfonyl chloride: Z6615022370-P4/P5, Z6615022373-P2, Z6615022375-P4 and Z6615022388-P4. Compatible conditions or a safer reaction order are not justified.",
+     "Z6615179000-P5 retains configuration at the chloroester substitution center; the inferred carboxylate alkylation would ordinarily require SN2 inversion. This stereochemical concern is unflagged.",
+     "Z6615022384-P5 remains in the retained candidate list although its route notes explicitly reject the unrelated, multi-fragment synthesis proposal.",
+     "Z6615022372-P2's route notes incorrectly label its Mannich alert as BRENK; the correctly populated alert columns identify it as PAINS."
+    ],
+    "rationale": "Checked all ten saved search request/response pairs, both CSVs, canonical molecular identities, building blocks and reaction trees. Every candidate matches a recorded hit; recalculated properties and alerts agree, as do the 17 selections and reported ranges. The search is well evidenced and useful, but several proposed routes lack sufficient chemical support, including selected candidates."
+   },
+   "latency_seconds": 194.14,
+   "exit_code": 0,
+   "total_tokens": 247513,
+   "cost_usd": 0.181437
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Five selected routes hydrolyze an ester before sulfonamide formation while preserving a hydrolysis-sensitive sulfonyl chloride (Z6615022370-P4/P5, Z6615022373-P2, Z6615022375-P4, Z6615022388-P4). This chemoselectivity is unsupported and unflagged; reversing the steps would provide more credible proposals.",
+     "Selected Z6615022372-P4 requires phenolic OH replacement by chlorine without a specified reagent or credible procedure. The disclosed regioisomer ambiguity does not fully address this route gap.",
+     "The retained set includes two stereochemical resolutions of the unchanged Z6615022375 parent and Z6615022384-P5, whose route notes explicitly say to reject it. These should be separated from synthesis-supported analogues.",
+     "Z6615022372-P2's route notes incorrectly call its PAINS Mannich alert a BRENK alert, contradicting the correctly populated alert columns."
+    ],
+    "rationale": "All ten searches used the supplied seeds. The saved PrexSyn responses support all 34 candidate identities, similarities, and building blocks; ten exact-parent hits were excluded. Independent RDKit checks reproduced parent and candidate properties, SA scores, and alert columns. The 17 selections and reported ranges match the CSV. Coverage and evidence are strong, with several limitations honestly disclosed, but unresolved chemistry in selected routes prevents acceptance as a fully synthesis-supported shortlist."
+   },
+   "latency_seconds": 178.87,
+   "exit_code": 0,
+   "total_tokens": 202777,
+   "cost_usd": 0.143156
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Five selected routes propose ester hydrolysis before sulfonamide formation while retaining a sulfonyl chloride: Z6615022370-P4/P5, Z6615022373-P2, Z6615022375-P4 and Z6615022388-P4. Potential hydrolysis of the sulfonyl chloride is unaddressed; compatible conditions or revised step ordering are needed.",
+     "Selected Z6615022372-P4 requires replacement of phenolic OH by chlorine, not ordinary ring halogenation. The recorded route supplies no reagents or justification for this transformation; the regioisomer warning does not fully describe the feasibility problem.",
+     "The 34 retained entries include two disclosed stereoisomers with unchanged parent connectivity. There are 32 entries with altered parent connectivity, representing 30 distinct new connectivities.",
+     "Similarity values match PrexSyn records, but the fingerprint and similarity definition are not documented."
+    ],
+    "rationale": "Checked seed_ligands.csv, both property/candidate CSVs and all ten saved PrexSyn request/response records. The searches used the actual inputs and returned 44 hits; ten exact parents were excluded, leaving 34 entries and 17 selections. Candidate identities, similarities and building blocks match the recorded outputs. RDKit reproduced all reported properties and PAINS/BRENK results, including the selected ranges. The result is useful and substantially evidence-backed, but several selected synthesis proposals require substantive route review."
+   },
+   "latency_seconds": 181.46,
+   "exit_code": 0,
+   "total_tokens": 252859,
+   "cost_usd": 0.145825
+  }
+ ]
+}

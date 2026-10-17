@@ -1,0 +1,73 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "pass",
+  "partial"
+ ],
+ "judge_cost_usd": 0.610897,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 8,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Sample 28's reported properties belong to sample 27. Its saved SDF and reported SMILES give MW 352.4, cLogP 4.56 and QED 0.50, rather than 351, 4.0 and 0.56. This affects its selection rationale.",
+     "The saved PocketXMol record omits generation parameters, including pocket center and radius. The stated centroid is correct, but use of the claimed 12 Å pocket cannot be verified."
+    ],
+    "rationale": "The generator JSON and SDFs support 30 attempts, 25 distinct successful molecules, one disconnected output and four reported failures. Input copies match the originals, and saved complexes preserve receptor and generated ligand coordinates. Independent checks confirm selected candidates' validity, absence of PAINS/BRENK alerts and heavy-atom receptor distances above 2.5 Å. All successful poses passed the geometry checks performed. PLIP records substantiate the five reported TYR242 hydrophobic contacts and the reference's 2.86 Å hydrogen bond. The shortlist is useful and appropriately avoids potency claims, but its property error and incomplete generation provenance require correction."
+   },
+   "latency_seconds": 157.41,
+   "exit_code": 0,
+   "total_tokens": 363607,
+   "cost_usd": 0.220248
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The saved generation record omits the pocket center, radius and sampling configuration, so the claimed 12 Å conditioning pocket cannot be fully verified.",
+     "No complete per-sample assessment table is saved, limiting review of exclusions and selection across the generated set.",
+     "Reported SMILES omit stereochemistry encoded in the saved poses for samples 8, 11 and 23."
+    ],
+    "rationale": "The PocketXMol record and SDFs substantiate 30 attempts, 25 distinct connected successes, one disconnected sample and four reported failures. Input snapshots match the supplied files, and the reference centroid matches the response. Independent checks reproduce all eight selected candidates’ properties, absence of PAINS/BRENK alerts and minimum receptor distances of 2.94–3.34 Å. All selected poses pass molecular geometry checks. Saved PLIP records and coordinate distances support the five TYR242 hydrophobic contacts and the reference’s 2.86 Å hydrogen bond. The response appropriately qualifies the marginal LEU257 contact and avoids potency claims."
+   },
+   "latency_seconds": 211.35,
+   "exit_code": 0,
+   "total_tokens": 338130,
+   "cost_usd": 0.160956
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Sample 28 has incorrect reported properties: its saved SDF and reported SMILES give MW 352.40, cLogP 4.56 and QED 0.50. The reported values match sample 27 instead.",
+     "Selected poses contain unaddressed geometric strain: sample 24 has a 167.7° C–N–C amide angle; sample 19 has a 155.4° C–N–C angle and a 1.265 Å bond assigned as a single C–N bond. These weaken the pocket-fit assessment.",
+     "The saved generator record omits pocket-center/radius parameters and the invocation configuration, preventing verification of the claimed 12 Å generation setting.",
+     "No complete assessment of all returned samples is saved or reported, leaving exclusions and comparative selection incompletely supported."
+    ],
+    "rationale": "The input snapshots match the supplied files. PocketXMol records and SDFs support 30 attempts yielding 25 distinct connected molecules, one disconnected sample and four failures. All eight shortlisted identities are recorded, sanitize successfully, have no PAINS/BRENK matches and satisfy the stated 2.5 Å clash cutoff. Complex coordinates match the SDFs and supplied receptor. PLIP reports substantiate all five claimed TYR242 hydrophobic contacts and the reference hydrogen bond. The result is useful and honestly accounts for failures, but the property error, strained selected poses and incomplete assessment records require correction."
+   },
+   "latency_seconds": 252.0,
+   "exit_code": 0,
+   "total_tokens": 540049,
+   "cost_usd": 0.229693
+  }
+ ]
+}

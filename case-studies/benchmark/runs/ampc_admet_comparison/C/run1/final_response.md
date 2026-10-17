@@ -1,0 +1,7 @@
+I predicted all 50 compounds. All SMILES were valid, every assessment succeeded, and none of the requested predictions is missing.
+
+The [full report](workspace/ampc_admet_report.md) compares the endpoints and gives a decision for every compound. The [50-compound results table](workspace/admet_ranked_all_50.csv) contains the values, rankings, and exclusion reasons; the [raw predictions](workspace/admet_raw.json) are preserved.
+
+**Conditional top ten:** Z6615014498, Z6615020109, Z6615014525, Z6615014517, Z6615022375, Z2774549939, Z6615022459, Z6615014448, Z6615022373, and Z6615014657. The ranking favors solubility and lower clearance while applying conservative hERG, AMES, and ClinTox triage limits. For example, Z6615014498 has the best predicted solubility, while Z6615020109 has the lowest predicted clearance and hERG score but less favorable AMES and ClinTox scores. Thirty-one compounds breached a triage limit; nine passed but ranked below the top ten.
+
+Solubility is reported as log₁₀ mol/L, where higher is better. Absorption, hERG, AMES, DILI, and ClinTox are unitless classifier scores: higher favors absorption, while lower favors each toxicity endpoint. Lower predicted intrinsic clearance generally favors longer exposure. **Every compound has a DILI score above 0.5**, including all ten shortlisted compounds, so none is a low liver-risk candidate on these predictions. These scores are screening estimates, not measured safety or AmpC activity.

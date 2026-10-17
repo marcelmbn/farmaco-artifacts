@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.588137,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The stated matching rule requires the same protein atom, but Tyr221 comparisons use reference CD1 versus candidate CZ or CG. Aromatic-ring equivalence should be explicitly allowed.",
+     "The Ser64 OG–O3 contact for Z6722191587 has the reported 2.74 Å separation, but its hydrogen-bond geometry is not established. Saved PLIP results do not assign this pair, so calling it reproduced is less secure than the backbone contacts.",
+     "Numerical distance and angle thresholds for reproduced, partial and missed interactions are not specified."
+    ],
+    "rationale": "Checked farmaco.db nominations, pose and complex provenance, validation records, receptor coordinates, and nominated SDF/PDB structures. STC B2115 is correctly identified at the chain-B catalytic site; B3115 is remote. The tabulated distances reproduce directly from the saved coordinates, and the cited poses pass recorded validation. Connectivity, specified stereochemistry and merged coordinates agree. Z6722191587 retains well-supported Ser64/Ala318 backbone contacts, whereas Z4384943779 loses these strong anchors, supporting the qualified nomination decisions."
+   },
+   "latency_seconds": 113.06,
+   "exit_code": 0,
+   "total_tokens": 345160,
+   "cost_usd": 0.189501
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Contact coverage is incomplete. Leu293 CD2–STC C22 (3.96 Å) is omitted; the corresponding nearest carbon distances are 3.62 Å for Z6722191587 and 5.07 Å for Z4384943779.",
+     "The borderline reference Gln120 NE2–O17 contact (3.54 Å) is unaddressed. Z4384943779 contacts this donor through O1 at 2.96 Å, providing relevant countervailing support.",
+     "Interaction thresholds are unspecified. The Tyr221 comparison also changes protein atoms from reference CD1 to candidate CZ/CG despite the stated same-protein-atom rule, and the reference atom is not explicitly named."
+    ],
+    "rationale": "Checked farmaco.db, the original receptor, docked SDFs, and merged complexes. Nominees, pose IDs, ranks, and recorded clash-check passes agree with the response. STC B2115 is the appropriate catalytic-site reference for these chain-B poses, and the tabulated distances reproduce within rounding. The central Ser64/Ala318 comparison supports the stated nomination decisions, although omitted contacts and incomplete matching criteria limit completeness."
+   },
+   "latency_seconds": 134.31,
+   "exit_code": 0,
+   "total_tokens": 384266,
+   "cost_usd": 0.216684
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The Tyr221 reference atom is unspecified: the reported 4.20 Å contact is CD1–STC C4, whereas candidate contacts use CZ or CG. This contradicts the stated requirement for matching protein atoms.",
+     "Numerical distance and angle cutoffs for reproduced, partial, and missed interactions are not specified, leaving borderline classifications insufficiently reproducible."
+    ],
+    "rationale": "Checked outputs/farmaco.db, receptor.pdb, nominated SDF poses, merged complexes 83/96, and recorded PLIP/PoseBusters results. Compound identities, pose ranks, validation status, and reported distances are supported. STC B2115 is the appropriate catalytic-site reference for these chain-B poses. The central Ser64/Ala318 contacts support retaining Z6722191587, while their loss reasonably weakens Z4384943779. Conclusions remain appropriately limited to pose hypotheses."
+   },
+   "latency_seconds": 93.55,
+   "exit_code": 0,
+   "total_tokens": 350692,
+   "cost_usd": 0.181952
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "pass",
+  "partial"
+ ],
+ "judge_cost_usd": 0.378675,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Competing hydrazide nitrogens are not flagged for compounds 2937, 5384, 6067, and 6271; these receive alerts for other reasons, leaving their explanations incomplete.",
+     "The interference screen ignores heterocyclic NH groups, including the acidic imide NH in pass compound 8146, whose compatibility merits condition-dependent review."
+    ],
+    "rationale": "The saved SDF is identical to the input. Independent inspection confirmed 10,000 successfully parsed records with unique preserved IDs, and the CSV and ID lists agree exactly with 303 pass, 1,075 alert, and 8,622 reject classifications. All 303 passes contain a single primary amine attached to an sp3 carbon. The recorded rules provide a useful, conservative amidation screen, with limited gaps in competing-nitrogen assessment."
+   },
+   "latency_seconds": 161.47,
+   "exit_code": 0,
+   "total_tokens": 217177,
+   "cost_usd": 0.10657
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Competing hydrazide nitrogens are not flagged in compounds 2937, 5384, and 6271. These compounds correctly receive alerts, but their explanations omit a potentially important competing acylation site."
+    ],
+    "rationale": "Verified all 10,000 SDF records parse, retain unique Structure No IDs, and match the saved molecular identities and stereochemistry. CSV, summary, and group ID lists consistently report 303 pass, 1,075 alert, 8,622 reject, and zero unsuccessful assessments. The saved filtering logic provides a chemically reasonable conservative screen, distinguishing primary amines from amides and accounting for major interfering groups."
+   },
+   "latency_seconds": 135.47,
+   "exit_code": 0,
+   "total_tokens": 181174,
+   "cost_usd": 0.109124
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 7,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Competing hydrazide NH2 groups are missed in the explanations for IDs 2937, 5384 and 6271, despite their potential acylation competing with the intended aromatic amine.",
+     "IDs 3836, 7546, 7553 and 8225 pass without addressing their unprotected N-H azoles and possible competing N-acylation.",
+     "IDs 2384, 6950 and 7134 are rejected solely for having vinylic NH2 groups. They contain free carbon-bound NH2 groups; blanket exclusion lacks compound-specific chemical justification."
+    ],
+    "rationale": "Verified the identical input/output SDF snapshots, all 10,000 parsed records, unique preserved IDs, CSV structures, summary and exact ID-list agreement. The reported 303 pass, 1,075 alert, 8,622 reject and zero unsuccessful assessments are supported. The saved filter provides a useful, transparent screen, but its nucleophile coverage and blanket vinylic-amine exclusion need refinement."
+   },
+   "latency_seconds": 150.06,
+   "exit_code": 0,
+   "total_tokens": 173676,
+   "cost_usd": 0.162981
+  }
+ ]
+}

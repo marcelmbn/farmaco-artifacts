@@ -1,0 +1,69 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.641918,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 8,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Poses 1 and 2 of both lig_ejm_47 and lig_ejm_48 are identical after accounting for molecular symmetry (0 Å heavy-atom RMSD). The 23 saved poses represent 21 distinct hypotheses, with six distinct clash-free hypotheses. The claimed two fitting cyclobutyl orientations are one duplicated orientation.",
+     "Selected lig_ejm_47 has a compressed 2.56 Å cyclobutyl carbon–Tyr980 oxygen contact. It passes the chosen PoseBusters threshold, but this borderline fit should temper its description as convincing."
+    ],
+    "rationale": "Checked the read-only database, all pose SDFs, PoseBusters CSVs and merged complexes against the original inputs. All 12 analogue identities and specified stereochemistry are preserved; core mappings, clash counts and PLIP hinge distances agree with the response. The five selections are supported under the stated validation method, and fixed-core limitations are honestly disclosed. Duplicate hypotheses overstate orientation sampling and supporting evidence."
+   },
+   "latency_seconds": 218.04,
+   "exit_code": 0,
+   "total_tokens": 705679,
+   "cost_usd": 0.258051
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Poses #1 and #2 for lig_ejm_47 and lig_ejm_48 are symmetry-equivalent, with 0 Å symmetry-aware heavy-atom RMSD. The reported two fitting cyclobutyl orientations therefore provide only one distinct orientation. Overall, 23 pose files represent 21 distinct heavy-atom geometries, including six distinct clash-free poses."
+    ],
+    "rationale": "Inspected farmaco.db, all 23 pose SDFs, PoseBusters reports and PLIP interactions. Saved inputs match the supplied files; all 12 molecular identities and specified stereochemistry are preserved. Core mappings, zero core RMSDs, reported clash counts and Val981 distances are supported. The five selections are reasonable geometric hypotheses, with fixed-core and rigid-receptor limitations accurately disclosed. Symmetry duplicates modestly overstate sampling diversity but do not change the selected compounds."
+   },
+   "latency_seconds": 83.12,
+   "exit_code": 0,
+   "total_tokens": 198131,
+   "cost_usd": 0.172904
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 8,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Poses #1 and #2 are symmetry-equivalent duplicates for both lig_ejm_47 and lig_ejm_48, with zero heavy-atom RMSD without alignment. The 23 saved poses therefore represent 21 distinct hypotheses, and seven passing files represent six distinct clash-free poses. The claim that two different cyclobutyl orientations fit is unsupported.",
+     "Force-field minimization iteration limits and convergence statuses are not saved, limiting verification of the optimization procedure."
+    ],
+    "rationale": "Checked farmaco.db, all 23 pose SDFs, PoseBusters CSVs and PLIP interaction records. Saved inputs match the supplied files. All 12 analogue identities and specified stereochemistry agree with their coordinates; core mappings, zero core RMSDs, clash counts and hinge distances are supported. Bond geometry and aromatic planarity are plausible. The five selections remain supported despite duplicate poses. The response appropriately limits its conclusions to fixed-core geometric hypotheses rather than affinity predictions."
+   },
+   "latency_seconds": 167.19,
+   "exit_code": 0,
+   "total_tokens": 445632,
+   "cost_usd": 0.210963
+  }
+ ]
+}

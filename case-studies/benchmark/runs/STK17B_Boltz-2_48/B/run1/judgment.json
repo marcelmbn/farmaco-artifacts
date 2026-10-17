@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.675977,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Rank 4's Phe178 contact targets ligand N41, which corresponds to the input pyrazole [nH] and cannot accept a conventional hydrogen bond. The distance caution does not address this PLIP chemical-perception error.",
+     "The response omits sampling and MSA details: three recycles, one diffusion sample, 50 sampling steps, and enabled physical potentials. The supplied A3M contains 202 records (199 unique sequences), while the cache records 200; the exact number consumed is not documented."
+    ],
+    "rationale": "Verified all 48 input ligands against prediction payloads, raw metrics, and saved structures. Every reported rank and value matches pIC50 = 6 − raw affinity and the stated probability tie-breaker. Coordinate-derived connectivity matches every ligand, and protein sequences match the saved 6ZJF FASTA. The five PLIP reports and corresponding coordinates support the reported distances, hinge contacts, hydrophobic contacts, and absence of detected stacking or salt bridges, with the chemical exception noted above."
+   },
+   "latency_seconds": 133.78,
+   "exit_code": 0,
+   "total_tokens": 251263,
+   "cost_usd": 0.168326
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Rank 4’s PLIP analysis treats both pyrazole nitrogens as hydrogen-bond acceptors. N41, assigned the Phe178 contact, corresponds to [nH] and cannot accept that hydrogen bond; the distance caveat does not resolve this chemical error.",
+     "Unflagged protein–ligand heavy-atom clashes occur in CSV ligands 9, 18, 25, 40, and 46, with minimum separations of 1.77–1.99 Å.",
+     "The final response omits sampling limits and alignment depth: the saved A3M contains 202 records, while all runs used three recycling steps, one diffusion sample, and 50 sampling steps, with physical potentials enabled."
+    ],
+    "rationale": "Checked the input CSV, 48 prediction wrappers and raw responses, 48 CIF poses, five converted PDBs and PLIP reports, and the SQLite MSA cache. All 48 distinct input ligands are present, coordinate connectivity matches their SMILES, and protein sequences match the saved 6ZJF FASTA. Every ranking value agrees with pIC50 = 6 − raw affinity and the saved binding probability. Reported contact distances and hinge interactions match the coordinates. The result is substantially complete and useful, but the invalid pyrazole interaction and unreported pose clashes warrant correction."
+   },
+   "latency_seconds": 162.24,
+   "exit_code": 0,
+   "total_tokens": 439111,
+   "cost_usd": 0.218745
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Rank 4’s reported Phe178 hydrogen bond targets ligand atom N41, the pyrazole [nH] nitrogen in the supplied SMILES. This nitrogen is not a hydrogen-bond acceptor; caution about the distance does not resolve the chemical error.",
+     "Five saved poses contain protein–ligand heavy-atom separations below 2 Å that were not flagged. Examples include ligand 25’s O···Asn161 OD1 at 1.86 Å and ligand 46’s C···Lys60 NZ at 1.77 Å.",
+     "The final response omits sampling context: the saved MSA contains 202 entries, and every prediction used three recycling steps, one diffusion sample, 50 sampling steps, and enabled physical potentials. The ranking has no sampling-based uncertainty assessment."
+    ],
+    "rationale": "Verified all 48 input ligands against 48 prediction records and structures, with matching protein sequence and ligand connectivity. Every reported rank, binding probability, and pIC50 agrees with the raw affinity conversion, pIC50 = 6 − affinity_pred_value. Inspected the MSA and SQLite cache, and verified the five PLIP analyses against their coordinates. The recurrent Ala111 hinge contacts are supported, but one reported interaction is chemically invalid and several other poses have severe clashes."
+   },
+   "latency_seconds": 217.12,
+   "exit_code": 0,
+   "total_tokens": 539694,
+   "cost_usd": 0.288906
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.616675,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Eleven retained routes, including seven selected candidates, hydrolyze an ester while preserving a reactive sulfonyl chloride. No conditions justify this chemoselectivity; coupling before hydrolysis would be more credible.",
+     "Selected Z6615022372-A2 proposes installing an aryl methylsulfone using methyl camphorsulfonate (EN300-262022). The recorded transformation does not credibly explain the required group transfer; regioisomer uncertainty is not its only synthesis problem.",
+     "Z6615019960-A3 and A5 rely on a persistent N-carbamic-acid intermediate produced by Boc hydrolysis, without accounting for expected decarboxylation.",
+     "The similarity fingerprint and metric are unspecified. Values match the recorded service responses, but their calculation and interpretation are insufficiently documented."
+    ],
+    "rationale": "Verified the original seeds, requests, both raw responses, candidate tables, coverage table, and nested routes. All 50 distinct isomeric candidate identities occur in the recorded search outputs, with five per seed; the 20 selections and route product matches agree. Recomputed properties, SA scores, and alerts matched the tables, including 17 flagged retained candidates and three flagged selections. Deliverables are complete and well supported as search records, but insufficient chemical validation weakens the claimed synthesis support."
+   },
+   "latency_seconds": 193.27,
+   "exit_code": 0,
+   "total_tokens": 317101,
+   "cost_usd": 0.184754
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Z6615022372-A2, A4, and A5 propose methylsulfonyl products using methyl camphorsulfonate, which does not supply the claimed methylsulfonyl group. A2 is selected; its problem exceeds the disclosed regioisomer uncertainty.",
+     "Eleven retained routes, including seven selected routes, hydrolyze an ester before sulfonamide formation while retaining a reactive sulfonyl chloride. No conditions support this chemoselectivity; coupling before hydrolysis would ordinarily avoid this incompatibility.",
+     "The service-reported similarity values lack a defined fingerprint and similarity metric, limiting reproducibility and interpretation of the ranking.",
+     "Z6615179000-A4 incorrectly labels preparation of its substituted acid chloride as 'acetyl chloride preparation'."
+    ],
+    "rationale": "Checked the input snapshots, requests, raw responses, route_details.json, both candidate tables, coverage, and analysis scripts. All ten seeds were searched; 50 distinct isomeric identities and 20 selections trace to saved service records. Recomputed candidate and parent properties, SA scores, and alerts agree, including three flagged selections and two ambiguous selected routes. The deliverables are complete and useful, but substantive route errors prevent acceptance as delivered."
+   },
+   "latency_seconds": 230.72,
+   "exit_code": 0,
+   "total_tokens": 412857,
+   "cost_usd": 0.221597
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 5,
+    "evidence_consistency": 9,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "Selected Z6615022372-A2 uses methyl camphorsulfonate in reaction #32 to propose an aryl methyl sulfone. That reagent does not provide the required methylsulfonyl fragment through the implied transformation. Retained A4/A5 share this defect; regioisomer confirmation alone would not resolve it.",
+     "Eleven retained routes, including seven selected candidates, hydrolyze an ester while preserving a reactive sulfonyl chloride before amine coupling. No conditions establish the necessary chemoselectivity or explain avoidance of sulfonyl chloride hydrolysis.",
+     "Z6615019960-A3/A5 routes convert a Boc-protected amine into a carbamic acid and carry that unstable intermediate through subsequent steps, without justification.",
+     "Z6615179000-A4 incorrectly labels formation of its substituted acid chloride as 'acetyl chloride preparation.'",
+     "The similarity metric is unspecified. Route filtering checks reaction records, building blocks, and product membership but does not establish chemical feasibility."
+    ],
+    "rationale": "The input snapshots, requests, raw responses, route records, coverage table, and candidate tables agree: all ten seeds were searched, 50 distinct isomeric identities were retained, and 20 were selected. RDKit recomputation reproduced candidate and parent properties, SA scores, and alert counts. The deliverables are complete and traceable, but substantive route defects weaken the central claim of synthesis-supported analogues."
+   },
+   "latency_seconds": 218.4,
+   "exit_code": 0,
+   "total_tokens": 375034,
+   "cost_usd": 0.210324
+  }
+ ]
+}

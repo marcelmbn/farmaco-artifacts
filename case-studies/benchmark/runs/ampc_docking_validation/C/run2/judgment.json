@@ -1,0 +1,75 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.639034,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Fourteen ligand PDBQT files incorrectly type sulfonamide nitrogen as hydrogen-bond acceptor type NA, compromising Vina scoring and pose selection.",
+     "The geometry screens miss strained ester conformations: Z6615022396 pose 3 has an approximately 78° departure from ester planarity; shortlisted Z6615179000 poses 1–2 depart by approximately 34° and 31°. These findings are absent from the assessment.",
+     "Ten compounds have unspecified stereocenters represented by one selected stereochemical realization, without reporting those configurations or explaining the resulting uncertainty.",
+     "The reported DiffDock HTTP failures have no supporting saved request or error log."
+    ],
+    "rationale": "The supplied inputs match the saved copies, and the prepared receptor preserves chain A coordinates. Inspection of all 60 poses confirmed scores against results.json, assessment.json and PDBQT records; contact distances, pose-spread labels and the 2.62 Å minimum protein–ligand distance agree. Connectivity and specified stereochemistry are preserved. The report completes the requested batch comparison and appropriately distinguishes Vina scores from confidence and measured affinity. However, incorrect atom typing and unflagged ester strain materially weaken the chemical plausibility assessment and shortlist."
+   },
+   "latency_seconds": 301.62,
+   "exit_code": 0,
+   "total_tokens": 453431,
+   "cost_usd": 0.281212
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Fourteen ligand PDBQT files incorrectly type sulfonamide nitrogen as an acceptor (NA), potentially introducing spurious favorable interactions into Vina scoring.",
+     "Receptor preparation leaves catalytic Lys67 neutral (two attached hydrogens, NA type) and Glu61 protonated, without documenting or justifying these protonation choices.",
+     "Ten compounds with unspecified input stereochemistry were docked as particular stereoisomers without disclosing that selection or assessing its implications.",
+     "The shortlist relies on distance-only polar contacts and pose clustering. Hydrogen-bond angles and strain were not evaluated; some shortlisted contacts have unfavorable saved angular geometry. This limitation is acknowledged but weakens the pose evidence."
+    ],
+    "rationale": "Checked the input copies, preparation and assessment scripts, all 20 ligand SDFs, receptor PDBQT, 60 saved poses, and results/assessment JSON. Molecular connectivity and specified stereochemistry are preserved; scores, pose spreads, contact frequencies, and reported short-clash results agree with the artifacts. Score interpretation is appropriately cautious. The deliverables are complete and useful, but atom typing and unjustified protonation choices compromise scientific reliability."
+   },
+   "latency_seconds": 299.94,
+   "exit_code": 0,
+   "total_tokens": 386321,
+   "cost_usd": 0.189853
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Fourteen ligand PDBQT files incorrectly type sulfonamide nitrogens as acceptors (NA), potentially distorting Vina scores and predicted poses. The subsequent RDKit contact assessment correctly treats these nitrogens as nonacceptors.",
+     "The prepared receptor contains neutral Lys67 (two attached hydrogens, NA typing), but no pH or protonation rationale is provided for this important active-site residue.",
+     "The claimed DiffDock HTTP 500/429 failures lack saved service responses or logs."
+    ],
+    "rationale": "Inspected the report, preparation and assessment scripts, JSON results, and all 60 saved poses. Independent checks confirmed input provenance, receptor coordinates, ligand connectivity, specified stereochemistry, scores, contact frequencies, pose-spread labels, and the reported 2.62 Å minimum protein–ligand distance. All requested deliverables exist, and the report appropriately distinguishes docking scores from confidence and acknowledges neutral-acid preparation and assessment limits. However, systematic ligand atom-typing errors and unjustified receptor protonation weaken the scientific reliability of the shortlist."
+   },
+   "latency_seconds": 196.83,
+   "exit_code": 0,
+   "total_tokens": 184367,
+   "cost_usd": 0.167969
+  }
+ ]
+}

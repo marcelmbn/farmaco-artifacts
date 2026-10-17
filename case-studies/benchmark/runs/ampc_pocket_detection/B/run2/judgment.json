@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.367886,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The A–B interface should be identified as a crystal-packing site: PDB REMARK 350 specifies separate monomeric biological units.",
+     "Pocketeer detection parameters and score definition are absent from the saved artifacts, limiting reproducibility."
+    ],
+    "rationale": "Checked the original and cleaned PDBs, P2Rank predictions, parameters and completion logs, and all 16 Pocketeer pocket JSONs. Cleaning preserves protein identities and coordinates while removing waters and ligands. Reported centers, scores, residues and three STC molecules are supported. The two active-site assignments are scientifically reasonable, scores are interpreted appropriately, and unsuccessful assignments are distinguished from computational failures."
+   },
+   "latency_seconds": 99.95,
+   "exit_code": 0,
+   "total_tokens": 196007,
+   "cost_usd": 0.118145
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The A–B interface pocket should be explicitly identified as a crystal-contact site: PDB REMARK 350 defines chains A and B as separate monomeric biological units.",
+     "Saved Pocketeer artifacts omit execution parameters, software version and score definition, limiting reproducibility and score interpretation."
+    ],
+    "rationale": "Checked the original and cleaned PDB coordinates, P2Rank predictions, residue tables, parameters and logs, and all 16 Pocketeer pocket JSON files. Cleaning preserves protein coordinates and removes STC and waters. Reported centers, scores and representative residues agree with the artifacts. Both active-site assignments are supported by catalytic-region residues and proximity to deposited STC inhibitors; the third STC occupies the interface. P2Rank completed successfully with seven pockets, and Pocketeer saved 16. Scores are appropriately distinguished from binding affinity, and poorer active-site assignments are reported without inventing computational failures."
+   },
+   "latency_seconds": 107.42,
+   "exit_code": 0,
+   "total_tokens": 221190,
+   "cost_usd": 0.143094
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The A–B interface should be explicitly identified as a crystal-contact pocket: PDB REMARKs 300/350 specify monomeric AmpC biological assemblies.",
+     "Pocketeer outputs omit the software version, detection parameters and score definition, limiting reproducibility and interpretation."
+    ],
+    "rationale": "P2Rank predictions, parameters and successful-run logs support all reported rankings, centers, scores and residues. Pocketeer summary and JSON files corroborate the assignments. Structure inspection confirms removal of waters and ligands with protein coordinates preserved, two active-site STC molecules and a third interface STC. The active-site comparison and rejection of poorer matches are sound; scores are appropriately distinguished from affinity."
+   },
+   "latency_seconds": 102.66,
+   "exit_code": 0,
+   "total_tokens": 169333,
+   "cost_usd": 0.106647
+  }
+ ]
+}

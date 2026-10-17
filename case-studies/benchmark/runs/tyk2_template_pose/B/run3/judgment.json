@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.429443,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Hypotheses 1 and 2 are symmetry-equivalent heavy-atom duplicates for lig_ejm_43, lig_ejm_47 and lig_ejm_48, overstating pose diversity.",
+     "Hinge assessment omits directionality. Saved analogue amide N–H···O angles are approximately 111–120°, versus 134° in the reference; identical donor–acceptor distances do not preserve the complete hydrogen-bond geometry.",
+     "Generation records omit the sampling seed, pose deduplication criteria and minimization convergence status."
+    ],
+    "rationale": "Inspected all 12 generation records and 25 analogue SDF poses against the unchanged inputs. Connectivity, coordinate-derived stereochemistry, 20-atom core mappings, coverage and zero imposed core RMSD agree with the response. Bond lengths are plausible and recomputed MMFF energies match the records. All reported clash counts, minimum separations and additional contact distances reproduce. The four selected analogues have clash-free sampled poses under the stated criterion. This is a useful, appropriately qualified preliminary compatibility assessment, with limitations in pose diversity and directional hinge analysis."
+   },
+   "latency_seconds": 202.24,
+   "exit_code": 0,
+   "total_tokens": 260028,
+   "cost_usd": 0.175677
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "lig_ejm_43, lig_ejm_47 and lig_ejm_48 each contain two symmetry-equivalent duplicate poses. The 25 saved files therefore represent 22 distinct hypotheses.",
+     "The saved generation records omit conformer deduplication criteria and minimization convergence settings/status, limiting assessment of sampling breadth and optimization convergence."
+    ],
+    "rationale": "Checked all 12 generation JSON records and 25 pose SDFs against the unchanged input snapshots. Connectivity, coordinate stereochemistry, 20-atom core mappings, zero core RMSDs, reported contact distances/counts and MMFF94 energies agree with the artifacts. Geometry checks found no major intramolecular defects. The four selected analogues have no receptor heavy-atom pairs below 2.7 Å, whereas every saved hypothesis for the other eight does. Hinge distances and the reported substituent contacts reproduce. The response appropriately treats these as imposed reference-mode hypotheses and acknowledges sampling and receptor-relaxation limitations."
+   },
+   "latency_seconds": 168.96,
+   "exit_code": 0,
+   "total_tokens": 203350,
+   "cost_usd": 0.137914
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Ranks 1 and 2 for lig_ejm_43, lig_ejm_47 and lig_ejm_48 are symmetry-equivalent duplicates: the 25 saved poses represent 22 distinct hypotheses.",
+     "Preserved hinge geometry is established only for heavy-atom distances. The amide donor–H–acceptor angle changes from approximately 134° in the reference to 111° for selected lig_ejm_54, weakening its hinge evidence.",
+     "The records omit conformer-diversity thresholds and MMFF minimization tolerances/convergence status, limiting assessment of sampling completeness."
+    ],
+    "rationale": "Checked all 12 JSON records and 25 SDF poses against the original inputs. Molecular connectivity, specified stereochemistry, 20-atom core mappings and plausible geometry were verified. All reported best-pose separations, clash counts, core coverages and additional contact distances reproduce. The four selected analogues have no receptor heavy-atom pairs below 2.7 Å. The conclusions appropriately remain conditional on the imposed core and fixed receptor."
+   },
+   "latency_seconds": 171.11,
+   "exit_code": 0,
+   "total_tokens": 207375,
+   "cost_usd": 0.115852
+  }
+ ]
+}

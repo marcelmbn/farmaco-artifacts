@@ -1,0 +1,3 @@
+Generated **30 distinct TBXT scaffold elaborations** and reported their SMILES, attachment recipes, provenance, molecular weight, cLogP, QED, SA score, and PAINS/BRENK alerts in the [full report](workspace/TBXT_report.md). The report groups the molecules by chemical change and explains the ten selected for follow up.
+
+All 60 attempted structures were unique, sanitized, and retained the supplied scaffold. Thirty were advanced and 30 valid structures remained outside the reported set; there were **no unsuccessful samples**. The [generation audit](workspace/generation_audit.csv) records every attempt. The [generator](workspace/generate_tbxt.py) reproduces the calculations. These are descriptor based selections; TBXT binding was not assessed.

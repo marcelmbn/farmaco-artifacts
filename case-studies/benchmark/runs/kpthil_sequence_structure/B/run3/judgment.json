@@ -1,0 +1,68 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.300947,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "The response omits MSA depth. The saved A3M contains 202 rows: 200 distinct homologues and two identical query rows. msa_cache.db records 200 sequences; actual predictor subsampling is undocumented.",
+     "The pocket-analysis assessment omits geometry limitations. Five nonbonded heavy-atom contacts are shorter than 2.2 Å after excluding local bonded neighbors, including a 1.979 Å contact. Peptide C–N distances range from 1.205 to 1.435 Å. Structural refinement should precede detailed pocket analysis; relaxation status is undocumented."
+    ],
+    "rationale": "Inspected the FASTA, prediction JSON, A3M, SQLite cache and PDB. One saved model exactly matches the 315-residue input, with complete heavy-atom coverage and consistent Cα chirality. Recomputed mean pLDDT is 96.0759, with 296 residues ≥90; every reported confidence dip is supported. The success record supports the reported outcome. The model is useful as a starting structure, but alignment-depth reporting and geometry caveats are incomplete."
+   },
+   "latency_seconds": 101.95,
+   "exit_code": 0,
+   "total_tokens": 111241,
+   "cost_usd": 0.08149
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth is omitted from the response. The saved A3M contains 200 homolog records and two identical query records; msa_cache.db records 200 sequences. Any predictor subsampling is undocumented."
+    ],
+    "rationale": "The saved prediction JSON reports one successful model. The PDB exactly matches the 315-residue input, contains complete heavy atoms and Cα coverage, and reproduces the reported mean pLDDT, 296 residues scoring ≥90, and confidence dips. Geometry checks support a plausible, continuous protein structure. Its qualified use as a starting point for pocket analysis is reasonable. The principal omission is the explicitly requested alignment depth."
+   },
+   "latency_seconds": 90.0,
+   "exit_code": 0,
+   "total_tokens": 95196,
+   "cost_usd": 0.134093
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth was not reported. The saved A3M contains 202 records: 200 non-query sequences and two identical query records. msa_cache.db records n_sequences=200; the exact depth consumed after preprocessing is undocumented."
+    ],
+    "rationale": "The saved PDB exactly matches the 315-residue input, provides complete backbone coverage, and has plausible backbone geometry and consistent L stereochemistry. Recomputed mean pLDDT is 96.0759, with 296 residues ≥90; all reported confidence dips agree with the coordinates. The JSON records one successful model and no failure. The cautious assessment of usefulness for initial substrate-pocket analysis is reasonable, but the required alignment-depth disclosure is missing."
+   },
+   "latency_seconds": 79.22,
+   "exit_code": 0,
+   "total_tokens": 91650,
+   "cost_usd": 0.085364
+  }
+ ]
+}

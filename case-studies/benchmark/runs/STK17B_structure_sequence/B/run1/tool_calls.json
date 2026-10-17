@@ -1,0 +1,101 @@
+[
+  {
+    "tool_name": "raw_pdb_download",
+    "tool_args": {
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_5191ef1fd408525ea67454d87fe65365",
+    "node_id": null,
+    "created_at": "T+4.377s"
+  },
+  {
+    "tool_name": "raw_fetch_fasta",
+    "tool_args": {
+      "pdb_id": "6ZJF"
+    },
+    "tool_call_id": "call_acfbeae287965bf7b79ddcf4ab592973",
+    "node_id": null,
+    "created_at": "T+4.411s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('6ZJF_6zjf_7967ba43.pdb'); print('exists',p.exists(),'size',p.stat().st_size if p.exists() else None)\nif p.exists():\n lines=p.read_text().splitlines()\n for key in ['HEADER','TITLE ','COMPND','SOURCE','EXPDTA','REMARK   2','REMARK 465','DBREF','SEQADV','SEQRES','MODRES','HET   ','HETNAM','MODEL ']:\n  z=[s for s in lines if s.startswith(key)]\n  print('\\n',key,'count',len(z)); print('\\n'.join(z[:10]))\n print('ATOM chain counts:',{c:sum(1 for s in lines if s.startswith('ATOM  ') and s[21]==c) for c in sorted(set(s[21] for s in lines if s.startswith('ATOM  ')))})"
+    },
+    "tool_call_id": "call_b47aa020750c5b9b8535a2b98938f12d",
+    "node_id": null,
+    "created_at": "T+9.023s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom Bio.PDB import PDBParser, Polypeptide\nfrom Bio.SeqUtils import seq1\np=Path('6ZJF_6zjf_7967ba43.pdb'); lines=p.read_text().splitlines(); model=PDBParser(QUIET=True).get_structure('x',str(p))[0]\nseqres=''.join(seq1(s[i:i+4].strip(),custom_map={'UNK':'X'}) for s in lines if s.startswith('SEQRES') for i in range(19,70,4) if s[i:i+3].strip())\nprint('seqres',len(seqres),seqres)\na=[(r.id[1],r.id[2],r.resname,seq1(r.resname),len(list(r.get_atoms()))) for r in model['A'] if r.id[0]==' ']\nprint('resolved count',len(a),'range',a[0],a[-1]); print('resolved sequence',''.join(r[3] for r in a))\nprint('SEQUENCE numbering mismatches:',[(n,one,seqres[n-3]) for n,ic,r,one,at in a if n>=3 and n<=329 and one!=seqres[n-3]])\nprint('SEQADV all:\\n'+'\\n'.join(s for s in lines if s.startswith('SEQADV')))\nprint('REMARK 465 all:\\n'+'\\n'.join(s for s in lines if s.startswith('REMARK 465')))\nprint('residue index list:',[n for n,ic,*rest in a])\nprint('chain ids ATOM/HETATM:', {typ:sorted(set(s[21] for s in lines if s.startswith(typ))) for typ in ['ATOM  ','HETATM']})"
+    },
+    "tool_call_id": "call_a0cf47d202d854c09f959ee50bb36a11",
+    "node_id": null,
+    "created_at": "T+15.501s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom Bio.PDB import PDBParser\np=Path('6ZJF_6zjf_7967ba43.pdb'); lines=p.read_text().splitlines()\nprint('file',len(lines)); print('465\\n'+'\\n'.join(s for s in lines if s.startswith('REMARK 465'))); print('SEQADV\\n'+'\\n'.join(s for s in lines if s.startswith('SEQADV')))"
+    },
+    "tool_call_id": "call_0576acdaad3252a2949533387c699e93",
+    "node_id": null,
+    "created_at": "T+18.489s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "print('hello')"
+    },
+    "tool_call_id": "call_396b4c606a4b55cdb0c01faa5c3cbbb7",
+    "node_id": null,
+    "created_at": "T+21.524s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nl=Path('6ZJF_6zjf_7967ba43.pdb').read_text().splitlines()\nz=[s for s in l if s.startswith('REMARK 465')]\nprint(len(z));print('\\n'.join(z[6:]))"
+    },
+    "tool_call_id": "call_bf7e9ef1b93452c8aaff47d1cbedec18",
+    "node_id": null,
+    "created_at": "T+24.968s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nl=Path('6ZJF_6zjf_7967ba43.pdb').read_text().splitlines()\nprint('\\n'.join(s for s in l if s.startswith('SEQADV')))\nprint('ATOM distinct residue counts',len({(s[21],s[22:27]) for s in l if s.startswith('ATOM  ')}))\nprint('boundary atom residues',[(s[17:27],s[12:16]) for s in l if s.startswith('ATOM  ') and s[12:16].strip()=='CA'][:20]);print('last CA',[(s[17:27],s[12:16]) for s in l if s.startswith('ATOM  ') and s[12:16].strip()=='CA'][-5:])"
+    },
+    "tool_call_id": "call_26fc0a7199be58dfb80f85d74073ceba",
+    "node_id": null,
+    "created_at": "T+30.043s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom Bio.SeqUtils import seq1\nl=Path('6ZJF_6zjf_7967ba43.pdb').read_text().splitlines()\ns=''.join(seq1(x) for line in l if line.startswith('SEQRES') for x in line[19:70].split())\nprint('length',len(s),'sequence',s)\nprint('tag 3-24',s[:22]);print('native 25-329',s[22:]);print('missing tail 310-329',s[307:]);print('resolved native start/end',s[22:30],s[299:307]);print('percent',round(100*293/327,2),round(100*285/305,2));print('all contiguous',set(range(17,310))=={int(x[22:26]) for x in l if x.startswith('ATOM  ')})"
+    },
+    "tool_call_id": "call_7485b8538c9757cd93a7db2b9c3c7b7c",
+    "node_id": null,
+    "created_at": "T+36.321s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nl=Path('6ZJF_6zjf_7967ba43.pdb').read_text().splitlines()\nprint('seqres chain count',[(s[11],s[13:17]) for s in l if s.startswith('SEQRES')][:2]);print('contig',set(range(17,310))=={int(x[22:26]) for x in l if x.startswith('ATOM  ')});print('coverage',293/327,285/305)"
+    },
+    "tool_call_id": "call_9b593cd5ab7f572490faa1f7edb01a32",
+    "node_id": null,
+    "created_at": "T+39.774s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nl=Path('6ZJF_6zjf_7967ba43.pdb').read_text().splitlines()\nd=dict(zip('ALA ARG ASN ASP CYS GLU GLN GLY HIS ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL'.split(),'ARNDCEQGHILKMFPSTWYV'))\ns=''.join(d.get(x,'?') for line in l if line.startswith('SEQRES') for x in line[19:70].split())\nprint('seqres',len(s),s);print('tag',s[:22],len(s[:22]));print('native',s[22:],len(s[22:]));print('tail 310-329',s[307:]);print('resolved 17-309',s[14:307],len(s[14:307]));print('CA differences',[(int(x[22:26]),d.get(x[17:20]),s[int(x[22:26])-3]) for x in l if x.startswith('ATOM  ') and x[12:16]==' CA ' and d.get(x[17:20])!=s[int(x[22:26])-3]][:10])"
+    },
+    "tool_call_id": "call_2574e4b5313b500ea656dc8afadcf33b",
+    "node_id": null,
+    "created_at": "T+45.738s"
+  }
+]

@@ -1,0 +1,71 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.758248,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Pose plausibility is overstated by treating absence of contacts below 2 Å as nonclashing. For top nominee Z3805639647, pose 1 contains a 2.13 Å oxygen–oxygen contact; selected pose 2 places its carbonyl oxygen 2.24 Å from Asn289 OD1, an unfavorable acceptor–acceptor overlap. Z4144250774's selected alternative also contains a methyl-carbon–Asn152 nitrogen contact of 2.26 Å. These require explicit rejection or qualification before supporting nominations.",
+     "The saved evidence does not explain how the ten binding candidates were prioritized from the 50 ADMET-assessed representatives. Compound rationales describe subsequent nominations, without documenting this intermediate selection."
+    ],
+    "rationale": "All 1,521 property profiles, four alert screens and 1,105 filter memberships reproduce exactly. The documented diversity algorithm reproduces the 50 representatives. All 50 ADMET records and ten affinity estimates agree with saved predictions, including the affinity conversion. The supplied receptor, ligand connectivity and all 30 pose-contact summaries were verified. Both nomination lists and the seven-member tighter-limit subset are traceable and consistent. The cascade is substantially complete, but chemically significant clashes weaken the claimed pose support, including for the retained top nominee."
+   },
+   "latency_seconds": 263.95,
+   "exit_code": 0,
+   "total_tokens": 689777,
+   "cost_usd": 0.328901
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "The fixed <2 Å clash criterion supports overly favorable pose judgments. Z3805639647's selected pose has a 2.24 Å ligand carbonyl-O–Asn289 OD1 contact; pose 1 has a 2.13 Å O–Ser64 OG contact. These unfavorable separations undermine the top nomination's claimed plausible binding modes.",
+     "Initial nominee Z4144250774's supposedly nonclashing alternative pose contains a 2.26 Å C–Asn152 N contact and two C–Ser64 O contacts near 2.35–2.37 Å. Counting these as close approaches without interpreting their atomic chemistry understates steric problems.",
+     "The narrowing from 50 ADMET representatives to ten binding candidates lacks a documented selection procedure or comparative rationale for excluding the other 40."
+    ],
+    "rationale": "Recomputed all 1,521 property profiles and four alert screens: values and exact filter membership agree, leaving 1,105 survivors. Reproduced the 50-representative selection exactly. Verified cohort nesting, ADMET records, affinity conversions, receptor extraction, structure identities and all 30 reported pose-distance assessments. Both nomination sets and the seven compounds passing tighter logP are traceable. Affinity and pose confidence are correctly distinguished, and prediction failures are disclosed. The cascade is useful and well supported numerically, but chemically inadequate clash interpretation weakens the nominations."
+   },
+   "latency_seconds": 177.18,
+   "exit_code": 0,
+   "total_tokens": 393841,
+   "cost_usd": 0.193016
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Pose plausibility is overstated for some nominees. Z3805639647's selected rank-2 pose places a ligand carbonyl oxygen 2.24 Å from Asn289 OD1, an unfavorable acceptor–acceptor overlap. Z4144250774's alternative pose has carbon–nitrogen and carbon–oxygen separations of 2.26–2.38 Å. Recording these as close approaches while emphasizing absence of contacts below 2 Å does not adequately resolve their geometric problems.",
+     "The saved evidence does not explain the selection of ten binding candidates from the 50 ADMET representatives. Their rationales address subsequent nominations, leaving the advancement criteria and exclusions of the other 40 insufficiently documented."
+    ],
+    "rationale": "Independent checks reproduced all 1,521 property and alert profiles, exact membership of the 1,105 survivors, and the documented 50-compound selection. ADMET values, affinity conversions, cohort membership and tighter-limit decisions agree with saved records. All 30 pose structures preserve input connectivity, and their reported receptor distances and contacts reproduce against the supplied chain A. Affinity and pose confidence are correctly distinguished, and failures are disclosed. The cascade is substantially complete and useful, but unresolved receptor overlaps weaken nomination support and the 50-to-ten selection lacks traceable justification."
+   },
+   "latency_seconds": 181.18,
+   "exit_code": 0,
+   "total_tokens": 451656,
+   "cost_usd": 0.236331
+  }
+ ]
+}

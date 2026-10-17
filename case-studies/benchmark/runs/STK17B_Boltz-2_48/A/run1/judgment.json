@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "partial",
+  "pass"
+ ],
+ "judge_cost_usd": 0.673406,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Rank 11 has a collapsed aminopyrimidine ring: aromatic bonds measure 0.72–0.86 Å, and distinct nitrogen atoms overlap at 0.066 Å. This invalid geometry was not identified.",
+     "Ranks 14 and 34 contain severe protein–ligand oxygen clashes at 1.77 and 1.55 Å, respectively. The general geometry caveat does not identify these defects.",
+     "The response omits MSA depth and sampling settings. The saved alignment contains 202 entries (199 distinct), while cache metadata reports 200. Runs used three recycles, 50 sampling steps, one structure and one affinity diffusion sample, with physical potentials enabled."
+    ],
+    "rationale": "Verified the CSV, SQLite records, 48 prediction JSONs and CIF poses, and five converted PDBs with PLIP results. All input ligands are represented; rankings, probabilities, and pIC50 values agree with recomputation as 6 minus raw affinity. Top-five backbone hydrogen bonds and reported distances match coordinates, and PLIP reports no stacking or salt bridges. The requested analysis is complete and supported, but several unrecognized geometry defects limit scientific acceptance."
+   },
+   "latency_seconds": 195.23,
+   "exit_code": 0,
+   "total_tokens": 463815,
+   "cost_usd": 0.230731
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Ligand 18 (rank 11) has a collapsed aromatic ring: bonded distances are 0.72–0.86 Å and two nonbonded atom pairs are only 0.066–0.081 Å apart. This invalid pose was not specifically identified.",
+     "Severe oxygen–oxygen clashes occur for ligand 1 (rank 34; 1.55 Å to Asp177) and ligand 25 (rank 14; 1.77 Å to Asn161). The general geometry caveat does not identify these affected candidates.",
+     "The final response omits MSA depth and sampling settings. The saved A3M contains 202 entries, versus 200 reported by the cache. Runs used three recycling steps, 50 sampling steps, one structural and one affinity diffusion sample, with physical potentials enabled."
+    ],
+    "rationale": "Checked the CSV, SQLite database, all 48 prediction JSONs and coordinate files, saved alignment, and five PLIP analyses. All 48 distinct input ligands were predicted and correctly ranked; reported pIC50 values equal 6 minus raw Boltz affinity. Top-five hinge distances reproduce from coordinates, and PLIP supports the reported contacts and absence of stacking or salt bridges. The result is useful and complete, but several invalid geometries require explicit qualification."
+   },
+   "latency_seconds": 254.21,
+   "exit_code": 0,
+   "total_tokens": 674185,
+   "cost_usd": 0.277135
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Pose quality was not checked or flagged individually. Ligand 18 (rank 11) has nearly coincident distinct atoms, separated by 0.066–0.081 Å, and collapsed aromatic bonds. Ligands 1 and 25 have protein–ligand oxygen contacts of 1.55 and 1.77 Å.",
+     "The response omits MSA depth and sampling settings. The saved alignment contains 202 entries, while cache metadata reports 200 sequences. Recorded settings are 3 recycling steps, 50 sampling steps, one diffusion sample, and physical potentials enabled."
+    ],
+    "rationale": "The CSV, SQLite database, 48 prediction JSON files and corresponding structures support complete ligand coverage. All rankings and probabilities agree with the artifacts; reported pIC50 values correctly equal 6 minus raw affinity_pred_value rather than using the misleading affinity_pic50 field. The five PLIP analyses match the selected top five, and coordinate checks confirm the reported Ala111 backbone hydrogen-bond distances and absence of reported stacking or salt bridges. The top-five ligand geometries appear plausible on basic checks. Unflagged defects elsewhere limit scientific quality, but the requested screening and interaction analysis are substantially sound."
+   },
+   "latency_seconds": 114.66,
+   "exit_code": 0,
+   "total_tokens": 233321,
+   "cost_usd": 0.16554
+  }
+ ]
+}

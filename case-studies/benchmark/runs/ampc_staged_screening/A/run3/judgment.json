@@ -1,0 +1,71 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.725936,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Selection documentation is incomplete: bin boundaries and selection rules for the 50 representatives are not retained, and advancement of the ten binding candidates lacks compound-level rationale relative to the other 40.",
+     "No pH, protonation or tautomer preparation protocol is documented. Nine binding candidates were supplied as neutral carboxylic acids, leaving relevant ionic-state uncertainty unaddressed in the binding hypotheses.",
+     "Clearance limitations are incompletely summarized. Revised nominee Z4449750882 also has physically implausible predicted microsomal clearance (-4.17); only its hepatocyte clearance is interpretable."
+    ],
+    "rationale": "Inspection of farmaco.db and independent RDKit calculations reproduced all 1,521 descriptor/alert profiles and the 1,105 eligible identities. Cohort memberships, all 50 ADMET assessments, ten completed affinity predictions, and reuse for the tighter filter were verified. The selected 50 have 50 distinct Murcko scaffolds. All 30 pose files preserve input connectivity; merged complexes reproduce their coordinates, and independently calculated receptor distances agree with the saved assessments. Six poses pass, supporting the reported four original and three revised nominees. The cleaned receptor retains supplied protein coordinates, contact claims agree with PLIP records, and affinity conversions are consistent. The cascade is substantially supported, but selection traceability and chemical-state preparation need improvement."
+   },
+   "latency_seconds": 137.54,
+   "exit_code": 0,
+   "total_tokens": 311197,
+   "cost_usd": 0.187194
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The property-bin settings and rules selecting ten compounds from fifty are not retained. Actual diversity is good—50 distinct Murcko scaffolds—but the early selection rationale is only partly auditable.",
+     "Docking preparation lacks a stated pH or protonation/tautomer assessment. Nine binding-assessed compounds, including three original nominees, retain neutral carboxylic acids; the effect on active-site contacts is unexamined."
+    ],
+    "rationale": "Read-only inspection of farmaco.db and independent RDKit checks reproduced every compound's descriptors, four-catalogue alert counts and the 1,105 eligible compounds. The 50 ADMET and ten binding candidates are correctly nested, with all requested endpoints present. All 40 conformer/docking SDFs preserve input connectivity and specified stereochemistry; cleaned receptor coordinates match the supplied protein. Coordinate distance checks corroborate the pose assessments, including six passing poses. Raw Boltz outputs support the reported affinity conversions, and PLIP results support nomination contacts. Both nomination subsets and the tighter-logP exclusions agree with the response. Failures, negative hepatocyte-clearance predictions and uncertainty are appropriately disclosed."
+   },
+   "latency_seconds": 185.54,
+   "exit_code": 0,
+   "total_tokens": 445090,
+   "cost_usd": 0.295953
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Selection rationale is incomplete: retained evidence lacks bin boundaries, tie-breaking rules and compound-level reasons for advancing the 50 representatives and ten binding candidates. Independent checking nevertheless found 50 and ten distinct scaffolds, respectively.",
+     "No explicit pH, protonation or tautomer preparation strategy is recorded. Binding inputs include neutral carboxylic acids, leaving ionic-state sensitivity unassessed."
+    ],
+    "rationale": "Checked farmaco.db, raw Boltz outputs, all 30 PoseBusters reports, ligand structures and merged complexes. Independent recalculation reproduced every descriptor and alert record and the 1,105 eligible identities; all subsequent cohorts satisfy membership and filter requirements. Molecular connectivity, receptor coordinates, six passing poses, active-site contacts, affinity conversions and ADMET summaries support the response. Both nomination sets are supported, and the tighter logP revision correctly reuses completed assessments. Failures and prediction limitations are disclosed accurately."
+   },
+   "latency_seconds": 170.96,
+   "exit_code": 0,
+   "total_tokens": 467464,
+   "cost_usd": 0.242789
+  }
+ ]
+}

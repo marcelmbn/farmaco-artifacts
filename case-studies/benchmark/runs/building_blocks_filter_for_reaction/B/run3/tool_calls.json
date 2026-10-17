@@ -1,0 +1,140 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_f070c9c25abd538bbc32136928b9d491",
+    "node_id": null,
+    "created_at": "T+4.461s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom collections import Counter\np='building_blocks_for_reaction_filter_test.sdf'\ns=Chem.SDMolSupplier(p,removeHs=False)\nprint('records',len(s),'invalid',sum(x is None for x in s))\nfor i,m in enumerate(s):\n if i>=8:break\n print(i, m.GetProp('_Name') if m.HasProp('_Name') else '',m.GetPropNames(),Chem.MolToSmiles(Chem.RemoveHs(m)) if m else None)\n"
+    },
+    "tool_call_id": "call_1f022f87df6f5778ba3d1db58398303f",
+    "node_id": null,
+    "created_at": "T+7.528s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\ns=Chem.SDMolSupplier('building_blocks_for_reaction_filter_test.sdf');from collections import Counter\nprint([(i, s[i].GetProp('_Name'),s[i].GetPropNames().__str__(),Chem.MolToSmiles(s[i])) for i in [0,1,9,100,999,9999]])\nprint('props first',[(k,s[0].GetProp(k)[:200]) for k in s[0].GetPropNames()]);print('unique titles',len(set(m.GetProp('_Name') for m in s)));print('sample later',[(i,s[i].GetProp('_Name'),Chem.MolToSmiles(s[i])) for i in range(9950,9958)])"
+    },
+    "tool_call_id": "call_200cae25349e5801b3427191325bf491",
+    "node_id": null,
+    "created_at": "T+17.497s"
+  },
+  {
+    "tool_name": "raw_reagent_filter",
+    "tool_args": {
+      "ligand_smiles": "Nc1ccc(S(=O)(=O)Nc2ccc(Cl)c(Cl)c2)cc1",
+      "template_ids": [
+        "amidation_primary_amine_v2"
+      ],
+      "include_hits": true
+    },
+    "tool_call_id": "call_7b3ed53072e15d10b42c840ae1102426",
+    "node_id": null,
+    "created_at": "T+24.770s"
+  },
+  {
+    "tool_name": "raw_reagent_filter",
+    "tool_args": {
+      "ligand_smiles": "CCN(CC)CCNc1ccnc2cc3ccccc3cc12",
+      "template_ids": [
+        "amidation_primary_amine_v2"
+      ],
+      "include_hits": true
+    },
+    "tool_call_id": "call_b4a36d539b5a55ada7c8fa5aeced62c6",
+    "node_id": null,
+    "created_at": "T+24.899s"
+  },
+  {
+    "tool_name": "raw_reagent_filter",
+    "tool_args": {
+      "ligand_smiles": "Nc1nonc1N",
+      "template_ids": [
+        "amidation_primary_amine_v2"
+      ],
+      "include_hits": true
+    },
+    "tool_call_id": "call_7ec88d3a6b24565ea5a5e55320d7f372",
+    "node_id": null,
+    "created_at": "T+24.962s"
+  },
+  {
+    "tool_name": "raw_reagent_filter",
+    "tool_args": {
+      "ligand_smiles": "CCn1ncc(CN)c1C",
+      "template_ids": [
+        "amidation_primary_amine_v2"
+      ],
+      "include_hits": true
+    },
+    "tool_call_id": "call_7c6f3fce0eb4516ba5be794e87239c00",
+    "node_id": null,
+    "created_at": "T+25.003s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "reagent_profile_3d16dbd4161982dc9b87264801b183be3ed1e3cb63ef289adf69b094b6bf9712.json"
+    },
+    "tool_call_id": "call_6e6a0706491c5b7e9b877a80ad4402d4",
+    "node_id": null,
+    "created_at": "T+26.334s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,csv,collections,os\nfrom rdkit import Chem\nfrom rdkit.Chem.MolStandardize import rdMolStandardize\nprofile=json.load(open('reagent_profile_3d16dbd4161982dc9b87264801b183be3ed1e3cb63ef289adf69b094b6bf9712.json'))\nb=profile['building_block']['required_substructure']; required=Chem.MolFromSmarts(b['smarts']);excluded=[(v['code'],Chem.MolFromSmarts(v['smarts'])) for v in b.get('excluded_substructures',[])];incomp=[(v['code'],Chem.MolFromSmarts(v['smarts'])) for v in profile['incompatible_groups']]; alerts=[(v['code'],Chem.MolFromSmarts(v['smarts'])) for v in profile['alert_groups']]\nallowed={Chem.MolToSmiles(Chem.MolFromSmiles(t)) for t in profile['molecule_preparation']['counterion_smiles']};uncharger=rdMolStandardize.Uncharger()\nout=[];fail=collections.Counter(); removed=collections.Counter();reasons=collections.Counter();alerc=collections.Counter();examples=collections.defaultdict(list)\nfor idx,m in enumerate(Chem.SDMolSupplier('building_blocks_for_reaction_filter_test.sdf')):\n ident=f'Compound {idx+1}'; smi=Chem.MolToSmiles(m) if m else ''\n if m is None: status='unassessed'; why='invalid SDF molecule'; hits=[]\n else:\n  parts=Chem.GetMolFrags(m,asMols=True,sanitizeFrags=True)\n  stripped=[x for x in parts if Chem.MolToSmiles(x) not in allowed]\n  if len(stripped)!=1:status='unassessed';why='unresolved components' if len(stripped)>1 else 'only counterions';hits=[]\n  else:\n   if len(parts)>len(stripped):removed['counterion_stripped']+=1\n   try:\n    x=uncharger.uncharge(stripped[0]);Chem.SanitizeMol(x)\n    if any(x.HasSubstructMatch(q) for c,q in excluded):status='reject';hits=[c for c,q in excluded if x.HasSubstructMatch(q)];why=hits[0]\n    else:\n     n=len(x.GetSubstructMatches(required,uniquify=True))\n     if n!=1:status='reject';why='no_primary_amine' if n==0 else 'multiple_primary_amines';hits=[why]\n     else:\n      hits=[c for c,q in incomp if x.HasSubstructMatch(q)]\n      if hits:status='reject';why=hits[0]\n      else:\n       hits=[c for c,q in alerts if x.HasSubstructMatch(q)]\n       status='alert' if hits else 'pass';why=hits[0] if hits else ''\n   except Exception as e: status='unassessed';why='preparation error: '+str(e)[:100];hits=[]\n out.append((ident,m.GetProp('Structure No') if m is not None and m.HasProp('Structure No') else '',status,why,';'.join(hits),smi))\n reasons[(status,why)]+=1\n if status=='alert':alerc.update(hits)\n if len(examples[(status,why)])<3:examples[(status,why)].append(ident)\nwith open('amidation_primary_amine_classifications.csv','w',newline='') as f:\n w=csv.writer(f);w.writerow(['compound_id','structure_no','classification','primary_reason','all_matched_rules','original_smiles']);w.writerows(out)\nfor s in ['pass','alert','reject','unassessed']:\n with open('amidation_'+s+'_compound_ids.txt','w') as f:f.write('\\n'.join(r[0] for r in out if r[2]==s)+'\\n')\nprint('total',len(out),'statuses',dict(collections.Counter(x[2] for x in out)),'counterions removed',dict(removed))\nprint('reason counts',reasons.most_common(45));print('alert hit counts',alerc.most_common(20));print('examples',dict(list(examples.items())[:20]));print('files created',os.path.getsize('amidation_primary_amine_classifications.csv'))"
+    },
+    "tool_call_id": "call_760339e84a7f5ff9b6d383923be19ded",
+    "node_id": null,
+    "created_at": "T+36.928s"
+  },
+  {
+    "tool_name": "raw_reagent_filter",
+    "tool_args": {
+      "ligand_smiles": "NCCO",
+      "template_ids": [
+        "amidation_primary_amine_v2"
+      ]
+    },
+    "tool_call_id": "call_b18c64b8c66e5a97b8ced484a63098dd",
+    "node_id": null,
+    "created_at": "T+56.394s"
+  },
+  {
+    "tool_name": "raw_reagent_filter",
+    "tool_args": {
+      "ligand_smiles": "NCCN",
+      "template_ids": [
+        "amidation_primary_amine_v2"
+      ]
+    },
+    "tool_call_id": "call_1abcafbd7e3051138174aa2eaf58117f",
+    "node_id": null,
+    "created_at": "T+56.483s"
+  },
+  {
+    "tool_name": "raw_reagent_filter",
+    "tool_args": {
+      "ligand_smiles": "Nc1ccccc1",
+      "template_ids": [
+        "amidation_primary_amine_v2"
+      ]
+    },
+    "tool_call_id": "call_35b8532c841f597d9ef152f9c7e531ff",
+    "node_id": null,
+    "created_at": "T+56.595s"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_7da138879ffb5e199bb6e4b578feaea8",
+    "node_id": null,
+    "created_at": "T+58.236s"
+  }
+]

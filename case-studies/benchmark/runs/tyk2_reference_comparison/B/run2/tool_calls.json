@@ -1,0 +1,339 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_fdd8264e71eb5d81a4f1f114799849c4",
+    "node_id": null,
+    "created_at": "T+4.591s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "tyk2_ligands.csv"
+    },
+    "tool_call_id": "call_ab5b33339a65538cb2acf779ac004fe0",
+    "node_id": null,
+    "created_at": "T+9.043s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,os\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors, QED\nrows=list(csv.DictReader(open('tyk2_ligands.csv')))\ntry:\n from rdkit.Contrib.SA_Score import sascorer\n print('SA available')\nexcept Exception as e: print('SA unavailable:',str(e))\nfor r in rows:\n p=r['sdf_file']; ms=Chem.SDMolSupplier(p,removeHs=False); m=next(iter(ms),None); target=Chem.MolFromSmiles(r['SMILES']);\n if m is None: print(r['Compound_ID'],'FAILED SDF parse'); continue\n mm=Chem.RemoveHs(m); Chem.AssignStereochemistryFrom3D(mm); iso=Chem.MolToSmiles(mm,isomericSmiles=True); csviso=Chem.MolToSmiles(target,isomericSmiles=True)\n print(r['Compound_ID'],'valid3D',bool(m.GetNumConformers() and m.GetConformer().Is3D()),'same_identity',iso==csviso,'sdf_iso',iso if iso!=csviso else '', 'MW',round(Descriptors.MolWt(target),3),'QED',round(QED.qed(target),4),'SA',round(sascorer.calculateScore(target),3) if 'sascorer' in globals() else '-')"
+    },
+    "tool_call_id": "call_a33bc15bcbee5380b14ca438015eb6ee",
+    "node_id": null,
+    "created_at": "T+13.755s"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "lig_ejm_31.sdf",
+      "reference_sdf_path": "lig_ejm_42.sdf"
+    },
+    "tool_call_id": "call_eda224183c615a0fa99aeaf8a16955ef",
+    "node_id": null,
+    "created_at": "T+28.060s"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "lig_ejm_43.sdf",
+      "reference_sdf_path": "lig_ejm_42.sdf"
+    },
+    "tool_call_id": "call_54f515fc243d56149fb4c50ed3129d84",
+    "node_id": null,
+    "created_at": "T+28.136s"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "lig_ejm_45.sdf",
+      "reference_sdf_path": "lig_ejm_42.sdf"
+    },
+    "tool_call_id": "call_9a93d5768d945074b4e00f2c24a0823b",
+    "node_id": null,
+    "created_at": "T+28.198s"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "lig_ejm_46.sdf",
+      "reference_sdf_path": "lig_ejm_42.sdf"
+    },
+    "tool_call_id": "call_ba26c5870ee0533eadbf57429fae14cc",
+    "node_id": null,
+    "created_at": "T+28.260s"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "lig_ejm_47.sdf",
+      "reference_sdf_path": "lig_ejm_42.sdf"
+    },
+    "tool_call_id": "call_b0d2ba62483a5ae0841ef37789948e7b",
+    "node_id": null,
+    "created_at": "T+28.351s"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "lig_ejm_48.sdf",
+      "reference_sdf_path": "lig_ejm_42.sdf"
+    },
+    "tool_call_id": "call_cde00f6073c65bc59d91d716b9ed5f28",
+    "node_id": null,
+    "created_at": "T+28.442s"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "lig_ejm_50.sdf",
+      "reference_sdf_path": "lig_ejm_42.sdf"
+    },
+    "tool_call_id": "call_9782197b0f8f5f818a1db89541d7d7fe",
+    "node_id": null,
+    "created_at": "T+28.522s"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "lig_ejm_54.sdf",
+      "reference_sdf_path": "lig_ejm_42.sdf"
+    },
+    "tool_call_id": "call_e131fc57a5975ca88f22059cc3c5e200",
+    "node_id": null,
+    "created_at": "T+28.603s"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "lig_ejm_55.sdf",
+      "reference_sdf_path": "lig_ejm_42.sdf"
+    },
+    "tool_call_id": "call_4c0eb3b5a36a58758ff47938aec3fea8",
+    "node_id": null,
+    "created_at": "T+28.697s"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "lig_jmc_23.sdf",
+      "reference_sdf_path": "lig_ejm_42.sdf"
+    },
+    "tool_call_id": "call_ad2052c0f8315a60918889f9eb69b041",
+    "node_id": null,
+    "created_at": "T+28.786s"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "lig_jmc_27.sdf",
+      "reference_sdf_path": "lig_ejm_42.sdf"
+    },
+    "tool_call_id": "call_578e634ffca852998a371137e9bd905c",
+    "node_id": null,
+    "created_at": "T+28.866s"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "lig_jmc_28.sdf",
+      "reference_sdf_path": "lig_ejm_42.sdf"
+    },
+    "tool_call_id": "call_5a171d90dcf455648c181c5ec06657f8",
+    "node_id": null,
+    "created_at": "T+28.964s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+      "metric_names": [
+        "MolWt",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_4770150bd046529193d2996e95ea1fd5",
+    "node_id": null,
+    "created_at": "T+39.287s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CCC(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+      "metric_names": [
+        "MolWt",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_c0b7ca347b965d0c99f036de13225f41",
+    "node_id": null,
+    "created_at": "T+39.347s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC(C)C(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+      "metric_names": [
+        "MolWt",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_9c3747261aa75f7fb7f255bba18d522e",
+    "node_id": null,
+    "created_at": "T+39.406s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(CC1CC1)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+      "metric_names": [
+        "MolWt",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_239d30f8815656c5960d7df03343d8cf",
+    "node_id": null,
+    "created_at": "T+39.493s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(Nc1ccnc(NC(=O)C2CC2)c1)c1c(Cl)cccc1Cl",
+      "metric_names": [
+        "MolWt",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_1643591afaa55721a6a43ea8694176dd",
+    "node_id": null,
+    "created_at": "T+39.640s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(Nc1ccnc(NC(=O)C2CCC2)c1)c1c(Cl)cccc1Cl",
+      "metric_names": [
+        "MolWt",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_15f7a9de956259d58dfdc6c7eadd4aca",
+    "node_id": null,
+    "created_at": "T+39.731s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(Nc1ccnc(NC(=O)C2CCCC2)c1)c1c(Cl)cccc1Cl",
+      "metric_names": [
+        "MolWt",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_94948d2949035cb7b663801860b90bfd",
+    "node_id": null,
+    "created_at": "T+39.794s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(CO)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+      "metric_names": [
+        "MolWt",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_30e4a174377f5b2286f38397bd43445f",
+    "node_id": null,
+    "created_at": "T+39.854s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CCNC(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+      "metric_names": [
+        "MolWt",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_ff0f8b6212345082879adb6b851fa328",
+    "node_id": null,
+    "created_at": "T+39.907s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "COC(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+      "metric_names": [
+        "MolWt",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_36d76661822f522990e6059352906aa1",
+    "node_id": null,
+    "created_at": "T+39.954s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(Nc1ccnc(NC(=O)[C@H]2C[C@H]2F)c1)c1c(Cl)cccc1Cl",
+      "metric_names": [
+        "MolWt",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_fcb5788e60c351d2b1544c6a3e574ca7",
+    "node_id": null,
+    "created_at": "T+40.006s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(Nc1ccnc(NC(=O)[C@H]2C[C@H]2Cl)c1)c1c(Cl)cccc1Cl",
+      "metric_names": [
+        "MolWt",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_d443977de861534cb30e9383f5156208",
+    "node_id": null,
+    "created_at": "T+40.068s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "C[C@@H]1C[C@@H]1C(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+      "metric_names": [
+        "MolWt",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_8f177a100ef4562b8fe5f88d644850bd",
+    "node_id": null,
+    "created_at": "T+40.122s"
+  },
+  {
+    "tool_name": "raw_shape_feature_compare",
+    "tool_args": {
+      "probe_sdf_path": "lig_ejm_42.sdf",
+      "reference_sdf_path": "lig_ejm_42.sdf"
+    },
+    "tool_call_id": "call_3fe427eb1eea5721af09c8847b2eb9df",
+    "node_id": null,
+    "created_at": "T+46.186s"
+  }
+]

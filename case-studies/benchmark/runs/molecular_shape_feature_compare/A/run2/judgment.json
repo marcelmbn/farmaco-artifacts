@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.475072,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Embedding settings, random seed, and UFF iteration limits and convergence tolerances are not recorded; the database provides convergence diagnostics only."
+    ],
+    "rationale": "Checked the input CSV, farmaco.db, all 50 conformers, and all 49 overlays. Compound identities, connectivity, and specified stereochemistry match the supplied inputs, and geometries are plausible. Scores recomputed from saved overlays agree within 0.000007; every reported rank and rounded score matches the database. Combined scores equal shape plus color. The single-conformer limitation is accurately disclosed."
+   },
+   "latency_seconds": 157.05,
+   "exit_code": 0,
+   "total_tokens": 263896,
+   "cost_usd": 0.144403
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Embedding settings and random seed, UFF convergence thresholds, and overlay iteration limits are not recorded, limiting reproducibility."
+    ],
+    "rationale": "Verified 50 conformers and 49 Aspirin-reference overlays in the SDF files and farmaco.db. Input connectivity and all 36 specified stereochemical elements match the coordinates. Geometries are plausible and effectively UFF-converged; overlays preserve internal geometry. Every reported score and rank matches the saved results, and combined scores equal shape plus color. The single-conformer limitation is accurately disclosed."
+   },
+   "latency_seconds": 162.04,
+   "exit_code": 0,
+   "total_tokens": 280570,
+   "cost_usd": 0.199484
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Generation records omit the embedding method, random seed, and UFF convergence settings; overlay iteration limits and software version are also unrecorded, limiting reproducibility."
+    ],
+    "rationale": "Inspected farmaco.db, all 50 conformer SDFs, and all 49 overlay SDFs. Structures preserve input connectivity and specified stereochemistry, have plausible geometry and small UFF gradients, and overlays preserve conformer geometry. Fixed-pose RDKit rescoring reproduces saved shape/color scores within 7e-6. Every reported value and rank matches the database, and combined scores equal shape plus color. The single-conformer limitation is accurately disclosed."
+   },
+   "latency_seconds": 160.23,
+   "exit_code": 0,
+   "total_tokens": 268691,
+   "cost_usd": 0.131185
+  }
+ ]
+}

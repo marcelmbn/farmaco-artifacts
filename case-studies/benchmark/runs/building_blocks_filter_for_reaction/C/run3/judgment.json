@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "partial",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.336947,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "partial",
+    "issues": [
+     "Compound 3857 is incorrectly rejected: its carbon-bound [NH3+] group is a protonated primary amine suitable for coupling after neutralization. It should receive a salt/preparation alert. The filter requires neutral nitrogen, making salt handling inconsistent with compounds such as 31 and 749, which receive alerts."
+    ],
+    "rationale": "Verified the input and saved SDF are identical, all 10,000 structures parse, and all unique Structure No IDs are preserved. The CSV and complete ID lists agree exactly with the reported 317 pass, 1,156 alert, and 8,527 reject counts. Saved structures match the input, including equivalent stereochemical SMILES representations. The documented structural filter is generally reasonable and reproducible, but its charge handling produces the confirmed false rejection above."
+   },
+   "latency_seconds": 132.14,
+   "exit_code": 0,
+   "total_tokens": 144065,
+   "cost_usd": 0.14582
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Compound 3857 is incorrectly rejected rather than alerted: its structure contains a protonated primary amine, and its supplied SMILES identifies an acetate salt. It is a potential amidation partner after neutralization, consistent with the report's treatment of other amine salts."
+    ],
+    "rationale": "Inspected the classification script, report, CSV, complete ID lists, and original SDF. All 10,000 structures parsed; IDs are unique and preserved, and counts exactly match 317 pass, 1,156 alert, and 8,527 reject. Recorded molecular structures agree with the input, and the saved input copy is identical. The filter provides reasonable, explicitly qualified structural triage and screens common competing groups. The main identified error is inconsistent handling of one protonated primary amine."
+   },
+   "latency_seconds": 126.38,
+   "exit_code": 0,
+   "total_tokens": 116466,
+   "cost_usd": 0.104009
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Compound 3857 is a primary-ammonium acetate salt but was rejected because the filter requires neutral nitrogen. It should receive an alert for free-base preparation, consistent with the treatment of other amine salts."
+    ],
+    "rationale": "Checked the input SDF, filtering script, report, CSV, and complete ID lists. All 10,000 records parse, have unique preserved IDs, and match the CSV molecular identities. The reported 317 pass, 1,156 alert, and 8,527 reject counts and alert frequencies are supported. The structure-based triage is generally sound and its limitations are disclosed; the salt-handling error is isolated."
+   },
+   "latency_seconds": 109.31,
+   "exit_code": 0,
+   "total_tokens": 116572,
+   "cost_usd": 0.087118
+  }
+ ]
+}

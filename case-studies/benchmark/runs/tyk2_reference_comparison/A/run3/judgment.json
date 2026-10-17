@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.412494,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The method description omits the exact shape/color Tanimoto implementation and pharmacophore feature definitions; saved metadata identifies RDKit defaults but provides limited detail for reproduction."
+    ],
+    "rationale": "Checked outputs/farmaco.db, all 13 input SDFs, and all 12 saved overlays. The reported ranking and rounded scores match the artifacts, and combined scores equal shape plus color. Recomputed MW, QED, SA, and fingerprint values agree. Molecular connectivity, specified stereochemistry, and conformer geometry are preserved; all comparisons succeeded. The response correctly avoids interpreting ligand similarity as stronger TYK2 binding."
+   },
+   "latency_seconds": 96.78,
+   "exit_code": 0,
+   "total_tokens": 169246,
+   "cost_usd": 0.124383
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Minor reproducibility gap: saved records identify RDKit default features and opt_param=0.5, but omit software version and optimizer iteration settings; the final method description also omits these details."
+    ],
+    "rationale": "Inspected farmaco.db, all 13 input SDFs, and all 12 saved overlays. Recorded scores support the complete ranking, with lig_ejm_43 first, and combined scores equal shape plus color similarity. Independently calculated MW, QED, SA scores, and fingerprints match exactly. All molecular identities and coordinate-derived stereochemistry match the CSV; overlays preserve conformer geometry within SDF rounding precision. All comparisons succeeded, and the response correctly avoids inferring stronger TYK2 binding from ligand similarity."
+   },
+   "latency_seconds": 110.83,
+   "exit_code": 0,
+   "total_tokens": 245476,
+   "cost_usd": 0.143955
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The method description omits the shape/color Tanimoto implementation and feature definitions; saved metadata identifies RDKit defaults and opt_param=0.5, but reproducibility details remain limited."
+    ],
+    "rationale": "Inspected farmaco.db, all 13 input structures, and all 12 saved overlays. The reported ranking, component scores, combined sums, and success counts match the artifacts. Independently calculated MW, QED, SA scores, and fingerprints agree exactly. Molecular identities and specified stereochemistry are preserved; coordinate checks confirm rigid transformations with plausible bond lengths. The conclusion appropriately distinguishes ligand similarity from stronger binding."
+   },
+   "latency_seconds": 84.28,
+   "exit_code": 0,
+   "total_tokens": 210875,
+   "cost_usd": 0.144156
+  }
+ ]
+}

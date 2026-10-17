@@ -1,0 +1,73 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.817954,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "The <2 Å clash cutoff misses severe overlaps in three retained nominee poses: Z1444336852 has cyclopropyl C–Ser64 OG at 2.35 Å; Z3805639647 has carbonyl O–Ala318 carbonyl O at 2.04 Å; Z4702943297 has acceptor O–Ala318 carbonyl O contacts at 2.24–2.29 Å. These undermine the binding hypotheses and nomination rationale. Calling the 2.04 Å contact merely borderline understates its chemical implausibility.",
+     "Representative selection and advancement from 50 to ten are described qualitatively, without saved Morgan-fingerprint settings, logP-band boundaries, or an explicit selection procedure sufficient to reproduce those choices.",
+     "Clearance units remain unresolved, and eight of the 50 hepatocyte-clearance predictions are negative. These limitations are disclosed, but the clearance assessment remains incomplete."
+    ],
+    "rationale": "Recomputed all 1,521 molecular profiles and verified exact filter membership: 1,105 survivors, 50 eligible ADMET representatives and ten binding candidates. Prediction JSONs support the tabulated endpoints and affinity conversions. The extracted receptor exactly matches supplied chain A; all 30 assessed SDFs preserve input connectivity and specified stereochemistry, and recorded distances and confidence scores agree with the artifacts. Both nomination lists and the logP≤3 revisit are traceable and consistent. The cascade is substantially complete and well evidenced, but inadequate receptor-clash interpretation weakens three of four nominated binding modes."
+   },
+   "latency_seconds": 215.21,
+   "exit_code": 0,
+   "total_tokens": 340785,
+   "cost_usd": 0.244445
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Z3805639647’s retained pose has a 2.041 Å ligand oxygen–Ala318 backbone oxygen overlap. All three poses retain this severe clash; describing pose 2 as merely borderline understates the problem supporting its nomination.",
+     "Selection provenance is incomplete: Morgan fingerprint settings, logP band boundaries, quotas and property weighting are not recorded, and compound-level reasons for choosing ten binding candidates over the other 40 representatives are missing.",
+     "Clearance interpretation remains incomplete: units are unresolved and eight hepatocyte-clearance predictions are negative, including nominee Z4702943297. These limitations are acknowledged generally but lack compound-level invalid-output flags."
+    ],
+    "rationale": "Recomputation confirmed all 1,521 molecular profiles, all four alert catalogues and the exact 1,105 filter survivors. All 50 ADMET records and ten binding candidates trace correctly through the tables. The receptor extraction matches supplied chain A; all 30 DiffDock poses preserve connectivity and specified stereochemistry, and their recorded distances, contacts and confidence values agree with the structures. Boltz affinity conversions are consistent with the saved records and distinguished from pose confidence. Both four-compound nomination lists and the unchanged logP ≤3 revisit are supported. The result is useful and extensively evidenced, but clash interpretation and incomplete selection and clearance documentation warrant revision."
+   },
+   "latency_seconds": 329.37,
+   "exit_code": 0,
+   "total_tokens": 738564,
+   "cost_usd": 0.340638
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Z4570397173's retained pose has severely distorted aromatic-ring bonds: C–N distances of 1.145 and 1.199 Å and C–S distances of 1.885 and 1.900 Å. All three poses share this distortion, despite the saved molecule-only PoseBusters pass.",
+     "The <2 Å clash criterion misses problematic contacts in nominated poses. Z3805639647 pose 2 has a carbonyl O–Ala318 O separation of 2.041 Å; Z4702943297 pose 2 has O–Ala318 O separations of 2.241 and 2.290 Å. These undermine the retained binding-mode hypotheses beyond the report's reservations.",
+     "Representative selection and reduction to ten lack reproducible settings: Morgan fingerprint parameters, property weighting, and the precise selection procedure are not preserved."
+    ],
+    "rationale": "Recomputed descriptors and all four alert catalogues for every input compound: all values and the exact 1,105-member survivor set agree. Verified the 50/10 cohort nesting, ADMET JSON values, affinity conversions, unchanged four-compound revisit, supplied-receptor chain extraction, and all 30 pose distances. Structures preserve input connectivity and specified stereochemistry. The cascade is substantially complete and well supported, with limitations honestly disclosed, but inadequate chemical and steric validation weakens three of the four nominated binding modes."
+   },
+   "latency_seconds": 309.72,
+   "exit_code": 0,
+   "total_tokens": 525893,
+   "cost_usd": 0.232871
+  }
+ ]
+}

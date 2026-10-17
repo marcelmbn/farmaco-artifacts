@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.628763,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Only best-of-three confidence scores are reported, although the saved DiffDock responses contain three scores per compound. The selected Z6615022372 rank-2 and Z6615022373 rank-3 poses have confidences of 0.252 and −1.023, respectively.",
+     "Protonation, pH and tautomer treatment are undocumented, limiting interpretation of hydrogen bonds and salt bridges involving ionizable groups.",
+     "Some listed hydrogen bonds are marginal: Z6615022433 rank 1 includes Tyr150 and Asn152 contacts at donor–acceptor distances of 4.05 and 4.00 Å. The general caveat does not identify these specific weak contacts."
+    ],
+    "rationale": "Inspected farmaco.db, all 60 pose SDFs, 20 input conformers, cleaned receptor and 60 merged complexes. All input identities and the specified stereochemistry are preserved; merged ligand coordinates agree with the poses. The database confirms complete assessments, seven fully passing poses and every reported failure total. Contacts and shortlist agree with saved results. Confidence is correctly distinguished from energy and affinity, and the conclusions remain appropriately cautious."
+   },
+   "latency_seconds": 459.14,
+   "exit_code": 0,
+   "total_tokens": 404984,
+   "cost_usd": 0.261478
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Only best-of-three confidence scores are reported, although per-pose scores are saved. The selected Z6615022372 rank-2 and Z6615022373 rank-3 poses score 0.252 and −1.023, respectively.",
+     "Protonation/pH assumptions and software versions or effective assessment thresholds are not documented, limiting reproducibility and chemical interpretation of contacts.",
+     "Some shortlisted hydrogen bonds have marginal geometry, including approximately 4 Å donor–acceptor distances; the response flags this generally but does not identify the weaker contacts individually."
+    ],
+    "rationale": "Inspected farmaco.db, all 60 docked SDFs and merged complexes, and the input and cleaned receptors. All 20 input identities and specified stereochemistry are preserved, and receptor coordinates are unchanged. The seven fully passing poses, failure totals, reported scores and key contacts match the saved assessments. The five-compound shortlist is supported by passing active-site poses, and confidence is correctly distinguished from energy and affinity."
+   },
+   "latency_seconds": 192.07,
+   "exit_code": 0,
+   "total_tokens": 235105,
+   "cost_usd": 0.154692
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The response omits available per-pose confidence scores, including 0.252 for shortlisted Z6615022372 rank 2 and −1.023 for Z6615022373 rank 3. These would help assess the selected poses directly.",
+     "Preparation assumptions are underdocumented: cleaning removes native STC ligands and all 352 waters, and no pH or protonation/tautomer rationale is recorded. Water/cofactor checks therefore provide no additional validation."
+    ],
+    "rationale": "Checked farmaco.db, all 60 docked SDFs, 60 merged complexes, conformers and input snapshots. Molecular connectivity and specified stereochemistry match the inputs; merged coordinates match their source poses. The seven fully passing poses and failure totals (52 distance, 13 protein overlap, 6 internal clash, 3 energy) exactly match the report. PLIP supports the listed contacts and all assessments completed successfully. The shortlist reasonably combines geometric validity with active-site contacts, while correctly distinguishing unitless DiffDock confidence from energy or affinity."
+   },
+   "latency_seconds": 249.89,
+   "exit_code": 0,
+   "total_tokens": 489755,
+   "cost_usd": 0.212593
+  }
+ ]
+}

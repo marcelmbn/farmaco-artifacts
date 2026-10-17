@@ -1,0 +1,533 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_12087a85746e5b418fbd543c80f1d2a1",
+    "node_id": null,
+    "created_at": "T+5.975s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "seed_ligands.csv"
+    },
+    "tool_call_id": "call_0f4582613be654a0be0e9daee3d4bb39",
+    "node_id": null,
+    "created_at": "T+7.525s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "COC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)C=1C=CC=C(Cl)C1O",
+      "top": 5
+    },
+    "tool_call_id": "call_54d5a9dde8945ec6a3c20fc02d2e9ad1",
+    "node_id": null,
+    "created_at": "T+12.418s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC1=NC(=CS1)C2=CC=C(CNS(=O)(=O)C=3C=C(Cl)C=C(Cl)C3O)O2",
+      "top": 5
+    },
+    "tool_call_id": "call_94f6e8ef8a295341a3d6f047a00e09d6",
+    "node_id": null,
+    "created_at": "T+12.472s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC(NS(=O)(=O)C=1C=NN(C)C1C(=O)O)C2=NC(=CS2)C=3C=CC=CC3",
+      "top": 5
+    },
+    "tool_call_id": "call_d8db5ec7e9145e3e933aa6cf7b1b6c35",
+    "node_id": null,
+    "created_at": "T+12.522s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)CC=1C=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1C",
+      "top": 5
+    },
+    "tool_call_id": "call_0e748b8472d15618bdcf334a9d4c4621",
+    "node_id": null,
+    "created_at": "T+12.561s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CCSC=3C=CC(Cl)=CC23",
+      "top": 5
+    },
+    "tool_call_id": "call_4caccfc23cde51e0b0dd2e7f2a9593f9",
+    "node_id": null,
+    "created_at": "T+12.597s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CC(C)(C)OC=3C=CC(F)=CC23",
+      "top": 5
+    },
+    "tool_call_id": "call_b9dbcbe010745b458d10ccdaf9ad23f0",
+    "node_id": null,
+    "created_at": "T+12.635s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC(CC=1C=CC(NS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)=CC1)C(=O)O",
+      "top": 5
+    },
+    "tool_call_id": "call_4bbd69da878b5251ad3ca8110b27a7ff",
+    "node_id": null,
+    "created_at": "T+12.675s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC=2C=CC(CN3CCCC3=O)=CC2",
+      "top": 5
+    },
+    "tool_call_id": "call_de159b1a3e075a4aa5c42e86be311750",
+    "node_id": null,
+    "created_at": "T+12.715s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC1CSC=2C=CC(Br)=CC2C1NS(=O)(=O)C=3C=NN(C)C3C(=O)O",
+      "top": 5
+    },
+    "tool_call_id": "call_ccff3f7df5be507c8d7064a437394a88",
+    "node_id": null,
+    "created_at": "T+12.754s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)NC=1C(F)=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1F",
+      "top": 5
+    },
+    "tool_call_id": "call_cd53d6517c285af5a8f1455b0972a8b7",
+    "node_id": null,
+    "created_at": "T+12.786s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "COC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)C=1C=CC=C(Cl)C1O",
+      "top": 10,
+      "num_samples": 128
+    },
+    "tool_call_id": "call_219ca3991a455138a3ebeb97d3645604",
+    "node_id": null,
+    "created_at": "T+22.945s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC1=NC(=CS1)C2=CC=C(CNS(=O)(=O)C=3C=C(Cl)C=C(Cl)C3O)O2",
+      "top": 10,
+      "num_samples": 128
+    },
+    "tool_call_id": "call_789a1aacfadc526d95bcbf12288cfb3d",
+    "node_id": null,
+    "created_at": "T+22.998s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC(NS(=O)(=O)C=1C=NN(C)C1C(=O)O)C2=NC(=CS2)C=3C=CC=CC3",
+      "top": 10,
+      "num_samples": 128
+    },
+    "tool_call_id": "call_f1bc77fe7128560c8f9e1f09cce2fc61",
+    "node_id": null,
+    "created_at": "T+23.050s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)CC=1C=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1C",
+      "top": 10,
+      "num_samples": 128
+    },
+    "tool_call_id": "call_eeb4df0928ff523b8406df156c290081",
+    "node_id": null,
+    "created_at": "T+23.112s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CCSC=3C=CC(Cl)=CC23",
+      "top": 10,
+      "num_samples": 128
+    },
+    "tool_call_id": "call_f39362899b785bf58f563dca7e58703f",
+    "node_id": null,
+    "created_at": "T+23.163s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CC(C)(C)OC=3C=CC(F)=CC23",
+      "top": 10,
+      "num_samples": 128
+    },
+    "tool_call_id": "call_c8fc8b0173e35776b70230c1c5dc4d9e",
+    "node_id": null,
+    "created_at": "T+23.213s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC(CC=1C=CC(NS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)=CC1)C(=O)O",
+      "top": 10,
+      "num_samples": 128
+    },
+    "tool_call_id": "call_832830edb4f8506b8a5b65160fea56b0",
+    "node_id": null,
+    "created_at": "T+23.262s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC=2C=CC(CN3CCCC3=O)=CC2",
+      "top": 10,
+      "num_samples": 128
+    },
+    "tool_call_id": "call_0d8dca3f50a8505498b2cff1d3e10382",
+    "node_id": null,
+    "created_at": "T+23.314s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC1CSC=2C=CC(Br)=CC2C1NS(=O)(=O)C=3C=NN(C)C3C(=O)O",
+      "top": 10,
+      "num_samples": 128
+    },
+    "tool_call_id": "call_b9ebce4f5b215f07969e172e771c8888",
+    "node_id": null,
+    "created_at": "T+23.356s"
+  },
+  {
+    "tool_name": "raw_prexsyn_search",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)NC=1C(F)=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1F",
+      "top": 10,
+      "num_samples": 128
+    },
+    "tool_call_id": "call_302ece7d023a58b09c3e89da159fee71",
+    "node_id": null,
+    "created_at": "T+23.414s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import importlib.util\nfor x in ['rdkit','yaml','pandas','rdkit.Contrib.SA_Score.sascorer']:\n try: print(x, bool(importlib.util.find_spec(x)))\n except Exception as e: print(x,str(e))\nimport glob,json\np=glob.glob('prexsyn_*.json');print('files',len(p));print([(x,json.load(open(x)).get('ok'),json.load(open(x)).get('hit_count')) for x in p][:4])"
+    },
+    "tool_call_id": "call_14dad92038535db78edaa177e4aa82fc",
+    "node_id": null,
+    "created_at": "T+63.917s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,glob,json\nfrom rdkit import Chem\nseeds=list(csv.DictReader(open('seed_ligands.csv')))\nchoices=[[(64,2),(64,3)],[(128,2),(128,3)],[(128,3),(128,5)],[(64,2),(64,3)],[(64,2),(64,4)],[(64,4),(64,5)],[(64,2),(64,3)],[(64,2),(64,3)],[(64,2),(64,5)],[(64,3),(64,4)]]\nfiles=[json.load(open(f)) for f in glob.glob('prexsyn_*.json')]\nfor i,(seed,ch) in enumerate(zip(seeds,choices)):\n for j,(n,r) in enumerate(ch):\n  d=next(x for x in files if x['query_smiles']==seed['SMILES'] and x['num_samples']==n and x['ok']); h=next(x for x in d['hits'] if x['rank']==r)\n  print(f\"{i+1:02d}{'ab'[j]} {seed['Compound_ID']} {h['similarity']:.3f} {h['smiles']} BB:{','.join(__import__('re').findall(r'ID: (EN300-\\d+)',h['synthesis']))} steps:{len(__import__('re').findall('Reaction Index:',h['synthesis']))} truncated:{'[truncated]' in h['synthesis']}\")"
+    },
+    "tool_call_id": "call_71af4aac617351fe8f997af0c72d7c21",
+    "node_id": null,
+    "created_at": "T+90.132s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "COC(=O)[C@@H](C)OC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O"
+    },
+    "tool_call_id": "call_e797ba1151ec55a290da64acdb2bbe74",
+    "node_id": null,
+    "created_at": "T+105.338s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "COC(=O)[C@@H](C)OC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK",
+        "NIH"
+      ]
+    },
+    "tool_call_id": "call_926c8d2cd8c55ae8972f32c1a51e0e64",
+    "node_id": null,
+    "created_at": "T+105.494s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "COC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1Cl"
+    },
+    "tool_call_id": "call_c7bb7e4a284a52438df93e028f47ffe8",
+    "node_id": null,
+    "created_at": "T+113.720s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc(-c2ccc(CNS(=O)(=O)c3cc(Br)cc(Cl)c3O)o2)cs1"
+    },
+    "tool_call_id": "call_763b43a2810f5d3798bc352ff84cf673",
+    "node_id": null,
+    "created_at": "T+113.793s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc(-c2ccc(CNS(=O)(=O)c3c(O)cc(Cl)cc3Cl)o2)cs1"
+    },
+    "tool_call_id": "call_d2a8874d6a53576cbc2bdf805ec394d1",
+    "node_id": null,
+    "created_at": "T+113.876s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC(NS(=O)(=O)c1cnn(C)c1C(=O)O)c1nc(-c2ccc(Br)cc2)cs1"
+    },
+    "tool_call_id": "call_4c21a57e908658128e9a90909bdd49da",
+    "node_id": null,
+    "created_at": "T+113.949s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC(NS(=O)(=O)c1cnn(C)c1C(=O)O)c1csc(-c2ccccc2)n1"
+    },
+    "tool_call_id": "call_27c8a22da2fa5e20a9cddb9fb99bf725",
+    "node_id": null,
+    "created_at": "T+114.015s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)Cc1ccccc1NS(=O)(=O)c1cccc(Cl)c1O"
+    },
+    "tool_call_id": "call_f4a4f90dfc255a29864cda9bf05d9660",
+    "node_id": null,
+    "created_at": "T+114.106s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)Cc1ccc(Cl)c(NS(=O)(=O)c2cccc(Cl)c2O)c1"
+    },
+    "tool_call_id": "call_09d2b8a4104a5f7c8da7aa21ef5d8a75",
+    "node_id": null,
+    "created_at": "T+114.238s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cn1ncc(S(=O)(=O)NC2CCSc3ccc(Br)cc32)c1C(=O)O"
+    },
+    "tool_call_id": "call_d77c76d791e65740a5973175769e0652",
+    "node_id": null,
+    "created_at": "T+114.365s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cn1ncc(S(=O)(=O)NC2CCCSc3ccc(Br)cc32)c1C(=O)O"
+    },
+    "tool_call_id": "call_3ebcb35c72785d21aaf2b6d9aa7e6b94",
+    "node_id": null,
+    "created_at": "T+114.530s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cn1ncc(S(=O)(=O)N[C@@H]2CC3(CCCC3)Oc3ccc(F)cc32)c1C(=O)O"
+    },
+    "tool_call_id": "call_ebea96c2d09c5545a3821b93d8da71e8",
+    "node_id": null,
+    "created_at": "T+114.611s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cn1ncc(S(=O)(=O)NC2COc3ccc(F)cc32)c1C(=O)O"
+    },
+    "tool_call_id": "call_416eb305bf125c1bba9777c225586708",
+    "node_id": null,
+    "created_at": "T+114.683s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(O)C(F)Cc1ccc(NS(=O)(=O)c2cc(Cl)cc(Cl)c2O)cc1"
+    },
+    "tool_call_id": "call_448ca0a6f01659c1b32121ed64ab4e11",
+    "node_id": null,
+    "created_at": "T+114.751s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(O)CC(Cc1ccc(NS(=O)(=O)c2cc(Cl)cc(Cl)c2O)cc1)C(=O)O"
+    },
+    "tool_call_id": "call_2299d65c891d5262bf6e645c705380cf",
+    "node_id": null,
+    "created_at": "T+114.818s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C1CCCCN1Cc1ccc(NS(=O)(=O)c2cccc(Cl)c2O)cc1"
+    },
+    "tool_call_id": "call_32c4ae05fdb650ab9ff56023f8a8cc0d",
+    "node_id": null,
+    "created_at": "T+114.882s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cc1c(Cl)cccc1S(=O)(=O)Nc1ccc(CN2CCCC2=O)cc1"
+    },
+    "tool_call_id": "call_4933455237b5559c803830902381c8a4",
+    "node_id": null,
+    "created_at": "T+114.949s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC1CSc2ccc(Br)cc2C1NS(=O)(=O)c1cnn(C)c1Cl"
+    },
+    "tool_call_id": "call_315396deedbe5ee5a88f22f7dd00b9cf",
+    "node_id": null,
+    "created_at": "T+115.010s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Cn1ncc(S(=O)(=O)NC2CSc3cc(Br)ccc32)c1C(=O)O"
+    },
+    "tool_call_id": "call_658ee1d5b3595dfa8ef7a36d1e410ce9",
+    "node_id": null,
+    "created_at": "T+115.079s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)Nc1c(F)ccc(S(=O)(=O)Nc2cccc(Cl)c2O)c1F"
+    },
+    "tool_call_id": "call_9cde0747470a5cf0b58a3d08f6496d01",
+    "node_id": null,
+    "created_at": "T+115.142s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=S(=O)(Nc1ccc(F)c(O)c1F)c1cccc(Cl)c1O"
+    },
+    "tool_call_id": "call_52fd83ef56755043a3076ce38f8a2ac2",
+    "node_id": null,
+    "created_at": "T+115.201s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit.Chem import FilterCatalog\nprint([x for x in dir(FilterCatalog.FilterCatalogParams.FilterCatalogs) if x.isupper()]);print(FilterCatalog.FilterCatalogParams.FilterCatalogs.PAINS_A)"
+    },
+    "tool_call_id": "call_751a2a77d3bb5103bab8be44b619b102",
+    "node_id": null,
+    "created_at": "T+119.073s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,glob,json,re\nfrom rdkit import Chem\nfrom rdkit.Chem import FilterCatalog\nseeds=list(csv.DictReader(open('seed_ligands.csv'))); files=[json.load(open(f)) for f in glob.glob('prexsyn_*.json')]\nchoices=[[(64,2),(64,3)],[(128,2),(128,3)],[(128,3),(128,5)],[(64,2),(64,3)],[(64,2),(64,4)],[(64,4),(64,5)],[(64,2),(64,3)],[(64,2),(64,3)],[(64,2),(64,5)],[(64,3),(64,4)]]\nps=FilterCatalog.FilterCatalogParams; cats={}\nfor cat in ['PAINS_A','PAINS_B','PAINS_C','BRENK','NIH']:\n p=ps();p.AddCatalog(getattr(ps.FilterCatalogs,cat));cats[cat]=FilterCatalog.FilterCatalog(p)\ndes={Chem.MolToSmiles(Chem.MolFromSmiles(d['ligand_smiles']),isomericSmiles=True):d['metrics'] for f in glob.glob('rdkit_descriptors_*.json') if (d:=json.load(open(f))).get('valid')}\nselected={'02a','02b','03a','03b','04a','04b','05a','05b','06b','07a','08a','08b','09b','10a','10b'}\nrows=[]\nfor i,(s,ch) in enumerate(zip(seeds,choices),1):\n for j,(n,r) in enumerate(ch):\n  d=next(x for x in files if x['query_smiles']==s['SMILES'] and x['num_samples']==n and x['ok']); h=next(x for x in d['hits'] if x['rank']==r)\n  m=Chem.MolFromSmiles(h['smiles']); key=Chem.MolToSmiles(m,isomericSmiles=True);met=des.get(key); code=f'{i:02d}{\"ab\"[j]}'\n  alerts=[cat+':'+','.join(sorted(set(entry.GetDescription() for entry in catobj.GetMatches(m)))) for cat,catobj in cats.items() if catobj.GetMatches(m)]\n  blocks=re.findall(r'- SMILES: (.*?)\\n\\s+Building Block Index: \\d+\\n\\s+ID: (EN300-\\d+)',h['synthesis'])\n  rows.append({'candidate_id':code,'parent_id':s['Compound_ID'],'candidate_smiles':h['smiles'],'parent_smiles':s['SMILES'],'similarity_prexsyn':h['similarity'],'mw':round(met['MolWt'],2) if met else '', 'logp':round(met['MolLogP'],2) if met else '', 'tpsa':round(met['TPSA'],2) if met else '', 'qed':round(met['QED'],3) if met else '', 'sa_score_lower_easier':round(met['SA_Score'],2) if met else '', 'hbd':int(met['NumHDonors']) if met else '', 'hba':int(met['NumHAcceptors']) if met else '', 'rot_bonds':int(met['NumRotatableBonds']) if met else '', 'structural_alerts':'; '.join(alerts) or 'none (PAINS A/B/C, BRENK, NIH)', 'reaction_indices_depth_first':'>'.join(re.findall(r'Reaction Index: (\\d+)',h['synthesis'])), 'building_blocks_id_smiles':'; '.join(f'{bid}: {smi}' for smi,bid in blocks),'route_proposal_verbatim':h['synthesis'],'selected_for_further_study':code in selected})\nprint('count',len(rows),'missing descriptors',[(x['candidate_id']) for x in rows if x['mw']=='']);print('alerts',[(x['candidate_id'],x['structural_alerts']) for x in rows if not x['structural_alerts'].startswith('none')]);print('unique',len({x['candidate_smiles'] for x in rows}));print('selected',len(selected))\nwith open('ampc_analogues_routes_properties.csv','w',newline='') as out:\n writer=csv.DictWriter(out,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)\n"
+    },
+    "tool_call_id": "call_48cdfad307d758a5b6b216a669420e85",
+    "node_id": null,
+    "created_at": "T+150.151s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc(-c2ccc(CNS(=O)(=O)c3cc(Br)cc(Cl)c3O)o2)cs1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK",
+        "NIH"
+      ]
+    },
+    "tool_call_id": "call_e5e33016c67a5701ad382d00432d8e56",
+    "node_id": null,
+    "created_at": "T+175.161s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "O=C(O)C(F)Cc1ccc(NS(=O)(=O)c2cc(Cl)cc(Cl)c2O)cc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK",
+        "NIH"
+      ]
+    },
+    "tool_call_id": "call_4d486f33027d5646a2871d0e585ae3c5",
+    "node_id": null,
+    "created_at": "T+175.326s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)Nc1c(F)ccc(S(=O)(=O)Nc2cccc(Cl)c2O)c1F",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK",
+        "NIH"
+      ]
+    },
+    "tool_call_id": "call_d2f1850d8f96551394cad81adda07088",
+    "node_id": null,
+    "created_at": "T+175.425s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc(-c2ccc(CNS(=O)(=O)c3c(O)cc(Cl)cc3Cl)o2)cs1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK",
+        "NIH"
+      ]
+    },
+    "tool_call_id": "call_5e6beb347f3e5e6d958962825067f58b",
+    "node_id": null,
+    "created_at": "T+175.518s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv\np='ampc_analogues_routes_properties.csv';rr=list(csv.DictReader(open(p))); selected={'02b','03a','03b','04a','04b','05a','05b','06b','08a','08b','09b','10b'}\nfor row in rr:row['selected_for_further_study']=str(row['candidate_id'] in selected)\nwith open(p,'w',newline='') as f:\n w=csv.DictWriter(f,rr[0].keys());w.writeheader();w.writerows(rr)\nnotes={'01a':'Hold: multistep ester; assess hydrolytic stability and stereochemical control; proposed halide formation from alcohol needs validation.','01b':'Hold: predicted direct phenol-to-aryl-chloride transformation (109) requires independent route validation.','02a':'Hold: PAINS_B sulfonamide_A alert; higher lipophilicity.','02b':'Select: direct sulfonylation from two listed building blocks; positional substitution test.','03a':'Select: ester hydrolysis (85), amine sulfonylation (11); Br increases mass.','03b':'Select: thiazole regioisomer via ester hydrolysis (85) and sulfonylation (11).','04a':'Select: one-step sulfonylation; deletion of methyl improves QED.','04b':'Select: one-step sulfonylation; halogen substitution tests pocket tolerance.','05a':'Select: sulfonylation then ester hydrolysis; Br-for-Cl comparison.','05b':'Select: ring expansion; monitor scaffold geometry and stereoisomers.','06a':'Hold: spiro scaffold raises SA score (3.78); stereochemical assessment needed.','06b':'Select: compact fluorochromane; lowest logP in set.','07a':'Hold: PAINS_B sulfonamide_A; stereochemistry at fluorinated alpha-carbon unspecified.','07b':'Hold: PAINS_B, two acids and TPSA 141; permeability risk.','08a':'Select: ring-expanded lactam, direct sulfonylation; best similarity 0.960.','08b':'Select: phenol-to-methyl replacement; compare H-bond requirement.','09a':'Hold: carboxylate removed, SA score 3.88; possible loss of anchor.','09b':'Select: alternate thio-ring/regioisomer; confirm structure/stereochemistry.','10a':'Hold: BRENK catechol alert.','10b':'Select: deacetylated alternative sulfonamide orientation; monitor phenolic oxidation.'}\nwith open('ampc_analogue_summary.md','w') as f:\n f.write('# AmpC synthesis-supported analogue screen\\n\\n')\n f.write('20 distinct nonidentical-to-parent candidates, two per seed, retrieved from PrexSyn (64 samples per initial search; 128-sample expanded searches succeeded only for seeds 02 and 03). All ten initial searches succeeded; eight expanded searches failed with remote-disconnect errors. Each retained candidate has a nonempty proposed route; other generated hits with ambiguous multicomponent products or low similarity were not retained. PrexSyn similarity is as returned (not independently calibrated); building-block EN300 identifiers and entire verbatim route trees are preserved in the CSV. A proposed route does not establish feasibility, reagent stock, product identity, stereopurity, or yields. Reaction-index numbers are model labels, not experimentally validated transformations.\\n\\n')\n f.write('Molecular properties: RDKit molecular weight (Da), calculated logP, TPSA (Å²), and synthetic accessibility score (SA; lower is easier). PAINS_A/B/C, BRENK and NIH catalogs screened with RDKit; a negative screen does not establish safety. No AmpC docking, biochemical potency, or ADMET data were measured.\\n\\n')\n f.write('|ID|Parent|Similarity|MW|logP|TPSA|SA|Alerts|Advance?|Synthesis / decision note|\\n|---|---|---:|---:|---:|---:|---:|---|---|---|\\n')\n for r in rr:\n  code=r['candidate_id']; f.write('|'+ '|'.join([code,r['parent_id'],str(r['similarity_prexsyn']),str(r['mw']),str(r['logp']),str(r['tpsa']),str(r['sa_score_lower_easier']),r['structural_alerts'].replace('none (PAINS A/B/C, BRENK, NIH)','none'), 'yes' if code in selected else 'no',notes[code]])+'|\\n')\n f.write('\\n**Selected for further study:** '+', '.join(sorted(selected))+'. Prioritize chemical-route review and experimental AmpC dose-response and orthogonal artifact checks before interpreting activity. Individual SMILES, all named building blocks (IDs **and SMILES**), exact reaction trees including alternative products, and full property/alert fields: [ampc_analogues_routes_properties.csv](ampc_analogues_routes_properties.csv).\\n')\nprint('wrote',len(rr),'selected',len(selected));print([(r['candidate_id'],r['mw'],r['logp'],r['tpsa'],r['sa_score_lower_easier'],r['reaction_indices_depth_first']) for r in rr])"
+    },
+    "tool_call_id": "call_11d309d4334c525cb16f3094adf7b57a",
+    "node_id": null,
+    "created_at": "T+196.908s"
+  }
+]

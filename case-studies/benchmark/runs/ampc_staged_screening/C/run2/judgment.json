@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.686898,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The final response overstates the rationale for excluding Z2504085782: its DILI score (0.737) is lower than retained Z6615166603 (0.784), and its Vina score (-6.890 kcal/mol) is better than retained Z4244504003 (-6.073). A combined-evidence preference remains defensible.",
+     "ADMET model version/checkpoint and clearance units are undocumented. Negative predictions affect 5 hepatocyte and 14 microsome clearance results among the 50 representatives; the report acknowledges this limitation."
+    ],
+    "rationale": "Independently verified all 1,521 compound profiles, all four alert catalogues, and exact filter membership: 1,105 survivors, 50 ADMET representatives, and ten binding candidates. Saved ADMET predictions match the compound tables. The prepared receptor preserves supplied chain-A coordinates. All 30 poses preserve ligand connectivity and conformer stereochemistry, have plausible internal geometry, and reproduce the saved Vina scores, clashes and contacts. Both nomination lists satisfy their filters and trace to completed predictions and structures. Affinity estimates and limitations are appropriately qualified."
+   },
+   "latency_seconds": 199.62,
+   "exit_code": 0,
+   "total_tokens": 420801,
+   "cost_usd": 0.287791
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "All three structures in docking/Z6615025955_poses.sdf fail RDKit sanitization because a four-coordinate nitrogen lacks its positive formal charge. The corresponding PDBQT poses remain usable.",
+     "The final response overstates Z2504085782’s DILI disadvantage: its score of 0.737 is lower than retained Z6615166603’s 0.784. Its weaker docking score still supports the stated exclusion.",
+     "dock.py does not record MMFF optimization convergence, and the disclosed receptor kekulization warning remains unresolved."
+    ],
+    "rationale": "Verified exact input copies, all 1,521 property/alert profiles and 1,105 survivor identities, reproducible selection of 50 representatives, and complete correspondence between saved ADMET predictions and tables. The ten binding candidates belong to that cohort. All 30 PDBQT scores, receptor distances and contact sets reproduce; ligand bond geometry is preserved. Both nomination lists satisfy their filters and reuse the completed predictions and poses. Vina units and limitations are correctly explained. The defects are localized and do not invalidate the overall prioritization."
+   },
+   "latency_seconds": 168.61,
+   "exit_code": 0,
+   "total_tokens": 553872,
+   "cost_usd": 0.249286
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The 50-to-10 selection lacks explicit exclusion reasons for the other 40 representatives; selected-compound rationales partly cite subsequent docking results.",
+     "ADMET model versions and clearance units are undocumented. Among 50 representatives, five hepatocyte and fourteen microsome clearance predictions are negative, limiting interpretation despite the disclosed caveat.",
+     "The final response overstates Z2504085782's relative DILI liability: its score is 0.737, lower than retained Z6615166603's 0.784."
+    ],
+    "rationale": "Independent checks reproduced all 1,521 property and four-catalogue alert profiles, confirmed the 1,105 survivors and valid 50/10 cohort membership, and matched ADMET tables to admet_raw.json. The prepared receptor preserves supplied chain A coordinates; all 30 poses have matching scores, plausible connectivity and geometry, and reproducible clash/contact metrics. Both nomination lists are supported by saved structures and compound-level tables, and the tighter logP exclusions correctly reuse completed assessments. Remaining limitations are modest and largely disclosed."
+   },
+   "latency_seconds": 154.26,
+   "exit_code": 0,
+   "total_tokens": 267465,
+   "cost_usd": 0.149821
+  }
+ ]
+}

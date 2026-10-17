@@ -1,0 +1,65 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.431847,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "All 13 descriptor records and comparison records support the reported values and descending ranking. Input copies are unchanged; CSV identities, coordinate-derived stereochemistry, and rigid-overlay geometry are preserved. Independently scoring the saved overlays reproduces both components within 0.000007, consistent with coordinate rounding. Combined scores equal shape plus pharmacophore scores, and all comparisons succeeded. The ligand-only similarity method is appropriate, and the response correctly states that similarity does not establish stronger binding."
+   },
+   "latency_seconds": 94.89,
+   "exit_code": 0,
+   "total_tokens": 197882,
+   "cost_usd": 0.112382
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Method documentation omits the precise component-score definitions and optimization iteration limits or convergence diagnostics; saved records specify opt_param=0.5 and RDKit-default features."
+    ],
+    "rationale": "Checked all 13 input SDFs, descriptor JSONs, comparison JSONs, and aligned structures. Molecular identities and specified stereochemistry are preserved, geometry is plausible, and overlays preserve internal distances. MW, QED, and SA values reproduce exactly; static scoring of saved overlays reproduces similarity components within coordinate-rounding tolerance. Combined-score sums and descending rankings agree, including lig_ejm_43 first and lig_ejm_31 second. All comparisons have supporting artifacts. The response correctly distinguishes ligand similarity from stronger binding."
+   },
+   "latency_seconds": 153.85,
+   "exit_code": 0,
+   "total_tokens": 437926,
+   "cost_usd": 0.212337
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The exact shape/feature overlap definitions, normalization, and optimizer stopping criteria are not documented, limiting reproducibility."
+    ],
+    "rationale": "Checked all 13 comparison JSONs, descriptor JSONs, supplied SDFs, and saved overlays. Molecular connectivity and coordinate-derived stereochemistry match the CSV identities; overlays preserve internal geometry. Independently calculated MW, QED, and SA values match exactly. Component sums and descending rankings support lig_ejm_43 followed by lig_ejm_31, with all comparisons successful. The response correctly explains that ligand similarity does not establish stronger TYK2 binding."
+   },
+   "latency_seconds": 120.29,
+   "exit_code": 0,
+   "total_tokens": 140665,
+   "cost_usd": 0.107128
+  }
+ ]
+}

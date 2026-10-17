@@ -1,0 +1,71 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.448333,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 8,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Generation settings and convergence diagnostics are saved only for Codeine; scoring definitions and overlay parameters are not documented for the full library.",
+     "Codeine's saved overlay reports combined score 0.711981, versus 0.712142 in the ranking. This small discrepancy is unexplained."
+    ],
+    "rationale": "Checked the input CSV, all 50 combined and individual SDF structures, the 49-row ranking, and saved diagnostic records. Structures match the supplied connectivity and specified stereochemistry, with finite, plausible geometry. Rankings, score sums, and displayed values agree with the CSV. Selected score checks support a valid shape/color comparison. The disclosed single-conformer limitation is appropriate."
+   },
+   "latency_seconds": 175.32,
+   "exit_code": 0,
+   "total_tokens": 233614,
+   "cost_usd": 0.148306
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 8,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Conformer-generation parameters, force fields, and convergence diagnostics are not recorded for the full library.",
+     "Only Codeine has saved overlay metadata and an aligned pose. Full-batch scoring parameters are missing, limiting reproducibility of the precise scores and ranking."
+    ],
+    "rationale": "Inspected the input CSV, ranked CSV, all 50 combined and individual SDF records, and Codeine's generation and overlay artifacts. All structures preserve input connectivity and specified stereochemistry, with plausible geometry. The 49-row ranking has correct identities, descending combined scores, and sums consistent within rounding; the final table agrees with it. Representative score checks broadly support the method, although Salicylic acid gives a different overlay under the available documented settings. This is a reproducibility limitation, not proof of an incorrect score. The disclosed single-conformer approach is acceptable for the requested comparison."
+   },
+   "latency_seconds": 159.97,
+   "exit_code": 0,
+   "total_tokens": 250265,
+   "cost_usd": 0.152607
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 8,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The full ranking lacks recorded scoring settings, feature definitions, software version, and aligned poses; only Codeine has a saved overlay and method record.",
+     "Codeine's saved overlay reports color 0.071082 and combined 0.711981, versus 0.071246 and 0.712142 in the ranked CSV, without explaining the difference.",
+     "Conformer-generation parameters and optimization convergence records are absent for 49 compounds."
+    ],
+    "rationale": "Inspected the input CSV, all 50 combined and individual SDF records, the 49-row ranking, and both JSON records. Conformers preserve supplied connectivity and specified stereochemistry, including coordinate-derived stereochemistry, with no gross bond-length errors or severe clashes detected. Rankings, score sums, and reported rounded values agree with the CSV. The requested deliverables are complete and useful, with limited methodological traceability."
+   },
+   "latency_seconds": 181.61,
+   "exit_code": 0,
+   "total_tokens": 239347,
+   "cost_usd": 0.14742
+  }
+ ]
+}

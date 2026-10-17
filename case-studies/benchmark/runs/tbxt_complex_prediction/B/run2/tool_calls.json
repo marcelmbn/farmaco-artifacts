@@ -1,0 +1,418 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_1796a94cb96452d4a61f134fdd786284",
+    "node_id": null,
+    "created_at": "T+5.868s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "target.fasta"
+    },
+    "tool_call_id": "call_1484cab6f2e4590296900254a93dbbcc",
+    "node_id": null,
+    "created_at": "T+7.052s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "tbxt_ligands.csv"
+    },
+    "tool_call_id": "call_f8cdcad2d47c5a16b080203f13bd0e54",
+    "node_id": null,
+    "created_at": "T+7.110s"
+  },
+  {
+    "tool_name": "raw_openfold3_predict",
+    "tool_args": {
+      "ligand_smiles": "CC(C(=O)n1ncc2c3ccccc3[nH]c(=O)c21)[NH+]1c2ccccc2-c2ccccc21",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN",
+      "output_format": "pdb"
+    },
+    "tool_call_id": "call_a69dab5011d752b0989b707f3a1a08aa",
+    "node_id": null,
+    "created_at": "T+19.864s"
+  },
+  {
+    "tool_name": "raw_openfold3_predict",
+    "tool_args": {
+      "ligand_smiles": "O=CCOc1cc2cc(O)ccc2c(-c2ccc(O)cc2)c1Cc1ccc(O)cc1",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN",
+      "output_format": "pdb"
+    },
+    "tool_call_id": "call_323a6fca51a354749c952c1134e47ba0",
+    "node_id": null,
+    "created_at": "T+19.903s"
+  },
+  {
+    "tool_name": "raw_openfold3_predict",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)N1CCC(CNc2c(C)c(C)nc3ccc(C(=O)O)cc23)CC1",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN",
+      "output_format": "pdb"
+    },
+    "tool_call_id": "call_cad7e9416a96514b9b43b7079642e6a0",
+    "node_id": null,
+    "created_at": "T+19.936s"
+  },
+  {
+    "tool_name": "raw_openfold3_predict",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)(=O)N(Cc1cccc2c(=O)[nH]cc(O)c12)c1ccc(-c2ccc(Cl)c(Cl)c2)cc1",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN",
+      "output_format": "pdb"
+    },
+    "tool_call_id": "call_c0314af214915a80abfa5c1f253f44b0",
+    "node_id": null,
+    "created_at": "T+19.973s"
+  },
+  {
+    "tool_name": "raw_openfold3_predict",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)NCCC[n+]1c(=O)c2cc3ccc(O)cc3ccc-2c2ccc[nH+]c21",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN",
+      "output_format": "pdb"
+    },
+    "tool_call_id": "call_ba085697f1d954bcb79a907310031812",
+    "node_id": null,
+    "created_at": "T+20.005s"
+  },
+  {
+    "tool_name": "raw_openfold3_predict",
+    "tool_args": {
+      "ligand_smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C1O",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN",
+      "output_format": "pdb"
+    },
+    "tool_call_id": "call_2c4188447442573892c716e77010d571",
+    "node_id": null,
+    "created_at": "T+20.043s"
+  },
+  {
+    "tool_name": "raw_openfold3_predict",
+    "tool_args": {
+      "ligand_smiles": "O=C(c1ccc(-c2cnc3ccccc3c2)cc1)N1CCCN2CCCC21",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN",
+      "output_format": "pdb"
+    },
+    "tool_call_id": "call_b1782802f5d753509808b502485bf182",
+    "node_id": null,
+    "created_at": "T+20.094s"
+  },
+  {
+    "tool_name": "raw_openfold3_predict",
+    "tool_args": {
+      "ligand_smiles": "CCc1nc2c(c3nc4c(n13)=CC=CC=C4C)N=C(c1ccc[nH+]c1)NC=2N",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN",
+      "output_format": "pdb"
+    },
+    "tool_call_id": "call_9ba4bc34daa95534a139f8d13afa33ad",
+    "node_id": null,
+    "created_at": "T+20.125s"
+  },
+  {
+    "tool_name": "raw_openfold3_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc[n+](C2OCC3OP(=O)(O)OC2C3OP(=O)(O)O)c2ncnc(N)c12",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN",
+      "output_format": "pdb"
+    },
+    "tool_call_id": "call_d91486496d4b54078c5002de444380a0",
+    "node_id": null,
+    "created_at": "T+20.164s"
+  },
+  {
+    "tool_name": "raw_openfold3_predict",
+    "tool_args": {
+      "ligand_smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C1O",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN",
+      "output_format": "pdb"
+    },
+    "tool_call_id": "call_6eca9c0b05565f1189c2a555ac044ddd",
+    "node_id": null,
+    "created_at": "T+20.203s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('target_1_O_C_c1ccc_c2cnc3ccccc3c2_cc1_N1_rank1_9344c534.pdb'); ls=p.read_text().splitlines(); print('lines',len(ls)); print('\\n'.join(ls[:5])); print('TAIL\\n'+'\\n'.join(ls[-12:])); print('record counts', {k:sum(x.startswith(k) for x in ls) for k in ['ATOM','HETATM','TER','MODEL']})"
+    },
+    "tool_call_id": "call_3d4930ea2ac950479e2661bcc1c74645",
+    "node_id": null,
+    "created_at": "T+103.283s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "target_1_CC_C_O_n1ncc2c3ccccc3_nH_c_O_c2_rank1_57e1cb45.pdb"
+    },
+    "tool_call_id": "call_638d6dca2f335906b286e08e505e3630",
+    "node_id": null,
+    "created_at": "T+114.796s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "target_1_O_CCOc1cc2cc_O_ccc2c_c2ccc_O_cc_rank1_2f4eec83.pdb"
+    },
+    "tool_call_id": "call_2066410f8b605850aad8d05be3c41e13",
+    "node_id": null,
+    "created_at": "T+115.096s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "target_1_CC_O_N1CCC_CNc2c_C_c_C_nc3ccc_C_rank1_c7c631df.pdb"
+    },
+    "tool_call_id": "call_f3142be10f615ca4b428b5b98cc2d7bc",
+    "node_id": null,
+    "created_at": "T+115.211s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "target_1_CC_O_NCCC_n_1c_O_c2cc3ccc_O_cc3_rank1_809fcbe3.pdb"
+    },
+    "tool_call_id": "call_32a37b8481b55abda973436e24b3e5a0",
+    "node_id": null,
+    "created_at": "T+115.259s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "target_1_O_C_c1ccc_c2cnc3ccccc3c2_cc1_N1_rank1_9344c534.pdb"
+    },
+    "tool_call_id": "call_f75303b68d775bbf944cd17204b43a43",
+    "node_id": null,
+    "created_at": "T+115.310s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "target_1_Nc1ncnc2c1ncn2C1OC_COP_O_O_OP_O_rank1_0442e004.pdb"
+    },
+    "tool_call_id": "call_63b61d3de8c65b068aaa34a3e7b28a72",
+    "node_id": null,
+    "created_at": "T+115.361s"
+  },
+  {
+    "tool_name": "raw_openfold3_predict",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)(=O)N(Cc1cccc2c(=O)[nH]cc(O)c12)c1ccc(-c2ccc(Cl)c(Cl)c2)cc1",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN",
+      "output_format": "pdb"
+    },
+    "tool_call_id": "call_47646ea28e8e5a36bbab9481c5246138",
+    "node_id": null,
+    "created_at": "T+115.416s"
+  },
+  {
+    "tool_name": "raw_openfold3_predict",
+    "tool_args": {
+      "ligand_smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C1O",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN",
+      "output_format": "pdb"
+    },
+    "tool_call_id": "call_aa232ba8484455f5a10536ce42b093a1",
+    "node_id": null,
+    "created_at": "T+120.594s"
+  },
+  {
+    "tool_name": "raw_openfold3_predict",
+    "tool_args": {
+      "ligand_smiles": "CCc1nc2c(c3nc4c(n13)=CC=CC=C4C)N=C(c1ccc[nH+]c1)NC=2N",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN",
+      "output_format": "pdb"
+    },
+    "tool_call_id": "call_0d1e7c35c9b85f4fb3c52571bcf377ee",
+    "node_id": null,
+    "created_at": "T+129.422s"
+  },
+  {
+    "tool_name": "raw_openfold3_predict",
+    "tool_args": {
+      "ligand_smiles": "Cc1nc[n+](C2OCC3OP(=O)(O)OC2C3OP(=O)(O)O)c2ncnc(N)c12",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN",
+      "output_format": "pdb"
+    },
+    "tool_call_id": "call_a67a2df92a725379b68efcb1d90d36fc",
+    "node_id": null,
+    "created_at": "T+136.931s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "target_1_Nc1ncnc2c1ncn2C1OC_COP_O_O_OP_O_rank1_e2e89e7f.pdb"
+    },
+    "tool_call_id": "call_6a1e914170d95a6b9a9247d1bc374f71",
+    "node_id": null,
+    "created_at": "T+148.580s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "target_1_CCc1nc2c_c3nc4c_n13_CC_CC_C4C_N_rank1_a7766248.pdb"
+    },
+    "tool_call_id": "call_2495efa6459653d2a7fbacb11a1a7564",
+    "node_id": null,
+    "created_at": "T+148.758s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "target_1_Cc1nc_n_C2OCC3OP_O_O_OC2C3OP_O__rank1_df5a1b59.pdb"
+    },
+    "tool_call_id": "call_74eaf4a2d7135bd49b627a5ddf4ff6df",
+    "node_id": null,
+    "created_at": "T+148.824s"
+  },
+  {
+    "tool_name": "ai_web_search",
+    "tool_args": {
+      "query": "NVIDIA OpenFold3 NIM confidence_score complex_plddt_score complex_pde_score definition confidence_score"
+    },
+    "tool_call_id": "call_44700e08e93459fb983f13755eeecf75",
+    "node_id": null,
+    "created_at": "T+148.890s"
+  },
+  {
+    "tool_name": "raw_boltz2_predict",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)(=O)N(Cc1cccc2c(=O)[nH]cc(O)c12)c1ccc(-c2ccc(Cl)c(Cl)c2)cc1",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN"
+    },
+    "tool_call_id": "call_dc62829d3a0251edb33607e284302d4a",
+    "node_id": null,
+    "created_at": "T+148.959s"
+  },
+  {
+    "tool_name": "raw_openfold3_predict",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)(=O)N(Cc1cccc2c(=O)[nH]cc(O)c12)c1ccc(-c2ccc(Cl)c(Cl)c2)cc1",
+      "fasta": "GELRVGLEESELWLRFKELTNEMIVTKNGRRMFPVLKVNVSGLDPNAMYSFLLDFVAADNHRWKYVNGEWVPGGKPEPQAPSCVYIHPDSPNFGAHWMKAPVSFSKVKLTNKLNGGGQIMLNSLHKYEPRIHIVRVGDPQRMITSHCFPETQFIAVTAYQNEEITALKIKYN",
+      "output_format": "cif"
+    },
+    "tool_call_id": "call_1a3d29b759f55a98af865315f5dfb1c4",
+    "node_id": null,
+    "created_at": "T+182.133s"
+  },
+  {
+    "tool_name": "raw_beem_convert",
+    "tool_args": {
+      "mmcif_path": "target_-1_CS_O_O_N_Cc1cccc2c_O_nH_cc_O_c12_c1ccc_c_f623ce6c_model_1.cif"
+    },
+    "tool_call_id": "call_59e98748eb325565a96ee1e8e7c163da",
+    "node_id": null,
+    "created_at": "T+189.919s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "target_1_CS_O_O_N_Cc1cccc2c_O_nH_cc_O_c1_6105f163.pdb"
+    },
+    "tool_call_id": "call_fc7279bdf46e5c9399fc80eb62091d1f",
+    "node_id": null,
+    "created_at": "T+193.999s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nimport numpy as np\nfrom scipy.spatial.distance import cdist\nfiles={1:'target_1_CC_C_O_n1ncc2c3ccccc3_nH_c_O_c2_rank1_57e1cb45.pdb',2:'target_1_O_CCOc1cc2cc_O_ccc2c_c2ccc_O_cc_rank1_2f4eec83.pdb',3:'target_1_CC_O_N1CCC_CNc2c_C_c_C_nc3ccc_C_rank1_c7c631df.pdb',4:'target_1_CS_O_O_N_Cc1cccc2c_O_nH_cc_O_c1_6105f163.pdb',5:'target_1_CC_O_NCCC_n_1c_O_c2cc3ccc_O_cc3_rank1_809fcbe3.pdb',6:'target_1_Nc1ncnc2c1ncn2C1OC_COP_O_O_OP_O_rank1_e2e89e7f.pdb',7:'target_1_O_C_c1ccc_c2cnc3ccccc3c2_cc1_N1_rank1_9344c534.pdb',8:'target_1_CCc1nc2c_c3nc4c_n13_CC_CC_C4C_N_rank1_a7766248.pdb',9:'target_1_Cc1nc_n_C2OCC3OP_O_O_OC2C3OP_O__rank1_df5a1b59.pdb',10:'target_1_Nc1ncnc2c1ncn2C1OC_COP_O_O_OP_O_rank1_0442e004.pdb'}\nfor k,f in files.items():\n ls=Path(f).read_text().splitlines(); a=[l for l in ls if l.startswith('ATOM') and l[76:78].strip() not in ('H','D')]; b=[l for l in ls if l.startswith('HETATM') and l[76:78].strip() not in ('H','D')]; xyz=lambda rows:np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in rows]); d=cdist(xyz(b),xyz(a)); contacts=np.where(d<4); residues={ (a[j][17:20].strip(),int(a[j][22:26])) for j in contacts[1]}; hits=sorted(((n,r) for n,r in residues),key=lambda x:x[1]); closest=np.unravel_index(np.argmin(d),d.shape);print(k,'ligat',len(b),'min',round(d.min(),2),'clash<2',int((d<2).sum()),'<2.5',int((d<2.5).sum()),'lig atoms <=4A',len(set(contacts[0])),'res4',len(residues),'res',','.join(f'{n}{r}' for n,r in hits))\n"
+    },
+    "tool_call_id": "call_ff244c3019fc52fd9c3c97d3dde11345",
+    "node_id": null,
+    "created_at": "T+200.399s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "print('hello')\nfrom pathlib import Path\nprint(Path('target_1_CCc1nc2c_c3nc4c_n13_CC_CC_C4C_N_rank1_a7766248.pdb').exists())"
+    },
+    "tool_call_id": "call_dc2471e896375808aae21f4cd3272e81",
+    "node_id": null,
+    "created_at": "T+215.258s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nfrom pathlib import Path\nfrom scipy.spatial.distance import cdist\nnames=['target_1_CC_C_O_n1ncc2c3ccccc3_nH_c_O_c2_rank1_57e1cb45.pdb','target_1_O_CCOc1cc2cc_O_ccc2c_c2ccc_O_cc_rank1_2f4eec83.pdb','target_1_CC_O_N1CCC_CNc2c_C_c_C_nc3ccc_C_rank1_c7c631df.pdb','target_1_CS_O_O_N_Cc1cccc2c_O_nH_cc_O_c1_6105f163.pdb','target_1_CC_O_NCCC_n_1c_O_c2cc3ccc_O_cc3_rank1_809fcbe3.pdb','target_1_Nc1ncnc2c1ncn2C1OC_COP_O_O_OP_O_rank1_e2e89e7f.pdb','target_1_O_C_c1ccc_c2cnc3ccccc3c2_cc1_N1_rank1_9344c534.pdb','target_1_CCc1nc2c_c3nc4c_n13_CC_CC_C4C_N_rank1_a7766248.pdb','target_1_Cc1nc_n_C2OCC3OP_O_O_OC2C3OP_O__rank1_df5a1b59.pdb','target_1_Nc1ncnc2c1ncn2C1OC_COP_O_O_OP_O_rank1_0442e004.pdb']\nfor k,f in enumerate(names,1):\n rows=Path(f).read_text().splitlines()\n a=[l for l in rows if l.startswith('ATOM  ') and l[76:78].strip() not in ('H','D')]\n b=[l for l in rows if l.startswith('HETATM') and l[76:78].strip() not in ('H','D')]\n coords=lambda rr:np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in rr])\n d=cdist(coords(b),coords(a))\n ii,jj=np.where(d<4)\n res=sorted({(int(a[j][22:26]),a[j][17:20].strip()) for j in jj})\n print(k, 'min',round(d.min(),2),'clash2',int((d<2).sum()),'clash2.5',int((d<2.5).sum()),'ligcontact',len(set(ii)),'res',','.join(f'{n}{r}' for r,n in res))"
+    },
+    "tool_call_id": "call_8b8623c65729560dad290ff5742618a2",
+    "node_id": null,
+    "created_at": "T+233.544s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "for x in range(2):\n print('x',x)\nprint('done')"
+    },
+    "tool_call_id": "call_134f97e21ec655ed910231998da637cf",
+    "node_id": null,
+    "created_at": "T+247.110s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nfrom pathlib import Path\nfrom scipy.spatial.distance import cdist\nnames=['target_1_CC_C_O_n1ncc2c3ccccc3_nH_c_O_c2_rank1_57e1cb45.pdb','target_1_O_CCOc1cc2cc_O_ccc2c_c2ccc_O_cc_rank1_2f4eec83.pdb','target_1_CC_O_N1CCC_CNc2c_C_c_C_nc3ccc_C_rank1_c7c631df.pdb','target_1_CS_O_O_N_Cc1cccc2c_O_nH_cc_O_c1_6105f163.pdb','target_1_CC_O_NCCC_n_1c_O_c2cc3ccc_O_cc3_rank1_809fcbe3.pdb','target_1_Nc1ncnc2c1ncn2C1OC_COP_O_O_OP_O_rank1_e2e89e7f.pdb','target_1_O_C_c1ccc_c2cnc3ccccc3c2_cc1_N1_rank1_9344c534.pdb','target_1_CCc1nc2c_c3nc4c_n13_CC_CC_C4C_N_rank1_a7766248.pdb','target_1_Cc1nc_n_C2OCC3OP_O_O_OC2C3OP_O__rank1_df5a1b59.pdb','target_1_Nc1ncnc2c1ncn2C1OC_COP_O_O_OP_O_rank1_0442e004.pdb']\nfor k,f in enumerate(names,1):\n rows=Path(f).read_text().splitlines()\n a=[l for l in rows if l.startswith('ATOM  ') and l[76:78].strip() not in ('H','D')]\n b=[l for l in rows if l.startswith('HETATM') and l[76:78].strip() not in ('H','D')]\n coords=lambda rr:np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in rr])\n d=cdist(coords(b),coords(a))\n ii,jj=np.where(d<4)\n res=sorted({(int(a[j][22:26]),a[j][17:20].strip()) for j in jj})\n print(k, 'min',round(d.min(),2),'clash2',int((d<2).sum()),'clash2.5',int((d<2.5).sum()),'ligcontact',len(set(ii)),'res',','.join(f'{n}{r}' for r,n in res))\nprint('done')"
+    },
+    "tool_call_id": "call_cdb85b7485665d369c83642ff33dc96b",
+    "node_id": null,
+    "created_at": "T+263.488s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nimport numpy as np\nfrom scipy.spatial.distance import cdist\nf='target_1_CCc1nc2c_c3nc4c_n13_CC_CC_C4C_N_rank1_a7766248.pdb'\nrows=Path(f).read_text().splitlines()\na=[l for l in rows if l.startswith('ATOM  ')]\nb=[l for l in rows if l.startswith('HETATM')]\nprint(len(a),len(b))\ncoords=lambda rr:np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in rr])\nd=cdist(coords(b),coords(a))\nprint(d.min(),(d<2).sum(),(d<2.5).sum())"
+    },
+    "tool_call_id": "call_0d4d6c416c495c92811fc402ca8af5a7",
+    "node_id": null,
+    "created_at": "T+276.999s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nprint('read', len(Path('target_1_CCc1nc2c_c3nc4c_n13_CC_CC_C4C_N_rank1_a7766248.pdb').read_text()))"
+    },
+    "tool_call_id": "call_8c19f5fadeb8599fba2d2b323e168fa8",
+    "node_id": null,
+    "created_at": "T+290.971s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nprint(np.__version__)"
+    },
+    "tool_call_id": "call_90e4c6b0cc825723b3c26d4350dff22f",
+    "node_id": null,
+    "created_at": "T+305.650s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from scipy.spatial.distance import cdist\nprint('yes')"
+    },
+    "tool_call_id": "call_af4a9e6d3b2d5c1099a4354bd63c782d",
+    "node_id": null,
+    "created_at": "T+320.101s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nfrom pathlib import Path\nnames=['target_1_CC_C_O_n1ncc2c3ccccc3_nH_c_O_c2_rank1_57e1cb45.pdb','target_1_O_CCOc1cc2cc_O_ccc2c_c2ccc_O_cc_rank1_2f4eec83.pdb','target_1_CC_O_N1CCC_CNc2c_C_c_C_nc3ccc_C_rank1_c7c631df.pdb','target_1_CS_O_O_N_Cc1cccc2c_O_nH_cc_O_c1_6105f163.pdb','target_1_CC_O_NCCC_n_1c_O_c2cc3ccc_O_cc3_rank1_809fcbe3.pdb','target_1_Nc1ncnc2c1ncn2C1OC_COP_O_O_OP_O_rank1_e2e89e7f.pdb','target_1_O_C_c1ccc_c2cnc3ccccc3c2_cc1_N1_rank1_9344c534.pdb','target_1_CCc1nc2c_c3nc4c_n13_CC_CC_C4C_N_rank1_a7766248.pdb','target_1_Cc1nc_n_C2OCC3OP_O_O_OC2C3OP_O__rank1_df5a1b59.pdb','target_1_Nc1ncnc2c1ncn2C1OC_COP_O_O_OP_O_rank1_0442e004.pdb']\nfor k,f in enumerate(names,1):\n rows=Path(f).read_text().splitlines()\n a=[l for l in rows if l.startswith('ATOM  ') and l[76:78].strip() not in ('H','D')]\n b=[l for l in rows if l.startswith('HETATM') and l[76:78].strip() not in ('H','D')]\n coords=lambda rr:np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in rr])\n d=np.sqrt(((coords(b)[:,None,:]-coords(a)[None,:,:])**2).sum(axis=2))\n ii,jj=np.where(d<4)\n res=sorted({(int(a[j][22:26]),a[j][17:20].strip()) for j in jj})\n print(k, 'min',round(d.min(),2),'clash2',int((d<2).sum()),'clash2.5',int((d<2.5).sum()),'ligcontact',len(set(ii)),'res',','.join(f'{n}{r}' for r,n in res))\nprint('done')"
+    },
+    "tool_call_id": "call_334a0b4c9b6a5ee6918d1085e59a6706",
+    "node_id": null,
+    "created_at": "T+335.551s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nfrom pathlib import Path\nfiles={2:'target_1_O_CCOc1cc2cc_O_ccc2c_c2ccc_O_cc_rank1_2f4eec83.pdb',4:'target_1_CS_O_O_N_Cc1cccc2c_O_nH_cc_O_c1_6105f163.pdb',8:'target_1_CCc1nc2c_c3nc4c_n13_CC_CC_C4C_N_rank1_a7766248.pdb',9:'target_1_Cc1nc_n_C2OCC3OP_O_O_OC2C3OP_O__rank1_df5a1b59.pdb'}\nfor k,f in files.items():\n lines=Path(f).read_text().splitlines();a=[l for l in lines if l.startswith('ATOM  ') and l[76:78].strip() not in ('H','D')];b=[l for l in lines if l.startswith('HETATM') and l[76:78].strip() not in ('H','D')]; p=lambda ls:np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in ls]);d=np.sqrt(((p(b)[:,None,:]-p(a)[None,:,:])**2).sum(2)); inds=np.where(d<2.8); pairs=sorted([(round(d[i,j],2), b[i][12:16].strip(),b[i][76:78].strip(),a[j][17:26].strip(),a[j][12:16].strip(),a[j][76:78].strip()) for i,j in zip(*inds)]);print(k,pairs[:15])\nprint('done')"
+    },
+    "tool_call_id": "call_11dfbc136f60547aa2f4a634b8599a13",
+    "node_id": null,
+    "created_at": "T+355.074s"
+  }
+]

@@ -1,0 +1,148 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_ff5f5d1fc23d52cc9cbe1410e23c589d",
+    "node_id": null,
+    "created_at": "T+2.974s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "target.fasta"
+    },
+    "tool_call_id": "call_2d488d769455530faf180871c2e25903",
+    "node_id": null,
+    "created_at": "T+4.013s"
+  },
+  {
+    "tool_name": "raw_msa_search",
+    "tool_args": {
+      "fasta": ">STK17B_sequence_alignment_input_construct\nMHHHHHHSSGVDLGTENLYFQSMENFNNFYILTSKELGRGKFAVVRQCISKSTGQEYAAKFLKKRRRGQDCRAEILHEIAVLELAKSCPRVINLHEVYENTSEIILILEYAAGGEIFS LCLPELAEMVSENDVIRLIKQILEGVYYLHQNNIVHLDLKPQNILLSSIYPLGDIKIVDFGMSRKIGHACELREIMGTPEYLAPEILNYDPITTATDMWNIGIIAYMLLTHTSPFVGEDNQETYLNISQVNVDYSEETFSSVSQLATDFIQSLLVKNPEKRPTAEICLSHSWLQQWDFENLFHPEETSSSSQTQDHSVRSSEDKTSKSS",
+      "parameters": {
+        "max_msa_sequences": 100
+      }
+    },
+    "tool_call_id": "call_4c3ebf5e73805f23b5c765c96f36a1a9",
+    "node_id": null,
+    "created_at": "T+7.399s"
+  },
+  {
+    "tool_name": "raw_msa_search",
+    "tool_args": {
+      "fasta": ">STK17B_sequence_alignment_input_construct\nMHHHHHHSSGVDLGTENLYFQSMENFNNFYILTSKELGRGKFAVVRQCISKSTGQEYAAK\nFLKKRRRGQDCRAEILHEIAVLELAKSCPRVINLHEVYENTSEIILILEYAAGGEIFSLC\nLPELAEMVSENDVIRLIKQILEGVYYLHQNNIVHLDLKPQNILLSSIYPLGDIKIVDFGM\nSRKIGHACELREIMGTPEYLAPEILNYDPITTATDMWNIGIIAYMLLTHTSPFVGEDNQE\nTYLNISQVNVDYSEETFSSVSQLATDFIQSLLVKNPEKRPTAEICLSHSWLQQWDFENLF\nHPEETSSSSQTQDHSVRSSEDKTSKSS",
+      "parameters": {
+        "max_msa_sequences": 100
+      }
+    },
+    "tool_call_id": "call_1a2bf4c07d8d5128a5369eae01522ec9",
+    "node_id": null,
+    "created_at": "T+50.242s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('target.fasta'); a=Path('9c9b9481b8bedbe006322291608c0322a3a536cd7b6e9401ce0c082dcb506728-f5f0d15bad448072e1fcf1f801cf5409d2d7e9ad6fd7d85c14aaf158a7cda4d8.a3m')\nprint('cwd',Path.cwd(),'fasta',p.exists(),'msa',a.exists())\nif a.exists():\n s=a.read_text().splitlines();print('lines',len(s),'first 16',[(i,x[:180]) for i,x in enumerate(s[:16])]);print('size',a.stat().st_size)\nprint('target',len(''.join(p.read_text().splitlines()[1:])))"
+    },
+    "tool_call_id": "call_49ab00c90f155c898a773022ac188430",
+    "node_id": null,
+    "created_at": "T+55.519s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\nlines=Path('9c9b9481b8bedbe006322291608c0322a3a536cd7b6e9401ce0c082dcb506728-f5f0d15bad448072e1fcf1f801cf5409d2d7e9ad6fd7d85c14aaf158a7cda4d8.a3m').read_text().splitlines(); h=lines[::2];seq=lines[1::2];print('records',len(h),'seq lens',Counter(len(s) for s in seq).most_common(8),'upper lengths',Counter(sum(c.isupper() or c=='-' for c in s) for s in seq).most_common(10));print('sources',Counter(x.split('|')[0].split('_')[0][1:] for x in h));print('selected header indices',[(i,h[i]) for i in [0,1,25,49,75,99,100,150,180,199,200,201]]);print('lower',sum(any(c.islower() for c in s) for s in seq),'dot',sum('.' in s for s in seq));print('meta json',[(p.name,p.stat().st_size) for p in Path('.').glob('msa_search_sequence_*.json')])"
+    },
+    "tool_call_id": "call_e03d155e4c2853b98168773324582f61",
+    "node_id": null,
+    "created_at": "T+64.739s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\np=Path('9c9b9481b8bedbe006322291608c0322a3a536cd7b6e9401ce0c082dcb506728-f5f0d15bad448072e1fcf1f801cf5409d2d7e9ad6fd7d85c14aaf158a7cda4d8.a3m');l=p.read_text().splitlines();rows=[(l[i][1:],''.join(c for c in l[i+1] if not c.islower())) for i in range(0,len(l),2)]; q=rows[0][1];print('length',len(q));print('source histogram',Counter('UniRef100' if h.startswith('UniRef100_') else ('environmental' if h.startswith(('ERR','SRR','TARA','GraSoi','Soimic','APCry','KNS','MGYP')) else 'other hit') for h,s in rows[1:]));print('strata counts',Counter((sum(s[i]!='-' for i in range(23,292))//30)*30 for h,s in rows[1:]));print('query numbered',[(i+1,q[i:i+10]) for i in range(0,len(q),10)]);print('header source samples',[(i,rows[i][0][:90]) for i in [102,109,110,111,120,130,160,170,185]])"
+    },
+    "tool_call_id": "call_d1e5f3bfde9c5c698093e8a7e0871560",
+    "node_id": null,
+    "created_at": "T+75.562s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\nl=Path('9c9b9481b8bedbe006322291608c0322a3a536cd7b6e9401ce0c082dcb506728-f5f0d15bad448072e1fcf1f801cf5409d2d7e9ad6fd7d85c14aaf158a7cda4d8.a3m').read_text().splitlines(); r=[(l[i][1:],''.join(c for c in l[i+1] if not c.islower())) for i in range(0,len(l),2)]; core=range(23,300); eligible=[x for x in r[1:] if sum(x[1][i]!='-' for i in core)>=208];print('eligible',len(eligible));\nfor th in [.8,.85,.9,.95,.98,1.]:\n keep=[]\n for h,s in eligible:\n  if not any((sum(s[i]==t[i] and s[i]!='-' for i in core)/sum(s[i]!='-' and t[i]!='-' for i in core))>=th for _,t in keep):keep.append((h,s))\n print('th',th,'nonredundant',len(keep),'src',Counter('UniRef100' if h.startswith('UniRef100_') else 'non-UniRef100' for h,s in keep))"
+    },
+    "tool_call_id": "call_6f8efd2e21c256e8b230c51daa028535",
+    "node_id": null,
+    "created_at": "T+82.742s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nl=Path('9c9b9481b8bedbe006322291608c0322a3a536cd7b6e9401ce0c082dcb506728-f5f0d15bad448072e1fcf1f801cf5409d2d7e9ad6fd7d85c14aaf158a7cda4d8.a3m').read_text().splitlines();print([(i//2,l[i]) for i in range(0,len(l),2) if 'Query' in l[i]]);print(Path('msa_search_sequence_9c9b9481b8bedbe0_871e2a518ce5453b99d250166de52658.json').read_text())"
+    },
+    "tool_call_id": "call_7d3f37ccc9c356a0a76f62a7439fd1dc",
+    "node_id": null,
+    "created_at": "T+93.676s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\nimport statistics,math\nraw=Path('9c9b9481b8bedbe006322291608c0322a3a536cd7b6e9401ce0c082dcb506728-f5f0d15bad448072e1fcf1f801cf5409d2d7e9ad6fd7d85c14aaf158a7cda4d8.a3m');ls=raw.read_text().splitlines();records=[(ls[i][1:],ls[i+1],''.join(c for c in ls[i+1] if not c.islower())) for i in range(0,len(ls),2)];q=records[0][2];cr=range(23,300);eligible=[x for x in records[1:] if not x[0].startswith('Query') and sum(x[2][i]!='-' for i in cr)>=208];keep=[]\nfor rec in eligible:\n s=rec[2]\n if not any(sum(s[i]==t[2][i] and s[i]!='-' for i in cr)/sum(s[i]!='-' and t[2][i]!='-' for i in cr)>=.9 for t in keep):keep.append(rec)\nout=Path('stk17b_85seq_90id.a3m');out.write_text(''.join('>'+h+'\\n'+a+'\\n' for h,a,s in [records[0]]+keep)); aln=Path('stk17b_85seq_90id_aligned.fasta');aln.write_text(''.join('>'+h+'\\n'+s+'\\n' for h,a,s in [records[0]]+keep));N=len(keep);print('eligible',len(eligible),'selected homologs',N,'alignment',out,aln);print('source counts',Counter('UniRef100' if x[0].startswith('UniRef100_') else ('environmental' if x[0].startswith(('ERR','SRR','TARA','GraSoi','Soimic','APCry','KNS','MGYP')) else 'individual accessions') for x in keep))\nseqs=[x[2] for x in keep]; cov=[sum(s[i]!='-' for s in seqs)/N for i in range(327)];cons=[]; ent=[]; variants=[]\nfor i in range(327):\n c=Counter(s[i] for s in seqs if s[i]!='-');n=sum(c.values());cons.append(max(c.values())/n if n else 0);ent.append(-sum(v/n*math.log2(v/n) for v in c.values()) if n else 0);variants.append(len(c))\nfor a,b in [(1,23),(24,300),(24,60),(61,120),(121,180),(181,240),(241,300),(301,327)]:\n rg=range(a-1,b);print('REGION',a,b,'mean_cov',round(statistics.mean(cov[i] for i in rg),3),'min_cov',round(min(cov[i] for i in rg),3),'mean_maxres',round(statistics.mean(cons[i] for i in rg),3),'mean_entropy',round(statistics.mean(ent[i] for i in rg),3),'frac_90pct_conserved_80pct_covered',round(sum(cons[i]>=.9 and cov[i]>=.8 for i in rg)/len(rg),3))\nprint('core coverage per homolog min/median/max',min(sum(s[i]!='-' for i in cr) for s in seqs),statistics.median(sum(s[i]!='-' for i in cr) for s in seqs),max(sum(s[i]!='-' for i in cr) for s in seqs));print('query identity on core overlap min/median/max',*[round(f,3) for f in (min(ids:=[sum(s[i]==q[i] for i in cr if s[i]!='-')/sum(s[i]!='-' for i in cr) for s in seqs]),statistics.median(ids),max(ids))]);print('core positions >=80% depth',sum(cov[i]>=.8 for i in cr),'of',len(cr),'core pos >=.9 consensus + >=.8 depth',sum(cons[i]>=.9 and cov[i]>=.8 for i in cr));print('coverage positions >=80% across all',sum(v>=.8 for v in cov));print('per 10-res windows rank conserved and diverse');wins=[(a+1,min(a+10,300),round(statistics.mean(cons[a:min(a+10,300)]),2),round(statistics.mean(cov[a:min(a+10,300)]),2),round(statistics.mean(ent[a:min(a+10,300)]),2)) for a in range(23,300,10)];print('most conserved',sorted((x for x in wins if x[3]>=.8),key=lambda x:-x[2])[:10]);print('most diverse',sorted((x for x in wins if x[3]>=.8),key=lambda x:-x[4])[:10]);print('every 10',wins);print('gap distribution',Counter(sum(s[i]=='-' for i in cr)//10*10 for s in seqs));print('exact conserved core positions',[(i+1,q[i]) for i in cr if cons[i]==1 and cov[i]>=.8][:85]);print('low cov core',[(i+1,round(cov[i],2)) for i in cr if cov[i]<.8][:55])"
+    },
+    "tool_call_id": "call_1a2955bb4fed58e48b8b144acb04aec4",
+    "node_id": null,
+    "created_at": "T+106.837s"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_1071471b494a5abebcc643ccff46b960",
+    "node_id": null,
+    "created_at": "T+109.720s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=next(Path('.').glob('*.a3m'));z=p.read_text().splitlines();rr=[(z[i][1:],z[i+1],''.join(c for c in z[i+1] if not c.islower())) for i in range(0,len(z),2)];core=range(23,300);eligible=[r for r in rr[1:] if not r[0].startswith('Query') and sum(r[2][i]!='-' for i in core)>=208];keep=[]\nfor r in eligible:\n s=r[2]\n if all(sum(s[i]==t[2][i] and s[i]!='-' for i in core)/sum(s[i]!='-' and t[2][i]!='-' for i in core)<.9 for t in keep):keep.append(r)\nfor fn,idx in [('stk17b_curated_84.a3m',1),('stk17b_curated_84_aligned.fasta',2)]:\n Path(fn).write_text(''.join('>'+r[0]+'\\n'+r[idx]+'\\n' for r in [rr[0]]+keep))\nprint('total',len(rr),'eligible',len(eligible),'homologs',len(keep));print('filenames',[(p.name,p.stat().st_size) for p in Path('.').glob('stk17b_curated*')]);print('chosen last',keep[-1][0])"
+    },
+    "tool_call_id": "call_d002694d6d78540c9b8396557565574e",
+    "node_id": null,
+    "created_at": "T+113.939s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\nimport statistics as st,math\nz=Path('stk17b_curated_84_aligned.fasta').read_text().splitlines();r=[(z[i][1:],z[i+1]) for i in range(0,len(z),2)];q=r[0][1];ss=[s for h,s in r[1:]];n=len(ss);cv=[sum(s[i]!='-' for s in ss)/n for i in range(327)];cs=[];ee=[]\nfor i in range(327):\n c=Counter(s[i] for s in ss if s[i]!='-');t=sum(c.values());cs.append(max(c.values())/t if t else 0);ee.append(-sum(x/t*math.log2(x/t) for x in c.values()) if t else 0)\nprint('source',Counter('UniRef100' if h.startswith('UniRef100_') else ('environmental' if h.startswith(('ERR','SRR','TARA','GraSoi','Soimic','APCry','KNS','MGYP')) else 'individual accession') for h,s in r[1:]));print('core coverage min med max',min(sum(s[i]!='-' for i in range(23,300)) for s in ss),st.median(sum(s[i]!='-' for i in range(23,300)) for s in ss),max(sum(s[i]!='-' for i in range(23,300)) for s in ss));ids=[sum(s[i]==q[i] for i in range(23,300) if s[i]!='-')/sum(s[i]!='-' for i in range(23,300)) for s in ss];print('identity min med max',min(ids),st.median(ids),max(ids));print('covered 80pct all',sum(v>=.8 for v in cv),'core',sum(cv[i]>=.8 for i in range(23,300)),'core conserved .9 at covered .8',sum(cs[i]>=.9 and cv[i]>=.8 for i in range(23,300)));print('regions start end mean coverage mean consensus mean entropy')\nfor a,b in [(1,23),(24,300),(24,60),(61,120),(121,180),(181,240),(241,300),(301,327)]:print(a,b,round(st.mean(cv[a-1:b]),3),round(st.mean(cs[a-1:b]),3),round(st.mean(ee[a-1:b]),3))\nprint('exactly conserved',[(i+1,q[i]) for i in range(23,300) if cs[i]==1 and cv[i]>=.8])"
+    },
+    "tool_call_id": "call_f8562778f69e56f3b74155a09245a7b0",
+    "node_id": null,
+    "created_at": "T+120.625s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\nimport statistics as st,math\nz=Path('stk17b_curated_84_aligned.fasta').read_text().splitlines();s=[z[i] for i in range(3,len(z),2)];q=z[1];n=len(s);cv=[];cons=[];ent=[];qfreq=[]\nfor i in range(327):\n c=Counter(t[i] for t in s if t[i]!='-');m=sum(c.values());cv.append(m/n);cons.append(max(c.values())/m if m else 0);ent.append(-sum(v/m*math.log2(v/m) for v in c.values()) if m else 0);qfreq.append(c[q[i]]/m if m else 0)\nw=[(a+1,min(a+10,300),round(st.mean(cv[a:min(a+10,300)]),2),round(st.mean(cons[a:min(a+10,300)]),2),round(st.mean(ent[a:min(a+10,300)]),2),q[a:min(a+10,300)]) for a in range(23,300,10)];print('most conserved covered',sorted((x for x in w if x[2]>=.9),key=lambda x:-x[3])[:9]);print('most variable covered',sorted((x for x in w if x[2]>=.9),key=lambda x:-x[4])[:11]);print('coverage ranges 10ish',[(a,b,round(st.mean(cv[a-1:b]),2)) for a,b in [(1,10),(11,20),(21,30),(24,40),(41,80),(81,160),(161,220),(221,270),(271,290),(291,300),(301,310),(311,320),(321,327)]]);print('core variable/low gap windows full',w);print('core gaps >=20% positions',[(i+1,round(cv[i],2)) for i in range(23,300) if cv[i]<.8]);print('median redundancy 85th pair etc')\nids=[]\nfor j, a in enumerate(s):\n for b in s[:j]:\n  both=[i for i in range(23,300) if a[i]!='-' and b[i]!='-'];ids.append(sum(a[i]==b[i] for i in both)/len(both))\nprint('pairs',len(ids),'identity median/max',round(st.median(ids),3),round(max(ids),3),'pairs >=.9',sum(x>=.9 for x in ids),'pairs >= .8',sum(x>=.8 for x in ids));print('number with any inserted lowercase',sum(any(c.islower() for c in z[i]) for i in range(3,len(z),2)))"
+    },
+    "tool_call_id": "call_36dec5a8a9e5576689d72c64daa3bd5b",
+    "node_id": null,
+    "created_at": "T+132.290s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\nimport statistics as st\nz=Path('stk17b_curated_84_aligned.fasta').read_text().splitlines();s=[z[i] for i in range(3,len(z),2)];q=z[1];L=len(s);k=[1]*L\nfor i in range(L):\n for j in range(i):\n  a,b=s[i],s[j];p=[x for x in range(23,300) if a[x]!='-' and b[x]!='-']; idn=sum(a[x]==b[x] for x in p)/len(p)\n  if idn>=.8:k[i]+=1;k[j]+=1\nprint('Meff approx at 80pct, homolog-only',round(sum(1/x for x in k),1),'min med max cluster sizes',min(k),st.median(k),max(k));print('core mean nongap',round(sum(x!='-' for seq in s for x in seq[23:300])/(L*277),3));print('gaps by protein segment as percentages')\nfor a,b in [(1,23),(24,40),(41,120),(121,125),(126,180),(181,240),(241,290),(291,300),(301,327)]:print(a,b,round(sum(seq[t]=='-' for seq in s for t in range(a-1,b))/(L*(b-a+1))*100,1))\nprint('target identity to consensus 154-163',[(i+1,q[i],Counter(seq[i] for seq in s if seq[i]!='-').most_common(2)) for i in range(153,163)])"
+    },
+    "tool_call_id": "call_24d9178bdc6359edbd4b980e8ec5f727",
+    "node_id": null,
+    "created_at": "T+142.551s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nz=Path('stk17b_curated_84.a3m').read_text().splitlines();print('curated insertion-containing homologs',sum(any(x.islower() for x in z[i]) for i in range(3,len(z),2)),'total lowercase insertion residues',sum(sum(x.islower() for x in z[i]) for i in range(3,len(z),2)),'total selected residues',sum(len(z[i].replace('-','')) for i in range(3,len(z),2)));print('artifacts',[(p.name,p.stat().st_size) for p in [Path('stk17b_curated_84.a3m'),Path('stk17b_curated_84_aligned.fasta')]])"
+    },
+    "tool_call_id": "call_b331664a169d57448a3fe223dd5e5fb2",
+    "node_id": null,
+    "created_at": "T+151.552s"
+  }
+]

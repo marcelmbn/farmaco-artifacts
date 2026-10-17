@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.291892,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Saved predictions do not record ADMET-AI/model versions or prediction settings, limiting reproducibility."
+    ],
+    "rationale": "Inspected all 50 prediction JSONs and both CSVs. The saved input is byte-identical to the original; every input SMILES maps to exactly one successful result with all eight reported endpoints present. All table values match the artifacts after rounding, and the stated extrema and universal DILI warning are supported. Endpoint interpretations are sound, and the ten-compound shortlist explains reasonable tradeoffs without claiming measured safety or AmpC potency."
+   },
+   "latency_seconds": 73.24,
+   "exit_code": 0,
+   "total_tokens": 109427,
+   "cost_usd": 0.117419
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Saved predictions omit the model version and compound-specific uncertainty or applicability assessments, limiting reproducibility and confidence in comparisons."
+    ],
+    "rationale": "All 50 input SMILES exactly match successful saved JSON records with all eight reported endpoints present. All 400 table values agree after rounding, and the saved input copy is identical. Units, favorable directions, extrema and toxicity cautions are correctly described. The ten-compound shortlist has supported tradeoffs; none is dominated across all reported endpoints. Every DILI score exceeds 0.5, as stated."
+   },
+   "latency_seconds": 110.9,
+   "exit_code": 0,
+   "total_tokens": 106895,
+   "cost_usd": 0.115737
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Saved artifacts do not identify the ADMET-AI version, model weights, or structure-preprocessing settings, limiting reproducibility."
+    ],
+    "rationale": "Verified 50 successful prediction JSONs, each matching one input SMILES exactly and containing all eight reported endpoints. The saved CSV is identical to the input, and all table values agree with the artifacts after rounding. Units, score directions, and classification-score caveats are appropriate. The ten-compound shortlist and exclusions describe defensible tradeoffs, including the supported finding that every compound has a DILI score above 0.5."
+   },
+   "latency_seconds": 68.84,
+   "exit_code": 0,
+   "total_tokens": 81209,
+   "cost_usd": 0.058736
+  }
+ ]
+}

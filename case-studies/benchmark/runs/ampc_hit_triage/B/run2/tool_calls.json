@@ -1,0 +1,76 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_b3838eb8cbd45cfb8cb7d091ddec45c3",
+    "node_id": null,
+    "created_at": "T+4.511s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,os,collections\np='ampc_screening.csv'\nprint(os.path.exists(p))\nwith open(p, newline='',encoding='utf-8-sig') as f:\n r=csv.DictReader(f); print('columns',r.fieldnames); rows=list(r)\nprint('n',len(rows));print('first 4',rows[:4]);print('missing', {k:sum(not (x[k] or '').strip() for x in rows) for k in r.fieldnames})"
+    },
+    "tool_call_id": "call_5e2f81ab53db5626aa8f5ab01fb19194",
+    "node_id": null,
+    "created_at": "T+6.660s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,collections,math\nwith open('ampc_screening.csv',newline='',encoding='utf-8-sig') as f: rows=list(csv.DictReader(f))\nnum=[];invalid=[]\nfor r in rows:\n v=r['Ki_uM'].strip()\n if v:\n  try:\n   k=float(v)\n   if math.isfinite(k):num.append((r,k))\n   else:invalid.append((r['Compound_ID'],v))\n  except ValueError:invalid.append((r['Compound_ID'],v))\nprint('numeric',len(num),'invalid',invalid[:25], 'invalid_count',len(invalid));print('numeric outcomes',collections.Counter(r['experimental_outcome'] for r,k in num));print('ki<=50',sum(k<=50 for r,k in num)); print('unique IDs',len(set(r['Compound_ID'] for r,k in num)));print('ki ranges',min(k for r,k in num),max(k for r,k in num));print('rdkit?',end=' ')\ntry:\n from rdkit import Chem\n from rdkit.Chem import Descriptors,Crippen,QED,FilterCatalog\n print(Chem.rdBase.rdkitVersion)\nexcept Exception as e:print(repr(e))"
+    },
+    "tool_call_id": "call_cf99dd4efe2c504a8656ab067b4f3a2b",
+    "node_id": null,
+    "created_at": "T+12.343s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,math,collections\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors,Crippen,QED,FilterCatalog\nwith open('ampc_screening.csv',newline='',encoding='utf-8-sig') as f: rows=list(csv.DictReader(f))\ncats={}\nfor name in ['PAINS_A','PAINS_B','PAINS_C','BRENK']:\n p=FilterCatalog.FilterCatalogParams();p.AddCatalog(getattr(FilterCatalog.FilterCatalogParams.FilterCatalogs,name));cats[name]=FilterCatalog.FilterCatalog(p)\nresults=[];errors=[]\nfor row in rows:\n try:k=float(row['Ki_uM'])\n except (ValueError,TypeError):continue\n if not math.isfinite(k):errors.append((row['Compound_ID'],'nonfinite Ki'));continue\n try:\n  m=Chem.MolFromSmiles(row['SMILES'])\n  if m is None:raise ValueError('invalid SMILES')\n  mw=Descriptors.MolWt(m);lp=Crippen.MolLogP(m);q=QED.qed(m)\n  alerts={n:[x.GetDescription() for x in cat.GetMatches(m)] for n,cat in cats.items()}\n  results.append(dict(id=row['Compound_ID'],ki=k,mw=mw,logp=lp,qed=q,alerts=alerts))\n except Exception as e:errors.append((row['Compound_ID'],str(e)))\nactive=[r for r in results if r['ki']<=50]\nselected=[r for r in active if r['mw']<=500 and r['logp']<=5 and all(not x for x in r['alerts'].values())]\nprint('rows',len(rows),'nonempty ki',sum(bool(r['Ki_uM'].strip()) for r in rows),'successful',len(results),'errors',errors)\nprint('active',len(active),'mwpass',sum(r['mw']<=500 for r in active),'logppass',sum(r['logp']<=5 for r in active),'both',sum(r['mw']<=500 and r['logp']<=5 for r in active),'noalert',sum(all(not a for a in r['alerts'].values()) for r in active),'selected',len(selected))\nprint('active alert counts', {n:sum(bool(r['alerts'][n]) for r in active) for n in cats});print('all alert counts',{n:sum(bool(r['alerts'][n]) for r in results) for n in cats})\nfor r in sorted(selected,key=lambda r:r['ki']):print(f\"{r['id']},{r['ki']:g},{r['mw']:.2f},{r['logp']:.2f},{r['qed']:.3f},none\")\nprint('ACTIVE EXCLUSIONS')\nfor r in sorted((x for x in active if x not in selected),key=lambda r:r['ki']):print(r['id'],r['ki'],round(r['mw'],2),round(r['logp'],2),{n:a for n,a in r['alerts'].items() if a})"
+    },
+    "tool_call_id": "call_6c315ec884f75b4cb3e99c79dfe0b49f",
+    "node_id": null,
+    "created_at": "T+26.509s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "CC=1C=CC=2CCN(CC2C1Br)C(=O)CN3C=C(C#N)C(=O)NC3=O",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_8c98d16cf16d57769e9cb5b09a45e88d",
+    "node_id": null,
+    "created_at": "T+34.482s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv\nfrom rdkit import Chem\nwith open('ampc_screening.csv', newline='',encoding='utf-8-sig') as f: d={r['Compound_ID']:r for r in csv.DictReader(f)}\nfor id in ['Z6615019214','Z7044112626','Z6615020275']:\n r=d[id];m=Chem.MolFromSmiles(r['SMILES']);print(id,r['SMILES'],'fragments',len(Chem.GetMolFrags(m)), 'ki',r['Ki_uM'])"
+    },
+    "tool_call_id": "call_a2ea9300e9f35e69b8f6d105f21afcaa",
+    "node_id": null,
+    "created_at": "T+34.521s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC(Cl)=CC1S(=O)(=O)NC=2C=CC(F)=C3C=NC=CC23",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ],
+      "include_matches": true
+    },
+    "tool_call_id": "call_cfd2ab16e01f5d1887d9f4ae3d3c7e73",
+    "node_id": null,
+    "created_at": "T+38.393s"
+  }
+]

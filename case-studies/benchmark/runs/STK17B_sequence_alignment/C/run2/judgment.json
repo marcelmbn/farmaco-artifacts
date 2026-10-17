@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.234075,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Retrieval used only UniProt gene:STK17B and gene:STK17A queries. Local similarity filtering confirmed candidates but did not discover broader or differently annotated homologs. The fixed 90:9 allocation further limits evolutionary diversity.",
+     "REPORT.md understates conserved-run lengths: positions 56–71, 150–164, and 108–117 contain 16, 15, and 10 residues, respectively.",
+     "Identity definitions differ between artifacts: analysis_summary.json regional means exclude gaps, while REPORT.md's table includes gaps as nonmatches."
+    ],
+    "rationale": "Verified both alignments, all 99 selected homologs against uniprot_raw.json, target preservation, and exact mapping to human STK17B residues 25–329. Recomputed 127 biological-position gaps, 99.6% coverage, universal DFG conservation, and the reported redundancy statistics. The conservation analysis and cautious structure-prediction assessment are useful and substantially supported, but gene-name retrieval provides a restricted homolog set rather than a target-driven database similarity search."
+   },
+   "latency_seconds": 96.71,
+   "exit_code": 0,
+   "total_tokens": 68696,
+   "cost_usd": 0.077704
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Homolog discovery used only UniProt gene:STK17B and gene:STK17A queries. The subsequent pairwise alignments filtered those records rather than performing a sequence-similarity database search, excluding unannotated and more distant homologs and limiting evolutionary depth.",
+     "REPORT.md understates conserved-run lengths: positions 56–71, 150–164, and 108–117 contain 16, 15, and 10 residues, respectively, rather than 15, 14, and 9."
+    ],
+    "rationale": "The saved alignments contain the target and 99 distinct homologs from 97 species, with sequences matching uniprot_raw.json. Independent checks confirm the exact human-reference mapping, 127 gaps among 30,195 biological target cells, universal DFG conservation, and 1,175 of 4,851 homolog pairs meeting 90% identity. Position statistics and mapped alignment agree with the full alignment. Tag handling and the cautious structure-prediction assessment are sound, but gene-name-only retrieval leaves the requested homolog search scientifically limited."
+   },
+   "latency_seconds": 72.61,
+   "exit_code": 0,
+   "total_tokens": 71732,
+   "cost_usd": 0.082653
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Homolog discovery used only gene:STK17B and gene:STK17A queries, followed by pairwise filtering. No sequence-similarity database search was performed, limiting discovery to named orthologs and one predetermined paralog family.",
+     "The fixed selection of 90 STK17B and 9 STK17A sequences limits evolutionary breadth. Its conservation estimates describe this selected set rather than a broadly searched kinase family.",
+     "REPORT.md understates conserved-run lengths: positions 56–71, 150–164, and 108–117 contain 16, 15, and 10 residues, respectively, rather than 15, 14, and 9."
+    ],
+    "rationale": "The saved alignments contain the supplied target and 99 homologs whose ungapped sequences match uniprot_raw.json. Independent checks confirm the human reference mapping, 305-position projection, 127 biological-position gaps, 99.6% coverage, universal DFG motif, and reported redundancy statistics. The structure-prediction assessment appropriately acknowledges modest independent depth. However, gene-name retrieval does not provide the sequence-based homolog discovery highlighted in the review criteria, leaving a useful but restricted alignment."
+   },
+   "latency_seconds": 61.54,
+   "exit_code": 0,
+   "total_tokens": 69028,
+   "cost_usd": 0.073718
+  }
+ ]
+}

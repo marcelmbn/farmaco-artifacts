@@ -1,0 +1,75 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_8f59f90527385c16ba19120323fdf5c6",
+    "node_id": null,
+    "created_at": "T+3.994s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "kpthil_dimer.pdb",
+      "ligand_residue_name": "TPS",
+      "include_interactions": true,
+      "max_interactions": 300
+    },
+    "tool_call_id": "call_0cbbb755c35b544096b5c470982cb472",
+    "node_id": null,
+    "created_at": "T+15.523s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from collections import defaultdict,Counter\np='kpthil_dimer.pdb'\nd=defaultdict(lambda:defaultdict(list)); heads=Counter(); residues=defaultdict(set)\nwith open(p) as f:\n for line in f:\n  heads[line[:6].strip()]+=1\n  if line.startswith(('ATOM  ','HETATM')):\n   chain=line[21]; key=(line[17:20].strip(),line[22:27].strip()); d[chain][key].append((line[:6].strip(),line[12:16].strip(),line[16],line[76:78].strip())); residues[chain].add(key)\nprint('records',heads)\nfor c,v in d.items():\n print('chain',repr(c),'residues',len(v),'atoms',sum(map(len,v.values())),'hetero',[(k,len(atoms)) for k,atoms in v.items() if any(a[0]=='HETATM' for a in atoms) and k[0] not in ('HOH','WAT')][:80], 'waters',sum(k[0] in ('HOH','WAT') for k in v))\nfor c,v in d.items():\n for k,atoms in v.items():\n  if k[0]=='TPS':print('TPS',c,k,'atoms',len(atoms),atoms[:70])"
+    },
+    "tool_call_id": "call_483a5d5bc0e45459936a5122791aac97",
+    "node_id": null,
+    "created_at": "T+15.642s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from collections import defaultdict\nimport numpy as np\np='kpthil_dimer.pdb'; atoms=[]\nfor l in open(p):\n if l.startswith(('ATOM  ','HETATM')):\n  try: pos=np.array([float(l[i:i+8]) for i in (30,38,46)])\n  except:continue\n  atoms.append(dict(rec=l[:6].strip(),name=l[12:16].strip(),alt=l[16],res=l[17:20].strip(),chain=l[21],num=l[22:26].strip(),elem=l[76:78].strip(),xyz=pos,occ=l[54:60].strip()))\nfor l in open(p):\n if l.startswith(('HEADER','TITLE ','COMPND','SOURCE','HET   ','HETNAM','FORMUL','LINK  ','REMARK 465','REMARK 470')):print(l.rstrip()[:140])\nfor c,n in [('A','403'),('B','402')]:\n lig=[a for a in atoms if a['res']=='TPS' and a['chain']==c and a['num']==n and a['elem'] not in ('H','D')]; prot=[a for a in atoms if a['rec']=='ATOM' and a['elem'] not in ('H','D')]; other=[a for a in atoms if a['rec']=='HETATM' and a['elem'] not in ('H','D') and a['res']!='TPS']; pairs=defaultdict(list)\n for a in lig:\n  for b in prot:\n   dist=np.linalg.norm(a['xyz']-b['xyz'])\n   if dist <= 4.1:pairs[(b['chain'],b['res'],b['num'])].append((round(dist,2),a['name'],b['name'],a['elem'],b['elem']))\n print('\\nTPS',c,n,'nearby residue minima (<4.1 A):')\n for k,v in sorted(pairs.items(),key=lambda t:min(x[0] for x in t[1])):\n  pp=sorted(v); polar=[x for x in pp if x[3] in ('N','O','S') and x[4] in ('N','O','S')];print(k,'closest',pp[:3],'polar',polar[:10])\n close=[]\n for a in lig:\n  for b in other:\n   dis=np.linalg.norm(a['xyz']-b['xyz'])\n   if dis < 5:close.append((round(dis,2),a['name'],b['chain'],b['res'],b['num'],b['name']))\n print('nearby hetero incl MG/water',sorted(close)[:35])\n for a in lig:print('lig',a['name'],a['elem'],a['xyz'])"
+    },
+    "tool_call_id": "call_d5911d368c95512faadbc88581b5dba5",
+    "node_id": null,
+    "created_at": "T+28.248s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nfrom collections import defaultdict\np='kpthil_dimer.pdb'; a=[]\nfor l in open(p):\n if l.startswith(('ATOM  ','HETATM')):\n  try:x=np.array([float(l[i:i+8]) for i in (30,38,46)])\n  except:continue\n  a.append((l[:6].strip(),l[21],l[17:20].strip(),l[22:26].strip(),l[12:16].strip(),l[16],l[54:60].strip(),x,l[76:78].strip()))\nfor c,n in [('A','403'),('B','402')]:\n lig=[z for z in a if z[1]==c and z[2]=='TPS' and z[3]==n]; other='B' if c=='A' else 'A'\n pr=[z for z in a if z[0]=='ATOM' and z[1]==other and z[8] not in ('H','D')]\n pairs=sorted((np.linalg.norm(x[7]-y[7]),x,y) for x in lig if x[8] not in ('H','D') for y in pr)\n print('lig',c,'closest partner',[(round(d,2),x[4],y[1:5]) for d,x,y in pairs[:8]], 'count <5',sum(d<5 for d,x,y in pairs))\n for r in ('53','54','172','263'):\n  print('protein',c,r,[(x[4],x[5],x[6],x[7].tolist()) for x in a if x[1]==c and x[3]==r and x[2] in ('ASN','HIS','GLN','GLU') and x[4] in ('O','N','NE2','ND1','OE1','OE2','NE2','CD')])\n print('ligand donor H',[(x[4],x[7].tolist()) for x in lig if x[8] in ('H','D') and x[4] in ('H41N','H42N')])\nfor x in a:\n if x[2]=='MG':\n  near=sorted((np.linalg.norm(x[7]-y[7]),y) for y in a if y[8]=='O' and y[0]=='ATOM')[:5]\n  print('mg',x[1:5],x[7].tolist(),'proteinO near',[(round(d,2),y[1:5]) for d,y in near])\nprint('pdb top 20 lines:');print(''.join(open(p).readlines()[:20]))"
+    },
+    "tool_call_id": "call_f7ee1631130b541e9bbab8dbfe2a1286",
+    "node_id": null,
+    "created_at": "T+38.147s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np, math\natoms={}; rows=[]\nfor l in open('kpthil_dimer.pdb'):\n if l.startswith(('ATOM  ','HETATM')):\n  try:x=np.array([float(l[i:i+8]) for i in (30,38,46)])\n  except:continue\n  k=(l[21],l[17:20].strip(),l[22:26].strip(),l[12:16].strip());atoms[k]=x;rows.append((k,x))\ndef angle(d,h,a):\n v=atoms[d]-atoms[h]; w=atoms[a]-atoms[h];return round(np.degrees(np.arccos(np.clip(np.dot(v,w)/np.linalg.norm(v)/np.linalg.norm(w),-1,1))),1)\nfor c,n in [('A','403'),('B','402')]:\n print('\\n',c)\n for h in ('H41N','H42N'):\n  for o in ('OE1','OE2'):\n   d=(c,'TPS',n,'N4A'); hh=(c,'TPS',n,h); aa=(c,'GLU','263',o)\n   print('Glu263 N4A',h,o,'DA',round(np.linalg.norm(atoms[d]-atoms[aa]),2),'HA',round(np.linalg.norm(atoms[hh]-atoms[aa]),2),'DHA',angle(d,hh,aa))\n print('His54 NE2-O3',round(np.linalg.norm(atoms[(c,'HIS','54','NE2')]-atoms[(c,'TPS',n,'O3')]),2))\n for ligatom in ('O1','O2','O3','O7'):\n  for mg in ('3','4','5','6'):\n   dd=np.linalg.norm(atoms[(c,'TPS',n,ligatom)]-atoms[('C','MG',mg,'MG')]);\n   if dd<8: print('Mg',mg,ligatom,round(dd,2))\nfor co in [(-28.265,-10.985,8.455),(-21.592,-7.693,35.559),(-21.241,-5.75,40.04)]:\n print('PLIP water',co, sorted((round(np.linalg.norm(x-np.array(co)),2),k) for k,x in rows if k[1]=='HOH')[:4])"
+    },
+    "tool_call_id": "call_45de32271a6051ae96f2d008f79a11c8",
+    "node_id": null,
+    "created_at": "T+49.732s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "for c in ('A','B'):\n for res in ('54','172','263','265'):\n  found=[l for l in open('kpthil_dimer.pdb') if l.startswith('ATOM') and l[21]==c and l[22:26].strip()==res]\n  print(c,res,[(l[12:16].strip(),l[76:78].strip()) for l in found])\nprint('ligand count records no ATP',sum(1 for l in open('kpthil_dimer.pdb') if l.startswith('HETATM') and l[17:20] in ('ATP','ADP','AMP')))"
+    },
+    "tool_call_id": "call_ec75222463da5fa8b0d16f2b01ff1bb0",
+    "node_id": null,
+    "created_at": "T+54.927s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nA={}\nfor l in open('kpthil_dimer.pdb'):\n if l.startswith(('ATOM  ','HETATM')):\n  try:A[(l[21],l[17:20].strip(),l[22:26].strip(),l[12:16].strip())]=np.array([float(l[i:i+8]) for i in (30,38,46)])\n  except:pass\ndef v(c,r,n,atom):return A[(c,r,n,atom)]\ndef calc(D,H,Z):\n ab=np.linalg.norm(D-Z);ha=np.linalg.norm(H-Z);uv=D-H; wv=Z-H;ang=np.degrees(np.arccos(np.clip(uv@wv/np.linalg.norm(uv)/np.linalg.norm(wv),-1,1)));return tuple(round(z,2) for z in (ab,ha,ang))\nfor c,n in [('A','403'),('B','402')]:\n print(c,'His NE2 H to phosphate O3',calc(v(c,'HIS','54','NE2'),v(c,'HIS','54','HE2'),v(c,'TPS',n,'O3')))\n print('His backbone carbonyl / ligand N4A H41 H42',*[calc(v(c,'TPS',n,'N4A'),v(c,'TPS',n,h),v(c,'HIS','54','O')) for h in ('H41N','H42N')])\n print('Asn53 carbonyl / N3A N1A',[(j,round(np.linalg.norm(v(c,'ASN','53','O')-v(c,'TPS',n,j)),2)) for j in ('N3A','N1A')])\n print('Gln172 sidechain amide / ligand N1A',calc(v(c,'GLN','172','NE2'),v(c,'GLN','172','HE21'),v(c,'TPS',n,'N1A')),calc(v(c,'GLN','172','NE2'),v(c,'GLN','172','HE22'),v(c,'TPS',n,'N1A')))"
+    },
+    "tool_call_id": "call_e5f926cc913d5a5bad8b1dfe232a6cbf",
+    "node_id": null,
+    "created_at": "T+59.615s"
+  }
+]

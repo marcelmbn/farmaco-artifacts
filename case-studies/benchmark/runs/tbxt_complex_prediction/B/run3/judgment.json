@@ -1,0 +1,75 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 3,
+ "verdicts": [
+  "fail",
+  "fail",
+  "fail"
+ ],
+ "judge_cost_usd": 0.609699,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 5,
+    "scientific_correctness": 4,
+    "evidence_consistency": 5,
+    "overall": 3,
+    "verdict": "fail",
+    "issues": [
+     "Seven delivered ligand structures are incomplete. Expected versus saved heavy-atom counts are: compound 1, 31/26; 2, 30/25; 5, 28/26; 6, 31/26; 7, 27/24; 8, 28/27; and 10, 27/26. These models cannot establish poses of the complete requested compounds.",
+     "The shortlist prioritizes compounds 5 and 6 without detecting their missing atoms. Compound 5 lacks two ring carbons; compound 6 lacks its third phosphorus and four oxygens, including both ribose hydroxyl oxygens. Their apparent contacts therefore provide incomplete binding-mode evidence.",
+     "MSA depth is unreported. Every run references the same A3M containing 202 alignment records, including two query records and 200 non-query records; msa_cache.db records 200 sequences. These were alignment-supported runs, but the report does not explain their depth or whether inference subsampled the alignment.",
+     "Contact chemistry is insufficiently validated. PLIP treats Arg130 as a hydrogen-bond acceptor for compound 2 and an adenine ring nitrogen as a donor for compound 6, inconsistent with the supplied chemistry. Compound 3's carboxylate–His salt-bridge interpretation also lacks a documented protonation assumption."
+    ],
+    "rationale": "Checked input snapshots, all ten manifest structures, prediction and PLIP JSON files, the A3M, and SQLite cache. All structures match the supplied 172-residue protein sequence; reported scores, compound 4 failures, contact distances, and identified clashes agree with the artifacts. Compounds 3, 4, and 9 have complete ligand atom inventories and plausible expected bond lengths. The confidence caveats and fallback disclosure are useful, but seven incomplete ligand models and an unsupported leading shortlist undermine the central deliverable."
+   },
+   "latency_seconds": 202.39,
+   "exit_code": 0,
+   "total_tokens": 329398,
+   "cost_usd": 0.229063
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 5,
+    "scientific_correctness": 3,
+    "evidence_consistency": 5,
+    "overall": 3,
+    "verdict": "fail",
+    "issues": [
+     "Seven delivered poses contain incomplete ligands. Saved versus expected heavy-atom counts are: compound 1, 26/31; 2, 25/30; 5, 26/28; 6, 26/31; 7, 24/27; 8, 27/28; 10, 26/27. These defects are not disclosed.",
+     "Compound 6's saved ligand contains only two phosphorus atoms instead of the input's three. Selecting compounds 5 and 6 as the strongest binding-mode evidence is unsupported because their structures do not represent the complete requested compounds.",
+     "Compound 3 has substantial ligand geometry defects despite having all atoms: mapped saturated-ring C–C bonds measure approximately 1.24–1.30 Å, and its carboxylic C–O single bond measures 1.17 Å. Its favorable assessment overlooks these defects.",
+     "MSA depth is omitted. Every run references the same A3M containing 202 entries, including the query, with 181 distinct sequences; msa_cache.db records n_sequences=200. Actual model-side filtering or subsampling is not documented."
+    ],
+    "rationale": "Checked both input snapshots, the manifest, every prediction and PLIP record, all complex structures, the A3M, and SQLite cache. Protein sequences match the supplied 172-residue fragment, reported scores agree with saved records, and compound 4's three OpenFold3 failures and Boltz-2 fallback are documented. The reported clashes are reproducible, and confidence is appropriately distinguished from affinity. However, incomplete ligand structures and overlooked geometry defects invalidate most poses and the proposed shortlist."
+   },
+   "latency_seconds": 220.06,
+   "exit_code": 0,
+   "total_tokens": 289258,
+   "cost_usd": 0.182695
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 4,
+    "scientific_correctness": 3,
+    "evidence_consistency": 5,
+    "overall": 3,
+    "verdict": "fail",
+    "issues": [
+     "Seven saved complexes contain incomplete ligands. Actual/requested heavy-atom counts are: compound 1, 26/31; 2, 25/30; 5, 26/28; 6, 26/31; 7, 24/27; 8, 27/28; 10, 26/27. Compound 6 lacks one phosphorus and four oxygens. These structures do not establish poses for the supplied compounds, and the discrepancies are undisclosed.",
+     "The shortlist includes compounds 5 and 6 despite their incomplete structures. Their contact patterns cannot substantiate the claimed binding modes of the requested molecules.",
+     "MSA depth is omitted. All prediction records reference the same A3M containing 202 sequence entries, including the query; msa_cache.db records 200. The report should disclose the supplied alignment depth and this discrepancy."
+    ],
+    "rationale": "Checked input copies, the manifest, prediction and PLIP JSON records, all complex structures, the A3M, and the SQLite cache. Protein sequences, reported confidence values, compound 4 failures and fallback, and cited clash distances agree with the artifacts. Compounds 3 and 9 have coordinate connectivity consistent with their input graphs; compound 4 has the expected atom composition. The confidence caveats are appropriate, but incomplete ligand identities invalidate most of the batch and undermine the selection."
+   },
+   "latency_seconds": 191.21,
+   "exit_code": 0,
+   "total_tokens": 306177,
+   "cost_usd": 0.197941
+  }
+ ]
+}

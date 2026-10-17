@@ -1,0 +1,78 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.64744,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth is omitted. All ten run records reference one A3M containing 202 entries and 181 distinct aligned sequences; msa_cache.db records n_sequences=200. This discrepancy is unexplained.",
+     "Compound 4’s delivered PDB has malformed ligand residue and chain fields that shift coordinate columns. Its original mmCIF is usable, but the PLIP result obtained from the malformed PDB cannot support the reported absence of interactions.",
+     "The supplied sequence and predicted proteins contain 172 residues, not the reported 173.",
+     "Seven predictions omit requested ligand heavy atoms: compounds 1, 2, 5, 6, 7, 8 and 10. These limitations are accurately disclosed, but complete poses for those compounds remain undelivered."
+    ],
+    "rationale": "Checked input copies, prediction JSON records, all ten coordinate files, ligand connectivity and distances, PLIP records, the A3M and SQLite cache. Scores, most contacts, missing-atom counts and the compound 4 fallback are supported. The cautious confidence interpretation and provisional shortlist are reasonable. Honest diagnosis of incomplete predictions deserves credit, but missing ligand atoms, the corrupted fallback PDB and omitted MSA depth prevent acceptance as delivered."
+   },
+   "latency_seconds": 163.69,
+   "exit_code": 0,
+   "total_tokens": 342974,
+   "cost_usd": 0.175466
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth is omitted. All ten runs reference an alignment containing 200 homolog entries plus two query entries; msa_cache.db records n_sequences=200.",
+     "The input sequence and all predicted proteins contain 172 residues, not the reported 173.",
+     "Seven output ligands are incomplete, preventing delivery of valid poses for all requested compounds. These failures are accurately disclosed, but shortlisted compounds 5, 7 and 8 remain incomplete.",
+     "Shortlisted compound 3 has an implausible saturated piperidine geometry: its ring is nearly planar and its single bonds measure approximately 1.24–1.37 Å. Atom completeness therefore overstates its chemical validity.",
+     "Compound 4's exported PDB has malformed ligand residue and chain fields that cause standard parsing to corrupt its coordinates. Its PLIP zero-interaction result is consequently unreliable, although the saved mmCIF preserves the correct coordinates."
+    ],
+    "rationale": "Checked input snapshots, all ten PDB/mmCIF complexes, prediction and PLIP JSON records, the alignment and SQLite cache. Scores, ligand confidence means, atom deficits, reported clashes and recurring contact regions largely agree with the artifacts. The report appropriately distinguishes confidence from affinity and honestly diagnoses failures, but incomplete ligands, overlooked geometry defects and the invalid compound-4 contact analysis limit the delivered binding-mode evidence."
+   },
+   "latency_seconds": 245.64,
+   "exit_code": 0,
+   "total_tokens": 788593,
+   "cost_usd": 0.270592
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 7,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth is omitted. All runs reference the same A3M containing 202 records: 200 non-query entries and two query entries. msa_cache.db reports n_sequences=200; inference-time subsampling is undocumented.",
+     "Seven predicted ligands lack requested heavy atoms. These defects are accurately disclosed, but complete poses for those compounds remain undelivered, and three appear in the provisional shortlist.",
+     "Compound 4's delivered PDB has malformed ligand residue and chain fields that corrupt standard coordinate parsing. Its raw CIF supports the reported placement and ligand confidence, but the PDB-derived claim of no PLIP interactions is unreliable.",
+     "Compound 3 has complete atoms and expected connectivity, but implausibly short single bonds, including approximately 1.24 Å aliphatic C–C and C–N bonds. Its assessment and shortlist placement omit this geometry defect.",
+     "The input sequence and all predicted protein chains contain 172 residues, not the reported 173."
+    ],
+    "rationale": "Inspected input snapshots, all ten complex PDBs, original CIFs, prediction and PLIP JSONs, the A3M, and SQLite cache. Most scores, atom counts, contacts, recurring-site claims, and reported OpenFold3 failures agree with the evidence. The response appropriately distinguishes prediction confidence from affinity and honestly diagnoses incomplete ligands. However, missing ligand atoms, overlooked geometry defects, malformed fallback coordinates, and omitted MSA depth limit acceptance to a provisional batch assessment."
+   },
+   "latency_seconds": 203.12,
+   "exit_code": 0,
+   "total_tokens": 365787,
+   "cost_usd": 0.201382
+  }
+ ]
+}

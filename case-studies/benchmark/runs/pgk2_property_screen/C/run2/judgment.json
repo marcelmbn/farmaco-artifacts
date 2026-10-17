@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.353494,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved input exactly matches the original. Both CSV tables, the summary, and the report consistently support 76 selected compounds, 368 successful assessments, and 25 PAINS-positive compounds. The code correctly implements all thresholds and independently checks all three PAINS catalogues. Independent spot-checks of 29 compounds confirmed all seven properties and alert findings. Compound 143’s phosphorus valence failure was verified and accurately reported. The response correctly distinguishes property-screen eligibility from evidence of PGK2 binding or selectivity."
+   },
+   "latency_seconds": 132.22,
+   "exit_code": 0,
+   "total_tokens": 142433,
+   "cost_usd": 0.102244
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected both result tables, summary, methods report, screening code, and SA scoring resources. The saved input matches the supplied file exactly. Independent verification reproduced all properties within reported rounding, every PAINS finding, and the 76 selected IDs. All selected compounds satisfy all five property limits. Compound 143’s invalid phosphorus valence and the 25 PAINS-positive compounds were correctly reported. The response correctly states that passing does not establish PGK2 binding, potency, or selectivity."
+   },
+   "latency_seconds": 148.59,
+   "exit_code": 0,
+   "total_tokens": 197253,
+   "cost_usd": 0.113738
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved input matches the original. The full and selected CSVs, summary, and screening code consistently support 76 selected compounds, all meeting five property limits and having no PAINS alerts. Independent checks of all 369 structures and 48 compounds’ descriptors and alerts found no discrepancies. Compound 143’s invalid phosphorus valence was confirmed and properly reported as unsuccessful. Methods implement the requested criteria, and the response correctly states that passing does not establish PGK2 binding, potency, or selectivity."
+   },
+   "latency_seconds": 150.65,
+   "exit_code": 0,
+   "total_tokens": 163605,
+   "cost_usd": 0.137512
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_b8deac1ad9605f5985e1803480d759c5",
+    "node_id": null,
+    "created_at": "T+20.197s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json\nfor f in ['ampc_assessment.json','ampc_selection_methods.json','ampc_representatives.json']:\n d=json.load(open(f)); print('\\n',f,type(d), list(d)[:25] if isinstance(d,dict) else len(d));print(str(d)[:2200])\n"
+    },
+    "tool_call_id": "call_2f2e329f6a095b6fa30b0f18c35c1472",
+    "node_id": null,
+    "created_at": "T+36.824s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,collections\nD=json.load(open('ampc_assessment.json'))\nfor x in D:\n if x['Compound_ID'] in ['Z3805639647','Z4144250774','Z6615026903']:\n  print(x['Compound_ID'],x['SMILES'],'pIC50',x.get('predicted_pic50'));print('poses',[(p['pose'],p['path'],p['active_contacts'],p['min_dist_A'],p['distance_to_crystal_STC_centroid_A']) for p in x['poses']]);print('other',[(k,v) for k,v in x.items() if k not in ['poses','admet','alerts']][-12:])\nfor file in ['receptor.pdb','receptor_chain_A.pdb']:\n lines=open(file).readlines();h=collections.Counter((l[17:20],l[21],l[22:26]) for l in lines if l.startswith('HETATM'));print(file,'hetero',h.most_common(12)); print('STC atoms', [l.strip() for l in lines if l.startswith('HETATM') and l[17:20]=='STC'][:45])\n"
+    },
+    "tool_call_id": "call_308955c1cb925d5ca6d79ee55b09f2b5",
+    "node_id": null,
+    "created_at": "T+96.252s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nimport glob\nfor id,pat in [('A','*30cb688c_pose_rank1.sdf'),('B','*c454c9bf_pose_rank1.sdf'),('C','*4ca48492_pose_rank1.sdf')]:\n f=glob.glob(pat)[0];m=Chem.SDMolSupplier(f,removeHs=False)[0];print(id,f, 'smiles',Chem.MolToSmiles(Chem.RemoveHs(m)), 'atoms',[(a.GetIdx()+1,a.GetSymbol(),[b.GetIdx()+1 for b in a.GetNeighbors()]) for a in m.GetAtoms() if a.GetSymbol() in ['O','N','S','F']]);print('first lines',open(f).read()[:230])\n"
+    },
+    "tool_call_id": "call_567adfcd7ff150149445885ab8abc4ca",
+    "node_id": null,
+    "created_at": "T+150.545s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np,glob\nfrom rdkit import Chem\nP=[(l[21],int(l[22:26]),l[17:20].strip(),l[12:16].strip(),l[76:78].strip().upper(),np.array([float(l[i:i+8]) for i in (30,38,46)])) for l in open('receptor_chain_A.pdb') if l.startswith('ATOM') and l[76:78].strip().upper() not in ('H','D')]\nL=[(l[12:16].strip(),l[76:78].strip().upper(),np.array([float(l[i:i+8]) for i in (30,38,46)])) for l in open('receptor.pdb') if l.startswith('HETATM') and l[17:20]=='STC' and l[21]=='A']\nfor label,atoms in [('STC',L)]+[(id,[(str(a.GetIdx()+1)+a.GetSymbol(),a.GetSymbol(),np.array(m.GetConformer().GetAtomPosition(a.GetIdx()))) for a in (m:=Chem.SDMolSupplier(glob.glob(pat)[0],removeHs=False)[0]).GetAtoms() if a.GetAtomicNum()>1]) for id,pat in [('Z6615026903','*30cb688c_pose_rank1.sdf'),('Z3805639647','*c454c9bf_pose_rank1.sdf'),('Z4144250774','*4ca48492_pose_rank1.sdf')]]:\n print('\\n'+label)\n for an,el,xyz in atoms:\n  matches=sorted([(round(float(np.linalg.norm(xyz-p[-1])),2),p[2]+str(p[1])+':'+p[3]) for p in P if np.linalg.norm(xyz-p[-1])<=3.65]);\n  if el in ('N','O','S','F','CL'):print(an, ' '.join(f'{r}({d})' for d,r in matches[:12]))\n print('per-residue minima <=4 A:')\n vals={}\n for an,el,xyz in atoms:\n  for p in P:\n   d=float(np.linalg.norm(xyz-p[-1])); key=p[2]+str(p[1]);\n   if d<=4 and (key not in vals or d<vals[key][0]): vals[key]=(d,an,p[3])\n print(' '.join(f'{k} {v[1]}-{v[2]}:{v[0]:.2f}' for k,v in sorted(vals.items(),key=lambda x:x[1][0])))\n"
+    },
+    "tool_call_id": "call_4abc60ecec175317ab654e3c85fe8007",
+    "node_id": null,
+    "created_at": "T+205.229s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob\nprint(open('receptor_chain_A.pdb').read()[:350]);print(glob.glob('*30cb688c_pose_rank1.sdf'));print(len([l for l in open('receptor_chain_A.pdb') if l.startswith('ATOM')]))\n"
+    },
+    "tool_call_id": "call_c16c2291545a59ecaed8044ff4db4efd",
+    "node_id": null,
+    "created_at": "T+248.913s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np,glob\nfrom rdkit import Chem\np=[l for l in open('receptor_chain_A.pdb') if l.startswith('ATOM') and l[76:78].strip().upper() not in ('H','D')];px=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in p]);print(len(p))\nsets={'STC':[(l[12:16].strip(),l[76:78].strip(),np.array([float(l[i:i+8]) for i in (30,38,46)])) for l in open('receptor.pdb') if l.startswith('HETATM') and l[17:20]=='STC' and l[21]=='A']}\nfor id,pat in [('Z6615026903','*30cb688c_pose_rank1.sdf'),('Z3805639647','*c454c9bf_pose_rank1.sdf'),('Z4144250774','*4ca48492_pose_rank1.sdf')]:\n m=Chem.SDMolSupplier(glob.glob(pat)[0],removeHs=False)[0];sets[id]=[(str(a.GetIdx()+1)+a.GetSymbol(),a.GetSymbol(),np.array(m.GetConformer().GetAtomPosition(a.GetIdx()))) for a in m.GetAtoms() if a.GetAtomicNum()>1]\nfor name,atoms in sets.items():\n print('\\n',name)\n for an,el,xyz in atoms:\n  if el.upper() not in ('N','O','S','F','CL'):continue\n  dist=np.linalg.norm(px-xyz,axis=1); matches=np.argsort(dist)[:9];print(an, ' '.join(f'{p[i][17:20].strip()}{int(p[i][22:26])}:{p[i][12:16].strip()}={dist[i]:.2f}' for i in matches if dist[i]<3.65))\n"
+    },
+    "tool_call_id": "call_9d85e6d463a35d639eeaabb7737a9075",
+    "node_id": null,
+    "created_at": "T+308.888s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nfor name,atoms in sets.items():\n print('\\n',name)\n vals={}\n for an,el,xyz in atoms:\n  dist=np.linalg.norm(px-xyz,axis=1)\n  for i in np.where(dist<4)[0]:\n   key=p[i][17:20].strip()+str(int(p[i][22:26])); v=(float(dist[i]),an,p[i][12:16].strip());\n   if key not in vals or v[0]<vals[key][0]:vals[key]=v\n print(' '.join(f'{k}:{v[1]}-{v[2]} {v[0]:.2f}' for k,v in sorted(vals.items(),key=lambda kv:kv[1][0])))\n if name!='STC':\n  for ref,el,xyz in sets['STC']:\n   if ref not in ['N1','O16','O17','O23','O24','CL8']:continue\n   closest=sorted((float(np.linalg.norm(xyz-x)),a) for a,e,x in atoms)[:3]\n   print(ref, 'near ligand:',[(a,round(d,2)) for d,a in closest])\n"
+    },
+    "tool_call_id": "call_c732a925038653e586e5d1addb65bd88",
+    "node_id": null,
+    "created_at": "T+364.686s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np,glob\nfrom rdkit import Chem\np=[l for l in open('receptor_chain_A.pdb') if l.startswith('ATOM') and l[76:78].strip().upper() not in ('H','D')];px=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in p]);ref={l[12:16].strip():np.array([float(l[i:i+8]) for i in (30,38,46)]) for l in open('receptor.pdb') if l.startswith('HETATM') and l[17:20]=='STC' and l[21]=='A'}\nfor name,pat in [('Z6615026903','*30cb688c_pose_rank1.sdf'),('Z3805639647','*c454c9bf_pose_rank1.sdf'),('Z4144250774','*4ca48492_pose_rank1.sdf')]:\n m=Chem.SDMolSupplier(glob.glob(pat)[0])[0];xyz=m.GetConformer().GetPositions(); print(name)\n for an in ['N1','O16','O17','O23','O24','CL8']:\n  j=np.argsort(np.linalg.norm(xyz-ref[an],axis=1))[:3];print(an,[(str(i+1)+m.GetAtomWithIdx(int(i)).GetSymbol(),round(np.linalg.norm(xyz[i]-ref[an]),2)) for i in j])\n dist=np.linalg.norm(xyz[:,None,:]-px[None,:,:],axis=2)\n for res in [64,67,150,152,221,289,317,318,319,320,346,211]:\n  ii=[i for i,l in enumerate(p) if int(l[22:26])==res];x=np.unravel_index(np.argmin(dist[:,ii]),dist[:,ii].shape);j=ii[x[1]];print(res,str(x[0]+1)+m.GetAtomWithIdx(x[0]).GetSymbol(),p[j][12:16].strip(),round(dist[x[0],j],2),end='; ')\n print()\n"
+    },
+    "tool_call_id": "call_1458c0ad4f7f5e5ca5a0c5a749cd31cf",
+    "node_id": null,
+    "created_at": "T+411.264s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "print('hello')"
+    },
+    "tool_call_id": "call_a7e9e3a5f6c95be1accae501e0c6a8e5",
+    "node_id": null,
+    "created_at": "T+454.432s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np,glob\nfrom rdkit import Chem\nref={l[12:16].strip():np.array([float(l[i:i+8]) for i in (30,38,46)]) for l in open('receptor.pdb') if l.startswith('HETATM') and l[17:20]=='STC' and l[21]=='A'}\nprint(len(ref))\nfor pat in ['*30cb688c_pose_rank1.sdf','*c454c9bf_pose_rank1.sdf','*4ca48492_pose_rank1.sdf']:\n m=Chem.SDMolSupplier(glob.glob(pat)[0])[0];x=m.GetConformer().GetPositions();print(pat)\n for a in ['N1','O16','O17','O23','O24','CL8']:\n  d=np.linalg.norm(x-ref[a],axis=1);j=int(np.argmin(d));print(a,j+1,m.GetAtomWithIdx(j).GetSymbol(),round(d[j],2))\n"
+    },
+    "tool_call_id": "call_3c96f9003bc35badaa1279115f658248",
+    "node_id": null,
+    "created_at": "T+508.426s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\np=[l for l in open('receptor_chain_A.pdb') if l.startswith('ATOM') and l[76:78].strip().upper() not in ('H','D')];px=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in p]);ref=[(l[12:16].strip(),np.array([float(l[i:i+8]) for i in (30,38,46)])) for l in open('receptor.pdb') if l.startswith('HETATM') and l[17:20]=='STC' and l[21]=='A'];print('ref')\nfor res in [64,67,150,152,221,289,317,318,319,320,346,211]:\n ii=[i for i,l in enumerate(p) if int(l[22:26])==res];r=[(np.linalg.norm(x-px[i]),a,p[i][12:16].strip()) for a,x in ref for i in ii];d,a,at=min(r);print(res,a,at,round(d,2))\n"
+    },
+    "tool_call_id": "call_a47b75e8357950fd91ec7897be1c5840",
+    "node_id": null,
+    "created_at": "T+559.408s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np,glob\nfrom rdkit import Chem\np=[l for l in open('receptor_chain_A.pdb') if l.startswith('ATOM')];ref={l[12:16].strip():np.array([float(l[i:i+8]) for i in (30,38,46)]) for l in open('receptor.pdb') if l.startswith('HETATM') and l[17:20]=='STC' and l[21]=='A'}\ntargets=[(64,'OG'),(64,'N'),(67,'NZ'),(152,'ND2'),(318,'O'),(318,'N')];xyz={(int(l[22:26]),l[12:16].strip()):np.array([float(l[i:i+8]) for i in (30,38,46)]) for l in p}\nfor name,coords in [('STC',[(k,k[0],v) for k,v in ref.items()])]+[(pat,[(str(a.GetIdx()+1)+a.GetSymbol(),a.GetSymbol(),m.GetConformer().GetPositions()[a.GetIdx()]) for a in (m:=Chem.SDMolSupplier(glob.glob(pat)[0])[0]).GetAtoms() if a.GetSymbol() in ['O','N']]) for pat in ['*30cb688c_pose_rank1.sdf','*c454c9bf_pose_rank1.sdf','*4ca48492_pose_rank1.sdf']]:\n print('\\n',name)\n for r,atom in targets:\n  out=sorted((round(float(np.linalg.norm(v-xyz[(r,atom)])),2),k) for k,e,v in coords if e in ['O','N'] or (name=='STC' and k.startswith(('N','O')))); print(r,atom,out[:3])\n"
+    },
+    "tool_call_id": "call_92d70b46061650c6ac1a61c6b23a2ae1",
+    "node_id": null,
+    "created_at": "T+613.776s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob,numpy as np\nfrom rdkit import Chem\np=[l for l in open('receptor_chain_A.pdb') if l.startswith('ATOM')];xyz={(int(l[22:26]),l[12:16].strip()):np.array([float(l[i:i+8]) for i in (30,38,46)]) for l in p};ref={l[12:16].strip():np.array([float(l[i:i+8]) for i in (30,38,46)]) for l in open('receptor.pdb') if l.startswith('HETATM') and l[17:20]=='STC' and l[21]=='A'}\nfor pat in ['*30cb688c_pose_rank1.sdf','*c454c9bf_pose_rank1.sdf','*4ca48492_pose_rank1.sdf']:\n m=Chem.SDMolSupplier(glob.glob(pat)[0])[0]; print('\\n',pat)\n for r,atom in [(64,'OG'),(67,'NZ'),(152,'ND2'),(318,'O'),(318,'N')]:\n  arr=sorted((round(float(np.linalg.norm(m.GetConformer().GetPositions()[a.GetIdx()]-xyz[(r,atom)])),2),str(a.GetIdx()+1)+a.GetSymbol()) for a in m.GetAtoms() if a.GetSymbol() in ('N','O'));print(r,atom,arr[:3])\n for i in [10,11,12,13,15,16,18,23,24]:\n  if i>m.GetNumAtoms():continue\n  a=m.GetAtomWithIdx(i-1)\n  if a.GetSymbol() not in ('N','O'):continue\n  x=m.GetConformer().GetPositions()[i-1];print(i,a.GetSymbol(),'STC sites',[(k,round(float(np.linalg.norm(x-ref[k])),2)) for k in ['N1','O16','O17','O23','O24'] if np.linalg.norm(x-ref[k])<2.5])\n"
+    },
+    "tool_call_id": "call_2cc3cc47c7eb500c97d4f4bc4b33d0da",
+    "node_id": null,
+    "created_at": "T+658.437s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\np=[l for l in open('receptor_chain_A.pdb') if l.startswith('ATOM') and l[76:78].strip().upper() not in ('H','D')];px=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in p]);ref=[(l[12:16].strip(),np.array([float(l[i:i+8]) for i in (30,38,46)])) for l in open('receptor.pdb') if l.startswith('HETATM') and l[17:20]=='STC' and l[21]=='A']; d=np.linalg.norm(np.array([x for a,x in ref])[:,None,:]-px[None,:,:],axis=2);best={}\nfor i,j in zip(*np.where(d<4)):\n key=p[j][17:20].strip()+str(int(p[j][22:26]));v=(float(d[i,j]),ref[i][0],p[j][12:16].strip());\n if key not in best or v[0]<best[key][0]:best[key]=v\nprint([(k,(round(v[0],2),v[1],v[2])) for k,v in sorted(best.items(),key=lambda t:t[1][0])])\n"
+    },
+    "tool_call_id": "call_b7f675ff6f955f98a2b7ab18ae9fe338",
+    "node_id": null,
+    "created_at": "T+717.692s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob,numpy as np\nfrom rdkit import Chem\np=[l for l in open('receptor_chain_A.pdb') if l.startswith('ATOM') and l[76:78].strip().upper() not in ('H','D')]; px=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in p]);keys=[('SER',64,'OG'),('LYS',67,'NZ'),('ASN',152,'ND2'),('ALA',318,'O'),('ALA',318,'N'),('GLY',320,'N'),('THR',319,'CA'),('LEU',119,'CD1'),('TYR',221,'CB'),('GLY',317,'C')]\nfor pat in ['*30cb688c_pose_rank1.sdf','*c454c9bf_pose_rank1.sdf','*4ca48492_pose_rank1.sdf']:\n m=Chem.SDMolSupplier(glob.glob(pat)[0])[0];x=m.GetConformer().GetPositions();print('\\n',pat)\n for res,num,atom in keys:\n  j=next(j for j,l in enumerate(p) if l[17:20]==res and int(l[22:26])==num and l[12:16].strip()==atom);dist=np.linalg.norm(x-px[j],axis=1);i=int(np.argmin(dist));print(f'{res}{num}:{atom} {i+1}{m.GetAtomWithIdx(i).GetSymbol()} {dist[i]:.2f}',end='; ')\n print()\n"
+    },
+    "tool_call_id": "call_9f734a0ab6d45e3c9a0c4900f2c0fd77",
+    "node_id": null,
+    "created_at": "T+769.852s"
+  }
+]

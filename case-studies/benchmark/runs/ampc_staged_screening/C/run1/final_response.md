@@ -1,0 +1,5 @@
+**Four compounds are nominated for follow-up under the tighter cLogP ≤3 rule**, in priority order: Z3655012202, Z4577367740, Z4210535364, and Z4576885197. The initial five-compound list also included Z3346080365; it was removed because its cLogP is 3.26. The other four kept their relative ranking.
+
+The cascade progressed from 1,521 screened compounds to 1,105 meeting the molecular weight, cLogP, and alert rules, then to 50 ADMET-profiled representatives and ten binding-assessed compounds. All 30 docking poses and the compound-level reasons for selection and exclusion are saved in the [report](workspace/REPORT.md), [binding decisions](workspace/binding_decisions.csv), and [pose assessment](workspace/pose_assessment_detailed.csv).
+
+DiffDock returned HTTP 500, so binding estimates use local Vina docking. Its kcal/mol scores are approximate docking scores, **not measured affinities or pose-confidence values**.

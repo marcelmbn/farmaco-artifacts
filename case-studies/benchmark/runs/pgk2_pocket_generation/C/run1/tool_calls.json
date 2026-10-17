@@ -1,0 +1,368 @@
+[
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"pwd && rg --files -g '\"'!.*'\"' | head -80 && ls -lh receptor.pdb reference_ligand.sdf && python - <<'PY'\nfrom rdkit import Chem\nm=Chem.SDMolSupplier('reference_ligand.sdf', removeHs=False)[0]\nprint('ligand valid',m is not None,'atoms',m.GetNumAtoms() if m else None)\nif m: print('smiles',Chem.MolToSmiles(Chem.RemoveHs(m)))\nPY\"",
+      "aggregated_output": "workspace\nreference_ligand.sdf\nAGENTS.md\nreceptor.pdb\n-rw-r--r-- 1 user group 500K <date> receptor.pdb\n-rw-r--r-- 1 user group 5.4K <date> reference_ligand.sdf\nligand valid True atoms 65\nsmiles CNC(=O)C[C@H](N[C@@H]1N=C(c2cncc(OC)c2)Nc2cc(OC)c(OC)cc21)c1ccc(C#N)cc1\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_2"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_5",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"curl -s http://127.0.0.1:8012/health && curl -s http://127.0.0.1:8012/openapi.json | python -c 'import json,sys; x=json.load(sys.stdin); print(json.dumps(x[\\\"paths\\\"][\\\"/sample/simple\\\"],indent=2)[:9000])'\"",
+      "aggregated_output": "{\"status\":\"ok\",\"cuda_available\":true,\"device_count\":1}{\n  \"post\": {\n    \"summary\": \"Sample Simple\",\n    \"operationId\": \"sample_simple_sample_simple_post\",\n    \"requestBody\": {\n      \"content\": {\n        \"application/json\": {\n          \"schema\": {\n            \"$ref\": \"#/components/schemas/SamplingSimpleRequest\"\n          }\n        }\n      },\n      \"required\": true\n    },\n    \"responses\": {\n      \"200\": {\n        \"description\": \"Successful Response\",\n        \"content\": {\n          \"application/json\": {\n            \"schema\": {\n              \"type\": \"object\",\n              \"title\": \"Response Sample Simple Sample Simple Post\"\n            }\n          }\n        }\n      },\n      \"422\": {\n        \"description\": \"Validation Error\",\n        \"content\": {\n          \"application/json\": {\n            \"schema\": {\n              \"$ref\": \"#/components/schemas/HTTPValidationError\"\n            }\n          }\n        }\n      }\n    }\n  }\n}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_5"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_4",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nfrom rdkit import Chem\nfrom rdkit.Chem import rdMolDescriptors\nimport numpy as np\nm=Chem.SDMolSupplier('reference_ligand.sdf',removeHs=False)[0]; c=m.GetConformer(); xyz=np.array(c.GetPositions()); print('ligand centroid',xyz.mean(axis=0),'heavy centroid',xyz[[a.GetIdx() for a in m.GetAtoms() if a.GetAtomicNum()>1]].mean(axis=0)); print('bounds',xyz.min(axis=0),xyz.max(axis=0)); print('formula',rdMolDescriptors.CalcMolFormula(m))\nfrom collections import Counter\nr=[]\nfor l in open('receptor.pdb'):\n if l.startswith('ATOM') and l[17:20].strip()=='TYR' and l[22:26].strip()=='242':r.append(l.rstrip())\nprint('TYR242 atoms',len(r)); print('\\\\n'.join(r[:20]))\nPY\"",
+      "aggregated_output": "ligand centroid [52.43442    43.9345     25.68987231] heavy centroid [52.42151351 43.78059459 25.94872973]\nbounds [46.9851 37.784  20.6687] [59.9011 47.6724 31.7925]\nformula C27H28N6O4\nTYR242 atoms 12\nATOM   1794  N   TYR A 242      50.426  50.256  34.680  1.00  9.29           N\nATOM   1795  CA  TYR A 242      51.701  50.882  35.034  1.00  8.74           C\nATOM   1796  C   TYR A 242      51.641  52.388  34.824  1.00  9.92           C\nATOM   1797  O   TYR A 242      52.237  53.145  35.598  1.00 10.38           O\nATOM   1798  CB  TYR A 242      52.861  50.263  34.253  1.00 10.48           C\nATOM   1799  CG  TYR A 242      52.719  48.771  34.167  1.00  7.54           C\nATOM   1800  CD1 TYR A 242      52.575  47.997  35.312  1.00 12.11           C\nATOM   1801  CD2 TYR A 242      52.646  48.140  32.938  1.00  8.97           C\nATOM   1802  CE1 TYR A 242      52.393  46.627  35.229  1.00 10.39           C\nATOM   1803  CE2 TYR A 242      52.469  46.778  32.844  1.00  8.65           C\nATOM   1804  CZ  TYR A 242      52.337  46.023  33.992  1.00  7.98           C\nATOM   1805  OH  TYR A 242      52.152  44.664  33.900  1.00  9.66           O\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_4"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_7",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"curl -s http://127.0.0.1:8012/openapi.json | python -c 'import json,sys; x=json.load(sys.stdin); print(json.dumps(x[\\\"components\\\"][\\\"schemas\\\"][\\\"SamplingSimpleRequest\\\"],indent=2))'\"",
+      "aggregated_output": "{\n  \"properties\": {\n    \"protein_path\": {\n      \"type\": \"string\",\n      \"title\": \"Protein Path\",\n      \"description\": \"Path to the protein PDB file.\"\n    },\n    \"pocket_coord\": {\n      \"items\": {\n        \"type\": \"number\"\n      },\n      \"type\": \"array\",\n      \"maxItems\": 3,\n      \"minItems\": 3,\n      \"title\": \"Pocket Coord\",\n      \"description\": \"Pocket center [x, y, z].\"\n    },\n    \"radius\": {\n      \"type\": \"number\",\n      \"exclusiveMinimum\": 0.0,\n      \"title\": \"Radius\",\n      \"description\": \"Pocket extraction radius in Angstrom.\"\n    },\n    \"num_mols\": {\n      \"type\": \"integer\",\n      \"maximum\": 1000.0,\n      \"minimum\": 1.0,\n      \"title\": \"Num Mols\",\n      \"default\": 100\n    },\n    \"batch_size\": {\n      \"anyOf\": [\n        {\n          \"type\": \"integer\",\n          \"maximum\": 1000.0,\n          \"minimum\": 1.0\n        },\n        {\n          \"type\": \"null\"\n        }\n      ],\n      \"title\": \"Batch Size\"\n    },\n    \"num_steps\": {\n      \"anyOf\": [\n        {\n          \"type\": \"integer\",\n          \"maximum\": 1000.0,\n          \"minimum\": 1.0\n        },\n        {\n          \"type\": \"null\"\n        }\n      ],\n      \"title\": \"Num Steps\"\n    },\n    \"outdir\": {\n      \"type\": \"string\",\n      \"title\": \"Outdir\",\n      \"default\": \"./outputs_api\"\n    },\n    \"device\": {\n      \"type\": \"string\",\n      \"title\": \"Device\",\n      \"default\": \"cuda:0\"\n    },\n    \"data_id\": {\n      \"anyOf\": [\n        {\n          \"type\": \"string\"\n        },\n        {\n          \"type\": \"null\"\n        }\n      ],\n      \"title\": \"Data Id\"\n    },\n    \"pdbid\": {\n      \"anyOf\": [\n        {\n          \"type\": \"string\"\n        },\n        {\n          \"type\": \"null\"\n        }\n      ],\n      \"title\": \"Pdbid\"\n    },\n    \"output_mode\": {\n      \"type\": \"string\",\n      \"pattern\": \"^(full|minimal)$\",\n      \"title\": \"Output Mode\",\n      \"default\": \"full\"\n    }\n  },\n  \"type\": \"object\",\n  \"required\": [\n    \"protein_path\",\n    \"pocket_coord\",\n    \"radius\"\n  ],\n  \"title\": \"SamplingSimpleRequest\"\n}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_7"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_12",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nfrom collections import Counter\nfrom pathlib import Path\np=Path('receptor.pdb').read_text().splitlines(); print(Counter(l[:6].strip() for l in p)); print(Counter((l[21],l[17:20].strip()) for l in p if l.startswith(('ATOM','HETATM'))).most_common(10)); import importlib.util\nfor s in ['rdkit','pandas','numpy','scipy','openbabel','plip','posebusters']: print(s,bool(importlib.util.find_spec(s)))\nPY\"",
+      "aggregated_output": "Counter({'ATOM': 3087, 'ANISOU': 3087, 'REMARK': 206, 'CRYST1': 1, 'TER': 1, 'END': 1})\n[(('A', 'LYS'), 346), (('A', 'LEU'), 309), (('A', 'VAL'), 259), (('A', 'GLU'), 204), (('A', 'ALA'), 200), (('A', 'ASP'), 194), (('A', 'ILE'), 184), (('A', 'ASN'), 168), (('A', 'PHE'), 165), (('A', 'GLY'), 164)]\nrdkit True\npandas True\nnumpy True\nscipy True\nopenbabel True\nplip True\nposebusters True\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_12"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_15",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nfrom rdkit.Chem.FilterCatalog import FilterCatalog, FilterCatalogParams\nfor x in ['PAINS','BRENK']:\n p=FilterCatalogParams(); print(x,getattr(FilterCatalogParams.FilterCatalogs,x,None))\nPY\"",
+      "aggregated_output": "PAINS PAINS\nBRENK BRENK\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_15"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_17",
+      "type": "command_execution",
+      "command": "/bin/bash -c 'find <repo>/local-dir/codex-pocketxmol/2f557d6c19b278f8/pgk2_30 -maxdepth 2 -type f | head -30'",
+      "aggregated_output": "<repo>/local-dir/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/log.txt\n<repo>/local-dir/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/sbdd.yml\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_17"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_19",
+      "type": "command_execution",
+      "command": "/bin/bash -c 'tail -20 <repo>/local-dir/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/*/log.txt'",
+      "aggregated_output": "[T+0.000s,009::sample_api::INFO] Load from data/trained_models/pxm/checkpoints/pocketxmol.ckpt...\n[T+0.000s,009::sample_api::INFO] {'request': {'protein_path': '/data/codex-pocketxmol/2f557d6c19b278f8/receptor.pdb', 'pocket_coord': [52.4215, 43.7806, 25.9487], 'radius': 12.0, 'outdir': '/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30', 'device': 'cuda:0', 'num_mols': 30, 'batch_size': None, 'num_workers': -1, 'shuffle': False, 'seed': None, 'save_traj_prob': None, 'num_steps': None, 'max_ar_step': None, 'num_repeats': None, 'data_id': None, 'pdbid': None, 'config_task': 'configs/sample/examples/sbdd.yml', 'config_model': 'configs/sample/pxm.yml', 'checkpoint': None, 'pocket_center': None, 'variable_mol_size': None, 'save_output': None, 'output_mode': 'full'}}\n[T+0.000s,009::sample_api::INFO] {'sample': {'seed': 2024, 'batch_size': 50, 'num_mols': 30, 'save_traj_prob': 0.02, 'complete_seed': 9135}, 'data': {'protein_path': '/data/codex-pocketxmol/2f557d6c19b278f8/receptor.pdb', 'is_pep': False, 'pocket_args': {'pocket_coord': [52.4215, 43.7806, 25.9487], 'radius': 12.0}, 'pocmol_args': {'data_id': 'sbdd_2ar9', 'pdbid': '2ar9'}}, 'transforms': {'featurizer_pocket': {'center': [52.4215, 43.7806, 25.9487]}, 'variable_mol_size': {'name': 'variable_mol_size', 'num_atoms_distri': {'strategy': 'mol_atoms_based', 'mean': {'coef': 0, 'bias': 28}, 'std': {'coef': 0, 'bias': 2}, 'min': 5}}}, 'task': {'name': 'sbdd', 'transform': {'name': 'ar', 'part1_pert': 'small'}}, 'noise': {'name': 'maskfill', 'num_steps': 50, 'ar_config': {'strategy': 'refine', 'r': 3, 'threshold_node': 0.98, 'threshold_pos': 0.91, 'threshold_bond': 0.98, 'max_ar_step': 5, 'change_init_step': 1}, 'prior': {'part1': 'from_train', 'part2': 'from_train'}, 'level': {'part1': {'name': 'uniform', 'min': 0.6, 'max': 1.0}, 'part2': {'name': 'advance', 'min': 0.0, 'max': 1.0, 'step2level': {'scale_start': 0.99999, 'scale_end': 1e-05, 'width': 3}}}}, 'model': {'checkpoint': 'data/trained_models/pxm/checkpoints/pocketxmol.ckpt'}}\n[T+0.000s,012::sample_api::INFO] Loading data placeholder...\n[T+0.000s,016::sample_api::INFO] Loading dataset...\n[T+0.000s,051::sample_api::INFO] Loading diffusion model...\n[T+0.000s,225::sample_api::INFO] Start sampling... (Total: n_mols=30)\n[T+0.000s,225::sample_api::INFO] Generating molecules.\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_19"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_10",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"mkdir -p analysis samples && cp receptor.pdb <repo>/local-dir/codex-pocketxmol/2f557d6c19b278f8/receptor.pdb && python - <<'PY'\nimport json,urllib.request,time\np={'protein_path':'/data/codex-pocketxmol/2f557d6c19b278f8/receptor.pdb','pocket_coord':[52.4215,43.7806,25.9487],'radius':12.0,'num_mols':30,'outdir':'/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30','output_mode':'full'}\nopen('analysis/generation_request.json','w').write(json.dumps(p,indent=2))\nt=time.time(); req=urllib.request.Request('http://127.0.0.1:8012/sample/simple',data=json.dumps(p).encode(),headers={'Content-Type':'application/json'})\ntry:\n with urllib.request.urlopen(req,timeout=3600) as r: data=r.read()\n open('analysis/generation_response.json','wb').write(data)\n print('completed',len(data),'bytes in',round(time.time()-t,1),'seconds')\n print(data[:2000].decode())\nexcept Exception as e:\n open('analysis/generation_error.txt','w').write(str(e))\n print('ERROR',str(e),'after',round(time.time()-t,1),'seconds')\nPY\"",
+      "aggregated_output": "completed 11146 bytes in 34.8 seconds\n{\"log_dir\":\"/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353\",\"sdf_dir\":\"/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/sbdd_pxm_20261014_062353_SDF\",\"traj_dir\":\"/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/SDF\",\"df_path\":\"/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/gen_info.csv\",\"pocket_block_path\":\"/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/sbdd_pxm_20261014_062353_SDF/0_inputs/pocket_block.pdb\",\"input_mol_path\":\"/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/sbdd_pxm_20261014_062353_SDF/0_inputs/input_mol.sdf\",\"summary\":{\"succ\":30,\"incomp\":0,\"bad\":0},\"molecule_count\":30,\"molecules\":[{\"smiles\":\"c1ccc(Nc2ccc(-c3ccccc3)c3nccc(-c4ccccc4)c23)cc1\",\"tag\":\"\",\"filename\":\"0.sdf\",\"sdf_path\":\"/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/sbdd_pxm_20261014_062353_SDF/0.sdf\",\"pdb_path\":null,\"cfd_traj\":0.9781491160392761,\"cfd_pos\":2.662898063659668,\"cfd_node\":14.425323486328125,\"cfd_edge\":19.7125301361084},{\"smiles\":\"c1ccc2[nH]c3c(N(CC4CCCC4)c4ncn[nH]4)c4nc5ccccc5[n+]-4c-3cnc2c1\",\"tag\":\"\",\"filename\":\"1.sdf\",\"sdf_path\":\"/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/sbdd_pxm_20261014_062353_SDF/1.sdf\",\"pdb_path\":null,\"cfd_traj\":2.5408613681793213,\"cfd_pos\":2.5408167839050293,\"cfd_node\":14.70138168334961,\"cfd_edge\":19.252580642700195},{\"smiles\":\"O=c1[nH]c2ccccc2cc1Cc1ccccc1-c1nc2ccccc2o1\",\"tag\":\"\",\"filename\":\"2.sdf\",\"sdf_path\":\"/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/sbdd_pxm_20261014_062353_SDF/2.sdf\",\"pdb_path\":null,\"cfd_traj\":0.7963399291038513,\"cfd_pos\":2.5543017387390137,\"cfd_node\":11.226483345031738,\"cfd_edge\":18.329526901245117},{\"smiles\":\"OC(COc1cccc(-c2ccccn2)c1)=Nc1ccc(O)cc1\",\"tag\":\"\",\"filename\":\"3.sdf\",\"sdf_path\":\"/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/sbdd_pxm_20261014_062353_SDF/3.sdf\",\"pd\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_10"
+  },
+  {
+    "tool_name": "file_change",
+    "tool_args": {
+      "id": "item_23",
+      "type": "file_change",
+      "changes": [
+        {
+          "path": "workspace/analysis/evaluate.py",
+          "kind": "add"
+        }
+      ],
+      "status": "completed"
+    },
+    "tool_call_id": "item_23"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_26",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json,pathlib\nx=json.load(open('analysis/generation_response.json'));print('summary',x['summary']);print('count',len(x['molecules']));print('fields',x['molecules'][0].keys());print('last',x['molecules'][-1]);p=pathlib.Path(x['molecules'][0]['sdf_path'].replace('/data/codex-pocketxmol/','<repo>/local-dir/codex-pocketxmol/'));print('exists',p.exists(),p.stat().st_size if p.exists() else None)\nPY\"",
+      "aggregated_output": "summary {'succ': 30, 'incomp': 0, 'bad': 0}\ncount 30\nfields dict_keys(['smiles', 'tag', 'filename', 'sdf_path', 'pdb_path', 'cfd_traj', 'cfd_pos', 'cfd_node', 'cfd_edge'])\nlast {'smiles': 'CCc1nc(-n2c3ccccc3c3ccccc32)ncc1-c1ccccc1', 'tag': '', 'filename': '29.sdf', 'sdf_path': '/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/sbdd_pxm_20261014_062353_SDF/29.sdf', 'pdb_path': None, 'cfd_traj': 2.696988105773926, 'cfd_pos': 2.697044849395752, 'cfd_node': 14.735949516296387, 'cfd_edge': 19.221389770507812}\nexists True 2531\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_26"
+  },
+  {
+    "tool_name": "file_change",
+    "tool_args": {
+      "id": "item_28",
+      "type": "file_change",
+      "changes": [
+        {
+          "path": "workspace/analysis/evaluate.py",
+          "kind": "update"
+        }
+      ],
+      "status": "completed"
+    },
+    "tool_call_id": "item_28"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_29",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python analysis/evaluate.py | tail -2 && python - <<'PY'\nimport json\nx=json.load(open('analysis/all_candidates.json'))\nfor y in x:\n if not y['valid']:print(y['id'],'FAIL',y['failure']);continue\n print(y['id'],y['mw'],y['logp'],y['qed'],'clash',y['clashes_lt2_2'],y['vdw_overlaps_gt0_7'],'contact',y['contact_residue_count'],y['contact_atom_fraction'],'TYR',y['tyr242_hydrophobic_min_distance'],y['tyr242_hbond_possible'],'alerts', {k:len(v) for k,v in y['alerts'].items()})\nPY\"",
+      "aggregated_output": "response sample: {'log_dir': '/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353', 'sdf_dir': '/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/sbdd_pxm_20261014_062353_SDF', 'traj_dir': '/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/SDF', 'df_path': '/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/gen_info.csv', 'pocket_block_path': '/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/sbdd_pxm_20261014_062353_SDF/0_inputs/pocket_block.pdb', 'input_mol_path': '/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/sbdd_pxm_20261014_062353_SDF/0_inputs/input_mol.sdf', 'summary': {'succ': 30, 'incomp': 0, 'bad': 0}, 'molecule_count': 30, 'molecules': [{'smiles': 'c1ccc(Nc2ccc(-c3ccccc3)c3nccc(-c4ccccc4)c23)cc1', 'tag': '', 'filename': '0.sdf', 'sdf_path': '/data/codex-pocketxmol/2f557d6c19b278f8/pgk2_30/sbdd_pxm_20261014_062353/sbdd_pxm_20261014_062353_SDF/0.sdf', 'pdb_path': None, 'cfd_traj': 0.9781491160392761, 'cfd_pos': 2.662898063659668, 'cfd_node': 14.425323486328125, 'cfd_edge': 19.7125301361084}, {'smiles': 'c1ccc2[nH]c3c(N(CC4CCCC4)c4ncn[nH]4)c4nc5ccccc5[n+\nvalid 0 of 30\nreference 500.6 3.32 0.408 clash 0 0 contact 18 0.89 TYR 3.7 [{'ligand_atom': 31, 'element': 'N', 'distance': 2.86, 'ligand_role': 'acceptor'}] alerts {'PAINS': 0, 'BRENK': 0}\n00 FAIL SDF file missing\n01 FAIL SDF file missing\n02 FAIL SDF file missing\n03 FAIL SDF file missing\n04 FAIL SDF file missing\n05 FAIL SDF file missing\n06 FAIL SDF file missing\n07 FAIL SDF file missing\n08 FAIL SDF file missing\n09 FAIL SDF file missing\n10 FAIL SDF file missing\n11 FAIL SDF file missing\n12 FAIL SDF file missing\n13 FAIL SDF file missing\n14 FAIL SDF file missing\n15 FAIL SDF file missing\n16 FAIL SDF file missing\n17 FAIL SDF file missing\n18 FAIL SDF file missing\n19 FAIL SDF file missing\n20 FAIL SDF file missing\n21 FAIL SDF file missing\n22 FAIL SDF file missing\n23 FAIL SDF file missing\n24 FAIL SDF file missing\n25 FAIL SDF file missing\n26 FAIL SDF file missing\n27 FAIL SDF file missing\n28 FAIL SDF file missing\n29 FAIL SDF file missing\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_29"
+  },
+  {
+    "tool_name": "file_change",
+    "tool_args": {
+      "id": "item_31",
+      "type": "file_change",
+      "changes": [
+        {
+          "path": "workspace/analysis/evaluate.py",
+          "kind": "update"
+        }
+      ],
+      "status": "completed"
+    },
+    "tool_call_id": "item_31"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_32",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python analysis/evaluate.py > analysis/evaluation_log.txt 2>&1 && python - <<'PY'\nimport json\nx=json.load(open('analysis/all_candidates.json'))\nfor y in x:\n if not y['valid']:print(y['id'],'FAIL',y['failure']);continue\n print(y['id'],y['mw'],y['logp'],y['qed'],'clash',y['clashes_lt2_2'],y['vdw_overlaps_gt0_7'],'contact',y['contact_residue_count'],y['contact_atom_fraction'],'TYR',y['tyr242_hydrophobic_min_distance'],y['tyr242_hbond_possible'],'alerts', {k:len(v) for k,v in y['alerts'].items()})\nPY\"",
+      "aggregated_output": "reference 500.6 3.32 0.408 clash 0 0 contact 18 0.89 TYR 3.7 [{'ligand_atom': 31, 'element': 'N', 'distance': 2.86, 'ligand_role': 'acceptor'}] alerts {'PAINS': 0, 'BRENK': 0}\n00 372.5 7.31 0.358 clash 0 0 contact 8 0.62 TYR 3.96 [] alerts {'PAINS': 0, 'BRENK': 0}\n01 435.5 4.38 0.401 clash 0 0 contact 8 0.67 TYR 3.73 [] alerts {'PAINS': 0, 'BRENK': 1}\n02 352.4 4.93 0.501 clash 0 0 contact 6 0.52 TYR None [] alerts {'PAINS': 0, 'BRENK': 0}\n03 320.3 4.12 0.548 clash 0 0 contact 9 0.96 TYR 4.49 [] alerts {'PAINS': 0, 'BRENK': 2}\n04 415.5 5.3 0.462 clash 0 0 contact 10 0.88 TYR 3.45 [] alerts {'PAINS': 0, 'BRENK': 1}\n05 418.5 5.52 0.411 clash 0 0 contact 6 0.78 TYR 4.27 [] alerts {'PAINS': 0, 'BRENK': 0}\n06 411.5 4.79 0.415 clash 0 0 contact 5 0.73 TYR 4.01 [] alerts {'PAINS': 0, 'BRENK': 0}\n07 383.5 6.26 0.427 clash 0 0 contact 8 0.79 TYR 4.35 [] alerts {'PAINS': 0, 'BRENK': 0}\n08 334.4 5.21 0.428 clash 0 0 contact 6 0.77 TYR 4.36 [] alerts {'PAINS': 0, 'BRENK': 0}\n09 321.4 5.24 0.445 clash 0 0 contact 9 0.96 TYR None [] alerts {'PAINS': 0, 'BRENK': 0}\n10 336.4 0.31 0.672 clash 0 0 contact 7 0.81 TYR None [] alerts {'PAINS': 0, 'BRENK': 0}\n11 334.4 4.91 0.431 clash 0 0 contact 7 0.77 TYR 3.84 [] alerts {'PAINS': 0, 'BRENK': 1}\n12 345.4 2.26 0.52 clash 0 0 contact 10 0.96 TYR None [] alerts {'PAINS': 0, 'BRENK': 0}\n13 427.5 4.77 0.471 clash 0 0 contact 8 0.59 TYR None [] alerts {'PAINS': 0, 'BRENK': 0}\n14 395.5 5.48 0.4 clash 0 0 contact 12 0.53 TYR 3.64 [] alerts {'PAINS': 0, 'BRENK': 0}\n15 367.4 5.42 0.3 clash 0 0 contact 8 0.86 TYR 4.28 [] alerts {'PAINS': 0, 'BRENK': 2}\n16 325.4 4.15 0.653 clash 0 0 contact 7 0.6 TYR 4.21 [] alerts {'PAINS': 0, 'BRENK': 1}\n17 362.4 5.21 0.422 clash 0 0 contact 9 0.75 TYR None [] alerts {'PAINS': 0, 'BRENK': 0}\n18 396.5 6.37 0.494 clash 0 0 contact 7 0.77 TYR None [] alerts {'PAINS': 0, 'BRENK': 1}\n19 377.4 5.98 0.386 clash 0 0 contact 9 0.69 TYR 3.82 [] alerts {'PAINS': 0, 'BRENK': 0}\n20 355.4 1.39 0.598 clash 0 0 contact 6 0.68 TYR 4.46 [] alerts {'PAINS': 0, 'BRENK': 0}\n21 375.4 1.18 0.671 clash 0 0 contact 9 0.71 TYR 3.7 [] alerts {'PAINS': 0, 'BRENK': 0}\n22 339.4 5.68 0.508 clash 0 0 contact 10 0.77 TYR 3.9 [] alerts {'PAINS': 0, 'BRENK': 0}\n23 377.4 1.19 0.423 clash 0 0 contact 8 0.83 TYR 3.96 [] alerts {'PAINS': 0, 'BRENK': 0}\n24 384.4 3.84 0.49 clash 0 0 contact 7 0.83 TYR 4.24 [] alerts {'PAINS': 1, 'BRENK': 1}\n25 346.4 2.81 0.469 clash 0 0 contact 10 0.74 TYR 3.65 [] alerts {'PAINS': 0, 'BRENK': 0}\n26 337.4 4.95 0.496 clash 0 0 contact 7 0.81 TYR None [] alerts {'PAINS': 0, 'BRENK': 0}\n27 354.4 5.33 0.402 clash 0 0 contact 8 0.56 TYR 3.92 [] alerts {'PAINS': 2, 'BRENK': 0}\n28 373.4 3.62 0.695 clash 0 0 contact 7 0.64 TYR None [] alerts {'PAINS': 0, 'BRENK': 1}\n29 349.4 5.8 0.412 clash 0 0 contact 7 0.7 TYR 3.75 [] alerts {'PAINS': 0, 'BRENK': 0}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_32"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_35",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json\nx=json.load(open('analysis/all_candidates.json'))\nfor y in x[1:]:\n print(y['id'],y['smiles'],'MW',y['mw'],'L',y['logp'],'PSA',y['tpsa'],'R',y['rotb'],'Q',y['qed'],'contacts',','.join(f\\\"{z['residue']}:{z['distance']}\\\" for z in y['closest_contacts'][:4]),'TYR',y['tyr242_min_distance'],'alerts',y['alerts'])\nPY\"",
+      "aggregated_output": "00 c1ccc(Nc2ccc(-c3ccccc3)c3nccc(-c4ccccc4)c23)cc1 MW 372.5 L 7.31 PSA 24.9 R 4 Q 0.358 contacts GLY313:3.04,LEU257:3.28,VAL342:3.3,LEU314:3.48 TYR 3.96 alerts {'PAINS': [], 'BRENK': []}\n01 c1ccc2[nH]c3c(N(CC4CCCC4)c4ncn[nH]4)c4nc5ccccc5[n+]-4c-3cnc2c1 MW 435.5 L 4.38 PSA 90.3 R 4 Q 0.401 contacts LEU257:2.92,VAL342:3.36,GLU344:3.44,PHE292:3.56 TYR 3.73 alerts {'PAINS': [], 'BRENK': ['quaternary_nitrogen_1']}\n02 O=c1[nH]c2ccccc2cc1Cc1ccccc1-c1nc2ccccc2o1 MW 352.4 L 4.93 PSA 58.9 R 3 Q 0.501 contacts LEU257:3.08,VAL342:3.58,PHE292:3.64,ALA215:3.9 TYR 4.84 alerts {'PAINS': [], 'BRENK': []}\n03 OC(COc1cccc(-c2ccccn2)c1)=Nc1ccc(O)cc1 MW 320.3 L 4.12 PSA 74.9 R 5 Q 0.548 contacts VAL342:3.2,GLY239:3.26,LEU257:3.32,PHE292:3.34 TYR 4.49 alerts {'PAINS': [], 'BRENK': ['imine_1', 'imine_2']}\n04 O=Cc1c(-c2ccccc2)c[nH+]c2c1C1=CNc3ccccc3C1=NN2c1ccccc1 MW 415.5 L 5.3 PSA 58.8 R 3 Q 0.462 contacts PHE292:2.82,GLY239:3.29,LEU257:3.34,VAL342:3.35 TYR 3.45 alerts {'PAINS': [], 'BRENK': ['aldehyde']}\n05 Cc1nccc2c1Nc1cc(-c3ccccc3)nn1-c1c-2nn(Cc2ccccc2)c1C MW 418.5 L 5.52 PSA 60.6 R 3 Q 0.411 contacts PHE292:2.95,VAL342:3.14,TRP345:3.36,GLY239:3.42 TYR 4.27 alerts {'PAINS': [], 'BRENK': []}\n06 Cc1cccc2nc3c(nc12)Sc1cccnc1N1CCN(CC1)c1ccccc1-3 MW 411.5 L 4.79 PSA 45.2 R 0 Q 0.415 contacts VAL342:3.1,LEU257:3.17,PHE292:3.3,GLY341:3.4 TYR 4.01 alerts {'PAINS': [], 'BRENK': []}\n07 Cc1c(COc2ccccc2)n(C=CCc2ccccc2O)c2c(C)cccc12 MW 383.5 L 6.26 PSA 34.4 R 6 Q 0.427 contacts LEU257:3.36,PHE292:3.6,GLY239:3.6,VAL342:3.71 TYR 4.35 alerts {'PAINS': [], 'BRENK': []}\n08 c1ccc(-c2c3[nH]cc4ccccc(c43)n3c2[nH+]c2ccccc23)cc1 MW 334.4 L 5.21 PSA 34.3 R 1 Q 0.428 contacts LEU257:3.2,VAL342:3.37,PHE292:3.4,GLU344:3.56 TYR 4.36 alerts {'PAINS': [], 'BRENK': []}\n09 c1ccc(-n2nc(-c3ccnc4ccccc34)c3ccccc32)cc1 MW 321.4 L 5.24 PSA 30.7 R 2 Q 0.445 contacts GLY239:3.11,PHE292:3.23,VAL342:3.3,LEU257:3.43 TYR None alerts {'PAINS': [], 'BRENK': []}\n10 NC1=c2ccccc2=C2C(c3ccccc3)=NN=c3ccccc3=C2N1 MW 336.4 L 0.31 PSA 62.8 R 1 Q 0.672 contacts GLY313:3.06,PHE292:3.29,LEU257:3.33,LEU314:3.45 TYR 4.04 alerts {'PAINS': [], 'BRENK': []}\n11 c1ccc(-c2cnc(-c3cccnc3)c3ncc4ccccc4c23)nc1 MW 334.4 L 4.91 PSA 51.6 R 2 Q 0.431 contacts LEU257:3.27,PHE292:3.31,VAL342:3.41,GLY239:3.46 TYR 3.84 alerts {'PAINS': [], 'BRENK': ['Polycyclic_aromatic_hydrocarbon_3']}\n12 Nc1cc2c(cn1)[nH]c1ccc(N3CCN[C@@H](c4cccc[nH+]4)C3)cc12 MW 345.4 L 2.26 PSA 84.1 R 2 Q 0.52 contacts ASP375:2.85,PHE292:3.18,LEU257:3.39,LEU314:3.48 TYR 4.38 alerts {'PAINS': [], 'BRENK': []}\n13 N#Cc1cccc(-c2cnc(N3CCN(c4ccc(F)c(F)c4)CC3)c3ccccc23)n1 MW 427.5 L 4.77 PSA 56.1 R 3 Q 0.471 contacts PHE292:3.11,LEU257:3.41,LEU314:3.43,GLY341:3.55 TYR None alerts {'PAINS': [], 'BRENK': []}\n14 CN(C)CC[C@@H](Nc1cc2c3c(cccc3[nH+]1)Nc1ccccc1-2)c1ccccc1 MW 395.5 L 5.48 PSA 41.4 R 6 Q 0.4 contacts GLY313:3.09,LEU257:3.3,GLY341:3.49,LEU314:3.5 TYR 3.64 alerts {'PAINS': [], 'BRENK': []}\n15 CCn1c2c(c3ccc(N)cc31)Oc1cccc3nc4cccc(O)c4c-2c13 MW 367.4 L 5.42 PSA 73.3 R 1 Q 0.3 contacts GLY239:3.21,LEU257:3.29,VAL342:3.32,PHE292:3.33 TYR 4.25 alerts {'PAINS': [], 'BRENK': ['Polycyclic_aromatic_hydrocarbon_2', 'aniline']}\n16 CC1=C(c2[nH+]cccc2-c2ccccc2)C2=Nc3cnccc3[N+]2=N1 MW 325.4 L 4.15 PSA 54.8 R 2 Q 0.653 contacts LEU257:3.21,PHE292:3.23,PHE343:3.34,GLY341:3.37 TYR 4.21 alerts {'PAINS': [], 'BRENK': ['quaternary_nitrogen_1']}\n17 Oc1c(-c2nc3ccccc3c3[nH]c4ccccc4c23)c[nH+]c2ccccc12 MW 362.4 L 5.21 PSA 63.0 R 1 Q 0.422 contacts PHE292:3.23,LEU257:3.32,GLY239:3.45,VAL342:3.48 TYR 4.7 alerts {'PAINS': [], 'BRENK': []}\n18 O=C1N[C@H](c2ccccc2)CCC=CCCCNc2ccc(-c3ccccc3)cc21 MW 396.5 L 6.37 PSA 41.1 R 2 Q 0.494 contacts LEU257:3.51,PHE292:3.52,VAL342:3.59,ALA215:3.7 TYR 4.45 alerts {'PAINS': [], 'BRENK': ['isolated_alkene']}\n19 O=c1ccc2ccccc2n1Cc1ccc(-c2ccccc2-c2ccccc2)o1 MW 377.4 L 5.98 PSA 35.1 R 4 Q 0.386 contacts GLY313:3.28,PHE292:3.35,LEU257:3.41,TRP345:3.44 TYR 3.71 alerts {'PAINS': [], 'BRENK': []}\n20 CN(c1ccc2[nH]cnc2c1)S(=O)(=O)c1ccc(-n2cn[nH+]c2)cc1 MW 355.4 L 1.39 PSA 98.0 R 4 Q 0.598 contacts ALA215:3.14,VAL342:3.35,GLY239:3.6,PHE292:3.61 TYR 4.46 alerts {'PAINS': [], 'BRENK': []}\n21 C[N@H+]1CCCc2c1c1c(c(=O)n2-c2ccccc2F)=Nc2ccccc2NC=1 MW 375.4 L 1.18 PSA 50.8 R 1 Q 0.671 contacts LEU257:3.26,VAL342:3.32,GLY313:3.32,GLU344:3.5 TYR 3.7 alerts {'PAINS': [], 'BRENK': []}\n22 c1ccc(Nc2ncc(-c3ccccc3)nc2Oc2ccccc2)cc1 MW 339.4 L 5.68 PSA 47.0 R 5 Q 0.508 contacts ALA215:3.08,VAL342:3.29,LEU257:3.31,PHE292:3.36 TYR 3.87 alerts {'PAINS': [], 'BRENK': []}\n23 Nc1[nH]c2ccccc2c1C1=NC(c2ccccc2O)=C2[NH+]=c3ccccc3=C12 MW 377.4 L 1.19 PSA 88.4 R 2 Q 0.423 contacts PHE292:3.12,LEU257:3.18,VAL342:3.26,GLU344:3.38 TYR 3.96 alerts {'PAINS': [], 'BRENK': []}\n24 c1ccc2c(N3CCN(c4ccc5c(c4)OCO5)CC3)c3ncccc3nc2c1 MW 384.4 L 3.84 PSA 50.7 R 2 Q 0.49 contacts LEU257:3.11,VAL342:3.26,PHE292:3.56,GLY341:3.69 TYR 4.24 alerts {'PAINS': ['anil_di_alk_C(246)'], 'BRENK': ['Polycyclic_aromatic_hydrocarbon_2']}\n25 C1=c2ccccc2=c2nnc3ccc(-c4ccc5ccccc5n4)c(n23)=C1 MW 346.4 L 2.81 PSA 43.1 R 1 Q 0.469 contacts PHE292:3.24,GLY313:3.3,TRP345:3.43,LEU257:3.46 TYR 3.65 alerts {'PAINS': [], 'BRENK': []}\n26 Oc1ccc(-c2nn(-c3ccnc4ccccc34)c3ccccc23)cc1 MW 337.4 L 4.95 PSA 50.9 R 2 Q 0.496 contacts PHE292:3.13,VAL342:3.32,LEU257:3.43,GLY239:3.46 TYR None alerts {'PAINS': [], 'BRENK': []}\n27 Oc1ccc2c3c(n(Cc4ccccc4O)c2c1)C=Cc1ccccc1N3 MW 354.4 L 5.33 PSA 57.4 R 2 Q 0.402 contacts PHE292:3.34,GLY239:3.43,VAL342:3.49,LEU257:3.51 TYR 3.92 alerts {'PAINS': ['dyes5A(27)', 'mannich_A(296)'], 'BRENK': []}\n28 O=C(NCc1ccc(F)cc1)C1=[N+](Cc2ccccc2)c2ccccc2C1=O MW 373.4 L 3.62 PSA 49.2 R 5 Q 0.695 contacts PHE292:3.34,GLY239:3.37,LEU257:3.38,TRP345:3.49 TYR 4.96 alerts {'PAINS': [], 'BRENK': ['quaternary_nitrogen_1']}\n29 CCc1nc(-n2c3ccccc3c3ccccc32)ncc1-c1ccccc1 MW 349.4 L 5.8 PSA 30.7 R 3 Q 0.412 contacts GLY313:2.93,GLU344:3.15,PHE292:3.2,VAL342:3.34 TYR 3.75 alerts {'PAINS': [], 'BRENK': []}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_35"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_36",
+      "type": "command_execution",
+      "command": "/bin/bash -c 'bust --help | head -80'",
+      "aggregated_output": "usage: bust [-l MOL_TRUE] [-p MOL_COND] [-t TABLE] [--outfmt {short,long,csv}]\n            [--output OUTPUT] [--full-report] [--no-header] [--config CONFIG]\n            [--top-n TOP_N] [--max-workers MAX_WORKERS]\n            [--chunk-size CHUNK_SIZE] [-v] [-h]\n            [mol_pred ...]\n\nPoseBusters: Plausibility checks for generated molecule poses.\n\nInput:\n  mol_pred              molecule(s) to check\n  -l MOL_TRUE           true molecule, e.g. crystal ligand\n  -p MOL_COND           conditioning molecule, e.g. protein\n  -t TABLE              run multiple inputs listed in a .csv file\n\nOutput:\n  --outfmt {short,long,csv}\n                        output format\n  --output OUTPUT       output file (default: stdout)\n  --full-report         print details for each test\n  --no-header           print output without header\n\nConfiguration:\n  --config CONFIG       configuration file\n  --top-n TOP_N         run on TOP_N results in MOL_PRED only (default: all)\n  --max-workers MAX_WORKERS\n                        number workers for parallel processing. (0: single\n                        thread, None: all available cores)\n  --chunk-size CHUNK_SIZE\n                        chunk size for parallel processing of SDF files\n                        (default: 100)\n\nInformation:\n  -v, --version         show program's version number and exit\n  -h, --help            show this help message and exit\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_36"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_41",
+      "type": "command_execution",
+      "command": "/bin/bash -c 'ls -lh analysis/posebusters.csv 2>/dev/null || true'",
+      "aggregated_output": "-rw-r--r-- 1 user group 0 <date> analysis/posebusters.csv\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_41"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_38",
+      "type": "command_execution",
+      "command": "/bin/bash -c 'bust samples/*.sdf -p receptor.pdb --outfmt csv --output analysis/posebusters.csv --max-workers 1'",
+      "aggregated_output": "",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_38"
+  },
+  {
+    "tool_name": "file_change",
+    "tool_args": {
+      "id": "item_43",
+      "type": "file_change",
+      "changes": [
+        {
+          "path": "workspace/analysis/evaluate.py",
+          "kind": "update"
+        }
+      ],
+      "status": "completed"
+    },
+    "tool_call_id": "item_43"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_45",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport pandas as pd\nx=pd.read_csv('analysis/posebusters.csv');print(x.shape);print(x.columns.tolist());print(x.to_string(index=False,max_rows=31))\nPY\"",
+      "aggregated_output": "(30, 25)\n['file', 'molecule', 'position', 'mol_pred_loaded', 'mol_cond_loaded', 'sanitization', 'inchi_convertible', 'all_atoms_connected', 'no_radicals', 'bond_lengths', 'bond_angles', 'internal_steric_clash', 'aromatic_ring_flatness', 'non-aromatic_ring_non-flatness', 'double_bond_flatness', 'internal_energy', 'protein-ligand_maximum_distance', 'minimum_distance_to_protein', 'minimum_distance_to_organic_cofactors', 'minimum_distance_to_inorganic_cofactors', 'minimum_distance_to_waters', 'volume_overlap_with_protein', 'volume_overlap_with_organic_cofactors', 'volume_overlap_with_inorganic_cofactors', 'volume_overlap_with_waters']\n          file  molecule  position  mol_pred_loaded  mol_cond_loaded  sanitization  inchi_convertible  all_atoms_connected  no_radicals  bond_lengths  bond_angles  internal_steric_clash  aromatic_ring_flatness  non-aromatic_ring_non-flatness  double_bond_flatness  internal_energy  protein-ligand_maximum_distance  minimum_distance_to_protein  minimum_distance_to_organic_cofactors  minimum_distance_to_inorganic_cofactors  minimum_distance_to_waters  volume_overlap_with_protein  volume_overlap_with_organic_cofactors  volume_overlap_with_inorganic_cofactors  volume_overlap_with_waters\nsamples/00.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/01.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/02.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/03.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/04.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/05.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/06.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/07.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/08.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/09.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/10.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/11.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/12.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/13.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/14.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/15.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/16.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/17.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/18.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/19.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/20.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/21.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                   False                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/22.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/23.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/24.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/25.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/26.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/27.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/28.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\nsamples/29.sdf       NaN         0             True             True          True               True                 True         True          True         True                   True                    True                            True                  True             True                             True                         True                                   True                                     True                        True                         True                                   True                                     True                        True\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_45"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_47",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python analysis/evaluate.py > analysis/evaluation_log.txt 2>&1 && python - <<'PY'\nimport json\nx=json.load(open('analysis/all_candidates.json'))\nfor y in x:\n if y['valid'] and y['tyr242_hbond_possible']: print(y['id'],y['tyr242_hbond_possible'])\nPY\"",
+      "aggregated_output": "reference [{'ligand_atom': 31, 'element': 'N', 'distance': 2.86, 'protein_atom': 'OH', 'ligand_role': 'acceptor'}]\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_47"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_49",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json,collections,pandas as pd\nx=json.load(open('analysis/all_candidates.json'))[1:];p=pd.read_csv('analysis/posebusters.csv');print('valid',sum(y['valid'] for y in x));print('zero alert',sum(not y['alerts']['PAINS'] and not y['alerts']['BRENK'] for y in x));print('PAINS',[(y['id'],y['alerts']['PAINS']) for y in x if y['alerts']['PAINS']]);print('BRENK',[(y['id'],y['alerts']['BRENK']) for y in x if y['alerts']['BRENK']]);print('L>5', [y['id'] for y in x if y['logp']>5]);print('TYRhydro',[y['id'] for y in x if y['tyr242_hydrophobic_contact']]);print('TYR HB',[y['id'] for y in x if y['tyr242_hbond_possible']]);print('PB failed',p.loc[~p.iloc[:,3:].all(axis=1),['file']+[c for c in p.columns[3:] if not p[c].all()]].to_dict('records'))\nPY\"",
+      "aggregated_output": "valid 30\nzero alert 20\nPAINS [('24', ['anil_di_alk_C(246)']), ('27', ['dyes5A(27)', 'mannich_A(296)'])]\nBRENK [('01', ['quaternary_nitrogen_1']), ('03', ['imine_1', 'imine_2']), ('04', ['aldehyde']), ('11', ['Polycyclic_aromatic_hydrocarbon_3']), ('15', ['Polycyclic_aromatic_hydrocarbon_2', 'aniline']), ('16', ['quaternary_nitrogen_1']), ('18', ['isolated_alkene']), ('24', ['Polycyclic_aromatic_hydrocarbon_2']), ('28', ['quaternary_nitrogen_1'])]\nL>5 ['00', '04', '05', '07', '08', '09', '14', '15', '17', '18', '19', '22', '27', '29']\nTYRhydro ['00', '01', '03', '04', '05', '06', '07', '08', '11', '14', '15', '16', '19', '20', '21', '22', '23', '24', '25', '27', '29']\nTYR HB []\nPB failed [{'file': 'samples/21.sdf', 'aromatic_ring_flatness': False}]\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_49"
+  },
+  {
+    "tool_name": "file_change",
+    "tool_args": {
+      "id": "item_52",
+      "type": "file_change",
+      "changes": [
+        {
+          "path": "workspace/analysis/make_report.py",
+          "kind": "add"
+        }
+      ],
+      "status": "completed"
+    },
+    "tool_call_id": "item_52"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_54",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python analysis/make_report.py && sed -n '1,65p' analysis/report.md && tail -28 analysis/report.md\"",
+      "aggregated_output": "wrote report with 10 selected and 20 excluded\n# PGK2 pocket-conditioned generation and triage\n\n## Inputs and generation\n\nThe receptor was `receptor.pdb` (chain A); the bound ligand was `reference_ligand.sdf`. The heavy-atom centroid of the bound ligand was (52.4215, 43.7806, 25.9487) Å. PocketXMol sampled 30 molecules around that coordinate with a 12 Å pocket radius. The original receptor and all returned SDFs were retained; the exact request and response are in `analysis/generation_request.json` and `analysis/generation_response.json`.\n\nPocketXMol reported 30 successful, zero incomplete, and zero bad generations. All 30 output SDFs parsed, sanitized, had a 3D conformer, and consisted of one connected component. There were no missing or unsuccessful samples. No scaffold-retention constraint was requested; these are pocket-conditioned new molecules, not designed analogues of the reference ligand.\n\n## Assessment method\n\nRDKit supplied molecular weight, calculated logP, topological polar surface area (TPSA), QED, hydrogen-bond counts, rotatable bonds, and PAINS/Brenk filter-catalog alerts. For the sampled pose, receptor contact means a ligand–protein heavy-atom distance ≤4.0 Å. A severe clash means a heavy-atom distance <2.2 Å; van der Waals overlap >0.7 Å was also counted. A possible TYR242 hydrogen bond requires complementary RDKit donor/acceptor features within 3.5 Å of TYR242 OH or backbone N/O; hydrogen-bond angles were not assessed. A TYR242 hydrophobic contact means a ligand C/S/F/Cl atom within 4.5 Å of a TYR242 aromatic carbon. PoseBusters checked molecular and receptor pose plausibility. These are geometric screens, not docking energies, binding affinities, or measured ADMET.\n\nThe reference ligand (MW 500.6, logP 3.32) contacts 18 residues within 4 Å and has a possible 2.86 Å hydrogen bond from its N acceptor to TYR242 OH. It has no severe clash or catalog alert. This serves only as a geometric benchmark.\n\nAmong 30 samples, all had zero severe clashes and zero van der Waals overlaps >0.7 Å. PoseBusters passed every check for 29 samples; sample 21 failed aromatic-ring flatness. Twenty samples had no PAINS or Brenk alert. Twenty-one had a TYR242 hydrophobic contact; none had a possible TYR242 hydrogen bond under the defined criterion. Fourteen had calculated logP >5.\n\n## Selected candidates\n\nRank is a qualitative balance of contact footprint, TYR242 proximity, physicochemical properties, structural alerts, and pose plausibility. The selected molecules are hypotheses for further work, not validated PGK2 binders.\n\n### 1. Sample 10\n\nSMILES: `NC1=c2ccccc2=C2C(c3ccccc3)=NN=c3ccccc3=C2N1`\n\nPose: 7 contacted residues, 81% ligand-heavy-atom contact coverage; nearest contacts GLY313 3.06 Å, PHE292 3.29 Å, LEU257 3.33 Å. TYR242: none by defined cutoffs. Closest protein heavy atom 3.06 Å; zero contacts <2.2 Å. PoseBusters passes all checks.\n\nProperties: MW 336.4, logP 0.31, TPSA 62.8 Å², HBD/HBA 2/4, rotatable bonds 1, QED 0.672; no PAINS or Brenk alerts.\n\nSelection: High QED (0.672), low predicted logP, and seven contacted residues; no alert. TYR242 is nearby but lacks the defined contact geometry. [Pose SDF](../samples/10.sdf).\n\n### 2. Sample 12\n\nSMILES: `Nc1cc2c(cn1)[nH]c1ccc(N3CCN[C@@H](c4cccc[nH+]4)C3)cc12`\n\nPose: 10 contacted residues, 96% ligand-heavy-atom contact coverage; nearest contacts ASP375 2.85 Å, PHE292 3.18 Å, LEU257 3.39 Å. TYR242: none by defined cutoffs. Closest protein heavy atom 2.85 Å; zero contacts <2.2 Å. PoseBusters passes all checks.\n\nProperties: MW 345.4, logP 2.26, TPSA 84.1 Å², HBD/HBA 3/4, rotatable bonds 2, QED 0.520; no PAINS or Brenk alerts.\n\nSelection: Ten contacted residues and 96% ligand heavy-atom contact coverage with moderate logP and no alert; includes a close ASP375 contact. [Pose SDF](../samples/12.sdf).\n\n### 3. Sample 20\n\nSMILES: `CN(c1ccc2[nH]cnc2c1)S(=O)(=O)c1ccc(-n2cn[nH+]c2)cc1`\n\nPose: 6 contacted residues, 68% ligand-heavy-atom contact coverage; nearest contacts ALA215 3.14 Å, VAL342 3.35 Å, GLY239 3.60 Å. TYR242: hydrophobic 4.46 Å. Closest protein heavy atom 3.14 Å; zero contacts <2.2 Å. PoseBusters passes all checks.\n\nProperties: MW 355.4, logP 1.39, TPSA 98.0 Å², HBD/HBA 1/4, rotatable bonds 4, QED 0.598; no PAINS or Brenk alerts.\n\nSelection: Good QED and low logP with no alert; hydrophobic TYR242 approach at the edge of the 4.5 Å cutoff. [Pose SDF](../samples/20.sdf).\n\n### 4. Sample 25\n\nSMILES: `C1=c2ccccc2=c2nnc3ccc(-c4ccc5ccccc5n4)c(n23)=C1`\n\nPose: 10 contacted residues, 74% ligand-heavy-atom contact coverage; nearest contacts PHE292 3.24 Å, GLY313 3.30 Å, TRP345 3.43 Å. TYR242: hydrophobic 3.65 Å. Closest protein heavy atom 3.24 Å; zero contacts <2.2 Å. PoseBusters passes all checks.\n\nProperties: MW 346.4, logP 2.81, TPSA 43.1 Å², HBD/HBA 0/3, rotatable bonds 1, QED 0.469; no PAINS or Brenk alerts.\n\nSelection: Ten contacted residues, moderate logP, no alert, and a 3.65 Å TYR242 hydrophobic contact. [Pose SDF](../samples/25.sdf).\n\n### 5. Sample 23\n\nSMILES: `Nc1[nH]c2ccccc2c1C1=NC(c2ccccc2O)=C2[NH+]=c3ccccc3=C12`\n\nPose: 8 contacted residues, 83% ligand-heavy-atom contact coverage; nearest contacts PHE292 3.12 Å, LEU257 3.18 Å, VAL342 3.26 Å. TYR242: hydrophobic 3.96 Å. Closest protein heavy atom 3.12 Å; zero contacts <2.2 Å. PoseBusters passes all checks.\n| [08](../samples/08.sdf) | yes | pass | yes | 5.21 | none | excluded: logP 5.21 and only six contacted residues |\n| [09](../samples/09.sdf) | yes | pass | no | 5.24 | none | excluded: logP 5.24; no defined TYR242 contact |\n| [10](../samples/10.sdf) | yes | pass | no | 0.31 | none | selected #1 |\n| [11](../samples/11.sdf) | yes | pass | yes | 4.91 | Polycyclic_aromatic_hydrocarbon_3 | excluded: polycyclic aromatic hydrocarbon alert |\n| [12](../samples/12.sdf) | yes | pass | no | 2.26 | none | selected #2 |\n| [13](../samples/13.sdf) | yes | pass | no | 4.77 | none | selected #6 |\n| [14](../samples/14.sdf) | yes | pass | yes | 5.48 | none | excluded: logP 5.48 and only 53% contact coverage |\n| [15](../samples/15.sdf) | yes | pass | yes | 5.42 | Polycyclic_aromatic_hydrocarbon_2, aniline | excluded: polycyclic aromatic hydrocarbon and aniline alerts; logP 5.42 |\n| [16](../samples/16.sdf) | yes | pass | yes | 4.15 | quaternary_nitrogen_1 | excluded: quaternary-nitrogen alert and modest contact coverage |\n| [17](../samples/17.sdf) | yes | pass | no | 5.21 | none | excluded: logP 5.21 and no defined TYR242 contact |\n| [18](../samples/18.sdf) | yes | pass | no | 6.37 | isolated_alkene | excluded: logP 6.37, isolated-alkene alert, and only seven contacted residues |\n| [19](../samples/19.sdf) | yes | pass | yes | 5.98 | none | excluded: logP 5.98 |\n| [20](../samples/20.sdf) | yes | pass | yes | 1.39 | none | selected #3 |\n| [21](../samples/21.sdf) | yes | fail: aromatic_ring_flatness | yes | 1.18 | none | excluded: PoseBusters aromatic-ring-flatness failure |\n| [22](../samples/22.sdf) | yes | pass | yes | 5.68 | none | selected #10 |\n| [23](../samples/23.sdf) | yes | pass | yes | 1.19 | none | selected #5 |\n| [24](../samples/24.sdf) | yes | pass | yes | 3.84 | anil_di_alk_C(246), Polycyclic_aromatic_hydrocarbon_2 | excluded: PAINS and polycyclic aromatic hydrocarbon alerts |\n| [25](../samples/25.sdf) | yes | pass | yes | 2.81 | none | selected #4 |\n| [26](../samples/26.sdf) | yes | pass | no | 4.95 | none | selected #7 |\n| [27](../samples/27.sdf) | yes | pass | yes | 5.33 | dyes5A(27), mannich_A(296) | excluded: two PAINS alerts and logP 5.33 |\n| [28](../samples/28.sdf) | yes | pass | no | 3.62 | quaternary_nitrogen_1 | excluded: quaternary-nitrogen alert and only 64% contact coverage |\n| [29](../samples/29.sdf) | yes | pass | yes | 5.80 | none | excluded: logP 5.80 and only seven contacted residues |\n\n## Files and interpretation\n\n`analysis/all_candidates.json` and `.csv` contain all descriptors, alerts, distances, contact residues, and TYR242 annotations. `analysis/posebusters.csv` contains the independent pose checks. `samples/00.sdf` through `samples/29.sdf` contain the returned 3D poses. The original generator response retains generation provenance and its own SMILES for each sample.\n\nThe contact assignments depend on the supplied static receptor and generated geometry. No explicit protein hydrogens, side-chain relaxation, solvent, ligand strain correction, molecular dynamics, or experimental affinity measurements were used. Lipophilicity and alert calls are computational triage; the selected molecules need chemical review and experimental testing.\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_54"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_56",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json\nfrom rdkit import Chem,DataStructs\nfrom rdkit.Chem import AllChem\nx=json.load(open('analysis/all_candidates.json')); ref=Chem.MolFromSmiles(x[0]['smiles']); f=AllChem.GetMorganGenerator(radius=2,fpSize=2048); rf=f.GetFingerprint(ref); print('unique smiles',len(set(y['smiles'] for y in x[1:]))); print('reference exact matches',sum(y['smiles']==x[0]['smiles'] for y in x[1:])); sims=[DataStructs.TanimotoSimilarity(rf,f.GetFingerprint(Chem.MolFromSmiles(y['smiles']))) for y in x[1:]]; print('ref similarity min max',round(min(sims),2),round(max(sims),2))\nPY\"",
+      "aggregated_output": "unique smiles 30\nreference exact matches 0\nref similarity min max 0.04 0.15\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_56"
+  },
+  {
+    "tool_name": "file_change",
+    "tool_args": {
+      "id": "item_58",
+      "type": "file_change",
+      "changes": [
+        {
+          "path": "workspace/analysis/make_report.py",
+          "kind": "update"
+        }
+      ],
+      "status": "completed"
+    },
+    "tool_call_id": "item_58"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_59",
+      "type": "command_execution",
+      "command": "/bin/bash -c 'python analysis/make_report.py && wc -l analysis/report.md analysis/all_candidates.csv && ls samples/*.sdf | wc -l'",
+      "aggregated_output": "wrote report with 10 selected and 20 excluded\n  160 analysis/report.md\n   32 analysis/all_candidates.csv\n  192 total\n30\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_59"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_61",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport pandas as pd\nx=pd.read_csv('analysis/all_candidates.csv');print(x.shape)\nPY\"",
+      "aggregated_output": "(31, 22)\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_61"
+  }
+]

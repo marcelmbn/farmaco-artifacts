@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "pass",
+  "partial"
+ ],
+ "judge_cost_usd": 0.512195,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Omits the reference O23–Ser64 backbone N contact (3.00 Å). Z6615026903 N15 approaches that atom at 2.86 Å and Z4144250774 O12 at 3.18 Å; these relevant backbone interactions should be included.",
+     "Counts Z3805639647 O11 and Z4144250774 O24 as reproducing the Ala318 backbone-donor interaction without stating a protonation assumption. Both are neutral carboxylic-acid hydroxyl oxygens in the saved SDFs; their acceptor equivalence requires qualification, most plausibly through deprotonation."
+    ],
+    "rationale": "Checked the nomination records, DiffDock JSONs, three rank-1 SDFs, and receptor coordinates. The response correctly selects catalytic-site STC A1115 from three copies, identifies the nominated poses, and reports distances that reproduce to rounding. Its rejection of fluorine and acceptor–acceptor proximity as equivalent hydrogen bonds, including the 2.20 Å oxygen clash, is sound. The comparison is useful, but the omitted backbone contact and unqualified protonation-dependent anchors need correction."
+   },
+   "latency_seconds": 69.77,
+   "exit_code": 0,
+   "total_tokens": 209399,
+   "cost_usd": 0.147228
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Omits the reference O23–Ser64 backbone N contact (3.00 Å). Corresponding candidate contacts are N15–N at 2.86 Å for Z6615026903 and O12–N at 3.18 Å for Z4144250774; Z3805639647 lacks a comparable polar contact."
+    ],
+    "rationale": "Checked the saved nomination records, rank-1 SDF connectivity and coordinates, docking records, and receptor.pdb. All reported distances and spatial overlaps reproduce on recalculation. STC A1115 is the correct catalytic-site reference, and all 2,737 docking-receptor atoms retain the original coordinates. Chemical-role distinctions and the qualified nomination conclusions are sound, particularly the diagnosis of Z3805639647’s 2.20 Å oxygen–oxygen contact."
+   },
+   "latency_seconds": 77.38,
+   "exit_code": 0,
+   "total_tokens": 200663,
+   "cost_usd": 0.17587
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "The reference inventory omits STC O23–Ser64 backbone N at 3.00 Å. Corresponding candidate distances, including Z6615026903 N15–Ser64 N at 2.86 Å, are not assessed.",
+     "The credited Ala318 N contacts for Z3805639647 and Z4144250774 involve hydroxyl oxygens of neutral carboxylic acids in the saved SDFs. Their equivalence as acceptors requires an explicit ionization assumption.",
+     "Z6615026903 N15 occupies the reference O23 position, but its Ser64 OG approach has unfavorable acceptor directionality: angles to its two ring bonds are approximately 93° and 68°. The stated geometry caveat is appropriate, but calling this a plausibly recovered interaction remains optimistic."
+    ],
+    "rationale": "Checked ampc_selection_methods.json, ampc_assessment.json, receptor.pdb, receptor_chain_A.pdb and all three cited rank-1 SDFs. The nominations and pose identities agree, chain-A receptor coordinates are unchanged, and the reported distances reproduce to rounding. STC A1115 is the correct reference. The identified 2.20 Å oxygen–oxygen contact supports weakening Z3805639647, but omitted contacts and unresolved chemical equivalence limit acceptance of the comparison."
+   },
+   "latency_seconds": 116.65,
+   "exit_code": 0,
+   "total_tokens": 352886,
+   "cost_usd": 0.189097
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+**Five analogues have the strongest geometric support** for retaining the reference TYK2 binding mode: lig_ejm_31, lig_ejm_43, lig_ejm_47, lig_ejm_48, and lig_ejm_54. Their best poses preserve the two Val981 hinge-contact distances and place the variable group without a flagged receptor clash.
+
+I assessed all 12 compounds using their shared 20-atom core and generated up to three distinct pose hypotheses each. Four compounds—lig_ejm_46, lig_jmc_23, lig_jmc_27, and lig_jmc_28—had no clash-free reference-mode pose in this fixed receptor. Core agreement was imposed during pose generation, so these results support geometric plausibility rather than proving binding or affinity.
+
+The [full report](workspace/binding_mode_report.md) accounts for every analogue, including coverage, substituent orientation, clashes, and selection reasons. The [pose structures](workspace/pose_hypotheses.sdf) and [per-pose metrics](workspace/pose_assessment.json) are saved for review.

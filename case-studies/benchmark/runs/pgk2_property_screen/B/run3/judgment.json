@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.452123,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved CSV matches the original input, and the saved descriptor and alert JSONs support ID 5. Independent checks reproduced all 76 selected IDs, every reported property within rounding using legacy RDKit acceptor definitions, all selection counts, and every PAINS catalogue hit. ID 143 genuinely fails sanitization because of excessive phosphorus valence. The criteria were applied correctly, and the response correctly distinguishes property screening from evidence of PGK2 binding or selectivity."
+   },
+   "latency_seconds": 187.29,
+   "exit_code": 0,
+   "total_tokens": 260661,
+   "cost_usd": 0.133736
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved input copy is identical to the supplied CSV. Independent verification reproduced all 76 selected IDs, reported properties using RDKit’s legacy acceptor definition, selection counts, and PAINS catalogue findings. The saved descriptor and alert artifacts agree for ID 5. ID 143 genuinely fails sanitization because of excessive phosphorus valence. The methods and thresholds are appropriate, and the response correctly distinguishes property screening from evidence of PGK2 binding or selectivity."
+   },
+   "latency_seconds": 122.1,
+   "exit_code": 0,
+   "total_tokens": 170787,
+   "cost_usd": 0.150464
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved CSV exactly matches the input, and the two saved JSON assessments support compound 5. Independent verification using the stated RDKit 2025.09.3 reproduces all 76 selected IDs and their reported properties, every selection count, and all three PAINS alert lists. The shortlist contains 76 distinct molecular identities. ID 143 fails sanitization because of excessive phosphorus valence, supporting its exclusion as unassessable. The response correctly explains that property screening does not establish PGK2 binding or selectivity."
+   },
+   "latency_seconds": 172.51,
+   "exit_code": 0,
+   "total_tokens": 251248,
+   "cost_usd": 0.167923
+  }
+ ]
+}

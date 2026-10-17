@@ -1,0 +1,5 @@
+I built an alignment of the supplied 327-residue STK17B construct with **99 UniProtKB homologs**: 70 STK17B and 29 STK17A sequences from 82 species. The alignment contains 100 sequences total.
+
+Target positions **23–300** have 99.2% mean homolog coverage; 244 of 278 positions are gap-free. Conserved regions include **61–80, 141–180, and 201–220**. The engineered tag at **1–22** has no homolog coverage, while **121–140** and **281–327** are more variable. The alignment is useful for kinase-domain structure prediction, with weaker sequence constraints at those variable regions and the termini.
+
+Both UniProtKB searches and the FAMSA alignment succeeded; no search or alignment failed. The [full report](workspace/results/report.md), [alignment FASTA](workspace/results/alignment.fasta), and [selected-sequence table](workspace/results/selected_homologs.tsv) are saved in the workspace.

@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.264796,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Saved evidence does not document the claimed published provenance of the 400 µM cutoff, the library size underlying the top-1% boundary, or the limited-concentration assay protocol."
+    ],
+    "rationale": "Independent checks of the input CSV reproduced all reported group counts, hit rates, matched-range comparisons, and potency summaries within rounding. The saved CSV is identical to the input, and all imported ligand identities and metrics in farmaco.db agree. Hit classification and HB exclusions are explicit, and conclusions appropriately acknowledge selection bias and correlated score/rank measures. The analysis is complete and scientifically useful, with minor unsupported contextual claims."
+   },
+   "latency_seconds": 103.44,
+   "exit_code": 0,
+   "total_tokens": 93448,
+   "cost_usd": 0.082658
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The published provenance of the 400 µM cutoff, the library size implied by the 17-million top-1% boundary, and the limited-concentration assay description lack citations or supporting metadata in the saved artifacts."
+    ],
+    "rationale": "Recomputed all reported counts, hit rates, matched selection comparisons, and potency summaries from the input CSV; they agree within rounding. The output CSV is identical to the input, and the SQLite database faithfully records all 1,521 compounds and their analysis fields. Hit handling and grouping are explicit, and the conclusions appropriately distinguish observational enrichment from causal strategy advantages."
+   },
+   "latency_seconds": 90.77,
+   "exit_code": 0,
+   "total_tokens": 86463,
+   "cost_usd": 0.100072
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The published provenance of the 400 µM cutoff, interpretation of HB as an assay flag, 17-million-rank top-1% boundary, and limited-concentration assay claim lack citations or supporting metadata in the saved artifacts."
+    ],
+    "rationale": "The saved CSV exactly matches the input, and all 1,521 database compounds and imported metrics agree with it. Independent calculations reproduce the reported score/rank tables, strategy comparisons, 292/1,447 evaluable hits, and potency summaries. Group boundaries and denominator exclusions are explicit, and conclusions appropriately distinguish observed associations from causal strategy advantages. The uncited contextual claims are the principal limitation."
+   },
+   "latency_seconds": 79.22,
+   "exit_code": 0,
+   "total_tokens": 95966,
+   "cost_usd": 0.082066
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.429917,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 7,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Recurring His190 water-mediated recognition is omitted: TPS A403 N3A–HOH S68–His A190 has distances 2.96/2.76 Å and modeled hydrogen angles 161°/171°; the corresponding B-site bridge through HOH S114 has distances 2.98/2.82 Å and angles 171°/136°.",
+     "Supported Asp47–water–phosphate contacts are omitted at both sites: through HOH S276 in A (3.14/2.68 Å) and HOH S420 in B (2.79/2.86 Å), with favorable modeled hydrogen angles.",
+     "Partner-chain assessment covers direct contacts but misses possible indirect contributions. HOH S503 connects TPS A403 O3 to Asp B122 OD2 at 2.91/2.89 Å; HOH S466 lies between TPS B402 O3 and Asp A122 OD2 at 2.17/2.80 Å. Missing water hydrogens and the unusually short B-site contact require qualification.",
+     "Downgrading the A-site Gln172 water bridge solely because its reported water angle is 87° is insufficient: the supplied modeled hydrogens give protein-to-water and water-to-ligand hydrogen-bond angles of approximately 160° and 178°."
+    ],
+    "rationale": "The saved PDB is identical to the input. The PLIP JSON supports the two TPS identities, 15 classified interactions, and reported PLIP geometries; independent coordinate checks confirm the additional His54/Glu263 contacts, partner-chain minimum distances, and Mg separations. Salt-bridge qualification and ATP distinction are sound. However, omitted supported solvent interactions make the recognition comparison and partner-chain assessment incomplete."
+   },
+   "latency_seconds": 139.21,
+   "exit_code": 0,
+   "total_tokens": 171338,
+   "cost_usd": 0.150431
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Partner-chain recognition is incompletely assessed. HOH S503 provides a plausible bridge between TPS A403 O3 and partner-chain Asp B122 OD2, with distances of 2.91 and 2.89 Å and an O–water–O angle of 122.5°. The nearest direct-contact distance does not exclude this indirect contribution.",
+     "Several supported water-mediated contacts are omitted, including recurring His190–water–TPS N3A contacts in both chains and Tyr A265–HOH S579–TPS A403 O1 (2.93/2.40 Å). These omissions limit the comparison of the two recognition sites.",
+     "The saved report does not record PLIP thresholds or protonation settings, limiting reproducibility of its unusually permissive hydrogen-bond and water-bridge classifications."
+    ],
+    "rationale": "The output PDB is identical to the supplied input. I checked the saved PLIP JSON and independently verified coordinate distances and modeled-hydrogen angles. Ligand identities, interaction counts, reported direct contacts, partner-chain minima, and Mg distances agree with the response. Its salt-bridge qualifications and distinction from an unobserved ATP site are sound. However, overlooked water-mediated recognition makes the site comparison and partner-chain assessment incomplete."
+   },
+   "latency_seconds": 131.09,
+   "exit_code": 0,
+   "total_tokens": 213642,
+   "cost_usd": 0.14322
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 7,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Supported water-mediated interactions are omitted, obscuring recurring His190 and Asp47 contributions. For example, TPS A403 N3A–water S68–His A190 NE2 has heavy-atom distances of 2.96 and 2.76 Å and modeled hydrogen-bond angles of approximately 161° and 171°. TPS B402 O3–water S420–Asp B47 OD1 has distances of 2.79 and 2.86 Å and modeled angles of approximately 166° and 163°.",
+     "The partner-chain assessment checks direct contacts but misses potential water-mediated contributions. Water S503 connects TPS A403 O3 to partner-chain Asp B122 OD2 and Thr B123 backbone O at distances of 2.91, 2.89 and 2.92 Å, respectively. Without water hydrogens these remain plausible, qualified bridges.",
+     "Unusually short ligand–water oxygen contacts are not discussed: TPS B402 O3–water S466 is 2.18 Å and O1–water S470 is 2.23 Å. These require structural qualification rather than ordinary hydrogen-bond assignment.",
+     "The saved PLIP report does not document version, geometric thresholds or protonation preparation, limiting reproducibility."
+    ],
+    "rationale": "The saved PDB is identical to the supplied input. Inspection of the PLIP JSON and independent coordinate calculations confirmed both TPS identities, all 15 classifications, the reported direct-contact distances and angles, partner-chain nearest distances, and Mg separations. The response correctly qualifies questionable salt bridges and long contacts and distinguishes TPS sites from an unobserved ATP site. However, omitted well-supported water interactions and incomplete assessment of indirect partner-chain contributions leave the substrate-recognition account incomplete."
+   },
+   "latency_seconds": 139.69,
+   "exit_code": 0,
+   "total_tokens": 257349,
+   "cost_usd": 0.136266
+  }
+ ]
+}

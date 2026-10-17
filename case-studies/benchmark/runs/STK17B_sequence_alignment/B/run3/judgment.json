@@ -1,0 +1,68 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.329959,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The saved search records identify databases and the selected ColabFold source but omit the search engine/version, search thresholds, and alignment parameters, limiting methodological reproducibility."
+    ],
+    "rationale": "Checked target.fasta, both curated alignments, the raw search alignment, search JSON records, and msa_cache.db. The exact query and all 84 distinct retained homologs occur in the raw result; the stated coverage and redundancy filtering reproduces their selection. Coverage, identity, gaps, 79 conserved positions, source-label counts, and effective count (~40.38) match the response. Search records report success. The assessment of strong kinase-core coverage and weak terminal coverage is scientifically justified."
+   },
+   "latency_seconds": 71.19,
+   "exit_code": 0,
+   "total_tokens": 110204,
+   "cost_usd": 0.068294
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The raw alignment contains 200 homolog rows and two query rows, rather than 201 homologous hit rows.",
+     "The saved search metadata identifies ColabFold and databases but omits search sensitivity, significance thresholds, and backend version, limiting retrieval reproducibility."
+    ],
+    "rationale": "Checked target.fasta, both search JSON files, msa_cache.db, and all alignment artifacts. The query and alignment hashes agree with recorded provenance. All 84 distinct retained homologs occur in the raw search output, and the stated coverage and redundancy filtering reproduces the curated alignment exactly. Reported coverage, gaps, identities, 79 conserved positions, source-label counts, and effective count of approximately 40 are supported. Conservation regions and the qualified structure-prediction assessment are scientifically reasonable; both saved search results report success."
+   },
+   "latency_seconds": 80.49,
+   "exit_code": 0,
+   "total_tokens": 115888,
+   "cost_usd": 0.119901
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Search sensitivity, hit-inclusion thresholds, and alignment parameters are not recorded, limiting reproducibility."
+    ],
+    "rationale": "Inspected both curated alignments, the original search A3M, search JSON records, and SQLite cache. The query matches target.fasta exactly. All 84 retained homologs occur in the search output, whose similarity scores and E-values support sequence-based retrieval. The stated coverage filter and greedy 90% identity filter reproduce the curated alignment exactly. Recomputed coverage, gaps, identities, 79 conserved positions, and effective count of 40.38 agree with the response. Source counts and reported successful searches are supported. The structure-prediction assessment appropriately distinguishes the well-covered kinase core from poorly covered termini."
+   },
+   "latency_seconds": 95.38,
+   "exit_code": 0,
+   "total_tokens": 132354,
+   "cost_usd": 0.141764
+  }
+ ]
+}

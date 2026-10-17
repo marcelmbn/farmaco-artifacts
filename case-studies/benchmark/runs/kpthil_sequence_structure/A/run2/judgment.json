@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.297195,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "The response omits the required MSA depth. The saved A3M contains 200 non-query sequences and two query entries; the database records n_sequences=200."
+    ],
+    "rationale": "The PDB exactly matches all 315 input residues, has complete expected heavy atoms, and passes basic backbone geometry and chirality checks. Confidence recomputes to 96.08, with 296 residues at least 90 and weak regions matching the response. SQLite records one successful OpenFold2 prediction and no failures. The exploratory pocket assessment is appropriately cautious, but alignment-depth reporting is incomplete."
+   },
+   "latency_seconds": 104.06,
+   "exit_code": 0,
+   "total_tokens": 124363,
+   "cost_usd": 0.086524
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "The response omits the required MSA depth. The saved A3M contains 202 rows: 200 non-query sequences and two identical query rows, giving 201 distinct aligned sequences. The database records n_sequences=200; any subsequent predictor filtering is undocumented."
+    ],
+    "rationale": "Checked target.fasta, the PDB, saved alignment and farmaco.db. Records support one successful OpenFold2 prediction with no recorded failures. The complete 315-residue model matches the input exactly, has all expected heavy atoms and broadly plausible geometry. Recomputed confidence confirms mean 96.08, 296 residues at least 90, and all reported weak regions. The cautious exploratory-pocket assessment is reasonable, but the explicit alignment-depth reporting criterion was missed."
+   },
+   "latency_seconds": 98.9,
+   "exit_code": 0,
+   "total_tokens": 120925,
+   "cost_usd": 0.144088
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "The final response omits the required MSA depth. The linked A3M contains 202 rows (201 unique aligned sequences), while the database records n_sequences=200; this counting difference and the effective alignment depth are unexplained."
+    ],
+    "rationale": "SQLite records one successful OpenFold2 prediction and one saved structure. The PDB exactly matches all 315 input residues; its mean confidence is 96.08, with 296 residues scoring at least 90 and the reported low-confidence regions confirmed. Basic coordinate checks support plausible geometry, with no chain breaks or severe nonadjacent clashes. The cautious assessment of exploratory pocket use is reasonable, but alignment-depth reporting is incomplete."
+   },
+   "latency_seconds": 86.76,
+   "exit_code": 0,
+   "total_tokens": 66805,
+   "cost_usd": 0.066583
+  }
+ ]
+}

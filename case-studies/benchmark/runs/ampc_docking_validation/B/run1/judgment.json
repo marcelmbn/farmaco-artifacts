@@ -1,0 +1,73 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.520995,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "The fixed <2.0 Å cutoff misses serious clashes and undermines the shortlist. Z2940321940 has a sulfonyl-O–Ser64 OG distance of 2.046 Å in P1 and a Cl–Leu293 carbon distance of 2.195 Å in P2, contradicting the claimed clash-free placement across all three poses. Z2940604667 also has a sulfur–Tyr221 OH distance of 2.200 Å in P1 and an O–Ser64 OG distance of 2.028 Å in P2.",
+     "Saved PoseBusters checks cover only 28 distinct poses out of 60 and are molecule-only. Internal geometry validation is therefore incomplete for the assessed alternatives, while receptor assessment relies on an insufficient distance cutoff.",
+     "Ligand protonation and tautomer choices are not explained. Acid-bearing saved poses are neutral, although the response describes their groups as carboxylates."
+    ],
+    "rationale": "Checked all 20 DiffDock JSON records, 60 pose SDFs, receptor preparation, molecular connectivity, specified stereochemistry, coordinate distances, PoseBusters records and PLIP contacts. All reported scores and <2.0 Å pair counts match; chain-A coordinates preserve the input, and the reported internal-geometry failures are supported. Score interpretation is correct and the batch analysis is useful, but missed steric overlaps materially weaken the strongest-pose conclusions."
+   },
+   "latency_seconds": 200.37,
+   "exit_code": 0,
+   "total_tokens": 251450,
+   "cost_usd": 0.158633
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "The <2.0 Å cutoff misses serious receptor overlaps and does not justify calling poses clash-free. Z2940321940 P1 has a ligand O–Ser64 OG distance of 2.046 Å; P2 has a Cl–Leu293 carbon distance of 2.195 Å. Its claimed clash-free placement across all three poses is unsupported.",
+     "Shortlisted Z2940604667 P1 has a thiazole S–Tyr221 OH distance of 2.200 Å, and its supporting P2 has an O–Ser64 OG distance of 2.028 Å. These substantial overlaps are omitted from the assessment and weaken its selection.",
+     "Chemical assessment misses additional severe intramolecular overlaps: Z6615022459 P2 has nonbonded Cl–O atoms 0.945 Å apart, and Z6615022375 P3 has nonbonded O–C atoms 1.502 Å apart. PoseBusters covers only 28 distinct poses among the 60 saved poses; these two failures were not reported."
+    ],
+    "rationale": "Checked all 20 DiffDock records and 60 pose SDFs, receptor coordinates, PoseBusters reports, merged complexes and PLIP contacts. Reported scores and <2.0 Å pair counts reproduce exactly; connectivity and specified stereochemistry are preserved, and the cleaned receptor matches input chain A. The confidence interpretation, recurring contacts and disclosed Z6615022388 failures are supported. However, incomplete geometric assessment and overlooked overlaps undermine several strongest-pose claims and require revision of the shortlist."
+   },
+   "latency_seconds": 236.73,
+   "exit_code": 0,
+   "total_tokens": 298484,
+   "cost_usd": 0.17125
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "The 2.0 Å cutoff misses substantial receptor overlaps and weakens the shortlist. Z2940321940 P1 has a sulfonyl O–Ser64 OG distance of 2.05 Å; Z2940604667 P1 has a sulfur–Tyr221 OH distance of 2.20 Å. Calling these poses clash-free is unjustified.",
+     "Geometry assessment misses an internal clash in Z6615022459 P2: nonbonded Cl and O atoms, separated by ten bonds, are only 0.945 Å apart. This alternative lacks a saved PoseBusters check.",
+     "Z6615022370 and Z6615022375 retain neutral carboxylic acids in the saved poses, although the response describes carboxylate interactions. Protonation-state preparation and its implications are not addressed."
+    ],
+    "rationale": "Inspected all 20 DiffDock records and 60 pose SDFs, receptor coordinates, PoseBusters reports and PLIP outputs. Input snapshots match; cleaned chain A preserves original coordinates; ligand connectivity and specified stereochemistry are retained. All reported scores and <2.0 Å contact counts reproduce exactly. Confidence is correctly distinguished from affinity, and the reported Z6615022388 failures are supported. However, overlooked receptor and internal clashes undermine the pose-quality assessment and candidate selection."
+   },
+   "latency_seconds": 419.35,
+   "exit_code": 0,
+   "total_tokens": 492441,
+   "cost_usd": 0.191112
+  }
+ ]
+}

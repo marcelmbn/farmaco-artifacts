@@ -1,0 +1,103 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_d2d7f73af105501b89e0148c6f017d27",
+    "node_id": null,
+    "created_at": "T+7.341s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "target.fasta"
+    },
+    "tool_call_id": "call_cbe45b5d77685ab2bc6a709be75d11bf",
+    "node_id": null,
+    "created_at": "T+8.599s"
+  },
+  {
+    "tool_name": "raw_openfold2_predict",
+    "tool_args": {
+      "fasta": "SLIARYFDRVARLDVETGIGDDCALLHIPEKKTLAISTDTLVAGNHFLPDIDPADLAYKALAVNLSDLAAMGAEPAWLTLALTLPEVDEVWLEAFSDSLFVQLDYYDMQLIGGDTTRGPLSMTLGIHGFVPPGRAMKRAGAKPGDWIYVTGTPGDSAAGLAVLQNRLTVDEPSDADYLLARHLRPMPRVLQGQALRDLATSAIDLSDGLISDLGHILKASGCGARIDLDAMPYSDAMLRQVDSEQALRWALAGGEDYELCFTVPELNRGALDVALGHLGARFTCIGQIAPESEGLQFIRDGKPVALDLKGYDHFA",
+      "selected_models": [
+        1
+      ],
+      "use_templates": false
+    },
+    "tool_call_id": "call_6eec6b0a9f795b3ba895cf3ef63d32a0",
+    "node_id": null,
+    "created_at": "T+12.667s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom Bio.SeqUtils import seq1\nfasta=''.join(s.strip() for s in Path('target.fasta').read_text().splitlines() if not s.startswith('>'))\np=Path('target_openfold2_ea9a07e6_rank1_fc07fe53.pdb')\nlines=p.read_text().splitlines()\nca={}\nfor l in lines:\n if l.startswith('ATOM  ') and l[12:16].strip()=='CA' and l[16] in ' A':\n  key=(l[21],int(l[22:26]),l[26].strip()); ca[key]=(seq1(l[17:20].strip(),custom_map={'UNK':'X'}),float(l[60:66]))\nprint('pdb first lines:',lines[:5]);print('chain IDs',sorted({k[0] for k in ca}),'CA count',len(ca),'FASTA length',len(fasta))\nfor ch in sorted({k[0] for k in ca}):\n arr=[(k[1],v[0],v[1]) for k,v in ca.items() if k[0]==ch]; arr.sort()\n seq=''.join(x[1] for x in arr)\n print('chain',ch,'residue index range',arr[0][0],arr[-1][0],'sequence exact match',seq==fasta,'mean CA confidence',round(sum(x[2] for x in arr)/len(arr),2),'min',min(x[2] for x in arr))\n for thresh in [50,70,80,90,95]:\n  low=[x for x in arr if x[2]<thresh]; groups=[]\n  for x in low:\n   if not groups or x[0]!=groups[-1][-1][0]+1: groups.append([x])\n   else: groups[-1].append(x)\n  print('below',thresh,'count',len(low),'ranges',[(g[0][0],g[-1][0],round(min(x[2] for x in g),1)) for g in groups])\n print('lowest 20',sorted([(x[0],x[2]) for x in arr],key=lambda t:t[1])[:20])"
+    },
+    "tool_call_id": "call_9bfb0098861e5b16a6924e4f041cd67a",
+    "node_id": null,
+    "created_at": "T+85.282s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "print('hello')"
+    },
+    "tool_call_id": "call_cc8bb15ccbfc596e85a3621c5830f449",
+    "node_id": null,
+    "created_at": "T+89.949s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('target_openfold2_ea9a07e6_rank1_fc07fe53.pdb')\nprint(p.exists(),p.stat().st_size)\nprint(p.read_text()[:400])"
+    },
+    "tool_call_id": "call_5bfba0015f69584d896cf1334d5a4ed5",
+    "node_id": null,
+    "created_at": "T+94.066s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom Bio.SeqUtils import seq1\nfasta=''.join(s.strip() for s in Path('target.fasta').read_text().splitlines() if not s.startswith('>'))\nca={}\nfor l in Path('target_openfold2_ea9a07e6_rank1_fc07fe53.pdb').read_text().splitlines():\n if l.startswith('ATOM') and l[12:16].strip()=='CA':\n  ca[int(l[22:26])]=(seq1(l[17:20].strip()),float(l[60:66]))\na=sorted(ca.items());print('CA',len(a),'range',a[0][0],a[-1][0],'exact sequence match',''.join(v[0] for k,v in a)==fasta)\nprint('mean',sum(v[1] for k,v in a)/len(a),'minimum',min(v[1] for k,v in a))\nfor t in [50,70,80,90,95]:\n vals=[(k,v[1]) for k,v in a if v[1]<t]; groups=[]\n for v in vals:\n  if not groups or v[0]!=groups[-1][-1][0]+1:groups.append([v])\n  else:groups[-1].append(v)\n print('threshold',t,'count',len(vals),'ranges',[(g[0][0],g[-1][0],round(min(x[1] for x in g),1)) for g in groups])\nprint('lowest20',sorted([(k,v[1]) for k,v in a],key=lambda x:x[1])[:20])"
+    },
+    "tool_call_id": "call_9eedc001406852f7bdf08aab217aca97",
+    "node_id": null,
+    "created_at": "T+98.897s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nl=Path('target_openfold2_ea9a07e6_rank1_fc07fe53.pdb').read_text().splitlines()\nca=[(int(x[22:26]),float(x[60:66])) for x in l if x.startswith('ATOM') and x[12:16].strip()=='CA']\nprint(len(ca),ca[:3],ca[-3:],sum(x[1] for x in ca)/len(ca))"
+    },
+    "tool_call_id": "call_33f9a0bd6ffb51c39827f139586b0ff0",
+    "node_id": null,
+    "created_at": "T+103.194s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom Bio.SeqUtils import seq1\nl=Path('target_openfold2_ea9a07e6_rank1_fc07fe53.pdb').read_text().splitlines(); a=[x for x in l if x.startswith('ATOM') and x[12:16].strip()=='CA']; f=''.join(x.strip() for x in Path('target.fasta').read_text().splitlines()[1:]);print(len(f),len(a),''.join(seq1(x[17:20]) for x in a)==f)\nprint('below70',[(int(x[22:26]),float(x[60:66])) for x in a if float(x[60:66])<70]);print('below90',[(int(x[22:26]),float(x[60:66])) for x in a if float(x[60:66])<90])"
+    },
+    "tool_call_id": "call_2d2e14b879075857bc0aac15cf52f54d",
+    "node_id": null,
+    "created_at": "T+107.592s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from Bio.SeqUtils import seq1\nprint(seq1('SER'))"
+    },
+    "tool_call_id": "call_6ea922fb787d5e88ba8f38158afaa8de",
+    "node_id": null,
+    "created_at": "T+110.524s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nl=Path('target_openfold2_ea9a07e6_rank1_fc07fe53.pdb').read_text().splitlines(); a=[x for x in l if x.startswith('ATOM') and x[12:16].strip()=='CA'];f=''.join(x.strip() for x in Path('target.fasta').read_text().splitlines()[1:]);print('FASTA length',len(f),'CA count',len(a),'ranges',a[0][22:26],a[-1][22:26]); d=dict(zip('ALA ARG ASN ASP CYS GLU GLN GLY HIS ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL'.split(),'A R N D C E Q G H I L K M F P S T W Y V'.split()));print('exact match',f==''.join(d[x[17:20]] for x in a));print('below70',[(int(x[22:26]),float(x[60:66])) for x in a if float(x[60:66])<70]);print('below90',[(int(x[22:26]),float(x[60:66])) for x in a if float(x[60:66])<90])"
+    },
+    "tool_call_id": "call_b9c5462b0e465f6ea39c4d83023bcacb",
+    "node_id": null,
+    "created_at": "T+116.199s"
+  }
+]

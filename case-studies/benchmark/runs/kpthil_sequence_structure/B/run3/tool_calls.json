@@ -1,0 +1,39 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_a37d7c0b92a359dab6d7ccd46271dbc7",
+    "node_id": null,
+    "created_at": "T+2.904s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "target.fasta"
+    },
+    "tool_call_id": "call_68e2159dba0052009c3cc11ea6a20acf",
+    "node_id": null,
+    "created_at": "T+3.953s"
+  },
+  {
+    "tool_name": "raw_openfold2_predict",
+    "tool_args": {
+      "fasta": ">kpthil_sequence_structure_input_construct\nSLIARYFDRVARLDVETGIGDDCALLHIPEKKTLAISTDTLVAGNHFLPDIDPADLAYKA\nLAVNLSDLAAMGAEPAWLTLALTLPEVDEVWLEAFSDSLFVQLDYYDMQLIGGDTTRGPL\nSMTLGIHGFVPPGRAMKRAGAKPGDWIYVTGTPGDSAAGLAVLQNRLTVDEPSDADYLLA\nRHLRPMPRVLQGQALRDLATSAIDLSDGLISDLGHILKASGCGARIDLDAMPYSDAMLRQ\nVDSEQALRWALAGGEDYELCFTVPELNRGALDVALGHLGARFTCIGQIAPESEGLQFIRD\nGKPVALDLKGYDHFA",
+      "selected_models": [
+        1
+      ]
+    },
+    "tool_call_id": "call_4ba834ff036c536fa85496798813eefa",
+    "node_id": null,
+    "created_at": "T+7.567s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import defaultdict\np=Path('target_openfold2_e2ef135c_rank1_b6e70c30.pdb')\nlines=p.read_text().splitlines()\nres=defaultdict(dict)\nfor s in lines:\n if s.startswith('ATOM  '):\n  chain=s[21]; key=(chain,int(s[22:26]),s[26].strip()); atom=s[12:16].strip(); res[key][atom]=(s[17:20].strip(),float(s[60:66]))\nca=[(k,v['CA'][0],v['CA'][1]) for k,v in res.items() if 'CA' in v]\nprint('path',str(p),'atoms',sum(s.startswith('ATOM  ') for s in lines),'CA_count',len(ca),'chains',sorted(set(x[0][0] for x in ca)),'number_range',min(x[0][1] for x in ca),max(x[0][1] for x in ca))\nprint('mean_ca',sum(x[2] for x in ca)/len(ca),'min_ca',min(x[2] for x in ca),'max_ca',max(x[2] for x in ca))\nfor cutoff in [50,70,80,90]:\n a=[(x[0][1],x[2]) for x in ca if x[2]<cutoff];print('below',cutoff,'count',len(a),'residues',a)\nprint('below90_blocks:')\na=[(x[0][1],x[2]) for x in ca if x[2]<90]; blocks=[]\nfor n,v in a:\n if not blocks or n>blocks[-1][-1][0]+1:blocks.append([])\n blocks[-1].append((n,v))\nprint([(b[0][0],b[-1][0],round(min(t[1] for t in b),1),round(sum(t[1] for t in b)/len(b),1)) for b in blocks]);print('first_last',ca[:3],ca[-3:])"
+    },
+    "tool_call_id": "call_38449a53ce7453e1bed32bf1ba9cd472",
+    "node_id": null,
+    "created_at": "T+356.005s"
+  }
+]

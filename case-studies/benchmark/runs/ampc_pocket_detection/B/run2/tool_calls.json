@@ -1,0 +1,56 @@
+[
+  {
+    "tool_name": "raw_pdb_download",
+    "tool_args": {
+      "pdb_id": "1L2S"
+    },
+    "tool_call_id": "call_73fae1ec3c775e049e103d7270b7c959",
+    "node_id": null,
+    "created_at": "T+4.171s"
+  },
+  {
+    "tool_name": "raw_clean_protein_structure",
+    "tool_args": {
+      "pdb_path": "1L2S_1l2s_920e1e71.pdb"
+    },
+    "tool_call_id": "call_44c340f247ad5468b3c26cf82b5ef7b2",
+    "node_id": null,
+    "created_at": "T+8.768s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from collections import Counter,defaultdict\np='1L2S_1l2s_920e1e71.pdb'\na=[s for s in open(p) if s.startswith(('ATOM  ','HETATM'))]; print('records',len(a));print('chains',Counter((s[21],s[:6].strip()) for s in a)); print('hetero',Counter((s[17:20].strip(),s[21],s[22:27].strip()) for s in a if s.startswith('HETATM')).most_common(35));print('header', ''.join(open(p).readlines()[:12]))"
+    },
+    "tool_call_id": "call_abeb9b9fb6b05ec39534df96244b3f7d",
+    "node_id": null,
+    "created_at": "T+8.835s"
+  },
+  {
+    "tool_name": "p2rank_predict",
+    "tool_args": {
+      "input_path": "1L2S_1l2s_920e1e71_clean_ef40f598.pdb"
+    },
+    "tool_call_id": "call_4bd02de42c1051b7b4ecefa9c48476a4",
+    "node_id": null,
+    "created_at": "T+12.401s"
+  },
+  {
+    "tool_name": "pocketeer_find_pockets",
+    "tool_args": {
+      "structure_path": "1L2S_1l2s_920e1e71_clean_ef40f598.pdb"
+    },
+    "tool_call_id": "call_752af880a944505b878faa02c0207f80",
+    "node_id": null,
+    "created_at": "T+12.452s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nfrom collections import defaultdict\np='1L2S_1l2s_920e1e71.pdb'; d=defaultdict(list)\nfor s in open(p):\n if s.startswith('HETATM') and s[17:20]=='STC':\n  d[(s[21],s[22:26].strip())].append(np.array([float(s[i:i+8]) for i in (30,38,46)]))\ncenters={'P2rank B1':(75.696,5.7582,21.8627),'P2rank A2':(27.8518,7.009,21.767),'P2rank AB3':(51.6333,.9548,23.0319),'Pock B8':(74.5388,5.9217,19.6184),'Pock A16':(27.9022,7.1112,23.0668),'Pock AB13':(51.4792,-.1695,22.293)}\nfor k,atoms in d.items():\n centroid=np.mean(atoms,axis=0);print(k,'centroid',np.round(centroid,2),'nearest atom to pocket centers',[(n,round(min(np.linalg.norm(a-np.array(x)) for a in atoms),2),round(np.linalg.norm(centroid-np.array(x)),2)) for n,x in centers.items()])\nprint('STC ligand definition:')\nfor line in open(p):\n if line.startswith(('HET   STC','HETNAM','FORMUL')) and 'STC' in line:print(line.rstrip())"
+    },
+    "tool_call_id": "call_9e2816444c8c554e91d46fc8808d927b",
+    "node_id": null,
+    "created_at": "T+25.230s"
+  }
+]

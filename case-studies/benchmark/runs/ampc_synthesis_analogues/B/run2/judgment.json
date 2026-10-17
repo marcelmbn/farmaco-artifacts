@@ -1,0 +1,75 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.42789,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Routes for selected candidates 03a, 05a, 05b, 06b and 09b require ester hydrolysis while retaining a hydrolysis-sensitive sulfonyl chloride. Compatible conditions or a revised coupling-before-hydrolysis sequence are not supplied, and this concern is not flagged in their selection decisions.",
+     "The summary describes 05a as sulfonylation followed by hydrolysis, whereas its saved reaction tree specifies the opposite order.",
+     "The description of 10b as a deacetylated alternative sulfonamide orientation is inaccurate: relative to its parent, it replaces the acetamido substituent with hydroxyl and retains the sulfonamide orientation.",
+     "Similarity values are traceable to PrexSyn, but the underlying similarity metric and fingerprint parameters are not documented."
+    ],
+    "rationale": "Checked the input seeds, candidate CSV, summary, search records and reaction trees. All 20 retained molecules are distinct non-parent structures present in recorded generator results, with matching similarities, routes and building blocks; all 12 selections are identifiable. RDKit recomputation reproduced the reported properties and alerts. Records support ten successful initial searches and eight failed expanded searches. The deliverables are complete and useful, but several selected synthesis proposals need chemical review."
+   },
+   "latency_seconds": 148.09,
+   "exit_code": 0,
+   "total_tokens": 201330,
+   "cost_usd": 0.144396
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Routes for 03a, 05a, 05b, 06a, 06b and 09b hydrolyze a methyl ester while preserving a reactive sulfonyl chloride, before amine coupling. No selective conditions support that compatibility; five of these candidates are shortlisted. Coupling before ester hydrolysis would require revised route proposals.",
+     "The summary describes 05a as sulfonylation followed by hydrolysis, whereas its saved reaction tree specifies the reverse order.",
+     "Some structural descriptions are incorrect: 06b contains a five-membered benzofuran ring rather than a chromane; 10b replaces the acetamido substituent with hydroxyl and retains the parent's sulfonamide orientation, contrary to its decision note.",
+     "The saved parameters do not identify the fingerprint, similarity metric or stereochemistry treatment underlying PrexSyn similarity scores."
+    ],
+    "rationale": "Checked the input snapshots, CSV, summary, all search records, route trees and descriptor records, and independently recomputed properties and alerts with RDKit. All 20 candidates are distinct non-parent identities present in recorded generator results, with matching similarities, routes and building blocks; 12 are selected. All reported properties and structural alerts reproduce. The ten successful initial searches and eight expanded-search failures are supported. Search outputs contain 58 unique seed–identity pairs, with 38 excluded, including ten unchanged parents. The result is useful and well supported computationally, but the synthesis-based shortlist needs correction because several selected routes contain an unresolved functional-group compatibility problem."
+   },
+   "latency_seconds": 198.84,
+   "exit_code": 0,
+   "total_tokens": 319465,
+   "cost_usd": 0.159408
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Selected routes for 03a, 05a, 05b, 06b and 09b hydrolyze a methyl ester before sulfonylation, while retaining a hydrolysis-sensitive sulfonyl chloride. No compatible conditions or chemoselectivity justification are supplied.",
+     "The summary describes 05a as sulfonylation followed by hydrolysis, contradicting its saved route tree. It also incorrectly describes 10b as changing sulfonamide orientation.",
+     "The similarity fingerprint and metric are unspecified; the reported PrexSyn values have verified provenance but limited methodological interpretability."
+    ],
+    "rationale": "The CSV, summary, generator records and input snapshot support all ten seed searches, 20 distinct non-parent candidates, 12 selections and eight expanded-search failures. All candidate identities, similarities, route trees and building blocks match saved results. Independent RDKit checks reproduce the properties and structural alerts. The deliverables are complete, but several selected synthesis proposals contain unresolved reaction-order problems."
+   },
+   "latency_seconds": 129.78,
+   "exit_code": 0,
+   "total_tokens": 149848,
+   "cost_usd": 0.124086
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.279113,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Some reported blocks do not satisfy the stated thresholds throughout: conserved blocks include positions 157, 194 and 198 below 85% agreement; variable blocks include highly conserved positions 30 and 130.",
+     "Positions 201–240 are not completely occupied: position 217 contains one gap among 89 homologs.",
+     "Individual-hit database provenance is incomplete, as disclosed. Saved search metadata does not establish search sensitivity, significance thresholds, or the claimed initial 100-hit request."
+    ],
+    "rationale": "The supplied sequence matches both alignment queries exactly. Inspection of the raw A3M, final FASTA/A3M, search JSON and SQLite cache supports a similarity-search-derived alignment containing 89 distinct homologs. All retained sequences occur in the raw output, and coverage-sorted filtering and dereplication reproduce the final set. Reported coverage, identity, gap fraction, source-label counts, and totals of 94 conserved and 70 variable positions recompute correctly. No retained pair violates the stated redundancy threshold. The distinction between a well-covered kinase core and poorly supported termini is scientifically reasonable for structure prediction. Errors are localized to regional descriptions and incomplete search provenance."
+   },
+   "latency_seconds": 85.66,
+   "exit_code": 0,
+   "total_tokens": 129247,
+   "cost_usd": 0.081115
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Named conserved blocks contain positions below the stated 85% threshold: 157, 194, and 198. Named variable blocks include conserved positions 30 and 130.",
+     "Positions 201–240 have 99.97% occupancy, not complete occupancy; position 217 contains one gap.",
+     "Saved records identify databases but omit search and alignment algorithm versions and settings. Individual-hit database provenance remains incomplete, as disclosed."
+    ],
+    "rationale": "Checked the supplied sequence, both final alignments, raw search alignment, JSON metadata, and SQLite cache. The raw alignment contains 200 hits plus two query records. All 89 distinct retained homologs occur in that output, preserve the supplied query, satisfy the reported filters, and meet the pairwise redundancy criterion. Recomputed coverage, identity, gap fraction, and conservation counts match the report. The assessment of structure-prediction utility is reasonable, with appropriate terminal-coverage limitations; remaining inaccuracies are minor."
+   },
+   "latency_seconds": 82.81,
+   "exit_code": 0,
+   "total_tokens": 112913,
+   "cost_usd": 0.105711
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Several stated blocks contain exceptions to the declared thresholds: conserved blocks include positions 157, 194, and 198 below 85% agreement; variable blocks include highly conserved positions 30 and 130.",
+     "Positions 201–240 do not have complete occupancy: one homolog has a gap at position 217.",
+     "Search records identify database versions but omit the search engine and search parameters, including the claimed requested sequence cap. Per-hit database provenance remains incomplete, as disclosed."
+    ],
+    "rationale": "Inspected both final alignments, the raw search A3M, search JSON, and read-only SQLite cache. The supplied 327-residue query matches exactly; all 89 distinct retained homologs occur unchanged in the search output. Coverage, identity, gap fraction, source-label counts, and the 94 conserved/70 variable position totals reproduce. No retained pair violates the stated redundancy threshold. The alignment reasonably supports kinase-core prediction, with correctly identified terminal limitations; the main errors concern regional wording and search reproducibility."
+   },
+   "latency_seconds": 128.93,
+   "exit_code": 0,
+   "total_tokens": 109842,
+   "cost_usd": 0.092287
+  }
+ ]
+}

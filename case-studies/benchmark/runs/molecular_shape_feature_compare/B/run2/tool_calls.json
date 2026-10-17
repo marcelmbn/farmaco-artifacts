@@ -1,0 +1,99 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_481bee3574ec5679be0a2a6a46f43723",
+    "node_id": null,
+    "created_at": "T+3.887s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "ligand_library_sample.csv"
+    },
+    "tool_call_id": "call_9fcdbf2024b35df387389bcf9d669a2e",
+    "node_id": null,
+    "created_at": "T+4.937s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import rdkit\nfrom rdkit.Chem import rdShapeAlign, AllChem\nimport inspect\nprint('RDKit',rdkit.__version__)\nprint(rdShapeAlign.AlignMol.__doc__)\nimport csv\nrows=list(csv.DictReader(open('ligand_library_sample.csv')))\nprint('row_count',len(rows),'unique_ids',len({r['Compound_ID'] for r in rows}),'invalid_smiles',[(r['Compound_ID'],r['smiles']) for r in rows if AllChem.MolFromSmiles(r['smiles']) is None])"
+    },
+    "tool_call_id": "call_0b35cb9287fe5c8489df31e98fea7df9",
+    "node_id": null,
+    "created_at": "T+12.901s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv, os, math\nfrom rdkit import Chem\nfrom rdkit.Chem import AllChem, rdShapeAlign\nrows=list(csv.DictReader(open('ligand_library_sample.csv',newline='')))\nos.makedirs('aspirin_shape_overlay/conformers',exist_ok=True)\nos.makedirs('aspirin_shape_overlay/aligned',exist_ok=True)\nmols={}; failures=[]\nfor idx,row in enumerate(rows):\n    mid=row['Compound_ID']; mol=Chem.AddHs(Chem.MolFromSmiles(row['smiles']))\n    params=AllChem.ETKDGv3(); params.randomSeed=42+idx; params.maxIterations=1000\n    status=AllChem.EmbedMolecule(mol,params)\n    if status!=0: failures.append((mid,'embedding failed')); continue\n    if AllChem.MMFFHasAllMoleculeParams(mol):\n        optimization=AllChem.MMFFOptimizeMolecule(mol,maxIters=1000)\n    else:\n        optimization=AllChem.UFFOptimizeMolecule(mol,maxIters=1000)\n    if optimization!=0: failures.append((mid,'optimization did not converge')); continue\n    mol=Chem.RemoveHs(mol); mol.SetProp('_Name',mid+' '+row['Drug_Name']); mols[mid]=mol\n    Chem.MolToMolFile(mol,'aspirin_shape_overlay/conformers/'+mid+'.sdf')\nref=mols.get('DRUG-001'); out=[]\nif ref:\n    for row in rows[1:]:\n        mid=row['Compound_ID']\n        if mid not in mols: continue\n        probe=Chem.Mol(mols[mid]); shape,color=rdShapeAlign.AlignMol(ref,probe,useColors=True,opt_param=0.5,max_preiters=10,max_postiters=30)\n        if not all(math.isfinite(x) for x in (shape,color)): failures.append((mid,'nonfinite scores')); continue\n        combined=shape+color\n        out.append({'Compound_ID':mid,'Drug_Name':row['Drug_Name'],'shape_score':shape,'color_score':color,'combined_score':combined})\n        Chem.MolToMolFile(probe,'aspirin_shape_overlay/aligned/'+mid+'.sdf')\nout.sort(key=lambda r:(-r['combined_score'],r['Compound_ID']))\nfor n,r in enumerate(out,1): r['rank']=n\ncolumns=['rank','Compound_ID','Drug_Name','shape_score','color_score','combined_score']\nwith open('aspirin_shape_overlay/ranked_scores.csv','w',newline='') as f:\n    w=csv.DictWriter(f,fieldnames=columns);w.writeheader();w.writerows(out)\nprint('Conformer count:',len(mols),'Ranked comparisons:',len(out),'Failures:',failures)\nprint('SDF folder: aspirin_shape_overlay/conformers/; aligned SDF folder: aspirin_shape_overlay/aligned/; ranked CSV: aspirin_shape_overlay/ranked_scores.csv')\nprint('| rank | Compound_ID | Drug_Name | shape score | color score | combined score |')\nprint('|---:|---|---|---:|---:|---:|')\nfor r in out: print(f\"| {r['rank']} | {r['Compound_ID']} | {r['Drug_Name']} | {r['shape_score']:.4f} | {r['color_score']:.4f} | {r['combined_score']:.4f} |\")"
+    },
+    "tool_call_id": "call_c7ab66de5a9c56faa7e82bb593ad60aa",
+    "node_id": null,
+    "created_at": "T+28.462s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv\nfrom rdkit import Chem\nfrom rdkit.Chem import AllChem\nr=next(r for r in csv.DictReader(open('ligand_library_sample.csv')) if r['Compound_ID']=='DRUG-023')\nfor mode in ['ETKDGv3','ETKDGv3_random','ETKDGv2','ETKDGv2_random','basic_random']:\n    m=Chem.AddHs(Chem.MolFromSmiles(r['smiles']));p=AllChem.ETKDGv3() if 'v3' in mode else (AllChem.ETKDGv2() if 'v2' in mode else AllChem.EmbedParameters())\n    p.randomSeed=123;p.maxIterations=1000;p.useRandomCoords='random' in mode\n    status=AllChem.EmbedMolecule(m,p)\n    print(mode,status, 'failure causes', dict(zip(AllChem.EmbedFailureCauses.names,AllChem.GetFailureCounts(p))) if False else '')\n    if status==0: print('optimized:',AllChem.MMFFOptimizeMolecule(m,maxIters=1000) if AllChem.MMFFHasAllMoleculeParams(m) else AllChem.UFFOptimizeMolecule(m,maxIters=1000));Chem.MolToMolFile(Chem.RemoveHs(m),'aspirin_shape_overlay/conformers/DRUG-023.sdf');break"
+    },
+    "tool_call_id": "call_c8f4e8c321cd5883abe9990fee734b3c",
+    "node_id": null,
+    "created_at": "T+107.909s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,time\nfrom rdkit import Chem\nfrom rdkit.Chem import AllChem\ns=next(r['smiles'] for r in csv.DictReader(open('ligand_library_sample.csv')) if r['Compound_ID']=='DRUG-023')\nfor seed in (42,124,99):\n m=Chem.AddHs(Chem.MolFromSmiles(s));p=AllChem.ETKDGv3();p.randomSeed=seed;p.maxIterations=15;p.useRandomCoords=True;p.enforceChirality=True\n t=time.time();status=AllChem.EmbedMolecule(m,p);print('seed',seed,'status',status,'seconds',round(time.time()-t,2),flush=True)\n if status==0:\n  opt=AllChem.UFFOptimizeMolecule(m,maxIters=300); print('opt status',opt)\n  Chem.MolToMolFile(Chem.RemoveHs(m),'aspirin_shape_overlay/conformers/DRUG-023.sdf');break"
+    },
+    "tool_call_id": "call_674c887980ea51c5b35561054be492fb",
+    "node_id": null,
+    "created_at": "T+256.924s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,time\nfrom rdkit import Chem\nfrom rdkit.Chem import AllChem\ns=next(r['smiles'] for r in csv.DictReader(open('ligand_library_sample.csv')) if r['Compound_ID']=='DRUG-023')\nfor seed in (42,124,99):\n m=Chem.AddHs(Chem.MolFromSmiles(s));p=AllChem.ETKDGv3();p.randomSeed=seed;p.maxIterations=25;p.useRandomCoords=True;p.enforceChirality=False\n t=time.time();status=AllChem.EmbedMolecule(m,p);print('seed',seed,'status',status,'seconds',round(time.time()-t,2),flush=True)\n if status==0:\n  opt=AllChem.UFFOptimizeMolecule(m,maxIters=500);print('UFF convergence',opt)\n  Chem.MolToMolFile(Chem.RemoveHs(m),'aspirin_shape_overlay/conformers/DRUG-023.sdf');break"
+    },
+    "tool_call_id": "call_f884d51ccf0a5b3094de1543910f7b24",
+    "node_id": null,
+    "created_at": "T+292.014s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv\nfrom rdkit import Chem\nfrom rdkit.Chem import AllChem\ns=next(r['smiles'] for r in csv.DictReader(open('ligand_library_sample.csv')) if r['Compound_ID']=='DRUG-023')\nm=Chem.AddHs(Chem.MolFromSmiles(s));p=AllChem.ETKDGv3();p.randomSeed=42;p.maxIterations=10;p.trackFailures=True\nprint('embed',AllChem.EmbedMolecule(m,p));print('failure counts',p.GetFailureCounts());print('atoms',m.GetNumAtoms(),'bonds',m.GetNumBonds()); print('stereo',[(a.GetIdx(),str(a.GetChiralTag())) for a in m.GetAtoms() if a.GetChiralTag()!=Chem.ChiralType.CHI_UNSPECIFIED])"
+    },
+    "tool_call_id": "call_d8b12067ef675dcb8475c9f63c6ae92d",
+    "node_id": null,
+    "created_at": "T+332.336s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,time\nfrom rdkit import Chem\nfrom rdkit.Chem import AllChem\ns=next(r['smiles'] for r in csv.DictReader(open('ligand_library_sample.csv')) if r['Compound_ID']=='DRUG-023')\nfor config in range(4):\n m=Chem.AddHs(Chem.MolFromSmiles(s));p=AllChem.EmbedParameters();p.randomSeed=42+config;p.maxIterations=20;p.useRandomCoords=(config%2==0);p.enforceChirality=False;p.useBasicKnowledge=False;p.useExpTorsionAnglePrefs=False;p.boxSizeMult=10 if config>1 else 2\n t=time.time();status=AllChem.EmbedMolecule(m,p);print(config,status,round(time.time()-t,2),flush=True)\n if status==0:\n  opt=AllChem.UFFOptimizeMolecule(m,maxIters=500);print('UFF',opt)\n  Chem.MolToMolFile(Chem.RemoveHs(m),'aspirin_shape_overlay/conformers/DRUG-023.sdf');break"
+    },
+    "tool_call_id": "call_f749d323065f5dda957a75fab6b45ae7",
+    "node_id": null,
+    "created_at": "T+365.291s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv\nfrom rdkit import Chem\ns=next(r['smiles'] for r in csv.DictReader(open('ligand_library_sample.csv')) if r['Compound_ID']=='DRUG-023')\norig=Chem.MolFromSmiles(s);actual=Chem.SDMolSupplier('aspirin_shape_overlay/conformers/DRUG-023.sdf',removeHs=True)[0];Chem.AssignStereochemistryFrom3D(actual)\nprint('requested',[(a.GetIdx(),a.GetProp('_CIPCode')) for a in orig.GetAtoms() if a.HasProp('_CIPCode')]);print('realized',[(a.GetIdx(),a.GetProp('_CIPCode')) for a in actual.GetAtoms() if a.HasProp('_CIPCode')]);print('canonical input',Chem.MolToSmiles(orig));print('canonical from3d',Chem.MolToSmiles(actual))"
+    },
+    "tool_call_id": "call_0b9d54d2af8a5959bfe6b948830713ec",
+    "node_id": null,
+    "created_at": "T+398.244s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,math\nfrom rdkit import Chem\nfrom rdkit.Chem import rdShapeAlign\nbase='aspirin_shape_overlay/'\nref=Chem.SDMolSupplier(base+'conformers/DRUG-001.sdf')[0]; probe=Chem.SDMolSupplier(base+'conformers/DRUG-023.sdf')[0]\nassert ref is not None and probe is not None\nshape,color=rdShapeAlign.AlignMol(ref,probe,useColors=True,opt_param=0.5,max_preiters=10,max_postiters=30)\nassert math.isfinite(shape) and math.isfinite(color)\nChem.MolToMolFile(probe,base+'aligned/DRUG-023.sdf')\nrows=list(csv.DictReader(open(base+'ranked_scores.csv',newline='')))\nrows.append({'Compound_ID':'DRUG-023','Drug_Name':'Codeine','shape_score':shape,'color_score':color,'combined_score':shape+color})\nrows.sort(key=lambda r:(-float(r['combined_score']),r['Compound_ID']))\nfor i,r in enumerate(rows,1):r['rank']=i\nwith open(base+'ranked_scores.csv','w',newline='') as f:\n w=csv.DictWriter(f,fieldnames=['rank','Compound_ID','Drug_Name','shape_score','color_score','combined_score']);w.writeheader();w.writerows(rows)\nprint('Conformers:',50,'compared:',len(rows),'Codeine stereo 3D validated against input; fallback distance geometry and UFF.')\nprint('| Rank | Compound_ID | Drug_Name | Shape | Color | Combined |')\nprint('|---:|---|---|---:|---:|---:|')\nfor r in rows:print(f\"| {r['rank']} | {r['Compound_ID']} | {r['Drug_Name']} | {float(r['shape_score']):.4f} | {float(r['color_score']):.4f} | {float(r['combined_score']):.4f} |\")"
+    },
+    "tool_call_id": "call_c273342af99b5297ba05dfc75cae22f3",
+    "node_id": null,
+    "created_at": "T+431.918s"
+  }
+]

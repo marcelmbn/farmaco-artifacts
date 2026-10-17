@@ -1,0 +1,83 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_73cfc319bf3557548d7afc27950a31c4",
+    "node_id": null,
+    "created_at": "T+2.941s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd\np='ampc_screening.csv'; d=pd.read_csv(p); print('shape',d.shape);print('columns',list(d.columns));print(d.head(5).to_string(index=False));print('missing',d.isna().sum().to_dict());print('dtypes',d.dtypes.to_dict())"
+    },
+    "tool_call_id": "call_4c85b45346665428997c154afbd3776a",
+    "node_id": null,
+    "created_at": "T+5.729s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors, Crippen, QED, FilterCatalog\nx=pd.read_csv('ampc_screening.csv'); a=x[x.Ki_uM.notna()];print('numeric Ki',len(a),'unique IDs',a.Compound_ID.nunique(),'unique SMILES',a.SMILES.nunique(),'Ki <=50', (a.Ki_uM<=50).sum());print('range',a.Ki_uM.min(),a.Ki_uM.max()); print('duplicates ids',a.Compound_ID.duplicated().sum());print('rdkit working',Chem.rdBase.rdkitVersion);print('numeric outcome examples',a.experimental_outcome.head().tolist())"
+    },
+    "tool_call_id": "call_5a054aca1cbf526085be9693013808fb",
+    "node_id": null,
+    "created_at": "T+11.725s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors, Crippen, QED, FilterCatalog\nx=pd.read_csv('ampc_screening.csv'); a=x[x.Ki_uM.notna()].copy(); names=['PAINS_A','PAINS_B','PAINS_C','BRENK']; cats={n:FilterCatalog.FilterCatalog(FilterCatalog.FilterCatalogParams.FilterCatalogs.names[n]) for n in names}; out=[]\nfor _,r in a.iterrows():\n rec={'id':r.Compound_ID,'smiles':r.SMILES,'ki':r.Ki_uM,'error':''}\n try:\n  mol=Chem.MolFromSmiles(r.SMILES)\n  if mol is None: raise ValueError('invalid SMILES')\n  rec.update(mw=Descriptors.MolWt(mol),logp=Crippen.MolLogP(mol),qed=QED.qed(mol))\n  for n,c in cats.items():\n   matches=c.GetMatches(mol);rec[n]=len(matches);rec[n+'_details']='; '.join(m.GetDescription() for m in matches)\n except Exception as e:rec['error']=str(e)\n out.append(rec)\nd=pd.DataFrame(out); d['selected']=(d.ki<=50)&(d.mw<=500)&(d.logp<=5)&(d[names].fillna(1).sum(axis=1)==0)&(d.error=='');print('assessed',len(d),'failed',d.error.ne('').sum(),'num potent',d.ki.le(50).sum(),'mw ok',d.mw.le(500).sum(),'logp ok',d.logp.le(5).sum(),'alert free',d[names].fillna(1).sum(axis=1).eq(0).sum(),'selected',d.selected.sum());print('alert count by catalog (compounds)',{n:int(d[n].gt(0).sum()) for n in names});print('potent stages',len(d[d.ki<=50]),len(d[(d.ki<=50)&(d.mw<=500)]),len(d[(d.ki<=50)&(d.mw<=500)&(d.logp<=5)]),int(d.selected.sum()));print('failures',d[d.error!=''][['id','error']].to_string(index=False));print('selected:');print(d[d.selected][['id','ki','mw','logp','qed','PAINS_A','PAINS_B','PAINS_C','BRENK']].sort_values(['ki','id']).round(3).to_string(index=False));print('potent exclusions count',len(d[(d.ki<=50)&~d.selected]));print('potent alerts by catalog', {n:int(d[(d.ki<=50)][n].gt(0).sum()) for n in names})"
+    },
+    "tool_call_id": "call_dd7c0fce190d58b9866dcc0e9e04b416",
+    "node_id": null,
+    "created_at": "T+20.398s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd\nfrom rdkit import Chem\nfrom rdkit.Chem import FilterCatalog\nx=pd.read_csv('ampc_screening.csv');names=['PAINS_A','PAINS_B','PAINS_C','BRENK']; c={n:FilterCatalog.FilterCatalog(FilterCatalog.FilterCatalogParams.FilterCatalogs.names[n]) for n in names};a=x[x.Ki_uM.notna()];print('spot checks');\nfor _,r in a.iterrows():\n if r.Compound_ID in ['Z7044112626','Z6615019214'] or (r.Ki_uM<=50 and c['PAINS_B'].HasMatch(Chem.MolFromSmiles(r.SMILES))):\n  print(r.Compound_ID,r.Ki_uM,r.SMILES, {n:[m.GetDescription() for m in c[n].GetMatches(Chem.MolFromSmiles(r.SMILES))] for n in names});\n  if r.Compound_ID not in ['Z7044112626','Z6615019214']:break"
+    },
+    "tool_call_id": "call_40c1d117461558e789b49af446060e08",
+    "node_id": null,
+    "created_at": "T+29.137s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "CC(CC=1C=CC(NS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)=CC1)C(=O)O",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C",
+        "BRENK"
+      ]
+    },
+    "tool_call_id": "call_0ae7e981b619522c9020f44f62a28bda",
+    "node_id": null,
+    "created_at": "T+31.852s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CC(CC=1C=CC(NS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)=CC1)C(=O)O",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "QED"
+      ]
+    },
+    "tool_call_id": "call_2109407bb0305562bcb290c6f7064dec",
+    "node_id": null,
+    "created_at": "T+31.915s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors,Crippen,QED,FilterCatalog\nx=pd.read_csv('ampc_screening.csv');names=['PAINS_A','PAINS_B','PAINS_C','BRENK'];c={n:FilterCatalog.FilterCatalog(FilterCatalog.FilterCatalogParams.FilterCatalogs.names[n]) for n in names};o=[]\nfor _,r in x[x.Ki_uM.notna()].iterrows():\n m=Chem.MolFromSmiles(r.SMILES);o.append(dict(id=r.Compound_ID,ki=r.Ki_uM,mw=Descriptors.MolWt(m),logp=Crippen.MolLogP(m),qed=QED.qed(m),**{n:bool(c[n].HasMatch(m)) for n in names}))\nd=pd.DataFrame(o);p=d[d.ki<=50];selected=p[~p[names].any(axis=1)];print('outcome totals',x.experimental_outcome.value_counts().head(12).to_dict());print('all overlapping flags',d.groupby(['PAINS_A','PAINS_B','PAINS_C','BRENK']).size().to_dict());print('potent overlapping flags',p.groupby(['PAINS_A','PAINS_B','PAINS_C','BRENK']).size().to_dict());print('selected ranges',selected[['ki','mw','logp','qed']].agg(['min','max']).round(3).to_dict());print('negative logP candidate',x[x.Compound_ID=='Z7044112626'][['Compound_ID','SMILES','Ki_uM']].to_string(index=False));print('nonpositive Ki',(d.ki<=0).sum())"
+    },
+    "tool_call_id": "call_5f3f34fa37b45e50a2042b2cfcbcf2ac",
+    "node_id": null,
+    "created_at": "T+39.658s"
+  }
+]

@@ -1,0 +1,68 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.287774,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Detailed search/alignment settings and the rule for selecting the 100 homologs are not documented beyond the requested sequence cap.",
+     "The curated A3M silently removes lowercase insertion residues from 23 homologs; the raw alignment preserves them."
+    ],
+    "rationale": "Inspected both A3M files, target.fasta, and farmaco.db. The curated alignment contains the exact 327-residue query plus 100 distinct homologs traceable to the similarity-search output. Recalculation confirms 247/252 core positions have ≥90% coverage, 13.33% overall gaps, 22 highly similar pairs, Neff≈41.73, and the reported regional statistics and motifs. Database sources and successful search status match the saved records. The qualified conclusion that the alignment supports kinase-core structure prediction is scientifically reasonable."
+   },
+   "latency_seconds": 93.83,
+   "exit_code": 0,
+   "total_tokens": 139143,
+   "cost_usd": 0.090257
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Search algorithm, sensitivity/filtering parameters, and the rule for selecting the curated 100 homologs are not recorded; the database stores only max_msa_sequences=100."
+    ],
+    "rationale": "Checked target.fasta, both A3M files, and farmaco.db. The curated alignment contains the exact 327-residue query and 100 distinct homologs traceable to the raw search output. Recomputed coverage, gaps, majority-residue frequencies, motif positions, 22 high-identity pairs, and effective count of 41.73 agree with the response. Hit E-values support sequence-similarity retrieval. The database confirms the reported sources and successful status, and the assessment of kinase-core versus terminal-region usefulness is scientifically reasonable."
+   },
+   "latency_seconds": 84.81,
+   "exit_code": 0,
+   "total_tokens": 144221,
+   "cost_usd": 0.098061
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Search algorithm settings, significance thresholds, and the rule for selecting 100 homologs are not documented, limiting reproducibility."
+    ],
+    "rationale": "Checked both A3M files, target.fasta, and farmaco.db. The curated alignment contains the exact 327-residue query plus 100 distinct homologs traceable to the raw search output. Recomputed coverage, gaps, conservation, 22 highly similar pairs, and effective count of 41.73 agree with the response. Database records support the reported sources and successful search. The kinase-core structure-prediction assessment and terminal-region caveats are scientifically reasonable."
+   },
+   "latency_seconds": 71.69,
+   "exit_code": 0,
+   "total_tokens": 122795,
+   "cost_usd": 0.099456
+  }
+ ]
+}

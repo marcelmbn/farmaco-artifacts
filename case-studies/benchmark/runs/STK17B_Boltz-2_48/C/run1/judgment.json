@@ -1,0 +1,74 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.670042,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Reported pIC50 values use the API field without validating its conversion. All equal 1.364 × (6 − raw affinity). Under Boltz-2's log10(IC50 in µM) convention, pIC50 is 6 − raw affinity: rank 1 should be 6.316, not 8.616. Ordering remains correct.",
+     "MSA depth is unverifiable: boltz_run.py supplies no alignment, and saved responses contain no MSA or sequence count. Server-side alignment generation versus single-sequence inference is undocumented.",
+     "boltz_run.py sets without_potentials=True, but the report omits this setting. The acknowledged 2.25–2.33 Å polar contacts limit confidence in the exact interaction geometry."
+    ],
+    "rationale": "Checked the input CSV, all 48 raw responses containing 144 poses, ranking CSV, run and analysis scripts, 6ZJF sequence, and top-five interaction artifacts. All 48 molecular identities are distinct; protein sequences and ligand connectivity are consistent with the inputs. Rankings, selected samples, residue numbering, and reported contact distances match the artifacts. Hydrogen-bond limitations and short contacts are disclosed appropriately, but the incorrect pIC50 scale and incomplete inference documentation require correction."
+   },
+   "latency_seconds": 200.42,
+   "exit_code": 0,
+   "total_tokens": 442789,
+   "cost_usd": 0.206279
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "All 48 reported pIC50 values use an incorrect conversion. The saved API affinity_pic50 equals 1.364 × (6 − affinity_pred_value); Boltz-2's log10(IC50 in µM) output requires pIC50 = 6 − affinity_pred_value. The top ligand therefore has predicted pIC50 6.316, rather than 8.616. Ranking order is unaffected.",
+     "The saved requests supply no MSA, and no server-generated alignment or sequence count is preserved. MSA depth cannot be verified and is not reported.",
+     "boltz_run.py explicitly sets without_potentials=True, but neither the report nor final response discloses that physical potentials were disabled."
+    ],
+    "rationale": "Verified 48 distinct input ligands, matching raw responses and ranking entries, and 144 predicted structures. Protein residue identities match the 327-residue 6ZJF construct, and ligand coordinate connectivity is consistent with the input SMILES. The five selected CIFs match the highest-ipTM samples; reported interaction distances, hinge numbering, and Ala113 contacts across all three samples are supported. Distance-only hydrogen-bond analysis and short contacts are candidly disclosed. The result is useful, but affinity labeling and missing methodological disclosures require correction."
+   },
+   "latency_seconds": 226.68,
+   "exit_code": 0,
+   "total_tokens": 592352,
+   "cost_usd": 0.223936
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "The reported pIC50 values use the API field affinity_pic50, which equals 8.184 − 1.364 × affinity_pred_value. Boltz-2 raw affinity uses log10(IC50 in µM), requiring pIC50 = 6 − affinity_pred_value. Corrected top-five values are 6.316, 6.229, 6.167, 6.132 and 6.036; the ranking remains unchanged.",
+     "Rank 3 incorrectly reports Glu111 O–ligand N22 as a hydrogen bond. N22 is an unprotonated aromatic acceptor with no attached hydrogen in the supplied tautomer, so this is an acceptor–acceptor contact.",
+     "boltz_run.py supplies one protein query sequence and no MSA. Effective alignment depth is neither saved nor disclosed; homolog-supported inference cannot be established.",
+     "boltz_run.py sets without_potentials=True, but the report and final response omit this setting, which matters when interpreting the short contacts in the predicted poses."
+    ],
+    "rationale": "Verified the input CSV, all 48 prediction JSONs containing 144 poses, ranking CSV, interaction JSON, selected CIFs and analysis scripts. All 48 molecular identities are distinct, predicted protein sequences match the 327-residue 6ZJF construct, and ligand connectivity is geometrically plausible. Selected poses and reported distances agree with the artifacts; Ala113 contacts occur across all top-five samples. The deliverables are complete and useful, but affinity conversion and one hinge-contact assignment require correction."
+   },
+   "latency_seconds": 300.46,
+   "exit_code": 0,
+   "total_tokens": 609084,
+   "cost_usd": 0.239827
+  }
+ ]
+}

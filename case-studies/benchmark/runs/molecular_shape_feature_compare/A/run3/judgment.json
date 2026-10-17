@@ -1,0 +1,68 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.492452,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Conformer-generation settings are incompletely recorded: the embedding algorithm, random seed, RMSD pruning threshold, and UFF convergence tolerances are absent, limiting reproducibility."
+    ],
+    "rationale": "Inspected farmaco.db and all 556 SDF files: 279 conformers cover all 50 input compounds, with 277 saved Aspirin overlays. Connectivity and specified stereochemistry match the supplied SMILES; geometry checks found no abnormal bonds or severe heavy-atom clashes. Recomputed UFF energies support choosing the lower-energy saved Aspirin conformer. Fixed-coordinate RDKit shape/color scores agree within 0.000011, and every reported rank and rounded score matches the highest combined score for that compound."
+   },
+   "latency_seconds": 159.91,
+   "exit_code": 0,
+   "total_tokens": 354924,
+   "cost_usd": 0.160206
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Embedding settings, RMS-pruning threshold, optimization tolerances, and overlay iteration limits are not fully recorded, limiting reproducibility."
+    ],
+    "rationale": "Inspected farmaco.db and all 556 SDF files: 279 generated conformers cover all 50 input compounds, and 277 overlays cover all 49 comparison compounds. Connectivity and specified stereochemistry match the input, geometry is plausible, and recomputed UFF energies confirm the lowest-energy Aspirin reference. Static RDKit scoring reproduces saved overlay scores within approximately 0.00001. Per-compound maxima reproduce every reported score and rank, with combined scores correctly calculated as shape plus color."
+   },
+   "latency_seconds": 140.63,
+   "exit_code": 0,
+   "total_tokens": 306515,
+   "cost_usd": 0.176532
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Embedding method and seed, pruning threshold, UFF convergence tolerances, and overlay iteration limits are not recorded.",
+     "Several supplied SMILES conflict with their drug names, including Levothyroxine; the response should clarify that rankings describe the supplied structures."
+    ],
+    "rationale": "Inspected farmaco.db, all 279 conformers and 277 overlays. All 50 input structures retain connectivity and specified stereochemistry, with plausible geometry. Every reported ranking and score matches the database. Fixed-pose shape/color recomputation agrees within approximately 1e-5. Aspirin conformer 1 has the lower UFF energy of the two saved reference conformers. Combined scores correctly sum shape and color."
+   },
+   "latency_seconds": 150.28,
+   "exit_code": 0,
+   "total_tokens": 264270,
+   "cost_usd": 0.155714
+  }
+ ]
+}

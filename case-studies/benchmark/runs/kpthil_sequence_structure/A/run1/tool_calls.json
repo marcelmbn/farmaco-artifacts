@@ -1,0 +1,154 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_818bd371bb0055db8f3c99af93333502",
+    "node_id": null,
+    "created_at": "T+41.660s"
+  },
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_names": [
+        "openfold2_predict",
+        "fetch_fasta_from_pdb"
+      ]
+    },
+    "tool_call_id": "call_2f6fc2786bfa58ecb1121f9edb9b2bb9",
+    "node_id": null,
+    "created_at": "T+41.696s"
+  },
+  {
+    "tool_name": "db_describe_schema",
+    "tool_args": {},
+    "tool_call_id": "call_b48b725cd0705ebcb6a7e76f31f671e8",
+    "node_id": null,
+    "created_at": "T+41.731s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "target.fasta"
+    },
+    "tool_call_id": "call_7242802fb187553b89acc3b0e1b76273",
+    "node_id": null,
+    "created_at": "T+43.730s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT id, name, pdb, LENGTH(fasta) AS fasta_length FROM target WHERE name LIKE '%ThiL%' OR name LIKE '%kpthil%' LIMIT 20"
+    },
+    "tool_call_id": "call_7c7b26204e045cda8ceedc0749d6d448",
+    "node_id": null,
+    "created_at": "T+46.723s"
+  },
+  {
+    "tool_name": "db_get_or_create_target",
+    "tool_args": {
+      "targets": [
+        {
+          "name": "KpThiL (target.fasta construct)",
+          "fasta": ">kpthil_sequence_structure_input_construct\nSLIARYFDRVARLDVETGIGDDCALLHIPEKKTLAISTDTLVAGNHFLPDIDPADLAYKA\nLAVNLSDLAAMGAEPAWLTLALTLPEVDEVWLEAFSDSLFVQLDYYDMQLIGGDTTRGPL\nSMTLGIHGFVPPGRAMKRAGAKPGDWIYVTGTPGDSAAGLAVLQNRLTVDEPSDADYLLA\nRHLRPMPRVLQGQALRDLATSAIDLSDGLISDLGHILKASGCGARIDLDAMPYSDAMLRQ\nVDSEQALRWALAGGEDYELCFTVPELNRGALDVALGHLGARFTCIGQIAPESEGLQFIRD\nGKPVALDLKGYDHFA"
+        }
+      ]
+    },
+    "tool_call_id": "call_97165a155d425fdeb13366ca8032239b",
+    "node_id": null,
+    "created_at": "T+49.502s"
+  },
+  {
+    "tool_name": "db_select_subset_by_description",
+    "tool_args": {
+      "subject_kind": "protein",
+      "subset_description": "Only target id 1, KpThiL (target.fasta construct), the explicitly supplied target.fasta sequence; no other targets."
+    },
+    "tool_call_id": "call_d828064bd0aa5decbd6c472017dc5f17",
+    "node_id": null,
+    "created_at": "T+51.722s"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "openfold2_predict",
+      "subset_id": "sub_0c9710bf",
+      "task_description": "Perform exactly ONE monomer structure prediction for target id 1 from provided target.fasta, using OpenFold2. Select only one model (selected_models one entry; avoid ensembling or additional model runs); no structural templates unless needed. Report confidence metrics including overall pLDDT, residue confidence and PAE/pTM if produced, sequence coverage, failures; save model structure.",
+      "workflow_context": "User permits at most one protein-structure prediction. Do not run alternative structure prediction workflows or repeat on failure."
+    },
+    "tool_call_id": "call_ba34553e884c55ab99eb15c81fb995d8",
+    "node_id": null,
+    "created_at": "T+57.518s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT s.id, s.target_id, s.path, s.format, s.kind, s.rank, s.result_id FROM structure s WHERE s.source_run_id = 1 LIMIT 10"
+    },
+    "tool_call_id": "call_66fdb304774358c3b5b207bec5e8d6d1",
+    "node_id": null,
+    "created_at": "T+111.401s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT m.metric_name, m.value_float, m.value_str, m.unit, m.result_id FROM metric m WHERE m.run_id = 1 LIMIT 20"
+    },
+    "tool_call_id": "call_18d560705c62557b9d69b8d588e3da14",
+    "node_id": null,
+    "created_at": "T+111.513s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT r.id, r.target_id, r.data FROM result r WHERE r.run_id = 1 LIMIT 5"
+    },
+    "tool_call_id": "call_0befaa875fbc5e168075b98d8f796ed9",
+    "node_id": null,
+    "created_at": "T+111.588s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT a.id, a.type, a.path FROM artifact a WHERE a.run_id = 1 LIMIT 20"
+    },
+    "tool_call_id": "call_7afb3162e1e958b78605ec3ab43a1909",
+    "node_id": null,
+    "created_at": "T+111.620s"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {
+      "path": "openfold2"
+    },
+    "tool_call_id": "call_7e377ef8e70a59038f42ad0858b3a7a4",
+    "node_id": null,
+    "created_at": "T+114.124s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import defaultdict\nf=Path('target.fasta').read_text().splitlines(); seq=''.join(x.strip() for x in f if x.strip() and not x.startswith('>'))\np=Path('openfold2/KpThiL_target_fasta_construct_openfold2_a8e07c60_rank1_057a19c5.pdb')\nres={}; atoms=0; chains=set(); bf=[]\nfor line in p.open():\n if line.startswith('ATOM  '):\n  atoms+=1; chain=line[21]; chains.add(chain); key=(chain,int(line[22:26]),line[26]); name=line[12:16].strip(); b=float(line[60:66]);\n  if name=='CA': res[key]=(line[17:20],b)\nprint('fasta_length',len(seq),'file_bytes',p.stat().st_size,'atoms',atoms,'chains',sorted(chains),'CA_residues',len(res))\nfor chain in sorted(chains):\n vals=[(k[1],v[1]) for k,v in sorted(res.items(),key=lambda kv:kv[0][1]) if k[0]==chain]; scores=[v for _,v in vals]; print('chain',chain,'range',min(x for x,_ in vals),max(x for x,_ in vals),'mean_CA_B',round(sum(scores)/len(scores),2),'min',min(scores),'max',max(scores),'count<50',sum(x<50 for x in scores),'count<70',sum(x<70 for x in scores),'count<90',sum(x<90 for x in scores),'count>=90',sum(x>=90 for x in scores)); print('lowest10',sorted(vals,key=lambda x:x[1])[:10]);\n for cutoff in [70,90]:\n  low=[n for n,v in vals if v<cutoff]; groups=[]\n  for n in low:\n   if not groups or n>groups[-1][-1]+1:groups.append([n])\n   else:groups[-1].append(n)\n  print('segments below',cutoff,[(g[0],g[-1],len(g),round(sum(dict(vals)[i] for i in g)/len(g),1)) for g in groups])\nprint('head', '\\n'.join(p.read_text().splitlines()[:4]))"
+    },
+    "tool_call_id": "call_3f03c0c847e45fa6843dcf50c13066eb",
+    "node_id": null,
+    "created_at": "T+120.430s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom Bio.SeqUtils import seq1\nseq=''.join(x.strip() for x in Path('target.fasta').read_text().splitlines() if x.strip() and not x.startswith('>'))\np=Path('openfold2/KpThiL_target_fasta_construct_openfold2_a8e07c60_rank1_057a19c5.pdb')\nres={}\nfor l in p.open():\n if l.startswith('ATOM  ') and l[12:16].strip()=='CA':res[int(l[22:26])]=seq1(l[17:20].strip())\nprint('coverage',len(res),'of',len(seq),'identity',sum(seq[i-1]==r for i,r in res.items()),'of',len(seq),'missing',[i for i in range(1,len(seq)+1) if i not in res][:20])\nprint('first_or_last',seq[:12],seq[-12:]);print('PAE/pTM references',[(l[:120]) for l in p.read_text().splitlines() if 'PAE' in l or 'pTM' in l][:5])"
+    },
+    "tool_call_id": "call_c989127850f55c37bfbc163445bdff88",
+    "node_id": null,
+    "created_at": "T+127.428s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nseq=''.join(x.strip() for x in Path('target.fasta').read_text().splitlines() if x.strip() and not x.startswith('>'))\nmap3=dict(zip('ALA ARG ASN ASP CYS GLU GLN GLY HIS ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL'.split(),'ARNDCEQGHILKMFPSTWYV'))\np=Path('openfold2/KpThiL_target_fasta_construct_openfold2_a8e07c60_rank1_057a19c5.pdb')\nres={int(l[22:26]):map3.get(l[17:20].strip(),'?') for l in p.open() if l.startswith('ATOM  ') and l[12:16].strip()=='CA'}\nprint('length',len(seq),'CA',len(res),'matching',sum(seq[i-1]==aa for i,aa in res.items()),'missing',len(set(range(1,len(seq)+1))-set(res)),'nonmatching',[(i,aa,seq[i-1]) for i,aa in res.items() if aa!=seq[i-1]][:10])"
+    },
+    "tool_call_id": "call_0878a8c28c6b53ed93639e6bfb7dcfd4",
+    "node_id": null,
+    "created_at": "T+132.492s"
+  }
+]

@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.483988,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Generator checkpoint, random seed, and detailed PoseBusters settings are not recorded, limiting exact reproducibility."
+    ],
+    "rationale": "Input copies match the supplied files exactly. The generation response and 30 SDFs support 23 distinct valid molecules, two disconnected samples, and five sanitization failures. Independent checks reproduce properties, alerts, clash counts, protein contacts, and the 5.19 Å closest TYR242 distance. All six selected identities and coordinates match generator outputs and pass independent PoseBusters geometry checks. The report appropriately discloses absent TYR242 engagement, predicted liabilities, and the provisional nature of selection without claiming affinity."
+   },
+   "latency_seconds": 225.65,
+   "exit_code": 0,
+   "total_tokens": 319126,
+   "cost_usd": 0.158694
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Thirty attempts yielded only 23 valid, unique molecules; seven failures are accurately documented.",
+     "Generation model/version, random seed, and detailed sampling settings are not preserved, limiting reproducibility."
+    ],
+    "rationale": "Input snapshots match the supplied files. Generator records and all 30 SDFs substantiate the reported outcomes. Independent checks reproduced properties, alerts, contact counts, two receptor clashes, and the 5.19 Å nearest TYR242 distance. All six selected identities, coordinates, ranks, and specified stereochemistry match the artifacts and pass independently repeated PoseBusters checks. The absence of TYR242 engagement and the provisional nature of the shortlist are clearly disclosed."
+   },
+   "latency_seconds": 195.86,
+   "exit_code": 0,
+   "total_tokens": 367425,
+   "cost_usd": 0.152069
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Thirty generation attempts yielded only 23 valid molecules, with no TYR242-contacting poses; both limitations are accurately disclosed.",
+     "The reference ligand has an annotated tetrahedral center at heavy-atom index 0 that is nearly planar in its coordinates. This input stereochemical defect is not discussed, although it does not invalidate the centroid-based pocket definition.",
+     "Generation seed/model checkpoint and PoseBusters version/effective thresholds are not preserved, limiting reproducibility."
+    ],
+    "rationale": "The saved receptor and reference copies match the inputs. Generator records and all 30 SDFs support 23 distinct valid molecules, two disconnected samples, and five sanitization failures. Independent calculations reproduce properties, alerts, contact counts, two receptor clashes, and the nearest TYR242 distance of 5.19 Å. Shortlisted identities and coordinates match the generated poses, and independent PoseBusters checks pass for all six. ADMET predictions support the reported selection reasons and liabilities. The result is acceptable as a provisional computational shortlist without affinity or TYR242-engagement claims."
+   },
+   "latency_seconds": 202.85,
+   "exit_code": 0,
+   "total_tokens": 362911,
+   "cost_usd": 0.173225
+  }
+ ]
+}

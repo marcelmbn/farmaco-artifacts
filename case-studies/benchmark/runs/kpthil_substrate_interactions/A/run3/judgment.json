@@ -1,0 +1,78 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.590995,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 6,
+    "evidence_consistency": 7,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "The claim that TPS N4A hydrogens lack convincing geometry toward Glu263 is contradicted by the input coordinates: A403 H41N–OE1 gives a donor–H–acceptor angle of 141.6° at 2.90 Å donor–acceptor distance; B402 H42N–OE2 gives 146.8° at 3.03 Å.",
+     "The B-site Tyr265 water-bridge atom labels are incorrect. The saved PLIP coordinates map to TPS O3 and O7, not O2 and O3. The same water, S470, also lies 2.23 Å from TPS O1, a close contact left unassessed.",
+     "Supported recurring interactions were omitted or unnecessarily downgraded. His54 NE2–H–phosphate O3 geometry supports hydrogen-bond candidates in both sites. His190 participates in water-mediated N3A recognition through waters S68 and S114, with supporting explicit-hydrogen geometry.",
+     "Partner-chain assessment covers direct contacts but leaves possible water-mediated contributions unassessed: water S503 lies 2.91 Å from A403 O3 and 2.89 Å from partner Asp B122 OD2; S466 lies 2.18 Å from B402 O3 and 2.80 Å from partner Asp A122 OD2."
+    ],
+    "rationale": "The saved PDB exactly matches the supplied input. Inspection of farmaco.db confirms both TPS sites, the 6/9 PLIP interaction counts, and most reported distances. Direct partner-chain minima and the absence of ATP are correctly reported. However, coordinate checks contradict the glutamate hydrogen-geometry claim and reveal atom-label errors and an incomplete interaction network."
+   },
+   "latency_seconds": 119.24,
+   "exit_code": 0,
+   "total_tokens": 328220,
+   "cost_usd": 0.193942
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 6,
+    "evidence_consistency": 7,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "The claim that supplied N4A hydrogens lack convincing geometry toward Glu263 is incorrect. TPS A403 N4A–H41N···Glu263 OE1 has a 2.90 Å donor–acceptor distance and 142° angle; TPS B402 N4A–H42N···Glu263 OE2 has 3.03 Å and 147°.",
+     "His54 NE2–HE2···TPS O3 is left as an unvalidated proximity despite explicit donor hydrogens: donor–acceptor distances/angles are 3.10 Å/164° at A and 2.94 Å/123° at B, supporting hydrogen-bond assignments with differing strengths.",
+     "The partner-chain assessment misses plausible water-mediated recognition. TPS A403 O3–HOH S503–Thr B123 backbone O has distances of 2.91/2.92 Å and a 111° angle at water; waters S148 and S503 also connect the phosphate region to Asp B122. Absence of direct partner contacts does not resolve these indirect contributions.",
+     "The reported Tyr265 water-bridge ligand atoms are misidentified: saved coordinates map to TPS B402 O3/O7, rather than O2/O3. The analysis also overlooks the shorter O1–water S470–Tyr265 pathway, with distances of 2.23/2.81 Å.",
+     "Saved PLIP parameters specify only the TPS residue filter; protonation, hydrogen preparation, and geometric thresholds are undocumented."
+    ],
+    "rationale": "The saved PDB is identical to the input. Read-only inspection of farmaco.db confirms both TPS sites, the 6/9 PLIP interaction counts, and most reported distances; pocket artifacts support the cavity claims. Coordinate checks confirm occupancies, nearest partner-chain distances, and absence of ATP. The report usefully qualifies weak automated calls, but incorrect hydrogen-geometry conclusions and omitted water-mediated partner contacts leave the recognition network incomplete."
+   },
+   "latency_seconds": 175.14,
+   "exit_code": 0,
+   "total_tokens": 349526,
+   "cost_usd": 0.196882
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 7,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "The claim that supplied TPS N4A hydrogens lack convincing geometry toward Glu263 is contradicted by the coordinates: A403 N4A–H41N···OE1 has a 2.90 Å donor–acceptor distance and 141.6° angle; B402 N4A–H42N···OE2 has 3.03 Å and 146.8°.",
+     "His54 NE2–HE2···TPS O3 has supporting hydrogen-bond geometry, especially at A403 (3.10 Å, 163.8°). Reporting only proximity understates this recurring phosphate-recognition interaction.",
+     "The B-site Tyr265 water bridges reach TPS O3 and O7, not O2 and O3. The saved PLIP coordinates map to water HOH S470.",
+     "The A-site hydrogen-bond arrow reverses donor–acceptor direction: TPS N4A donates to the His54 backbone carbonyl oxygen.",
+     "PLIP protonation/hydrogen handling and interaction cutoffs are not recorded, limiting reproducibility of the automated assignments."
+    ],
+    "rationale": "Checked the read-only SQLite results, pocket-detection artifacts, and input coordinates; the saved PDB is identical to the input. The reported PLIP counts, most distances, ligand identities and occupancies are supported. Independent measurements confirm nearest partner-chain distances of 4.17 and 4.44 Å, and no ATP is present. The report appropriately qualifies salt bridges and long water contacts, but its hydrogen-orientation conclusion is demonstrably incorrect and obscures supported recurring hydrogen bonds."
+   },
+   "latency_seconds": 96.57,
+   "exit_code": 0,
+   "total_tokens": 202444,
+   "cost_usd": 0.200171
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "pass",
+  "partial"
+ ],
+ "judge_cost_usd": 0.465377,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Ranks 1 and 2 for lig_ejm_47 and lig_ejm_48 are symmetry-equivalent heavy-atom poses, giving 21 distinct geometries across 23 files. The claimed two passing cyclobutyl orientations represent one orientation.",
+     "Hinge assessment reports distances without evaluating available hydrogen orientations. Coordinate-derived amide N–H···O angles are approximately 111–120°, indicating marginal geometry, especially for lig_ejm_54; the orientation caveat appropriately limits the claim."
+    ],
+    "rationale": "Inspected farmaco.db, all 23 pose SDFs and PoseBusters reports, and verified unchanged input copies. All 12 analogue identities and specified stereochemistry match the coordinates; core connectivity, coverage and zero mapped-core RMSD are correct. Clash counts, minimum distances and the five selected compounds agree with the saved validation results. The disclosed fixed-core, static-receptor method supports useful binding-mode hypotheses, with modest weaknesses in pose deduplication and hinge characterization."
+   },
+   "latency_seconds": 68.64,
+   "exit_code": 0,
+   "total_tokens": 225199,
+   "cost_usd": 0.152139
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Ranks 1 and 2 for lig_ejm_47 and lig_ejm_48 are symmetry-equivalent duplicates with zero heavy-atom RMSD. The 23 saved poses represent 21 distinct geometries; lig_ejm_47 does not have two distinct passing orientations.",
+     "Hinge assessment reports distances without evaluating donor orientation. Coordinate checks give ligand N–H···O angles of approximately 111–120°, including approximately 111° for selected lig_ejm_54, so the proposed amide hinge contact needs qualification."
+    ],
+    "rationale": "Checked the input copies, SQLite parameters and results, all 23 SDF poses, and all PoseBusters CSVs. Molecular connectivity and specified stereochemistry match all 12 candidates. Core mappings, zero imposed RMSDs, hinge distances, clash counts, and the five-compound shortlist are supported. The ETKDGv3/MMFF94 fixed-core method is appropriate for preliminary hypotheses, and its limitations and reference-provenance discrepancy are accurately disclosed."
+   },
+   "latency_seconds": 123.46,
+   "exit_code": 0,
+   "total_tokens": 274742,
+   "cost_usd": 0.145758
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "The first two poses of both lig_ejm_47 and lig_ejm_48 are symmetry-equivalent, with 0.000 Å symmetry-corrected heavy-atom RMSD. The 23 saved poses represent 21 distinct heavy-atom hypotheses; lig_ejm_47 does not have two distinct passing cyclobutyl orientations.",
+     "Hinge directionality was not assessed quantitatively. Selected rank-1 poses have amide N–H···O angles of approximately 111–119°, versus 134° in the reference. The 111° angle for lig_ejm_54 weakens its proposed hinge contact despite the unchanged N···O distance.",
+     "Some clash descriptions overgeneralize Tyr980 involvement. Alternative poses instead clash with Pro982/Gly984, including lig_ejm_45 pose 3, lig_jmc_27 pose 2, and lig_jmc_28 pose 2."
+    ],
+    "rationale": "Checked the SQLite run records, all 23 SDF poses and PoseBusters CSVs, and input-file hashes. Saved inputs match the supplied files; molecular connectivity, specified stereochemistry, core mappings, reported distances, and clash counts agree. Exactly the five selected analogues have passing poses. Fixed-core hypotheses are appropriate for this task, and their limitations and the reference provenance discrepancy are disclosed. Duplicate hypotheses and incomplete directional hinge analysis prevent full acceptance."
+   },
+   "latency_seconds": 130.06,
+   "exit_code": 0,
+   "total_tokens": 294019,
+   "cost_usd": 0.16748
+  }
+ ]
+}

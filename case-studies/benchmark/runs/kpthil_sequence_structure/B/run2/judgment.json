@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.265326,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "MSA depth is omitted from the final response. The saved A3M contains 202 entries: 200 homolog sequences and two query copies. msa_cache.db records n_sequences=200; any subsequent filtering or subsampling is undocumented."
+    ],
+    "rationale": "The saved prediction JSON reports one successful structure. The PDB exactly matches all 315 input residues, with plausible backbone geometry, consistent chirality, and no severe nonadjacent heavy-atom clashes. Recomputed confidence statistics and poorly supported regions agree with the response. The cautious recommendation for exploratory pocket analysis appropriately distinguishes local structural confidence from validated substrate-binding geometry."
+   },
+   "latency_seconds": 86.03,
+   "exit_code": 0,
+   "total_tokens": 84250,
+   "cost_usd": 0.08247
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth was omitted from the report. The saved A3M contains 200 homolog sequences plus two identical query records (202 total); msa_cache.db records n_sequences=200. The prediction metadata does not specify the number retained after preprocessing."
+    ],
+    "rationale": "The saved JSON records one successful prediction, with no failure recorded. The PDB exactly matches all 315 input residues. Recomputed pLDDT statistics and poorly supported regions agree with the response, and basic coordinate checks show plausible connectivity and stereochemistry without severe clashes. The cautious assessment of exploratory pocket-analysis usefulness is scientifically appropriate. The principal deficiency is the missing alignment-depth report."
+   },
+   "latency_seconds": 86.55,
+   "exit_code": 0,
+   "total_tokens": 108045,
+   "cost_usd": 0.09018
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth was not reported. The saved A3M contains 200 homolog rows plus two identical query rows (201 distinct aligned sequences), while msa_cache.db records n_sequences=200. Any filtering or subsampling during inference is undocumented."
+    ],
+    "rationale": "The PDB exactly matches all 315 input residues. Recomputed confidence statistics and every reported low-confidence region agree with the response. Coordinate checks found complete backbone atoms, consistent amino-acid chirality, and no severe nonadjacent clashes. The JSON records one successful structure, with no saved failure. The cautious assessment of exploratory pocket usefulness is reasonable, but the required alignment-depth reporting is missing."
+   },
+   "latency_seconds": 78.49,
+   "exit_code": 0,
+   "total_tokens": 91579,
+   "cost_usd": 0.092676
+  }
+ ]
+}

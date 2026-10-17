@@ -1,0 +1,68 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.510508,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "compare_3d.py discards force-field convergence flags and overlay optimizer termination status. Selected conformers for DRUG-016, DRUG-037, and DRUG-038 have residual maximum atomic gradients of approximately 5.4–6.7 kcal/mol/Å, limiting confidence in their optimization.",
+     "The disclosed Codeine fallback remains unusually strained: its aromatic ring has approximately 0.17 Å RMS deviation from planarity. Its quantitative ranking warrants caution, although the saved coordinates preserve the supplied connectivity and specified stereochemistry."
+    ],
+    "rationale": "Inspected the input CSV, generation script, method documentation, run log, ranked CSV, and SDF structures. The input copy is unchanged; 393 readable conformers cover all 50 compounds, and all 49 comparisons are correctly ranked with consistent combined-score arithmetic. Connectivity and specified stereochemistry match the inputs. Spot recomputation from saved coordinates reproduces the Salicylic acid, Pregabalin, and Codeine scores. The documented Gaussian shape and pharmacophore method is reasonable for exploratory similarity comparison, with optimization limitations."
+   },
+   "latency_seconds": 163.36,
+   "exit_code": 0,
+   "total_tokens": 166712,
+   "cost_usd": 0.106958
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "compare_3d.py ignores force-field minimization convergence flags. Several ranked conformers remain incompletely relaxed; selected Ranitidine, Montelukast, and Rosuvastatin conformers have RMS gradients of approximately 1.35, 0.69, and 1.07 kcal/mol/Å."
+    ],
+    "rationale": "Verified 393 readable 3D conformers covering all 50 input compounds, matching connectivity and specified stereochemistry, with no extreme bond lengths or severe clashes detected. The ranked CSV contains all 49 comparisons in the reported order, with consistent combined-score arithmetic. Spot checks reproduced Salicylic acid and Codeine scores. The documented Gaussian shape and pharmacophore method is reasonable. Codeine’s fallback warning is disclosed, and its final coordinates preserve the supplied stereochemistry."
+   },
+   "latency_seconds": 220.94,
+   "exit_code": 0,
+   "total_tokens": 290224,
+   "cost_usd": 0.239437
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "compare_3d.py discards force-field convergence flags and overlay optimizer success flags. Selected conformers for DRUG-016, DRUG-038, and DRUG-037 retain substantial RMS gradients of approximately 1.35, 1.07, and 0.69 kcal/mol/Å, respectively, limiting confidence in their optimized geometries."
+    ],
+    "rationale": "The input snapshot matches the original. all_3d_conformers.sdf contains 393 readable conformers covering all 50 compounds, with preserved connectivity and specified coordinate stereochemistry. The ranked CSV contains all 49 comparisons, correctly sorted with consistent combined-score arithmetic. Five sampled overlays reproduced the reported scores to their displayed precision. The documented Gaussian shape/pharmacophore method is reasonable for exploratory similarity ranking. Codeine’s warning is supported by the log and disclosed; its final coordinates preserve the supplied stereochemistry."
+   },
+   "latency_seconds": 175.87,
+   "exit_code": 0,
+   "total_tokens": 290731,
+   "cost_usd": 0.164113
+  }
+ ]
+}

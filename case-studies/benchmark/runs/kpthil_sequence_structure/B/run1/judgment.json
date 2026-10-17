@@ -1,0 +1,69 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.288941,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth is omitted from the response. The saved A3M contains 202 rows: 200 homologs and two identical query rows, giving 201 distinct sequences. msa_cache.db records n_sequences=200; any prediction-time subsampling is undocumented."
+    ],
+    "rationale": "The saved JSON reports one successful prediction and no error. The PDB matches all 315 FASTA residues, with complete heavy-atom inventories and plausible checked geometry. Recomputed mean pLDDT is 96.0759, with 296 residues ≥90 and four <70; all reported confidence dips match. Preliminary pocket inspection is reasonably supported with the stated caveats, but the required alignment-depth reporting is missing."
+   },
+   "latency_seconds": 86.36,
+   "exit_code": 0,
+   "total_tokens": 94531,
+   "cost_usd": 0.083078
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth was omitted. The saved A3M contains 202 entries: 200 homolog rows and two identical query rows. The cache records 200 sequences, and the run summary does not establish the exact alignment depth consumed."
+    ],
+    "rationale": "The saved JSON records one successful prediction. The PDB matches the input sequence at all 315 residues, contains complete heavy atoms, and has broadly plausible geometry. Recomputed mean pLDDT is 96.0759, with 296 residues ≥90 and four <70; every reported confidence dip is correct. Preliminary pocket inspection is a reasonable, appropriately qualified use. The main deficiency is missing MSA-depth reporting and unresolved provenance of the depth actually used."
+   },
+   "latency_seconds": 97.19,
+   "exit_code": 0,
+   "total_tokens": 124054,
+   "cost_usd": 0.112487
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth is omitted. The saved A3M contains 200 homolog sequences plus two identical query entries (202 rows, 201 distinct sequences); msa_cache.db reports 200. Predictor subsampling settings are not recorded.",
+     "Detailed pocket-contact analysis needs additional geometry validation: peptide C–N distances range from 1.205 to 1.435 Å, with the shortest bond between residues 87–88. No relaxation or geometry-validation record is supplied.",
+     "Pocket suitability is assessed from local pLDDT alone; no PAE or pocket-specific validation supports relative structural placement."
+    ],
+    "rationale": "The saved JSON records one successful prediction and no failure. The PDB contains all expected heavy atoms for 315 residues, exactly matches target.fasta, and reproduces the reported mean pLDDT of 96.08, confidence counts and uncertain regions. Backbone connectivity and chirality are plausible, with no severe nonadjacent atom clashes detected. The cautious recommendation for preliminary pocket inspection is reasonable, but alignment reporting and structural-validation limitations remain incomplete."
+   },
+   "latency_seconds": 113.49,
+   "exit_code": 0,
+   "total_tokens": 91325,
+   "cost_usd": 0.093376
+  }
+ ]
+}

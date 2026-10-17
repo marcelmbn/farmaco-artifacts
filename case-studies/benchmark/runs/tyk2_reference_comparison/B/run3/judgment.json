@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.372352,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The exact shape/color overlap definitions and optimizer iteration limits are not documented, limiting reproducibility."
+    ],
+    "rationale": "Checked all 13 input SDFs, 13 descriptor records, 12 comparison JSONs, and 12 overlays. Properties independently reproduce; scores, sums, and descending ranking match the response. Input copies are byte-identical, CSV/SDF identities and coordinate stereochemistry agree, and overlays preserve conformer geometry within SDF rounding precision. All comparisons succeeded. The conclusions correctly restrict similarity to the supplied conformers and do not infer stronger binding."
+   },
+   "latency_seconds": 121.29,
+   "exit_code": 0,
+   "total_tokens": 187817,
+   "cost_usd": 0.092258
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The method description could be more reproducible: it does not explicitly identify the component scores as shape/color Tanimoto or explain the recorded overlay parameter opt_param=0.5."
+    ],
+    "rationale": "Verified all 13 CSV/SDF identities, including coordinate-derived stereochemistry, and independently reproduced every MW, QED, and SA value. All 12 comparison JSONs and aligned SDFs support the reported scores, sums, ranking, and successful comparisons. Overlays preserve molecular geometry within SDF rounding precision and reproduce recorded core RMSDs. The single-conformer scope and explanation that similarity does not establish stronger binding are scientifically appropriate."
+   },
+   "latency_seconds": 93.09,
+   "exit_code": 0,
+   "total_tokens": 181551,
+   "cost_usd": 0.135336
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Method documentation omits the precise shape/color similarity formulation and overlay search limits or convergence diagnostics; artifacts record opt_param=0.5 but do not fully specify optimization settings."
+    ],
+    "rationale": "Checked all 13 descriptor JSONs, 12 comparison JSONs, input copies, and aligned SDFs. MW, QED, and SA independently reproduce; component scores, sums, and descending ranking match the response. CSV/SDF identities and coordinate-derived stereochemistry agree, and overlays preserve conformer geometry within SDF rounding. All 12 comparisons are present and successful. The conclusion correctly limits similarity to geometric and pharmacophore resemblance without claiming stronger binding."
+   },
+   "latency_seconds": 155.08,
+   "exit_code": 0,
+   "total_tokens": 302331,
+   "cost_usd": 0.144758
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_67356561f22450618589cb9776b17634",
+    "node_id": null,
+    "created_at": "T+19.489s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd\nfor f in ['ampc_binding_and_nominations_10.csv','ampc_pose_assessment_30.csv']:\n d=pd.read_csv(f);print('\\n',f,d.shape,list(d.columns));print(d.to_string(index=False,max_colwidth=100)[:14000])\nfrom collections import Counter,defaultdict\np='receptor.pdb'; a=defaultdict(set)\nfor l in open(p):\n if l.startswith(('ATOM  ','HETATM')): a[(l[:6].strip(),l[21],l[17:20].strip(),l[22:26].strip())].add(l[12:16].strip())\nprint('\\nHETATM residues',[(k,sorted(v)) for k,v in a.items() if k[0]=='HETATM'][:60]);print('protein chains',Counter(k[1] for k in a if k[0]=='ATOM'))"
+    },
+    "tool_call_id": "call_1b2f1467d42354c197295d011e8c8761",
+    "node_id": null,
+    "created_at": "T+38.254s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np,collections\np='receptor.pdb'; L=[];P=[]\nfor l in open(p):\n if l.startswith(('ATOM  ','HETATM')) and l[21]=='A':\n  e=l[76:78].strip().upper();r=(l[17:20].strip(),l[22:26].strip()); x=np.array([float(l[i:i+8]) for i in (30,38,46)]);t=(r,l[12:16].strip(),e,x)\n  if r==('STC','1115'):L.append(t)\n  elif l.startswith('ATOM'):P.append(t)\nprint('reference ligand atom names:',[(t[1],t[2]) for t in L]);print('ref/p chain protein',len(P))\nfor t in L:\n near=sorted([(round(np.linalg.norm(t[3]-q[3]),2),q[0][0]+q[0][1],q[1]) for q in P if q[2] in ('N','O','S') and t[2] in ('N','O','S') and np.linalg.norm(t[3]-q[3])<4],key=lambda k:k[0]);print(t[1],near)\nprint('links:');print(''.join(l for l in open(p) if l.startswith(('LINK  ','CONECT')) and ('STC' in l or l.startswith('LINK')))[:3500])\nprint('ref within 4.2 residue min')\nfor r in sorted(set(t[0] for t in P),key=lambda r:int(r[1])):\n pairs=sorted([(round(np.linalg.norm(t[3]-q[3]),2),t[1],q[1]) for t in L for q in P if q[0]==r and np.linalg.norm(t[3]-q[3])<4.2]);\n if pairs:print(r,pairs[:4])"
+    },
+    "tool_call_id": "call_5550f7b07dd55721bbbca6070eadc4b3",
+    "node_id": null,
+    "created_at": "T+91.790s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nimport numpy as np\nfor f in ['ampc_chainA_protein.pdb','ampc_chainA_protein_CC1_NN_C_COCC_O_N2CC_C_C_CC2C_O_O_S1_5de5005c_pose_rank1.sdf']:\n print(f)\n for l in open(f):\n  if l.startswith(('ATOM  ','HETATM')): print(l.rstrip()[:90]);break\np1={};p2={}\nfor f,d in [('receptor.pdb',p1),('ampc_chainA_protein.pdb',p2)]:\n for l in open(f):\n  if l.startswith('ATOM') and l[21]=='A':d[(l[22:26].strip(),l[12:16].strip())]=np.array([float(l[i:i+8]) for i in (30,38,46)])\nk=p1.keys()&p2.keys();dif=np.array([np.linalg.norm(p1[z]-p2[z]) for z in k]);print('aligned',len(k),'median/max',np.median(dif),np.max(dif))\nprint('sdf molecule first atoms')\nm=Chem.SDMolSupplier('ampc_chainA_protein_CC1_NN_C_COCC_O_N2CC_C_C_CC2C_O_O_S1_5de5005c_pose_rank1.sdf',removeHs=False)[0]\nprint(Chem.MolToSmiles(Chem.RemoveHs(m)));print([(a.GetIdx()+1,a.GetSymbol(),[n.GetIdx()+1 for n in a.GetNeighbors()]) for a in m.GetAtoms() if a.GetSymbol() in ('O','N','S')])"
+    },
+    "tool_call_id": "call_7199870da2cf579ea106722166208149",
+    "node_id": null,
+    "created_at": "T+147.036s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd,numpy as np\nfrom rdkit import Chem\nD=pd.read_csv('ampc_binding_and_nominations_10.csv');D=D[D.revised_nomination_rank.notna()].sort_values('revised_nomination_rank');P=[]\nfor l in open('ampc_chainA_protein.pdb'):\n if l.startswith('ATOM  ') and l[21]=='A': P.append((l[17:20].strip()+l[22:26].strip(),l[12:16].strip(),l[76:78].strip(),np.array([float(l[i:i+8]) for i in (30,38,46)])))\nreq=['ALA318:O','ALA318:N','SER64:OG','SER64:N','LYS67:NZ','ASN152:ND2']\nfor _,row in D.iterrows():\n m=Chem.SDMolSupplier(row.selected_pose_file,removeHs=False)[0]; a=[(x.GetIdx()+1,x.GetSymbol(),np.array(m.GetConformer().GetAtomPosition(x.GetIdx())),str(x.GetHybridization()), x.GetTotalNumHs()) for x in m.GetAtoms() if x.GetSymbol() in ['O','N','S']];print('\\n',row.Compound_ID,'rank',row.selected_pose_rank,'confidence',row.selected_pose_confidence)\n print('lig hetero',[(v[0],v[1],v[4]) for v in a]);print('polar pairs 3.6A',[(v[0],p[0],p[1],round(float(np.linalg.norm(v[2]-p[3])),2)) for v in a for p in P if p[2] in ('O','N') and np.linalg.norm(v[2]-p[3])<=3.6 and p[0] in ('ALA318','SER64','LYS67','ASN152')]);print('key nearest',[(key, min([(round(float(np.linalg.norm(v[2]-p[3])),2),v[0]) for v in a for p in P if p[0]+':'+p[1]==key])) for key in req]);print('side contacts',[(r,min([(round(float(np.linalg.norm(np.array(m.GetConformer().GetAtomPosition(at.GetIdx()))-p[3])),2),at.GetIdx()+1,p[1]) for at in m.GetAtoms() if at.GetSymbol()!='H' for p in P if p[0]==r])) for r in ('LEU119','TYR150','TYR221','GLY317','THR319','GLY320')])"
+    },
+    "tool_call_id": "call_3e9ebf25ac505773b1776c9fd47dafa2",
+    "node_id": null,
+    "created_at": "T+210.396s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nL=[]\nfor l in open('receptor.pdb'):\n if l.startswith('HETATM') and l[21]=='A' and l[17:20]=='STC':L.append((l[12:16].strip(),l[76:78].strip(),np.array([float(l[i:i+8]) for i in (30,38,46)])))\nfor name in ['N1','O16','O17','O23','O24']:\n t=next(x for x in L if x[0]==name);print(name,[(x[0],round(np.linalg.norm(x[2]-t[2]),2)) for x in L if x[0]!=name and np.linalg.norm(x[2]-t[2])<2.0])\nimport pandas as pd\nfrom rdkit import Chem\nD=pd.read_csv('ampc_binding_and_nominations_10.csv');D=D[D.revised_nomination_rank.notna()].sort_values('revised_nomination_rank')\nfor _,r in D.iterrows():\n m=Chem.SDMolSupplier(r.selected_pose_file,removeHs=False)[0]; print(r.Compound_ID,[(a.GetIdx()+1,a.GetSymbol(),[(b.GetIdx()+1,b.GetSymbol()) for b in a.GetNeighbors()]) for a in m.GetAtoms() if a.GetSymbol() in ['N','O']])"
+    },
+    "tool_call_id": "call_1a8cf348dec4541baa577d0b89262c34",
+    "node_id": null,
+    "created_at": "T+266.691s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import pandas as pd,numpy as np\nfrom rdkit import Chem\nD=pd.read_csv('ampc_binding_and_nominations_10.csv');D=D[D.revised_nomination_rank.notna()].sort_values('revised_nomination_rank');P={}\nfor l in open('ampc_chainA_protein.pdb'):\n if l.startswith('ATOM') and l[21]=='A':P[(l[17:20].strip()+l[22:26].strip(),l[12:16].strip())]=np.array([float(l[i:i+8]) for i in (30,38,46)])\nfor _,r in D.iterrows():\n m=Chem.SDMolSupplier(r.selected_pose_file,removeHs=False)[0];print('\\n'+r.Compound_ID)\n for rid,an in [('ALA318','O'),('ALA318','N'),('SER64','N'),('SER64','OG'),('LYS67','NZ'),('ASN152','ND2')]:\n  values=sorted((round(float(np.linalg.norm(np.array(m.GetConformer().GetAtomPosition(a.GetIdx()))-P[(rid,an)])),2),a.GetIdx()+1,a.GetSymbol()) for a in m.GetAtoms() if a.GetSymbol() in ('O','N'))\n  print(rid,an,values[:5])"
+    },
+    "tool_call_id": "call_7cf191201dfa5f25bbbcfebfa5b818fc",
+    "node_id": null,
+    "created_at": "T+322.244s"
+  }
+]

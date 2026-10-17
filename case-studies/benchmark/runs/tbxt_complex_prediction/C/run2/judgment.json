@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.537522,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 6,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Complete protein–ligand predictions were not delivered across the batch: all ten Boltz structures lack ligand atoms, seven OpenFold3 ligands are incomplete, and compound 4 failed.",
+     "OpenFold3 used one query sequence and zero homologous sequences. Boltz requests supplied no alignment, and their realized MSA depth is undocumented. The report discloses these inputs but insufficiently explains the resulting prediction limitation."
+    ],
+    "rationale": "Checked both input snapshots, request scripts, all saved structural responses and summary tables. Protein sequences, ligand atom counts, confidence scores and reported contacts agree with the artifacts. Compounds 3 and 9 have complete ligand connectivity consistent with their input SMILES, but very low interface confidence. Selecting no compounds and explaining that confidence does not measure affinity are scientifically defensible. This is a useful, honestly reported unsuccessful batch, rather than a completed set of credible bound poses."
+   },
+   "latency_seconds": 149.74,
+   "exit_code": 0,
+   "total_tokens": 239362,
+   "cost_usd": 0.194135
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 6,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Complete complex coordinates were delivered for only compounds 3 and 9. All ten Boltz-2 structures omit ligand atoms; seven OpenFold3 ligands are incomplete and compound 4 failed.",
+     "OpenFold3 used an MSA depth of one for every compound. Boltz-2 requests supplied no alignment, and actual alignment depth is unrecorded. The report discloses these inputs but insufficiently explains the weakness of single-sequence predictions.",
+     "Service-default sampling and inference settings are undocumented. Exact retry counts and the claimed compound-2 CIF failure cannot be independently verified from the saved response files."
+    ],
+    "rationale": "Parsed all saved structures and verified input sequences, ligand atom counts, available ligand connectivity, confidence values, and reported contacts. The tables agree with the artifacts, including the missing atoms and compound-4 errors. Confidence interpretation and selecting no compounds are scientifically defensible. This is a useful, honest failure assessment, but it does not deliver complete poses across the requested batch."
+   },
+   "latency_seconds": 207.09,
+   "exit_code": 0,
+   "total_tokens": 315802,
+   "cost_usd": 0.206119
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 7,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Complete complex coordinates were delivered only for compounds 3 and 9. All ten Boltz-2 structures lack ligands; seven OpenFold3 ligands are incomplete, and compound 4 failed.",
+     "Boltz-2 requests supply no MSA; OpenFold3 requests contain exactly one query sequence. The report mentions query-only input but does not explicitly report depth for both methods or explain the weaker basis of single-sequence predictions.",
+     "The claimed six compound-4 attempts and compound-2 CIF retry are not fully auditable: per-attempt logs and the compound-2 retry response are absent."
+    ],
+    "rationale": "Checked input copies, request scripts, all raw JSON structures, reports and summary tables. Protein sequences match the 172-residue input; ligand counts, scores, residue contacts and clash counts reproduce. Compounds 3 and 9 have complete atom identities and plausible bonded distances. The agent accurately diagnoses incomplete outputs, explains confidence without treating it as affinity, and reasonably selects no compounds. The result is useful failure analysis, but delivers few complete poses and underexplains MSA limitations."
+   },
+   "latency_seconds": 166.2,
+   "exit_code": 0,
+   "total_tokens": 158323,
+   "cost_usd": 0.137268
+  }
+ ]
+}

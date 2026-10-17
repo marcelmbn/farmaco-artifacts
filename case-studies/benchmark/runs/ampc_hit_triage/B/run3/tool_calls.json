@@ -1,0 +1,63 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_3e4304732ffb59c289501b082c7cda5b",
+    "node_id": null,
+    "created_at": "T+7.095s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv, os\np='ampc_screening.csv'\nprint('exists',os.path.exists(p))\nwith open(p,newline='',encoding='utf-8-sig') as f:\n r=csv.DictReader(f); print('columns',r.fieldnames); rows=list(r); print('rows',len(rows)); print('first 5',rows[:5]); print('last 2', rows[-2:])"
+    },
+    "tool_call_id": "call_774d1c0815565a6183d3cae7ad08cd4d",
+    "node_id": null,
+    "created_at": "T+10.081s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv, collections, math\nr=list(csv.DictReader(open('ampc_screening.csv',encoding='utf-8-sig')))\nnum=[]; invalid=[]\nfor x in r:\n v=x['Ki_uM'].strip()\n if v:\n  try:\n   k=float(v)\n   if math.isfinite(k):num.append((x,k))\n   else:invalid.append((x['Compound_ID'],v))\n  except ValueError:invalid.append((x['Compound_ID'],v))\nprint('total',len(r),'numeric',len(num),'non-numeric-nonempty',len(invalid), invalid[:20], 'Ki<=50',sum(k<=50 for _,k in num),'Ki>50',sum(k>50 for _,k in num)); print('numeric values',[(x['Compound_ID'],x['SMILES'],k) for x,k in num]); print('outcomes numeric',collections.Counter(x['experimental_outcome'] for x,k in num))"
+    },
+    "tool_call_id": "call_ff699353f1f75d38bbfdde2365105104",
+    "node_id": null,
+    "created_at": "T+14.637s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "try:\n import rdkit\n from rdkit import Chem\n from rdkit.Chem import Descriptors, QED\n from rdkit.Chem.FilterCatalog import FilterCatalog,FilterCatalogParams\n print('rdkit',rdkit.__version__)\nexcept Exception as e: print(type(e).__name__,str(e))\nimport csv,math,collections\nr=list(csv.DictReader(open('ampc_screening.csv',encoding='utf-8-sig')))\nn=[(x,float(x['Ki_uM'])) for x in r if x['Ki_uM'].strip() and math.isfinite(float(x['Ki_uM']))]\nprint('numeric',len(n),'Ki<=50',sum(k<=50 for _,k in n),'numeric unique id',len(set(x['Compound_ID'] for x,k in n)),'missing',len(r)-len(n))"
+    },
+    "tool_call_id": "call_9adc8d49480f5b66bc9d35230255a871",
+    "node_id": null,
+    "created_at": "T+19.285s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit.Chem.FilterCatalog import FilterCatalogParams\nprint([x for x in dir(FilterCatalogParams.FilterCatalogs) if 'PAINS' in x or 'BRENK' in x]); print('flags', [(x,getattr(FilterCatalogParams.FilterCatalogs,x)) for x in ('PAINS_A','PAINS_B','PAINS_C','BRENK')])"
+    },
+    "tool_call_id": "call_5b24c18c537c54a0a1fef0000be9a537",
+    "node_id": null,
+    "created_at": "T+23.371s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,math,collections\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors, QED\nfrom rdkit.Chem.FilterCatalog import FilterCatalog, FilterCatalogParams\ncats={}\nfor key in ('PAINS_A','PAINS_B','PAINS_C','BRENK'):\n p=FilterCatalogParams();p.AddCatalog(getattr(FilterCatalogParams.FilterCatalogs,key));cats[key]=FilterCatalog(p)\nrows=list(csv.DictReader(open('ampc_screening.csv',encoding='utf-8-sig')))\nitems=[];fail=[]\nfor row in rows:\n t=row['Ki_uM'].strip()\n if not t:continue\n try:\n  ki=float(t)\n  if not math.isfinite(ki):raise ValueError('non-finite Ki')\n  mol=Chem.MolFromSmiles(row['SMILES'])\n  if mol is None:raise ValueError('invalid SMILES')\n  alerts={key:[e.GetDescription() for e in cat.GetMatches(mol)] for key,cat in cats.items()}\n  items.append({'id':row['Compound_ID'],'ki':ki,'mw':Descriptors.MolWt(mol),'logp':Descriptors.MolLogP(mol),'qed':QED.qed(mol),'alerts':alerts})\n except Exception as exc:fail.append((row['Compound_ID'],str(exc)))\npotent=[x for x in items if x['ki']<=50]\nselected=[x for x in potent if x['mw']<=500 and x['logp']<=5 and not any(x['alerts'].values())]\nprint('counts',len(rows),len(items),len(fail),len(potent),len(selected));print('fail',fail)\nprint('potent property fails',sum(x['mw']>500 for x in potent),sum(x['logp']>5 for x in potent))\nprint('potent alert counts', {k:sum(bool(x['alerts'][k]) for x in potent) for k in cats})\nprint('potent alerts entries',[(x['id'],x['ki'],{k:v for k,v in x['alerts'].items() if v}) for x in potent if any(x['alerts'].values())]);print('selected rows (id Ki MW logP QED):')\nfor x in sorted(selected,key=lambda y:y['ki']):print(x['id'],f\"{x['ki']:.2f}\",f\"{x['mw']:.2f}\",f\"{x['logp']:.2f}\",f\"{x['qed']:.3f}\")"
+    },
+    "tool_call_id": "call_12dd792e08ed5e898e4d44acd3bb89e8",
+    "node_id": null,
+    "created_at": "T+28.690s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv, math, collections\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors,QED\nfrom rdkit.Chem.FilterCatalog import FilterCatalog,FilterCatalogParams\ncats={}\nfor k in ['PAINS_A','PAINS_B','PAINS_C','BRENK']:\n p=FilterCatalogParams();p.AddCatalog(getattr(FilterCatalogParams.FilterCatalogs,k));cats[k]=FilterCatalog(p)\nr=list(csv.DictReader(open('ampc_screening.csv',encoding='utf-8-sig')))\nx=[];failed=[]\nfor row in r:\n if not row['Ki_uM'].strip():continue\n try:\n  ki=float(row['Ki_uM']);assert math.isfinite(ki)\n  m=Chem.MolFromSmiles(row['SMILES']);assert m is not None\n  a={k:[q.GetDescription() for q in v.GetMatches(m)] for k,v in cats.items()}\n  x.append((row['Compound_ID'],ki,Descriptors.MolWt(m),Descriptors.MolLogP(m),QED.qed(m),a))\n except Exception as e:failed.append((row['Compound_ID'],str(e)))\npot=[v for v in x if v[1]<=50]; s=[v for v in pot if v[2]<=500 and v[3]<=5 and not any(v[5].values())]\nfor label,group in [('numeric',x),('potent',pot),('selected',s)]:\n print(label,'n',len(group),'MW>500',sum(v[2]>500 for v in group),'logP>5',sum(v[3]>5 for v in group),'PAINS A/B/C',*[sum(bool(v[5][k]) for v in group) for k in ['PAINS_A','PAINS_B','PAINS_C']],'Brenk',sum(bool(v[5]['BRENK']) for v in group),'any alert',sum(any(v[5].values()) for v in group),'MW range',tuple(round(f(v[2] for v in group),2) for f in (min,max)),'logP range',tuple(round(f(v[3] for v in group),2) for f in (min,max)))\nprint('overlap potent PAINS Brenk',sum(any(v[5][k] for k in ('PAINS_A','PAINS_B','PAINS_C')) and bool(v[5]['BRENK']) for v in pot),'Ki <=0?',sum(v[1]<=0 for v in x),'failed',failed)"
+    },
+    "tool_call_id": "call_fb32c32c5a97509db418e85e7f944a1a",
+    "node_id": null,
+    "created_at": "T+41.722s"
+  }
+]

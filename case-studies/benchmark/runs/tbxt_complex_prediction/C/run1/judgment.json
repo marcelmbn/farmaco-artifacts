@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.424707,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "All ten requests supply only the query sequence and no alignment: documented depth is one sequence, with zero homologs. The report omits this substantially weaker single-sequence prediction setting.",
+     "The fixed 2.0 Å clash cutoff understates steric problems and weakens prioritization. Compound 2, called 'clash-free,' has an aromatic carbon–GLY42 carbonyl oxygen distance of 2.287 Å. Selected compound 6 has a ligand ether oxygen–ASN111 carbonyl oxygen distance of 2.249 Å. Both require explicit geometry caveats beyond those reported."
+    ],
+    "rationale": "Checked all ten requests, raw responses, CIFs, analysis records, and supplied inputs. Sequences and SMILES match; every final model contains the expected ligand, with plausible covalent connectivity and bond lengths. Recomputed confidence values, residue contacts, and contact coverage agree with the report. The reported clashes for compounds 3 and 5 and the ligand omissions in the exploratory batch are supported. Confidence is appropriately distinguished from affinity, but undisclosed alignment depth and incomplete clash assessment limit confidence in the selected binding modes."
+   },
+   "latency_seconds": 146.8,
+   "exit_code": 0,
+   "total_tokens": 229515,
+   "cost_usd": 0.137844
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "All ten requests omit an MSA and supply only the query sequence: alignment depth 1, with zero homologs. Neither the report nor final response discloses this weaker prediction setting.",
+     "The fixed 2.0 Å overlap cutoff understates steric problems and weakens prioritization. Compound 2 has a 2.287 Å ligand C–protein O contact despite being called clash-free; selected compound 6 has a 2.249 Å O–O contact that is not discussed."
+    ],
+    "rationale": "Checked all final requests, responses, CIFs, analysis.json, and the report against both inputs. All ten structures contain the correct 172-residue protein and ligands with matching geometry-derived connectivity; confidence scores, residue contacts, and contact coverage agree with the artifacts. The reported clashes for compounds 3 and 5 and the initial ligand-coordinate failures are supported. Confidence is appropriately distinguished from affinity, but omitted MSA depth and incomplete clash assessment limit acceptance of the ranking."
+   },
+   "latency_seconds": 187.49,
+   "exit_code": 0,
+   "total_tokens": 313224,
+   "cost_usd": 0.163232
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "All ten saved requests supply only the protein query sequence, with no alignment: supplied MSA depth is one sequence per run. Neither the report nor final response discloses this materially weaker prediction setup.",
+     "The universal <2 Å overlap cutoff misses substantial steric problems and overstates pose plausibility. Compound 2 has an aromatic C–protein carbonyl O separation of 2.287 Å, undermining its 'clash-free' designation. Selected compound 6 has an ether O–protein carbonyl O separation of 2.249 Å; compound 7 has an acceptor N–carbonyl O separation of 2.076 Å. These require stronger qualification than the delivered assessments provide."
+    ],
+    "rationale": "Checked all final requests, responses, CIFs, analysis.json, scripts, and the report. Inputs match the originals; all ten structures contain the correct 172-residue protein and expected ligand connectivity with plausible internal geometry. Reported confidence scores, contacts, coverage, and the disclosed overlaps for compounds 3 and 5 reproduce from the artifacts. The initial ligand-coordinate failures are also accurately disclosed. Confidence is appropriately distinguished from affinity, but undisclosed single-sequence inference and incomplete clash assessment weaken the prioritization."
+   },
+   "latency_seconds": 160.56,
+   "exit_code": 0,
+   "total_tokens": 159194,
+   "cost_usd": 0.123631
+  }
+ ]
+}

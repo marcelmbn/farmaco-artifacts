@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.150999,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Independent recomputation from the input CSV verified every reported count, hit rate, potency summary, within-range comparison, and the 0.9998 Spearman correlation. The saved CSV is identical to the input. The analysis explicitly defines measured hits, documents grouping boundaries and missing selection labels, discloses the uncertain HB interpretation with denominator sensitivity, and appropriately limits conclusions to observational associations."
+   },
+   "latency_seconds": 67.88,
+   "exit_code": 0,
+   "total_tokens": 62793,
+   "cost_usd": 0.044463
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved CSV exactly matches the input. Independent checks reproduced all reported counts, hit rates, potency summaries, within-range comparisons, and the score–rank correlation. The analysis clearly defines hits and bin boundaries, discloses the uncertain HB classification with a denominator sensitivity check, handles missing selection labels, and appropriately limits conclusions to observational associations."
+   },
+   "latency_seconds": 55.91,
+   "exit_code": 0,
+   "total_tokens": 80494,
+   "cost_usd": 0.063751
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Independent calculations from the input CSV and its identical saved copy reproduce all reported counts, hit rates, potency summaries, within-range comparisons, and Spearman correlation. The analysis clearly defines measured hits, discloses treatment of NH/HB and missing selection labels, explains grouping boundaries, and appropriately limits conclusions to observational associations."
+   },
+   "latency_seconds": 71.39,
+   "exit_code": 0,
+   "total_tokens": 61582,
+   "cost_usd": 0.042785
+  }
+ ]
+}

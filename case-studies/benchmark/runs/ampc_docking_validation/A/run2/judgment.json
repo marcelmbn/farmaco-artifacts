@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.708925,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "DiffDock returned three per-pose confidence scores for every compound, contradicting the statement that confidence was not assigned separately to poses. Forty available scores were omitted. Z6615022373's passing rank-3 pose scores 0.085, whereas the highlighted 0.504 belongs to its clashing rank-1 pose.",
+     "PLIP contacts were insufficiently checked against ligand chemistry. For example, Z6615022396's neutral ester is labeled a carboxylate forming Lys67/Lys315 salt bridges. Passing poses of Z6615022408 and Z6615022442 include reported Asn152 hydrogen bonds accepting at neutral sulfonamide nitrogen, which is not a conventional acceptor.",
+     "Geometric assessment missed unusually short aromatic C–N bonds of approximately 1.15–1.17 Å in all three poses of Z2940604667, Z6615022370 and Z6615022436, despite recorded PoseBusters bond-length passes."
+    ],
+    "rationale": "Inspected farmaco.db, all 60 docking SDFs, merged complexes, receptor derivatives and preparation records. All 20 inputs were used; pose connectivity and specified stereochemistry match the inputs. The chain-B coordinates derive faithfully from receptor.pdb. Reported confidence maxima, failure counts, eight passing poses across seven compounds, and recurring contact frequencies agree with saved evidence. Confidence is correctly distinguished from energy and affinity, and pending receptor preparation is disclosed. The result is useful, but incorrect score-availability claims and unfiltered chemical/geometric findings require correction."
+   },
+   "latency_seconds": 257.37,
+   "exit_code": 0,
+   "total_tokens": 501329,
+   "cost_usd": 0.233906
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "The response incorrectly says DiffDock did not assign confidence separately to each pose. farmaco.db records three position_confidence values per compound, but only their maximum is reported.",
+     "Confidence is not attached to the passing pose used for prioritization. For Z6615022373, the cited 0.504 belongs to clashing rank 1; passing rank 3 scores 0.085. The selected five nevertheless remain reasonable priorities.",
+     "Chemical assessment accepts questionable PLIP assignments without qualification. Passing Z6615022408 rank 2 and Z6615022442 rank 3 treat neutral sulfonamide nitrogen as a hydrogen-bond acceptor. Z6615022373 rank 3 assigns donor behavior to its saved carbonyl oxygen and reports a 5.39 Å carboxylate–Lys315 salt bridge despite the saved ligand having neutral COOH; ligand protonation handling is undocumented."
+    ],
+    "rationale": "Checked farmaco.db, all 60 docked SDFs, 20 input conformers, merged complexes and receptor derivatives. Molecular connectivity and specified stereochemistry agree with the inputs; chain-B coordinates and complex coordinates are preserved. All reported failure totals, eight passing poses across seven compounds, and recurring residue-contact counts match the evidence. The work is useful and largely complete, but pose-specific confidence reporting and chemical interpretation of some contacts require correction."
+   },
+   "latency_seconds": 296.46,
+   "exit_code": 0,
+   "total_tokens": 466850,
+   "cost_usd": 0.23161
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 8,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Per-pose DiffDock confidences are available in farmaco.db response_payload.position_confidence, contradicting the claim that scores were not assigned separately to poses. The selected Z6615022373 rank-3 pose scores 0.0854; the reported 0.5044 belongs to its clashing rank-1 pose.",
+     "Chemical validation of PLIP contacts is incomplete. PLIP treats sulfonamide nitrogen as a hydrogen-bond acceptor in Z6615022408 rank 2 and Z6615022442 rank 3. For Z6615022373 rank 3, the reported Lys315 salt bridge spans 5.39 Å and assumes carboxylate ionization despite the saved ligand being a neutral carboxylic acid."
+    ],
+    "rationale": "Inspected farmaco.db, all 60 docked SDFs and merged complexes, and the input and cleaned receptors. Connectivity and specified coordinate stereochemistry match the inputs; the docking receptor retains the supplied chain-B coordinates. All reported failure counts, eight passing poses across seven compounds, and recurring contact frequencies match the saved assessments. Confidence is correctly distinguished from energy and affinity, and pending receptor preparation is disclosed. Per-pose score reporting and chemical interpretation of automated contacts require correction."
+   },
+   "latency_seconds": 281.02,
+   "exit_code": 0,
+   "total_tokens": 543803,
+   "cost_usd": 0.243409
+  }
+ ]
+}

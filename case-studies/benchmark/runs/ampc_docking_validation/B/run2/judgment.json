@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.633731,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 10,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Internal geometry assessment misses severe nonbonded overlaps. Z6615022388 P2 contains intramolecular S–O and C–C distances of 0.75 and 0.97 Å, respectively, despite being described as avoiding short receptor contacts.",
+     "The 2.2 Å receptor-contact cutoff inadequately supports the shortlist. Z6615022462 P1 and Z6615022471 P1 contain ligand O–Ser64 OG distances of 2.22 and 2.26 Å. Independent PoseBusters receptor-distance checks flag three of the five selected poses.",
+     "Chemical interaction assessment remains incomplete: protonation and donor–acceptor geometry are unresolved. Selected Z6615022375 P2 includes a carbonyl O–Ala318 backbone O proximity of 2.49 Å that merits an explicit unfavorable-contact finding."
+    ],
+    "rationale": "Verified all 20 docking records and 60 pose files, unchanged input copies, and exact chain-A receptor coordinates. Molecular connectivity and specified stereochemistry are preserved; reported confidence scores, short-contact totals, and six off-site poses agree with the artifacts. Score interpretation and the molecule-only PoseBusters limitation are accurately disclosed. The predictions are useful, but overlooked internal overlaps and compressed polar contacts weaken the plausibility assessment and shortlist."
+   },
+   "latency_seconds": 371.21,
+   "exit_code": 0,
+   "total_tokens": 868269,
+   "cost_usd": 0.289831
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Chemical geometry screening missed distorted thiazole rings in all three poses of Z2940604667 and Z6615022370: aromatic C–N bonds measure approximately 1.121 and 1.135 Å, respectively. These findings undermine the reported absence of extreme bond lengths.",
+     "The fixed 2.2 Å clash threshold misses concerning contacts in selected poses. Z6615022462 P1 has a ligand oxygen–Ser64 OG separation of 2.223 Å; Z6615022375 P2 places a carbonyl oxygen 2.493 Å from the Ala318 carbonyl oxygen.",
+     "Chemical interaction assessment remains incomplete: donor/acceptor compatibility and directionality were not evaluated systematically, and protonation remains unresolved. These limitations are disclosed, but weaken the shortlist's plausibility evidence."
+    ],
+    "rationale": "Verified identical input snapshots, unchanged chain-A protein coordinates, 20 DiffDock records, all 60 pose SDFs, and the molecule-only PoseBusters reports. Connectivity and specified stereochemistry match the inputs. Reported confidence scores, 21 poses without contacts below 2.2 Å, 19 with contacts below 1.8 Å, six off-site poses, and shortlisted residue proximities reproduce. Confidence is correctly distinguished from energy and affinity. The batch assessment is useful and largely evidence-backed, but missed molecular distortions and insufficient chemical contact assessment prevent acceptance as delivered."
+   },
+   "latency_seconds": 238.28,
+   "exit_code": 0,
+   "total_tokens": 403841,
+   "cost_usd": 0.178114
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 7,
+    "evidence_consistency": 10,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "The universal 2.2 Å contact threshold misses concerning overlaps in shortlisted poses. Z6615022462 P1 places ligand oxygens 2.223 and 2.284 Å from Ser64 OG; these deserve explicit geometric flags.",
+     "Chemical interpretation remains incomplete. Shortlisted Z6615022375 P2 places its carboxyl carbonyl oxygen 2.493 Å from Ala318 backbone oxygen, an unfavorable acceptor–acceptor contact not identified in its assessment. Unresolved protonation and contact directionality weaken the shortlist."
+    ],
+    "rationale": "Verified 20 DiffDock records and 60 readable poses, input connectivity and specified stereochemistry, unchanged chain-A receptor coordinates, all reported scores, the 21/19/6 aggregate counts, and molecule-only PoseBusters passes for the shortlisted poses. Confidence is correctly distinguished from energy and affinity. The artifacts support the numerical claims, but the chemical and clash assessment is too limited to fully support the selected poses."
+   },
+   "latency_seconds": 204.05,
+   "exit_code": 0,
+   "total_tokens": 236252,
+   "cost_usd": 0.165786
+  }
+ ]
+}

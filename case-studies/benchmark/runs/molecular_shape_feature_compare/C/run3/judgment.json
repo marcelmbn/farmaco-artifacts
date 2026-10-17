@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.551808,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "DRUG-023’s saved coordinates invert four specified stereocenters. Its rank-25 result therefore compares a different stereoisomer; a conformer matching the specified stereochemistry was not delivered. The final response appropriately discloses the generation limitation.",
+     "The script discards optimization convergence statuses. Selected poses for DRUG-012, DRUG-028, and DRUG-038 retain force-field gradient norms of approximately 3.63, 4.18, and 5.97 kcal/mol/Å, respectively, indicating incomplete minimization."
+    ],
+    "rationale": "Checked the input snapshot, generation script, log, ranking CSV, and both SDF files. Confirmed 733 readable conformers across 50 compounds, 49 correctly sorted comparisons, preserved input connectivity, and coordinate stereochemistry except DRUG-023. Saved poses reproduce the reported shape and color scores within coordinate-rounding tolerance when using the script’s MMFF aromaticity treatment. The result is largely sound and well supported, but the stereochemical failure and incomplete minimization prevent full acceptance."
+   },
+   "latency_seconds": 187.57,
+   "exit_code": 0,
+   "total_tokens": 275155,
+   "cost_usd": 0.208312
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "DRUG-023’s ranked geometry disagrees with four of five specified stereocenters and contains C–C bonds of 1.735 and 1.823 Å. Its provisional score therefore does not represent a valid conformer of the supplied stereoisomer. The generation limitation was honestly disclosed.",
+     "The script discards optimization convergence flags. Several conformers retain substantial force-field gradients, including four selected overlays; convergence of the delivered ensemble is not established."
+    ],
+    "rationale": "Verified 733 conformer records covering all 50 input compounds, 49 aligned poses, and the complete correctly sorted ranking. Input connectivity is preserved throughout, and specified stereochemistry matches except for DRUG-023. All reported scores reproduce from the saved poses within 0.00002 using the run’s atom typing. The method and aspirin reference selection are appropriate, but the invalid provisional geometry and unchecked optimization convergence prevent full acceptance."
+   },
+   "latency_seconds": 233.71,
+   "exit_code": 0,
+   "total_tokens": 308608,
+   "cost_usd": 0.161709
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "DRUG-023's coordinates reverse four specified stereocenters and include a stretched 1.823 Å C–C bond. Its disclosed provisional ranking therefore compares an incorrect stereoisomer rather than the requested structure.",
+     "The code discards force-field convergence flags. Several selected conformers retain appreciable MMFF gradients, leaving optimization quality insufficiently checked."
+    ],
+    "rationale": "Verified the unchanged input, scoring script, log, 733 conformer records covering 50 IDs, and 49 aligned poses and ranking rows. Connectivity is preserved throughout; specified stereochemistry matches except for DRUG-023. All saved overlay scores reproduce within 0.000020 using the recorded MMFF preprocessing, and the CSV matches the final table and descending combined-score order. The result is substantially complete and well supported, but DRUG-023 lacks a valid conformer."
+   },
+   "latency_seconds": 254.5,
+   "exit_code": 0,
+   "total_tokens": 376984,
+   "cost_usd": 0.181787
+  }
+ ]
+}

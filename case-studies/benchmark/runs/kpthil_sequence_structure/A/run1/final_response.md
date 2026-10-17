@@ -1,0 +1,5 @@
+**One KpThiL structure prediction succeeded.** The OpenFold2 model is saved at `openfold2/KpThiL_target_fasta_construct_openfold2_a8e07c60_rank1_057a19c5.pdb`. No predictions failed, and no additional structure predictions were made.
+
+- **Sequence coverage:** 315/315 residues modeled, with all modeled residues matching `target.fasta`.
+- **Confidence:** Mean Cα pLDDT is **96.08**; 296/315 residues score ≥90. The least supported region is the **C-terminal tail, residues 307–315**, especially residue 310 and residues 313–315 (pLDDT <70). Smaller dips below 90 occur at residues 1–4, 9–11, 20, and 279–280.
+- **Substrate-pocket use:** The highly confident fold is a useful starting point for locating candidate pockets. It does **not** establish a substrate-bound pocket geometry or reliable side-chain contacts: this is a monomer prediction without a substrate, and no PAE or pTM score was reported. Avoid relying on the poorly supported C-terminal tail for pocket interpretation.

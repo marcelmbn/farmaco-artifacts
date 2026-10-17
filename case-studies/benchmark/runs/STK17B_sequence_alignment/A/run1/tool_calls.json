@@ -1,0 +1,170 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_ef9fcaec8ab0524b8bbf3eae89137629",
+    "node_id": null,
+    "created_at": "T+3.733s"
+  },
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_names": [
+        "msa_search"
+      ]
+    },
+    "tool_call_id": "call_724921137a935414a9c73dfb0d8862b4",
+    "node_id": null,
+    "created_at": "T+3.766s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "target.fasta"
+    },
+    "tool_call_id": "call_2c2cb48da1a7531687f68c2ea1f55e35",
+    "node_id": null,
+    "created_at": "T+4.684s"
+  },
+  {
+    "tool_name": "db_get_or_create_target",
+    "tool_args": {
+      "targets": [
+        {
+          "name": "STK17B sequence alignment input construct",
+          "fasta": ">STK17B_sequence_alignment_input_construct\nMHHHHHHSSGVDLGTENLYFQSMENFNNFYILTSKELGRGKFAVVRQCISKSTGQEYAAK\nFLKKRRRGQDCRAEILHEIAVLELAKSCPRVINLHEVYENTSEIILILEYAAGGEIFSLC\nLPELAEMVSENDVIRLIKQILEGVYYLHQNNIVHLDLKPQNILLSSIYPLGDIKIVDFGM\nSRKIGHACELREIMGTPEYLAPEILNYDPITTATDMWNIGIIAYMLLTHTSPFVGEDNQE\nTYLNISQVNVDYSEETFSSVSQLATDFIQSLLVKNPEKRPTAEICLSHSWLQQWDFENLF\nHPEETSSSSQTQDHSVRSSEDKTSKSS"
+        }
+      ]
+    },
+    "tool_call_id": "call_8d94ebb8fa3b5dcfb2e942648fc1e9f6",
+    "node_id": null,
+    "created_at": "T+8.130s"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "msa_search",
+      "subset_description": "Only persisted target named STK17B sequence alignment input construct, id 1 (supplied target.fasta).",
+      "task_description": "Retrieve homologous protein sequences and generate A3M MSA using no more than 100 sequences total (max_msa_sequences=100). Search available sequence databases, report database/source names, any failed searches and failed alignment stages; keep output artifact for sequence-position coverage, redundancy, gaps, and conserved-variable region analysis. Supplied FASTA includes engineered N-terminal His tag; maintain supplied sequence numbering for reporting.",
+      "workflow_context": "User asks STK17B kinase domain conservation; original supplied sequence is 331-ish aa with engineered N-terminal tag. Do not exceed 100 homologs, ideally <=100 total sequences including query."
+    },
+    "tool_call_id": "call_27069cceb6345233973d3f96e7f1938f",
+    "node_id": null,
+    "created_at": "T+10.924s"
+  },
+  {
+    "tool_name": "db_describe_schema",
+    "tool_args": {},
+    "tool_call_id": "call_7015066d464b5fc993876aa82889e8f9",
+    "node_id": null,
+    "created_at": "T+74.953s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT r.id, r.data, a.path, a.type FROM result r JOIN artifact a ON a.result_id=r.id WHERE r.run_id=1 LIMIT 5"
+    },
+    "tool_call_id": "call_cc9b1a6114ed5f08b0ebb42c0b278c45",
+    "node_id": null,
+    "created_at": "T+76.579s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT metric_name,value_float,value_str,value_bool FROM metric WHERE run_id=1 LIMIT 30"
+    },
+    "tool_call_id": "call_be681adb7f9950fe8436000caf1a819d",
+    "node_id": null,
+    "created_at": "T+76.614s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT id,parameters FROM run WHERE id=1 LIMIT 1"
+    },
+    "tool_call_id": "call_115b3d15bd005991881b24fa8092d970",
+    "node_id": null,
+    "created_at": "T+76.701s"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {
+      "path": "msa_search"
+    },
+    "tool_call_id": "call_54878c6821f55f38a42ea7288445f97d",
+    "node_id": null,
+    "created_at": "T+79.451s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('msa_search/9c9b9481b8bedbe006322291608c0322a3a536cd7b6e9401ce0c082dcb506728-f5f0d15bad448072e1fcf1f801cf5409d2d7e9ad6fd7d85c14aaf158a7cda4d8.a3m')\nprint('exists',p.exists()); print('\\n'.join(p.read_text().splitlines()[:8])[:2300] if p.exists() else '')"
+    },
+    "tool_call_id": "call_ec6a22e8a76a5fc8bee835390d635df3",
+    "node_id": null,
+    "created_at": "T+81.763s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\np=next(Path('msa_search').glob('*.a3m')); t=p.read_text().splitlines(); rec=[(t[i],t[i+1]) for i in range(0,len(t),2)]; q=rec[0][1]; print('records',len(rec),'query_length',len(q),'chars',Counter(''.join(s for _,s in rec)),'line_pairs',len(t)%2); print('first headers',*[h[:125] for h,_ in rec[:3]],sep='\\n'); print('last headers',*[h[:125] for h,_ in rec[-12:]],sep='\\n'); print('prefix counts',Counter(h.split('|')[0].split('_')[0].split('\\t')[0] for h,_ in rec[1:]).most_common(20)); print('lengths',Counter(len(''.join(c for c in s if not c.islower())) for _,s in rec).most_common(7))"
+    },
+    "tool_call_id": "call_65c5069cd9975400b7d5a68c2b3ba4ee",
+    "node_id": null,
+    "created_at": "T+86.827s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\nr=[(h,s) for h,s in zip(*[iter(next(Path('msa_search').glob('*.a3m')).read_text().splitlines())]*2)]\nq=r[0][1]; print('query count',sum(h.startswith('>Query') for h,s in r)); print('source and cov bins', Counter((('UniRef100' if h.startswith('>UniRef100') else 'other'), sum(c!='-' for c in s)//50*50) for h,s in r[1:])); print('rows 85-120',[(i,h[:35],sum(c!='-' for c in s)) for i,(h,s) in enumerate(r[85:120],85)]); print('query tail',q[-40:]);print('length',len(q))"
+    },
+    "tool_call_id": "call_c297694a94e550d394b4552f41377cb9",
+    "node_id": null,
+    "created_at": "T+92.333s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nimport numpy as np\nfrom collections import Counter\nr=list(zip(*[iter(next(Path('msa_search').glob('*.a3m')).read_text().splitlines())]*2)); q=r[0][1]; halves=[r[1:101],r[102:]]; print('halves',list(map(len,halves))); print('exact duplicate sequences in raw',len(r)-len({s for h,s in r}));\nfor ii,part in enumerate(halves):\n c=[sum(x!='-' for x in s) for h,s in part]; iden=[sum(a==b for a,b in zip(q,s))/sum(x!='-' for x in s) for h,s in part]; print(ii,'cov min/med/max',min(c),np.median(c),max(c),'qidentity min/med/max',round(min(iden),2),round(np.median(iden),2),round(max(iden),2),'eligible cov>=230',sum(x>=230 for x in c))\nprint('query pos numbered 1-based',[(i,q[i-1:i+8]) for i in [1,2,20,23,29,36,44,80,146,166,170,180,210,270,295,312]])"
+    },
+    "tool_call_id": "call_89c987b95a5e57299b397d41f453c376",
+    "node_id": null,
+    "created_at": "T+106.550s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nimport numpy as np\nr=list(zip(*[iter(next(Path('msa_search').glob('*.a3m')).read_text().splitlines())]*2)); q=r[0][1]; seq=lambda s: ''.join(c for c in s if not c.islower()); arr=[(h,seq(s)) for h,s in r]; assert all(len(s)==len(q) for h,s in arr); print('raw section1',len(arr[1:101]),'section2',len(arr[102:]));\nfor label,section in [('first',arr[1:101]),('second',arr[102:])]:\n cs=[sum(x!='-' for x in s) for h,s in section]; ids=[sum(a==b for a,b in zip(q,s))/max(1,sum(x!='-' for x in s)) for h,s in section]; print(label,'coverage',min(cs),np.median(cs),max(cs),'identities',round(min(ids),3),round(np.median(ids),3),round(max(ids),3),'eligible',sum(c>=230 for c in cs))"
+    },
+    "tool_call_id": "call_93cb363543bb56e8b456cf2b7e75831c",
+    "node_id": null,
+    "created_at": "T+118.843s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nimport numpy as np\nfrom collections import Counter\np=next(Path('msa_search').glob('*.a3m')); raw=list(zip(*[iter(p.read_text().splitlines())]*2)); q=raw[0][1]; a=[(h,''.join(c for c in s if not c.islower())) for h,s in raw]; assert len(a)==202 and all(len(s)==len(q) for h,s in a)\ndef sim(x,y):\n v=[(i,j) for i,j in zip(x,y) if i!='-' and j!='-']; return sum(i==j for i,j in v)/len(v) if v else 0\nchosen=[]; used={q}\nfor block in [a[1:101],a[102:]]:\n candidates=[(h,s) for h,s in block if s not in used and sum(c!='-' for c in s)>=230 and sim(q,s)>=0.32]; pick=[]\n while len(pick)<50:\n  def score(z):\n   h,s=z; coverage=sum(c!='-' for c in s)/len(q); nearby=max((sim(s,ss) for hh,ss in chosen+pick),default=0); return (1-nearby)*0.70+coverage*0.30\n  h,s=max(candidates,key=score); candidates.remove((h,s)); pick.append((h,s)); used.add(s)\n chosen+=pick\n print('block picked',len(pick),'leftover candidates',len(candidates),'min cov',min(sum(c!='-' for c in s) for h,s in pick))\nout=p.with_name('stk17b_curated_100_homologs.a3m'); out.write_text(''.join(h+'\\n'+s+'\\n' for h,s in [raw[0]]+chosen)); print('saved',out,'rows',len(chosen)+1, 'query',len(q))\nS=np.array([list(s) for _,s in chosen]); mask=S!='-'; cover=mask.mean(0); gap=1-cover; uniq=np.array([len(set(S[mask[:,i],i])) for i in range(len(q))]); cons=np.array([Counter(S[mask[:,i],i]).most_common(1)[0][1]/mask[:,i].sum() if mask[:,i].sum() else 0 for i in range(len(q))]); qid=np.array([sim(q,s) for h,s in chosen]); print('coverage >= .9/.75/.5',[(th,int((cover>=th).sum())) for th in [.9,.75,.5]],'q id min median max',*[round(z,3) for z in (qid.min(),np.median(qid),qid.max())]); print('homolog residues min/median/max',min(mask.sum(1)),np.median(mask.sum(1)),max(mask.sum(1)),'uniques',len(set(s for h,s in chosen))); print('20aa bins (position,coverage,consensus,gap,variable)',[(i+1,round(cover[i:i+20].mean(),2),round(cons[i:i+20].mean(),2),round(gap[i:i+20].mean(),2),int((cons[i:i+20]<.55).sum())) for i in range(0,len(q),20)])"
+    },
+    "tool_call_id": "call_dccede1caeaa5b9da2d2cee460663f1c",
+    "node_id": null,
+    "created_at": "T+127.521s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\nimport numpy as np\np=Path('msa_search/stk17b_curated_100_homologs.a3m'); r=list(zip(*[iter(p.read_text().splitlines())]*2)); q=r[0][1]; A=np.array([list(s) for h,s in r[1:]]); present=A!='-'; cov=present.mean(0); major=np.array([Counter(A[present[:,i],i]).most_common(1)[0][1]/sum(present[:,i]) if sum(present[:,i]) else 0 for i in range(len(q))]);\nfor l,u in [(1,21),(22,33),(34,120),(121,140),(141,174),(175,200),(201,240),(241,285),(286,305),(306,327),(36,65),(150,190)]:\n sl=slice(l-1,u); print(f'{l}-{u}',q[sl],'cover',round(cov[sl].mean(),3),'gap',round(1-cov[sl].mean(),3),'cons',round(major[sl].mean(),3),'cons >=.8',sum(major[sl]>=.8))\nfor i in range(len(q)):\n if cov[i]>=.9 and major[i]>=.9 and (i==0 or not (cov[i-1]>=.9 and major[i-1]>=.9)):\n  j=i\n  while j<len(q) and cov[j]>=.9 and major[j]>=.9:j+=1\n  if j-i>=3:print('strong contiguous',i+1,j,q[i:j],round(major[i:j].mean(),2))\nprint('source header types',Counter('UniRef100' if h.startswith('>UniRef100') else 'environmental/other accession' for h,s in r[1:]));print('query tag',q[:24])"
+    },
+    "tool_call_id": "call_526b3b255c745703a4ca23e856b351b3",
+    "node_id": null,
+    "created_at": "T+160.692s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nimport numpy as np\nr=list(zip(*[iter(Path('msa_search/stk17b_curated_100_homologs.a3m').read_text().splitlines())]*2)); a=np.array([list(s) for h,s in r[1:]]); mask=a!='-'; idmat=np.eye(100); pair=[]\nfor i in range(100):\n for j in range(i+1,100):\n  common=mask[i]&mask[j]; x=(a[i,common]==a[j,common]).mean(); pair.append(x);idmat[i,j]=idmat[j,i]=x\np=np.array(pair); print('pair percentiles 5 25 50 75 95',np.percentile(p,[5,25,50,75,95]).round(3),'pairs>=.9',sum(p>=.9),'of',len(p),'pairs>=.8',sum(p>=.8),'Neff80',round((1/(idmat>=.8).sum(1)).sum(),1),'Neff90',round((1/(idmat>=.9).sum(1)).sum(),1));q=r[0][1];co=mask.mean(0);print('global gap',round(1-mask.mean(),3),'core 34-285 gap',round(1-mask[:,33:285].mean(),3),'core cover >=90%',sum(co[33:285]>=.9),'of',252,'tag first 9 coverage',co[:9].round(2).tolist(),'terminal 306-327 cov',round(co[305:].mean(),3))"
+    },
+    "tool_call_id": "call_33cd69c9cfb3501893145b72be0554f6",
+    "node_id": null,
+    "created_at": "T+172.781s"
+  }
+]

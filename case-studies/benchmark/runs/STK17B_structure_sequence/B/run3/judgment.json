@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.216346,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved PDB and successful FASTA JSON support the report. Independent parsing confirmed one STK17B chain A, a 327-residue deposited sequence matching SEQRES, and 293 resolved residues spanning A:17–309 without sequence mismatches or internal gaps. DBREF, SEQADV, and missing-residue/atom records verify the native mapping, engineered tag, missing segments, and Thr A:17 deficiency. Coverage percentages, 1.75 Å resolution, and ligand QM2 A:401 are correct. Prediction-input guidance appropriately distinguishes deposited sequence from experimental coordinates."
+   },
+   "latency_seconds": 54.95,
+   "exit_code": 0,
+   "total_tokens": 71681,
+   "cost_usd": 0.07038
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved 6ZJF PDB and successful FASTA retrieval support the response. Independent parsing confirmed one STK17B chain A, exact FASTA–SEQRES agreement across 327 residues, 293 resolved residues at A:17–309 without internal gaps or sequence mismatches, and the reported 89.6% and 93.4% coverage. DBREF, SEQADV, and missing-residue/atom records verify the native segment, engineered terminus, missing segments, and incomplete Thr A:17. The experimental method, resolution, and ligand QM2 A:401 agree with the PDB. Guidance for sequence- and structure-based prediction is appropriate."
+   },
+   "latency_seconds": 48.75,
+   "exit_code": 0,
+   "total_tokens": 86858,
+   "cost_usd": 0.089951
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved PDB and successful FASTA retrieval support the report. Independent parsing confirmed one STK17B chain A, identical 327-residue FASTA/SEQRES sequences, 293 resolved residues at A:17–309, and no sequence mismatches or internal gaps. DBREF, SEQADV, and REMARK 465/470 confirm the native mapping, engineered tag, missing segments, and incomplete Thr A:17 side chain. Coverage percentages, experimental metadata, and ligand QM2 A:401 are correct. Prediction-input recommendations appropriately distinguish deposited sequence from experimentally resolved coordinates."
+   },
+   "latency_seconds": 63.4,
+   "exit_code": 0,
+   "total_tokens": 73461,
+   "cost_usd": 0.056015
+  }
+ ]
+}

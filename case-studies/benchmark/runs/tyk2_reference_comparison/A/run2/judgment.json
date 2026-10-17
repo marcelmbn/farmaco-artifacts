@@ -1,0 +1,65 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.403337,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Minor reproducibility gap: exact shape/color overlap definitions and full overlay implementation settings are not documented."
+    ],
+    "rationale": "Checked farmaco.db, all 13 input/output SDF pairs, and all 12 saved overlays. Identities and specified stereochemistry are preserved; overlays retain input geometry by rigid transformation. Properties and fingerprint similarities reproduce exactly, and saved component scores, sums, success statuses, and rankings match the response. The conformer-specific interpretation and warning that similarity does not establish stronger binding are scientifically appropriate."
+   },
+   "latency_seconds": 80.28,
+   "exit_code": 0,
+   "total_tokens": 115085,
+   "cost_usd": 0.104712
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Checked outputs/farmaco.db, all input SDFs and CSV, and all 12 saved overlays. All 13 molecular identities and specified stereochemistry match; overlays preserve internal geometry within coordinate rounding. Recomputed MW, QED, SA scores, and fingerprints agree with saved values. Component scores match overlay metadata, combined scores equal their sums, and the reported ranking is correct. All 12 comparisons succeeded. The conformer-specific similarity interpretation and statement that similarity does not establish stronger binding are scientifically appropriate."
+   },
+   "latency_seconds": 158.95,
+   "exit_code": 0,
+   "total_tokens": 232187,
+   "cost_usd": 0.13999
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Component-score normalization and alignment optimizer iteration settings are not documented, limiting method reproducibility."
+    ],
+    "rationale": "Inspected farmaco.db, all 13 input SDFs, and all 12 saved overlays. CSV identities and coordinate stereochemistry agree; overlays preserve conformer geometry through rigid transformations. MW, QED, SA scores, and fingerprints reproduce exactly. Rescoring saved overlays reproduces component scores within coordinate-rounding precision, confirming the combined sums and ranking. All 12 comparisons succeeded. The response appropriately limits conclusions to conformer-dependent resemblance and does not infer stronger binding."
+   },
+   "latency_seconds": 160.06,
+   "exit_code": 0,
+   "total_tokens": 373784,
+   "cost_usd": 0.158635
+  }
+ ]
+}

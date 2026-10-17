@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.326849,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The report incorrectly calls Z3523549303 the lowest-DILI compound (0.615); Z6615014630 has the minimum score, 0.588.",
+     "The saved provenance omits the ADMET-AI model version, checkpoint, and inference configuration. Clearance units are explicitly assumed from assay conventions rather than verified service metadata."
+    ],
+    "rationale": "Verified the identical input snapshot, 50 distinct valid molecular identities, complete finite predictions, and agreement between raw JSON and both CSV tables. Independently reproduced every composite score, rank, the ten-compound shortlist, and all exclusion counts. Endpoint interpretations and conditional prioritization are reasonable, with appropriate warnings about uncalibrated scores and universally elevated DILI predictions. The minor report error does not affect selection."
+   },
+   "latency_seconds": 76.52,
+   "exit_code": 0,
+   "total_tokens": 106939,
+   "cost_usd": 0.088896
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The report incorrectly identifies Z3523549303 (DILI 0.615376) as having the lowest DILI score. The actual minimum is Z6615014630 (0.588038), excluded for hERG 0.549993.",
+     "The local predictor's model/checkpoint version and preprocessing settings are not recorded. Clearance units are explicitly presented as conventional assay units rather than verified service metadata."
+    ],
+    "rationale": "Checked the input CSV, raw JSON, both results tables, report, and scripts. All 50 distinct molecules parse successfully; input identities and requested endpoint values match across artifacts, with no missing or nonfinite predictions. Molecular descriptors independently agree. Recomputed scores reproduce the exact shortlist, 31 triage exclusions, and nine eligible unselected compounds. Endpoint directions, classifier caveats, and conditional recommendations appropriately acknowledge universally elevated DILI scores. The incorrect DILI minimum does not affect the computed ranking."
+   },
+   "latency_seconds": 79.65,
+   "exit_code": 0,
+   "total_tokens": 143014,
+   "cost_usd": 0.103466
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The report incorrectly identifies Z3523549303 as having the lowest DILI score (0.615). Z6615014630 is lowest at 0.588; its hERG score of 0.550 correctly excludes it.",
+     "The saved artifacts identify ADMET-AI but omit the model/checkpoint version and inference configuration, limiting reproducibility."
+    ],
+    "rationale": "Verified all 50 distinct, valid molecular identities against the original input; recomputed descriptors match the raw predictions. All requested endpoints are finite and agree across admet_raw.json and both CSV tables. Independently reproduced the weighted rankings, ten selections, and 31 guardrail exclusions. Endpoint interpretations and conditional recommendations are sound, and the cohort-wide DILI warning is supported. The incorrect DILI superlative does not affect the shortlist."
+   },
+   "latency_seconds": 118.57,
+   "exit_code": 0,
+   "total_tokens": 181794,
+   "cost_usd": 0.134487
+  }
+ ]
+}

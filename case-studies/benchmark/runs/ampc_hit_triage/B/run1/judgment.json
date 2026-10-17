@@ -1,0 +1,68 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.324045,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Minor rounding discrepancy: Z6615019214 has recomputed Crippen logP 2.74494, which rounds to 2.74 rather than the reported 2.75; selection is unaffected.",
+     "The RDKit version is not recorded, limiting exact reproducibility."
+    ],
+    "rationale": "The saved CSV exactly matches the input. Independent verification reproduced all 34 selected IDs, 298 numeric-Ki assessments without failures, 57 potency-qualified compounds, and 23 alert exclusions, including the reported catalogue counts and overlap. All other tabulated properties agree at reported precision, and both saved calculation JSONs reproduce exactly. The methods and conclusions are appropriate, including treating QED descriptively, acknowledging the sodium-containing compound, and distinguishing follow-up suitability from demonstrated developability."
+   },
+   "latency_seconds": 132.13,
+   "exit_code": 0,
+   "total_tokens": 161630,
+   "cost_usd": 0.138278
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Saved descriptor and alert JSON files cover only one excluded compound; no complete assessment table or analysis script preserves the batch calculations, although independent verification reproduces the reported results."
+    ],
+    "rationale": "The saved CSV is identical to the input. RDKit verification confirms 298 valid numeric-Ki compounds, 57 meeting the potency cutoff, and exactly the 34 reported selections. Calculated properties agree to reported precision, and all selections have zero PAINS A/B/C and Brenk matches. The 21 PAINS_B exclusions, five Brenk exclusions, and three overlapping exclusions are correct. The response appropriately treats QED descriptively, discloses the sodium-containing compound, and limits conclusions to follow-up prioritisation."
+   },
+   "latency_seconds": 68.42,
+   "exit_code": 0,
+   "total_tokens": 67847,
+   "cost_usd": 0.054572
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The batch calculation workflow and RDKit version were not retained; saved descriptor and alert records cover only one compound, limiting computational provenance."
+    ],
+    "rationale": "The saved CSV is identical to the input. Independent RDKit checks reproduce all 34 selected IDs and reported properties, 298 numeric-Ki entries, 57 potency-qualified compounds, and 23 alert exclusions, including the stated catalogue counts and overlap. All numeric-Ki structures parse successfully and meet MW/logP limits. Both saved JSON results agree with their input compound. The sodium-counterion caveat and limitations on interpreting follow-up suitability are scientifically appropriate."
+   },
+   "latency_seconds": 93.27,
+   "exit_code": 0,
+   "total_tokens": 112871,
+   "cost_usd": 0.131195
+  }
+ ]
+}

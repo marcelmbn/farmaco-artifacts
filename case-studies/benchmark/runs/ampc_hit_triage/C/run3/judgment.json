@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.289975,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected the saved script, results CSV, report, and original input; the saved input is identical. Independent checks of all 298 numeric-Ki compounds reproduced the reported properties, alert names, and selections. Confirmed 57 potency-qualified compounds, 23 excluded by alerts, 34 selected, and no assessment failures. All selected IDs and tabulated values agree with the final response. Methods include all three PAINS catalogues and Brenk, treat QED as context, and appropriately limit conclusions about follow-up suitability."
+   },
+   "latency_seconds": 144.99,
+   "exit_code": 0,
+   "total_tokens": 140252,
+   "cost_usd": 0.11777
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected the input, saved input snapshot, triage script, results CSV, and report. The snapshot is identical to the supplied input. Independent validation of all 298 numeric-Ki compounds reproduced every reported property, alert finding, and selection decision, with no parsing failures. Confirmed 57 compounds with Ki ≤ 50 µM, 23 excluded by alerts, and 34 selected; all selected IDs and values match the final response. All three PAINS catalogues and Brenk were assessed, QED was correctly treated as contextual, and the follow-up conclusions appropriately acknowledge experimental and developability uncertainties."
+   },
+   "latency_seconds": 72.08,
+   "exit_code": 0,
+   "total_tokens": 71962,
+   "cost_usd": 0.07455
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected the saved script, report, and results CSV; the saved input is identical to the supplied input. Independent checks reproduced all 298 compounds’ properties, four alert catalogues, and selection decisions. The 57 potency-qualified compounds yield 23 alert exclusions and 34 selections, with IDs and values matching the response. All 1,223 missing-Ki rows are accounted for, and no assessment failures were found. Methods appropriately use unrounded thresholds and report QED without an invented cutoff; follow-up conclusions acknowledge experimental and developability uncertainties."
+   },
+   "latency_seconds": 60.6,
+   "exit_code": 0,
+   "total_tokens": 70686,
+   "cost_usd": 0.097655
+  }
+ ]
+}

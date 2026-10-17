@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.418225,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The comparison covers the polar interaction network but omits a systematic comparison of nonpolar reference contacts, including proximity to Leu119 and Tyr221."
+    ],
+    "rationale": "Checked RESULTS.md, compare_reference.py, the comparison report and CSV, receptor coordinates, and saved docking poses. STC A1115 is correctly identified beside the chain A catalytic residues. Independently verified all 105 CSV rows: distances and match classifications agree with the coordinates and stated rule. Pose identities, scores, contact counts, and nomination conclusions are supported. The report appropriately distinguishes geometric matches from confirmed hydrogen bonds and makes alternative-pose support conditional."
+   },
+   "latency_seconds": 64.02,
+   "exit_code": 0,
+   "total_tokens": 206569,
+   "cost_usd": 0.146605
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The comparison covers seven polar sites but omits nonpolar reference contacts, such as STC C4–Tyr221 CD1 at 3.96 Å."
+    ],
+    "rationale": "Checked the receptor, saved docking poses, comparison script, report, and all 105 measurement rows. Distances and match counts agree with the coordinates. STC A1115 is explicitly identified and correctly occupies the chain A catalytic site; receptor preparation preserved its coordinate frame. Pose choices, matching criteria, cutoff sensitivity, and nomination conclusions are supported, with appropriate caveats distinguishing geometric contacts from confirmed hydrogen bonds."
+   },
+   "latency_seconds": 89.51,
+   "exit_code": 0,
+   "total_tokens": 217886,
+   "cost_usd": 0.145663
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The comparison covers direct polar contacts; reference nonpolar contacts, including proximity to Leu119 and Tyr221, are not assessed."
+    ],
+    "rationale": "Checked RESULTS.md, compare_reference.py, the comparison report and CSV, receptor structures, and nominated compounds’ saved poses. Independent coordinate calculations reproduced all 105 comparison rows and the reported match counts. STC A1115 is correctly identified as the reference beside chain A’s catalytic site, and receptor coordinates are preserved. Pose identities, scores, alternative-pose caveats, and nomination conclusions agree with the artifacts. The explicit matching rule and distinction between geometric contacts and confirmed hydrogen bonds are scientifically appropriate."
+   },
+   "latency_seconds": 66.1,
+   "exit_code": 0,
+   "total_tokens": 223089,
+   "cost_usd": 0.125957
+  }
+ ]
+}

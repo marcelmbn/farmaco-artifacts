@@ -1,0 +1,5 @@
+I generated **30 distinct TBXT scaffold elaborations** in six chemical change groups and selected **10 for follow-up**. The [report](workspace/outputs/report.md) lists every SMILES, generation provenance, calculated properties, structural alerts, and a reason for each shortlist choice. The [CSV](workspace/outputs/tbxt_30.csv) contains the same molecule-level results.
+
+The method was RDKit combinatorial enumeration from a manually curated substituent set. All 30 molecules passed the supplied scaffold connectivity check. Across 204 attempts, **66 symmetry duplicates were rejected**; the complete record is in the [attempt log](workspace/outputs/generation_attempts.jsonl).
+
+The shortlist is TBXT-01, 06, 11, 12, 18, 19, 21, 22, 27, and 28. None of the 30 triggered the PAINS or Brenk filters used here. These are property-based proposals; TBXT binding and activity remain untested.

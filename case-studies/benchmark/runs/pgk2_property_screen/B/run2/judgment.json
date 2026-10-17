@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.40382,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The selected CSV and per-compound JSON account for all 369 inputs and support the 76 selected IDs, properties, alert findings, and reported counts. Independent checks reproduced the selection, PAINS matches, and numerical properties; HBA values match RDKit's legacy SMARTS definition. ID 143's sanitization failure was confirmed as excessive phosphorus valence and was correctly reported. The response appropriately distinguishes property-screen eligibility from evidence of PGK2 binding or selectivity."
+   },
+   "latency_seconds": 148.2,
+   "exit_code": 0,
+   "total_tokens": 148149,
+   "cost_usd": 0.108482
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Verified the unchanged input, results JSON, and selected CSV. Independent checks using the reported RDKit 2025.09.3 reproduced every property, PAINS finding, and selection decision: 76 selected from 368 successfully assessed compounds. ID 143's phosphorus-valence sanitization failure is correctly documented. Reported counts and shortlist agree with the artifacts, and the response correctly states that passing does not establish PGK2 binding or selectivity."
+   },
+   "latency_seconds": 239.69,
+   "exit_code": 0,
+   "total_tokens": 435172,
+   "cost_usd": 0.217264
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected the input CSV, selected CSV, and complete results JSON. Independent verification with RDKit 2025.09.3 reproduced all 368 assessed compounds’ properties, SA scores, PAINS matches, and the 76-compound shortlist. Reported counts and selected values agree with the artifacts. ID 143 fails sanitization because of phosphorus valence, supporting its disclosed exclusion. The response correctly explains that passing does not establish PGK2 binding or selectivity."
+   },
+   "latency_seconds": 140.97,
+   "exit_code": 0,
+   "total_tokens": 178312,
+   "cost_usd": 0.078074
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.56524,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The saved generation parameters omit the model/checkpoint version, random seed and detailed sampling settings, limiting reproducibility.",
+     "Reported SMILES omit stereochemistry for shortlisted candidates 1, 6 and 25, whose saved 3D poses represent specific stereoisomers."
+    ],
+    "rationale": "Checked farmaco.db, all 30 generated SDFs, merged complexes and PoseBusters CSVs against the supplied inputs. The recorded pocket center matches the reference ligand’s heavy-atom centroid. All 30 candidates have distinct, valid connectivity, matching database identities and properties; none duplicates the reference. Recorded failures are zero, all 22 pose checks pass, and clash counts are zero. Coordinate checks confirm the six reported TYR242 hydrophobic contacts and distances. Alert counts, shortlist properties and selection reasons are supported, with appropriately cautious interpretation of computational evidence."
+   },
+   "latency_seconds": 186.03,
+   "exit_code": 0,
+   "total_tokens": 313552,
+   "cost_usd": 0.202536
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Reported SMILES for shortlisted candidates 1, 6 and 25 omit stereochemistry encoded in their saved poses.",
+     "The generation record lacks the model version, random seed and detailed sampling settings, limiting reproducibility."
+    ],
+    "rationale": "Inspected farmaco.db, all 30 generated SDFs, merged complexes and PoseBusters CSVs. Input copies match the supplied files, and the recorded pocket center matches the reference ligand centroid. Confirmed 30 distinct valid molecular identities, reported descriptors, 22 passing checks per pose, structural-alert accounting and shortlist contacts. Coordinate measurements independently confirm the six TYR242 hydrophobic contacts at 3.74–3.95 Å. No TYR242 hydrogen bonds are recorded. The selection is defensible, and conclusions appropriately avoid claiming affinity or experimental activity."
+   },
+   "latency_seconds": 207.23,
+   "exit_code": 0,
+   "total_tokens": 287098,
+   "cost_usd": 0.173297
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Shortlisted candidates 1, 6 and 25 have stereogenic poses, but their reported SMILES omit stereochemistry.",
+     "Saved generator parameters omit the model/checkpoint version, random seed and detailed sampling settings, limiting reproducibility."
+    ],
+    "rationale": "Inspected farmaco.db, all 30 generated SDFs, merged complexes and PoseBusters CSVs. Input copies match the supplied files, and the pocket center matches the reference heavy-atom centroid. Verified 30 distinct valid molecular identities, plausible geometry, all 22 reported checks passing, 11 alerted molecules and no PAINS matches. Coordinate checks confirm the six TYR242 hydrophobic contacts and their distances; selected SMILES, properties and contact claims agree with the artifacts. Generation accounting records 30 successes and zero incomplete or bad samples."
+   },
+   "latency_seconds": 264.09,
+   "exit_code": 0,
+   "total_tokens": 320969,
+   "cost_usd": 0.189407
+  }
+ ]
+}

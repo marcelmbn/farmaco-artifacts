@@ -1,0 +1,3 @@
+Generated **194 energy-minimized conformers** for all 50 compounds. Each compound has one to five distinct conformers; the per-compound counts are in the [report](workspace/conformers/REPORT.md) and [summary CSV](workspace/conformers/summary.csv).
+
+The structures are saved in [SDF](workspace/conformers/all_conformers.sdf) and [individual XYZ files](workspace/conformers/xyz). The report documents the reproducible settings and geometry checks. All exported structures passed readback, connectivity, geometry, and input-specified stereochemistry checks. **No compound failed generation**; 21 individual candidates were excluded because minimization did not converge.

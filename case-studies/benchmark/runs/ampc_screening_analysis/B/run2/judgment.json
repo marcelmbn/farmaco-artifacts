@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.189663,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved CSV is identical to the input. Independent checks reproduced every reported count, hit rate, potency summary, and within-band selection comparison across 1,521 records. The numeric-Ki hit definition and treatment of NH/HB are explicit and appropriately cautious. Conclusions correctly describe associations, acknowledge score/rank dependence and residual confounding, and avoid causal claims."
+   },
+   "latency_seconds": 57.34,
+   "exit_code": 0,
+   "total_tokens": 81114,
+   "cost_usd": 0.048662
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved CSV is identical to the input. Independent recomputation verified all reported score/rank band counts, selection-group rates, within-band comparisons, and potency summaries, including 298 numeric-Ki hits and 16 with Ki ≤10 µM. The operational hit definition and handling of NH/HB values are explicit. Conclusions accurately describe associations and acknowledge residual confounding without claiming causation."
+   },
+   "latency_seconds": 61.57,
+   "exit_code": 0,
+   "total_tokens": 88999,
+   "cost_usd": 0.079668
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Parsed the saved CSV and verified it is identical to the supplied input. All reported counts, hit rates, potency summaries, and within-band selection comparisons reproduce correctly across 1,521 compounds and 298 numeric-Ki hits. The response explicitly defines hits, handles nonnumeric activities and missing selection labels, and appropriately limits its conclusions to descriptive associations."
+   },
+   "latency_seconds": 52.3,
+   "exit_code": 0,
+   "total_tokens": 63313,
+   "cost_usd": 0.061333
+  }
+ ]
+}

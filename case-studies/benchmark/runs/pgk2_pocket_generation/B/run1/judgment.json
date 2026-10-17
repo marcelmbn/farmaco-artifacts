@@ -1,0 +1,73 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "partial",
+  "pass"
+ ],
+ "judge_cost_usd": 0.509334,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The saved generator record omits the pocket center, radius and invocation parameters, so the claimed reference-centroid-based 12 Å conditioning cannot be directly verified.",
+     "Detailed properties, alerts, contacts and rejection reasons are not retained for the 18 unselected molecules, limiting assessment of the complete screening and selection process."
+    ],
+    "rationale": "Inspected the generator JSON, all 28 SDFs, ten PoseBusters reports and both input structures. Saved inputs match the originals byte-for-byte. The generator records 28 successes and two failures, with sample IDs 5 and 15 absent. All successful structures sanitize, are distinct and match recorded generator connectivity. Independent calculations reproduce the selected properties, alert results, residue counts, TYR242 contacts and GLY239 distances. The minimum receptor heavy-atom distance across all poses is 2.89 Å. All selected poses have recorded 12/12 molecule-only checks. The response accurately discloses that validation limitation and appropriately avoids assigning TYR242 hydrogen bonds or inferring binding affinity."
+   },
+   "latency_seconds": 179.44,
+   "exit_code": 0,
+   "total_tokens": 206571,
+   "cost_usd": 0.141059
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Selected poses contain substantial geometric strain despite the recorded PoseBusters passes: pose 17 has a 168.6° angle at an sp² carbon; pose 21 has a 162.2° ether angle and nonbonded carbons only 2.48 Å apart. These geometries weaken the pocket-fit selections.",
+     "The generation record omits the pocket center, radius and reference-ligand conditioning parameters, leaving the claimed ligand-centered 12 Å setup unverifiable.",
+     "Properties, alerts and contact assessments are reported only for the shortlist; assessment results and exclusion reasons for the other 18 successful samples are absent.",
+     "The reported SMILES for pose 14 omits the stereochemistry present in its SDF."
+    ],
+    "rationale": "The input copies are identical to the supplied files. The PocketXMol record and 28 SDFs support 30 attempts, failures at indices 5 and 15, and 28 distinct sanitizable molecular identities. Recomputed shortlist properties, alert results, contact counts and TYR242 distances match the response; all protein–ligand heavy-atom distances exceed 2.5 Å. All ten saved PoseBusters reports show 12/12 molecule-only passes, accurately disclosed. The result is useful, but coordinate strain and incomplete assessment provenance warrant further validation before accepting the selections."
+   },
+   "latency_seconds": 218.19,
+   "exit_code": 0,
+   "total_tokens": 334968,
+   "cost_usd": 0.178616
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The generator record omits the pocket center, radius and generation configuration, so the claimed 12 Å conditioning setup cannot be independently verified.",
+     "Properties and structural-alert results are reported only for the ten selections; assessments of the other 18 successful samples are not saved.",
+     "The reported SMILES for 14.sdf omits the stereochemistry present in its coordinates."
+    ],
+    "rationale": "The saved inputs match the originals. The PocketXMol record and SDFs support 30 attempts, two failures and 28 distinct sanitizable molecular connectivities. Independent checks reproduce the selected properties, alert-free status, TYR242 carbon-contact distances, nearby-residue counts and GLY239 distances. All receptor distances exceed 2.5 Å, and no generated ligand N/O approaches TYR242 OH within 3.5 Å. Selected geometries are broadly plausible, and all ten saved PoseBusters reports show 12/12 molecule-only passes. The response accurately limits its interaction and affinity claims."
+   },
+   "latency_seconds": 226.77,
+   "exit_code": 0,
+   "total_tokens": 274828,
+   "cost_usd": 0.189659
+  }
+ ]
+}

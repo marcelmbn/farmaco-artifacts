@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.414676,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The method description omits the precise shape and pharmacophore scoring definitions and overlay optimization settings, limiting reproducibility."
+    ],
+    "rationale": "The SQLite database supports all 13 property calculations, 12 successful comparisons, and the reported ranking and combined-score sums. Independently checked descriptors agree; all saved overlays preserve input connectivity, stereochemistry, and internal geometry. The conclusion appropriately distinguishes molecular resemblance from stronger binding."
+   },
+   "latency_seconds": 131.53,
+   "exit_code": 0,
+   "total_tokens": 211774,
+   "cost_usd": 0.169658
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Method documentation does not fully specify the shape/color scoring functions or overlay optimization settings. The database records rdkit_default features and opt_param=0.5, but the final response omits these details."
+    ],
+    "rationale": "Checked outputs/farmaco.db, all supplied SDF/CSV copies, and all 12 saved overlays. The database supports every reported property, component score, combined score, ranking, and successful comparison. Independently recalculated MW, QED, and SA scores agree exactly. Molecular connectivity and specified stereochemistry are preserved; overlay distance changes are consistent with coordinate rounding after rigid transformation. The combined scores equal the component sums, and the conclusion correctly distinguishes resemblance from stronger binding."
+   },
+   "latency_seconds": 119.43,
+   "exit_code": 0,
+   "total_tokens": 225661,
+   "cost_usd": 0.11758
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The method description omits exact shape and pharmacophore score definitions and normalization. The database records RDKit default features and opt_param=0.5, but does not fully document the scoring implementation."
+    ],
+    "rationale": "Inspected farmaco.db, the CSV, all 13 input SDFs, and all 12 saved overlays. Property recomputation exactly matched stored values; reported scores, sums, ranking, and success counts agree with the database. Overlays preserve molecular identities, coordinate stereochemistry, and internal geometry within SDF rounding precision. The conclusion correctly distinguishes resemblance from stronger binding."
+   },
+   "latency_seconds": 96.67,
+   "exit_code": 0,
+   "total_tokens": 173050,
+   "cost_usd": 0.127438
+  }
+ ]
+}

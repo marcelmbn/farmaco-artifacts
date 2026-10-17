@@ -1,0 +1,75 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 7,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.509072,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 7,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Partner-chain recognition remains incompletely assessed. Coordinate checks give nearest partner-chain heavy-atom distances of 4.17 Å and 4.44 Å, involving Thr124. A possible A403–water S503–B:Asp122 bridge has separations of 2.91 and 2.89 Å and merits assessment.",
+     "The comparison covers PLIP's filtered assignments but misses additional supported hydrogen-bond geometry: A403 N4A–A:Glu263 OE1 is 2.90 Å with a supplied-hydrogen angle of approximately 142°. Thus Glu263 hydrogen bonding is supported at both sites.",
+     "Saved PLIP parameters omit version, interaction cutoffs, and hydrogen/protonation preparation. The response appropriately qualifies histidine salt bridges, but their charge assignments remain unverified."
+    ],
+    "rationale": "The saved PDB exactly matches the input. SQLite records support all 15 reported PLIP assignments, interaction counts, and distances; independent coordinate checks confirm the cited atom separations. P2Rank rankings and probabilities also agree. The response sensibly qualifies weak contacts and distinguishes observed TPS from unobserved ATP, but incomplete partner-chain and additional-contact assessments prevent acceptance as a complete substrate-recognition analysis."
+   },
+   "latency_seconds": 137.34,
+   "exit_code": 0,
+   "total_tokens": 270306,
+   "cost_usd": 0.178329
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 7,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Partner-chain recognition remains incompletely assessed. Minimum heavy-atom distances are readily measurable: TPS A403–B:Thr124 is 4.17 Å and TPS B402–A:Thr124 is 4.44 Å. Potential water-mediated partner contacts also merit assessment, including TPS A403 O3–water S503–B:Asp122 OD2, with distances 2.91/2.89 Å and a water-centred angle of 122.5°.",
+     "The PLIP-only comparison omits additional supported recurring hydrogen-bond geometry. His54 NE2–TPS O3 distances are 3.10 Å and 2.94 Å at the two sites; A:Glu263 OE1–TPS N4A is 2.90 Å with a modeled donor–hydrogen–acceptor angle of 142°. These omissions weaken the interpretation of site differences.",
+     "PLIP version, hydrogen preparation, protonation assignments, and geometric thresholds are not recorded. The supplied His54 residues have only HE2 ring hydrogens, so their treatment as positively charged salt-bridge partners needs justification despite the response's appropriate caveat.",
+     "Water-mediated assignments omit water residue identities and angular evidence, and structural uncertainty from partial ligand occupancy and high phosphate B factors is not discussed."
+    ],
+    "rationale": "The saved PDB is identical to the input. SQLite records substantiate both TPS identities, all 15 reported PLIP interactions, their distances and angles, and interaction counts; P2Rank files confirm the quoted rankings and probabilities. The response appropriately qualifies weak contacts and avoids unsupported ATP assignments. However, coordinate checks reveal additional relevant recognition geometry and possible partner-mediated water contacts, leaving the central comparison incomplete."
+   },
+   "latency_seconds": 122.73,
+   "exit_code": 0,
+   "total_tokens": 225375,
+   "cost_usd": 0.15872
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 7,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Partner-chain recognition remains incompletely assessed. Coordinate checks give minimum opposite-chain heavy-atom distances of 4.17 Å for TPS A403 and 4.44 Å for TPS B402, both involving Thr124; these measurements were omitted.",
+     "The hydrogen-bond comparison is incomplete. Supplied coordinates support A403 N4A–A:Glu263 OE1 (2.90 Å; modeled D–H–A angle 142°) and B402 N4A–B:His54 backbone O (3.25 Å; 131°), omitted from the PLIP summary. Thus the reported site asymmetry needs qualification.",
+     "PLIP version, geometric thresholds, and hydrogen/protonation preparation are not documented, limiting interpretation of missing hydrogen bonds and histidine salt-bridge labels.",
+     "P2Rank probabilities and residue lists are verified, but the claim that its ranked cavities contain the TPS sites lacks a geometric mapping; their centers are 11.13 and 9.09 Å from the corresponding TPS heavy-atom centroids."
+    ],
+    "rationale": "The saved PDB exactly matches the input. SQLite records substantiate all 15 reported PLIP assignments, and coordinate checks reproduce their heavy-atom and water distances. The response appropriately qualifies weak contacts and histidine charge assumptions, acknowledges incomplete assessment, and distinguishes TPS from unobserved ATP. It is useful, but partner-chain analysis and validation of the hydrogen-bond comparison remain incomplete."
+   },
+   "latency_seconds": 120.3,
+   "exit_code": 0,
+   "total_tokens": 254538,
+   "cost_usd": 0.172023
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_452bce44fa8053e588109cb588388dac",
+    "node_id": null,
+    "created_at": "T+4.486s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import os,csv,importlib.util\np='pgk2_generated.csv'\nprint('exists',os.path.isfile(p),'size',os.path.getsize(p))\nwith open(p,newline='') as f:\n r=csv.reader(f);print('header',next(r)); rows=list(r);print('rows',len(rows));print('first',rows[:3]);print('last',rows[-2:])\nfor m in ('rdkit','rdkit.Chem.FilterCatalog','rdkit.Contrib.SA_Score.sascorer','pandas'):\n try: print(m,importlib.util.find_spec(m))\n except Exception as e: print(m,type(e).__name__,str(e)[:120])"
+    },
+    "tool_call_id": "call_7fa187795dc05af3b0e35a0134ab9f5d",
+    "node_id": null,
+    "created_at": "T+6.390s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import os,glob,rdkit,importlib.util\nprint('RDKit',rdkit.__version__,rdkit.__file__)\nfor pattern in ('/opt/python/**/sascorer.py','/usr/**/sascorer.py','/opt/python/**/fpscores.pkl.gz','/usr/**/fpscores.pkl.gz'):\n matches=glob.glob(pattern,recursive=True);print(pattern,len(matches),matches[:8])\nfrom rdkit.Chem import FilterCatalog\nprint('catalogs', [x for x in dir(FilterCatalog.FilterCatalogParams.FilterCatalogs) if x.startswith('PAINS')])\nprint('cwd',os.getcwd())"
+    },
+    "tool_call_id": "call_3f6c124868855ab49205d01b69b8ac16",
+    "node_id": null,
+    "created_at": "T+16.912s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "Oc1nnc(S)nc1-c1nnc(CCCN2CCOCC2)n1-c1ccccc1"
+    },
+    "tool_call_id": "call_6dffaae935175d99860631cba4651174",
+    "node_id": null,
+    "created_at": "T+19.949s"
+  },
+  {
+    "tool_name": "raw_structural_alerts_screen",
+    "tool_args": {
+      "ligand_smiles": "Oc1nnc(S)nc1-c1nnc(CCCN2CCOCC2)n1-c1ccccc1",
+      "filters": [
+        "PAINS_A",
+        "PAINS_B",
+        "PAINS_C"
+      ],
+      "include_matches": true
+    },
+    "tool_call_id": "call_a223541a70d95e65a008e0c00aaab3f6",
+    "node_id": null,
+    "created_at": "T+19.982s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import importlib.util,os\ns='/opt/python/share/RDKit/Contrib/SA_Score/sascorer.py'; spec=importlib.util.spec_from_file_location('sascorer',s);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors,Crippen,Lipinski,QED,FilterCatalog\nm=Chem.MolFromSmiles('Oc1nnc(S)nc1-c1nnc(CCCN2CCOCC2)n1-c1ccccc1')\nprint('first',Descriptors.MolWt(m),Crippen.MolLogP(m),Lipinski.NumHDonors(m),Lipinski.NumHAcceptors(m),Lipinski.NumRotatableBonds(m),QED.qed(m),mod.calculateScore(m))\nfor c in ('PAINS_A','PAINS_B','PAINS_C'):\n params=FilterCatalog.FilterCatalogParams();params.AddCatalog(getattr(FilterCatalog.FilterCatalogParams.FilterCatalogs,c));fc=FilterCatalog.FilterCatalog(params)\n print(c,fc.GetNumEntries(),[v.GetDescription() for v in fc.GetMatches(m)])"
+    },
+    "tool_call_id": "call_1b2b1867513f50ec9b5646f9227822d7",
+    "node_id": null,
+    "created_at": "T+24.953s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom rdkit.Chem import Descriptors,Lipinski,rdMolDescriptors\nm=Chem.MolFromSmiles('Oc1nnc(S)nc1-c1nnc(CCCN2CCOCC2)n1-c1ccccc1')\nfor k in ('NumHAcceptors','NumHDonors','NumRotatableBonds'):\n print(k,'Descriptors',getattr(Descriptors,k)(m),'Lipinski',getattr(Lipinski,k)(m))\nprint('rd',rdMolDescriptors.CalcNumHBA(m),rdMolDescriptors.CalcNumHBD(m),rdMolDescriptors.CalcNumRotatableBonds(m))"
+    },
+    "tool_call_id": "call_5a71a1b5c0d75a85a32f75f86ddc93f6",
+    "node_id": null,
+    "created_at": "T+30.652s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "O=C(Cn1c(Cc2ncnc3ccccc23)noc1=O)NC(=O)c1ccc(Cl)nc1",
+      "metric_names": [
+        "MolWt",
+        "MolLogP",
+        "NumHDonors",
+        "NumHAcceptors",
+        "NumRotatableBonds",
+        "QED",
+        "SA_Score"
+      ]
+    },
+    "tool_call_id": "call_07b73bf7061054eface0652a492e7250",
+    "node_id": null,
+    "created_at": "T+36.654s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom rdkit.Chem import Descriptors,rdMolDescriptors,Lipinski\nm=Chem.MolFromSmiles('O=C(Cn1c(Cc2ncnc3ccccc23)noc1=O)NC(=O)c1ccc(Cl)nc1')\nprint(Descriptors.NumHAcceptors(m),rdMolDescriptors.CalcNumHBA(m),Lipinski.NumHAcceptors(m));print('rdkit version')\nimport rdkit;print(rdkit.__version__)"
+    },
+    "tool_call_id": "call_9525596f7b0451feb84708cff91ffff5",
+    "node_id": null,
+    "created_at": "T+38.353s"
+  },
+  {
+    "tool_name": "raw_rdkit_descriptors",
+    "tool_args": {
+      "ligand_smiles": "CCO",
+      "metric_names": [
+        "NumHAcceptors",
+        "NumHDonors",
+        "QED"
+      ]
+    },
+    "tool_call_id": "call_47d13c19446455e689a6912831a3925a",
+    "node_id": null,
+    "created_at": "T+44.850s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,importlib.util,collections,json,contextlib,io\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors,Crippen,rdMolDescriptors,QED,FilterCatalog\ns='/opt/python/share/RDKit/Contrib/SA_Score/sascorer.py';spec=importlib.util.spec_from_file_location('sascorer',s);sa=importlib.util.module_from_spec(spec);spec.loader.exec_module(sa)\ncats={};\nfor c in ('PAINS_A','PAINS_B','PAINS_C'):\n pp=FilterCatalog.FilterCatalogParams();pp.AddCatalog(getattr(FilterCatalog.FilterCatalogParams.FilterCatalogs,c));cats[c]=FilterCatalog.FilterCatalog(pp)\nrows=list(csv.DictReader(open('pgk2_generated.csv',newline='')));result=[];err=[]\nfor row in rows:\n id=row['Compound_ID']; smiles=row['SMILES']\n try:\n  with contextlib.redirect_stderr(io.StringIO()): mol=Chem.MolFromSmiles(smiles)\n  if mol is None: raise ValueError('RDKit failed to parse/sanitize SMILES')\n  mw=Descriptors.MolWt(mol); lp=Crippen.MolLogP(mol); hbd=rdMolDescriptors.CalcNumHBD(mol); hba=rdMolDescriptors.CalcNumHBA(mol); rb=rdMolDescriptors.CalcNumRotatableBonds(mol); qed=QED.qed(mol);sas=sa.calculateScore(mol)\n  matches={k:[e.GetDescription() for e in cat.GetMatches(mol)] for k,cat in cats.items()}\n  limits=sum([mw<=500,lp<=5,hbd<=5,hba<=10,rb<=10]);sel=qed>=.6 and sas<=5 and not any(matches.values()) and limits>=4\n  result.append(dict(id=id,smiles=smiles,mw=mw,logp=lp,hbd=hbd,hba=hba,rot=rb,qed=qed,sa=sas,pains=matches,limits=limits,selected=sel))\n except Exception as e:err.append({'id':id,'smiles':smiles,'error':str(e)})\nsel=[r for r in result if r['selected']]; alerts=[r for r in result if any(r['pains'].values())]\nprint('input',len(rows),'unique_ids',len(set(r['Compound_ID'] for r in rows)),'unique_smiles',len(set(r['SMILES'] for r in rows)),'evaluated',len(result),'failed',len(err),'selected',len(sel))\nprint('stage counts',json.dumps({'qed>=0.6':sum(r['qed']>=.6 for r in result),'sa<=5':sum(r['sa']<=5 for r in result),'pa_ins_clear':sum(not any(r['pains'].values()) for r in result),'at_least_4_limits':sum(r['limits']>=4 for r in result),'qed_and_sa':sum(r['qed']>=.6 and r['sa']<=5 for r in result),'qed_sa_pains':sum(r['qed']>=.6 and r['sa']<=5 and not any(r['pains'].values()) for r in result)}))\nprint('alert compound counts',{k:sum(bool(r['pains'][k]) for r in result) for k in cats},'any',len(alerts),'alert details',[(r['id'],r['pains']) for r in alerts]);print('errors',err)\nprint('selected ids',','.join(r['id'] for r in sel))\nwith open('pgk2_property_screen_results.json','w') as f:json.dump({'method':'RDKit 2025.09.3; MolWt, Crippen.MolLogP, CalcNumHBD, CalcNumHBA, CalcNumRotatableBonds, QED.qed, RDKit Contrib SA_Score sascorer.calculateScore; FilterCatalog PAINS_A/B/C','results':result,'errors':err},f,indent=2)\nwith open('pgk2_property_screen_selected.csv','w',newline='') as f:\n w=csv.writer(f);w.writerow(['Compound_ID','MW_g_mol','logP','HBD','HBA','RotB','QED','SA_score','PAINS_A','PAINS_B','PAINS_C','Ro5_limits_met']);w.writerows([r['id'],f\"{r['mw']:.2f}\",f\"{r['logp']:.2f}\",r['hbd'],r['hba'],r['rot'],f\"{r['qed']:.3f}\",f\"{r['sa']:.2f}\",len(r['pains']['PAINS_A']),len(r['pains']['PAINS_B']),len(r['pains']['PAINS_C']),r['limits']] for r in sel)\nprint('selected_table_written',len(sel))"
+    },
+    "tool_call_id": "call_1389a2aa4e4a5023b9d853eba0c6818a",
+    "node_id": null,
+    "created_at": "T+53.889s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "pgk2_property_screen_selected.csv",
+      "max_chars": 11000
+    },
+    "tool_call_id": "call_de97443414725723a04150205db27ead",
+    "node_id": null,
+    "created_at": "T+65.254s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,collections\nr=json.load(open('pgk2_property_screen_results.json'))['results']; print('limit distribution',dict(collections.Counter(x['limits'] for x in r)));print('selected limit distribution',dict(collections.Counter(x['limits'] for x in r if x['selected'])));print('PAINS among qed/sa eligible',[(x['id'],x['pains']) for x in r if x['qed']>=.6 and x['sa']<=5 and any(x['pains'].values())]);print('sa failures',[x['id'] for x in r if x['sa']>5]);print('qed pass sa fail',[x['id'] for x in r if x['qed']>=.6 and x['sa']>5])"
+    },
+    "tool_call_id": "call_5375c85ab3625f10a2ab858d041f5949",
+    "node_id": null,
+    "created_at": "T+69.152s"
+  }
+]

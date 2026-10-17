@@ -1,0 +1,68 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.588528,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Selected sample 13 has an unusually short C≡N bond (~1.04 Å), warranting geometry refinement despite passing PoseBusters.",
+     "Exact generator checkpoint/random seed and PoseBusters version/configuration are not preserved in the saved provenance."
+    ],
+    "rationale": "Checked input hashes, generation request/response, all 30 SDFs, analysis tables, and report. Candidates are distinct, connected, sanitized molecules matching generator connectivity; reported stereochemistry agrees with coordinates. Independent checks confirm candidate properties and alerts, zero clashes under the stated criteria, 21 TYR242 hydrophobic contacts, and no qualifying TYR242 hydrogen bonds. PoseBusters reproduces the sole failure for sample 21. All samples receive dispositions, and the ten selections have supported pose evidence and appropriately limited conclusions."
+   },
+   "latency_seconds": 209.12,
+   "exit_code": 0,
+   "total_tokens": 409097,
+   "cost_usd": 0.206802
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Generation records omit the model/checkpoint version, random seed and detailed sampling settings; the PoseBusters version and configuration are also unsaved, limiting reproducibility."
+    ],
+    "rationale": "Saved inputs exactly match the supplied files, and the generation center matches the reference ligand’s heavy-atom centroid. All 30 distinct, connected, sanitized molecules match recorded generator identities and differ from the reference. Independent checks reproduced candidate descriptors, alerts, zero severe clashes, 21 TYR242 hydrophobic contacts and no qualifying hydrogen-bond contacts. PoseBusters independently reproduced the sole failure, sample 21 aromatic-ring flatness. The report supports all ten selections and accounts for every sample, with appropriate limitations on interpreting geometric contacts as binding evidence."
+   },
+   "latency_seconds": 213.91,
+   "exit_code": 0,
+   "total_tokens": 391093,
+   "cost_usd": 0.190903
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Generation model/checkpoint and random seed, and PoseBusters version/configuration, are not recorded, limiting reproducibility."
+    ],
+    "rationale": "Input hashes match the retained copies, and the recorded pocket center matches the reference ligand centroid. All 30 SDFs contain distinct, connected, sanitized molecules matching generator identities; specified stereochemistry agrees with coordinates. Independent checks reproduce candidate properties, alerts, clashes, contact coverage, 21 TYR242 hydrophobic contacts, and no candidate TYR242 hydrogen bonds. PoseBusters reproduces all saved results, including sample 21’s exclusion. Ten selections and all sample dispositions are documented, with appropriately qualified pose and property conclusions."
+   },
+   "latency_seconds": 194.5,
+   "exit_code": 0,
+   "total_tokens": 368641,
+   "cost_usd": 0.190823
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "codex": {
+  "models": [
+   "gpt-6-sol"
+  ],
+  "llm_call_count": 10,
+  "input_tokens": 287526,
+  "output_tokens": 5676,
+  "cache_read_tokens": 249344,
+  "cache_write_tokens": 0,
+  "reasoning_tokens": 1298,
+  "total_tokens": 293202,
+  "peak_context_tokens": 36648,
+  "total_cost_usd": 0.182993,
+  "calls": [
+   {
+    "model": "gpt-6-sol",
+    "input_tokens": 11772,
+    "output_tokens": 160,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 15,
+    "total_tokens": 11932,
+    "total_cost_usd": 0.025144
+   },
+   {
+    "model": "gpt-6-sol",
+    "input_tokens": 12008,
+    "output_tokens": 197,
+    "cache_read_tokens": 11648,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 13,
+    "total_tokens": 12205,
+    "total_cost_usd": 0.005019600000000001
+   },
+   {
+    "model": "gpt-6-sol",
+    "input_tokens": 29284,
+    "output_tokens": 308,
+    "cache_read_tokens": 11776,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 31,
+    "total_tokens": 29592,
+    "total_cost_usd": 0.0404512
+   },
+   {
+    "model": "gpt-6-sol",
+    "input_tokens": 29704,
+    "output_tokens": 881,
+    "cache_read_tokens": 29056,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 437,
+    "total_tokens": 30585,
+    "total_cost_usd": 0.0159172
+   },
+   {
+    "model": "gpt-6-sol",
+    "input_tokens": 30908,
+    "output_tokens": 225,
+    "cache_read_tokens": 29568,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 67,
+    "total_tokens": 31133,
+    "total_cost_usd": 0.0108436
+   },
+   {
+    "model": "gpt-6-sol",
+    "input_tokens": 31650,
+    "output_tokens": 2927,
+    "cache_read_tokens": 30720,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 527,
+    "total_tokens": 34577,
+    "total_cost_usd": 0.037274
+   },
+   {
+    "model": "gpt-6-sol",
+    "input_tokens": 34601,
+    "output_tokens": 53,
+    "cache_read_tokens": 31488,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 7,
+    "total_tokens": 34654,
+    "total_cost_usd": 0.0130536
+   },
+   {
+    "model": "gpt-6-sol",
+    "input_tokens": 34718,
+    "output_tokens": 235,
+    "cache_read_tokens": 34432,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 37,
+    "total_tokens": 34953,
+    "total_cost_usd": 0.009808400000000002
+   },
+   {
+    "model": "gpt-6-sol",
+    "input_tokens": 36233,
+    "output_tokens": 376,
+    "cache_read_tokens": 34560,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 164,
+    "total_tokens": 36609,
+    "total_cost_usd": 0.014018
+   },
+   {
+    "model": "gpt-6-sol",
+    "input_tokens": 36648,
+    "output_tokens": 314,
+    "cache_read_tokens": 36096,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 0,
+    "total_tokens": 36962,
+    "total_cost_usd": 0.011463200000000002
+   }
+  ]
+ },
+ "unified": {
+  "models": [
+   "gpt-6-sol"
+  ],
+  "llm_call_count": 10,
+  "input_tokens": 287526,
+  "output_tokens": 5676,
+  "cache_read_tokens": 249344,
+  "cache_write_tokens": 0,
+  "reasoning_tokens": 1298,
+  "total_tokens": 293202,
+  "peak_context_tokens": 36648,
+  "total_cost_usd": 0.182993
+ },
+ "pricing": {
+  "basis": "api_equivalent",
+  "is_estimate": true,
+  "currency": "USD",
+  "service_tier": "standard",
+  "as_of": "2026-10-06",
+  "source_url": "https://developers.openai.com/api/docs/pricing",
+  "rates": {
+   "gpt-6-sol": {
+    "input_per_million": 2.0,
+    "cache_read_per_million": 0.2,
+    "cache_write_per_million": 2.5,
+    "output_per_million": 10.0,
+    "long_context_threshold": 272000
+   }
+  },
+  "excluded_costs": [
+   "paid API tools",
+   "compute",
+   "external scientific services",
+   "regional premiums"
+  ]
+ },
+ "status": "complete",
+ "warnings": []
+}

@@ -1,0 +1,331 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_26f6515e96e45e5e90fc01ef747f86c1",
+    "node_id": null,
+    "created_at": "T+2.793s"
+  },
+  {
+    "tool_name": "data_ingestion_expert",
+    "tool_args": {
+      "message2agent": "Analyze and ingest ampc_beta-lactamase.csv into Farmaco SQL. First inspect CSV schema/values, choose only supported mapping keys and small relevant metrics docking score/rank, selection strategy, experimental activity and potency (where valid). Verify actual database counts. Provide compact but sufficiently detailed description of raw CSV column names, counts, categorical values, missing/non-numeric activity representations, grouping/duplication and how to query imported data, or identify any columns that cannot be mapped. User requests score/rank range hit rates, manual/automatic/combined strategy, potency, matched ranges. Do not overimport metrics or fabricate mapping. Please provide relevant raw dataset aggregation if possible, and precise mapping of imported columns."
+    },
+    "tool_call_id": "call_894503d6240059bd9ace85b9cc20b09d",
+    "node_id": null,
+    "created_at": "T+6.618s"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_60990d5728415402bfcf0feef8313ed8",
+    "node_id": null,
+    "created_at": "T+8.581s"
+  },
+  {
+    "tool_name": "inspect_csv",
+    "tool_args": {
+      "path": "ampc_beta-lactamase.csv"
+    },
+    "tool_call_id": "call_1a97ecc8e9d25a2fb7f648ef350396d9",
+    "node_id": null,
+    "created_at": "T+9.388s"
+  },
+  {
+    "tool_name": "db_import_csv",
+    "tool_args": {
+      "path": "ampc_beta-lactamase.csv",
+      "column_mapping": "{\"ligand:smiles\":\"SMILES\",\"ligand:name\":\"ZINC ID\",\"metric:float:dock_score_kcal_mol\":\"DOCK score (kcal/mol)\",\"metric:float:global_rank\":\"Global rank\",\"metric:string:selection_strategy\":\"column_9\",\"metric:string:ki_uM_raw\":\"Ki (uM)\"}"
+    },
+    "tool_call_id": "call_ba1c98e2479d5a2b91ddefb13ad17d88",
+    "node_id": null,
+    "created_at": "T+13.566s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT name, type FROM sqlite_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%' LIMIT 40"
+    },
+    "tool_call_id": "call_69b94a182dbb5ae4bc915fa9161cd272",
+    "node_id": null,
+    "created_at": "T+21.841s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT name, type FROM pragma_table_info('ligand') LIMIT 30"
+    },
+    "tool_call_id": "call_34d6fff9c7f855cb94645fdc7f960d48",
+    "node_id": null,
+    "created_at": "T+24.626s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT name, type FROM pragma_table_info('metric') LIMIT 30"
+    },
+    "tool_call_id": "call_ca49befec5fd52478f53c8e8ea2d491c",
+    "node_id": null,
+    "created_at": "T+24.698s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT name, type FROM pragma_table_info('ligandsubsetmember') LIMIT 30"
+    },
+    "tool_call_id": "call_7166ac32a857525e8feefa990227dcaf",
+    "node_id": null,
+    "created_at": "T+24.756s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT name, type FROM pragma_table_info('subset') LIMIT 30"
+    },
+    "tool_call_id": "call_7639f3fc44575b46b314c088af33fc9a",
+    "node_id": null,
+    "created_at": "T+24.790s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT s.id,s.subset_uid,s.subject_kind,s.name,COUNT(sm.id) AS membership_count,COUNT(DISTINCT sm.ligand_id) AS unique_ligands FROM subset s LEFT JOIN ligandsubsetmember sm ON sm.subset_id=s.id WHERE s.subset_uid='sub_4e598f9b' GROUP BY s.id,s.subset_uid,s.subject_kind,s.name LIMIT 5"
+    },
+    "tool_call_id": "call_e5525a587a215a12906744aed5ded6f9",
+    "node_id": null,
+    "created_at": "T+30.253s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT m.metric_name, COUNT(m.id) AS n, COUNT(DISTINCT m.ligand_id) AS distinct_ligands, SUM(CASE WHEN m.value_float IS NOT NULL THEN 1 ELSE 0 END) AS numeric_count, SUM(CASE WHEN m.value_str IS NOT NULL THEN 1 ELSE 0 END) AS string_count, MIN(m.value_float) AS minimum,MAX(m.value_float) AS maximum FROM metric m JOIN ligandsubsetmember sm ON sm.ligand_id=m.ligand_id JOIN subset s ON s.id=sm.subset_id WHERE s.subset_uid='sub_4e598f9b' GROUP BY m.metric_name LIMIT 12"
+    },
+    "tool_call_id": "call_09e591a592b359539492e8a80c3ab209",
+    "node_id": null,
+    "created_at": "T+30.286s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT COUNT(sm.id) AS rows,COUNT(DISTINCT l.name) AS distinct_zinc, COUNT(DISTINCT l.smiles) AS distinct_smiles, SUM(CASE WHEN l.name IS NULL OR TRIM(l.name)='' THEN 1 ELSE 0 END) AS missing_name, SUM(CASE WHEN l.smiles IS NULL OR TRIM(l.smiles)='' THEN 1 ELSE 0 END) AS missing_smiles FROM subset s JOIN ligandsubsetmember sm ON sm.subset_id=s.id JOIN ligand l ON l.id=sm.ligand_id WHERE s.subset_uid='sub_4e598f9b' LIMIT 1"
+    },
+    "tool_call_id": "call_86b803cdf5d65492b6b8d35743cfd448",
+    "node_id": null,
+    "created_at": "T+30.321s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT m.value_str AS ki_raw,COUNT(m.id) AS n FROM metric m JOIN ligandsubsetmember sm ON sm.ligand_id=m.ligand_id JOIN subset s ON s.id=sm.subset_id WHERE s.subset_uid='sub_4e598f9b' AND m.metric_name='ki_uM_raw' GROUP BY m.value_str ORDER BY n DESC LIMIT 35"
+    },
+    "tool_call_id": "call_d8a0dddf55f85e949d7062e79a2584ec",
+    "node_id": null,
+    "created_at": "T+30.352s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT COALESCE(m.value_str,'[missing]') AS strategy, COUNT(sm.id) AS n FROM subset s JOIN ligandsubsetmember sm ON sm.subset_id=s.id LEFT JOIN metric m ON m.ligand_id=sm.ligand_id AND m.metric_name='selection_strategy' WHERE s.subset_uid='sub_4e598f9b' GROUP BY COALESCE(m.value_str,'[missing]') ORDER BY n DESC LIMIT 20"
+    },
+    "tool_call_id": "call_a5954d528f815d1495bb42d10ffbe814",
+    "node_id": null,
+    "created_at": "T+30.386s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH d AS (SELECT sm.ligand_id, k.value_str AS ki FROM subset s JOIN ligandsubsetmember sm ON sm.subset_id=s.id LEFT JOIN metric k ON k.ligand_id=sm.ligand_id AND k.metric_name='ki_uM_raw' WHERE s.subset_uid='sub_4e598f9b') SELECT CASE WHEN ki IS NULL OR TRIM(ki)='' THEN '[missing]' WHEN TRIM(ki) GLOB '[0-9]*' AND TRIM(ki) NOT GLOB '*[^0-9.]*' AND (LENGTH(TRIM(ki))-LENGTH(REPLACE(TRIM(ki),'.','')))<=1 THEN 'numeric' ELSE ki END AS class,COUNT(*) AS n, MIN(CASE WHEN TRIM(ki) GLOB '[0-9]*' AND TRIM(ki) NOT GLOB '*[^0-9.]*' THEN CAST(ki AS REAL) END) AS min_ki_uM, MAX(CASE WHEN TRIM(ki) GLOB '[0-9]*' AND TRIM(ki) NOT GLOB '*[^0-9.]*' THEN CAST(ki AS REAL) END) AS max_ki_uM FROM d GROUP BY class ORDER BY n DESC LIMIT 20"
+    },
+    "tool_call_id": "call_5b3c7419103c5707858b78014df92da7",
+    "node_id": null,
+    "created_at": "T+41.131s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH d AS (SELECT sm.ligand_id, COALESCE(st.value_str,'[missing]') AS strategy, k.value_str AS ki, sc.value_float AS score,rk.value_float AS rank FROM subset s JOIN ligandsubsetmember sm ON sm.subset_id=s.id LEFT JOIN metric st ON st.ligand_id=sm.ligand_id AND st.metric_name='selection_strategy' LEFT JOIN metric k ON k.ligand_id=sm.ligand_id AND k.metric_name='ki_uM_raw' LEFT JOIN metric sc ON sc.ligand_id=sm.ligand_id AND sc.metric_name='dock_score_kcal_mol' LEFT JOIN metric rk ON rk.ligand_id=sm.ligand_id AND rk.metric_name='global_rank' WHERE s.subset_uid='sub_4e598f9b') SELECT strategy,COUNT(*) n,SUM(CASE WHEN ki='NH' THEN 1 ELSE 0 END) nh,SUM(CASE WHEN ki='HB' THEN 1 ELSE 0 END) hb,SUM(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' AND (LENGTH(ki)-LENGTH(REPLACE(ki,'.','')))<=1 THEN 1 ELSE 0 END) numeric_ki, MIN(score) min_score,MAX(score) max_score,MIN(rank) min_rank,MAX(rank) max_rank FROM d GROUP BY strategy ORDER BY n DESC LIMIT 10"
+    },
+    "tool_call_id": "call_45ca67e729025b339932eb10f0d2e3d8",
+    "node_id": null,
+    "created_at": "T+41.174s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH d AS (SELECT sc.value_float score, rk.value_float rank,k.value_str ki FROM subset s JOIN ligandsubsetmember sm ON sm.subset_id=s.id JOIN metric sc ON sc.ligand_id=sm.ligand_id AND sc.metric_name='dock_score_kcal_mol' JOIN metric rk ON rk.ligand_id=sm.ligand_id AND rk.metric_name='global_rank' JOIN metric k ON k.ligand_id=sm.ligand_id AND k.metric_name='ki_uM_raw' WHERE s.subset_uid='sub_4e598f9b') SELECT CASE WHEN score<=-90 THEN '<=-90' WHEN score<=-80 THEN '(-90,-80]' WHEN score<=-70 THEN '(-80,-70]' WHEN score<=-60 THEN '(-70,-60]' ELSE '>-60' END AS score_bin,COUNT(*) n,SUM(CASE WHEN ki='HB' THEN 1 ELSE 0 END) hb,SUM(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' AND (LENGTH(ki)-LENGTH(REPLACE(ki,'.','')))<=1 THEN 1 ELSE 0 END) numeric_ki, SUM(CASE WHEN ki='NH' THEN 1 ELSE 0 END) nh FROM d GROUP BY score_bin ORDER BY MIN(score) LIMIT 10"
+    },
+    "tool_call_id": "call_d531d85200725136bf2d52de4c2da91c",
+    "node_id": null,
+    "created_at": "T+41.203s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH d AS (SELECT rk.value_float rank,k.value_str ki FROM subset s JOIN ligandsubsetmember sm ON sm.subset_id=s.id JOIN metric rk ON rk.ligand_id=sm.ligand_id AND rk.metric_name='global_rank' JOIN metric k ON k.ligand_id=sm.ligand_id AND k.metric_name='ki_uM_raw' WHERE s.subset_uid='sub_4e598f9b') SELECT CASE WHEN rank<=1000 THEN '<=1k' WHEN rank<=10000 THEN '(1k,10k]' WHEN rank<=100000 THEN '(10k,100k]' WHEN rank<=1000000 THEN '(100k,1M]' ELSE '>1M' END rank_bin,COUNT(*) n,SUM(CASE WHEN ki='HB' THEN 1 ELSE 0 END) hb,SUM(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' AND (LENGTH(ki)-LENGTH(REPLACE(ki,'.','')))<=1 THEN 1 ELSE 0 END) numeric_ki, SUM(CASE WHEN ki='NH' THEN 1 ELSE 0 END) nh FROM d GROUP BY rank_bin ORDER BY MIN(rank) LIMIT 10"
+    },
+    "tool_call_id": "call_080e8c3810475584bf0638df6d858d2a",
+    "node_id": null,
+    "created_at": "T+41.236s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH d AS (SELECT k.value_str AS ki FROM subset s JOIN ligandsubsetmember sm ON sm.subset_id=s.id LEFT JOIN metric k ON k.ligand_id=sm.ligand_id AND k.metric_name='ki_uM_raw' WHERE s.subset_uid='sub_4e598f9b') SELECT CASE WHEN ki IS NULL OR TRIM(ki)='' THEN '[missing]' WHEN TRIM(ki) GLOB '[0-9]*' AND TRIM(ki) NOT GLOB '*[^0-9.]*' THEN 'numeric_candidate' ELSE ki END AS class,COUNT(*) AS n, MIN(CASE WHEN TRIM(ki) GLOB '[0-9]*' AND TRIM(ki) NOT GLOB '*[^0-9.]*' THEN CAST(ki AS REAL) END) AS min_ki_uM, MAX(CASE WHEN TRIM(ki) GLOB '[0-9]*' AND TRIM(ki) NOT GLOB '*[^0-9.]*' THEN CAST(ki AS REAL) END) AS max_ki_uM FROM d GROUP BY class ORDER BY n DESC LIMIT 20"
+    },
+    "tool_call_id": "call_327e25468607544eba8aa221668ec2ae",
+    "node_id": null,
+    "created_at": "T+48.138s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH d AS (SELECT COALESCE(st.value_str,'[missing]') AS strategy, k.value_str AS ki, sc.value_float AS score,rk.value_float AS rank FROM subset s JOIN ligandsubsetmember sm ON sm.subset_id=s.id LEFT JOIN metric st ON st.ligand_id=sm.ligand_id AND st.metric_name='selection_strategy' LEFT JOIN metric k ON k.ligand_id=sm.ligand_id AND k.metric_name='ki_uM_raw' LEFT JOIN metric sc ON sc.ligand_id=sm.ligand_id AND sc.metric_name='dock_score_kcal_mol' LEFT JOIN metric rk ON rk.ligand_id=sm.ligand_id AND rk.metric_name='global_rank' WHERE s.subset_uid='sub_4e598f9b') SELECT strategy,COUNT(*) n,SUM(CASE WHEN ki='NH' THEN 1 ELSE 0 END) nh,SUM(CASE WHEN ki='HB' THEN 1 ELSE 0 END) hb,SUM(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' THEN 1 ELSE 0 END) numeric_ki, MIN(score) min_score,MAX(score) max_score,MIN(rank) min_rank,MAX(rank) max_rank FROM d GROUP BY strategy ORDER BY n DESC LIMIT 10"
+    },
+    "tool_call_id": "call_d828b96e51775ba3adf5d021f0f2e971",
+    "node_id": null,
+    "created_at": "T+48.172s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH d AS (SELECT sc.value_float score,k.value_str ki FROM subset s JOIN ligandsubsetmember sm ON sm.subset_id=s.id JOIN metric sc ON sc.ligand_id=sm.ligand_id AND sc.metric_name='dock_score_kcal_mol' JOIN metric k ON k.ligand_id=sm.ligand_id AND k.metric_name='ki_uM_raw' WHERE s.subset_uid='sub_4e598f9b') SELECT CASE WHEN score<=-90 THEN '<=-90' WHEN score<=-80 THEN '(-90,-80]' WHEN score<=-70 THEN '(-80,-70]' WHEN score<=-60 THEN '(-70,-60]' ELSE '>-60' END AS score_bin,COUNT(*) n,SUM(CASE WHEN ki='HB' THEN 1 ELSE 0 END) hb,SUM(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' THEN 1 ELSE 0 END) numeric_ki, SUM(CASE WHEN ki='NH' THEN 1 ELSE 0 END) nh FROM d GROUP BY score_bin ORDER BY MIN(score) LIMIT 10"
+    },
+    "tool_call_id": "call_4e49dbdb393d5490b1563e4e518ffbfe",
+    "node_id": null,
+    "created_at": "T+48.205s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH d AS (SELECT rk.value_float rank,k.value_str ki FROM subset s JOIN ligandsubsetmember sm ON sm.subset_id=s.id JOIN metric rk ON rk.ligand_id=sm.ligand_id AND rk.metric_name='global_rank' JOIN metric k ON k.ligand_id=sm.ligand_id AND k.metric_name='ki_uM_raw' WHERE s.subset_uid='sub_4e598f9b') SELECT CASE WHEN rank<=1000 THEN '<=1k' WHEN rank<=10000 THEN '(1k,10k]' WHEN rank<=100000 THEN '(10k,100k]' WHEN rank<=1000000 THEN '(100k,1M]' ELSE '>1M' END rank_bin,COUNT(*) n,SUM(CASE WHEN ki='HB' THEN 1 ELSE 0 END) hb,SUM(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' THEN 1 ELSE 0 END) numeric_ki, SUM(CASE WHEN ki='NH' THEN 1 ELSE 0 END) nh FROM d GROUP BY rank_bin ORDER BY MIN(rank) LIMIT 10"
+    },
+    "tool_call_id": "call_dbdf1ca950fe50d5b44f39cd29845693",
+    "node_id": null,
+    "created_at": "T+48.237s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH d AS (SELECT sc.value_float score,rk.value_float rank,st.value_str strategy,k.value_str ki FROM subset s JOIN ligandsubsetmember sm ON sm.subset_id=s.id JOIN metric sc ON sc.ligand_id=sm.ligand_id AND sc.metric_name='dock_score_kcal_mol' JOIN metric rk ON rk.ligand_id=sm.ligand_id AND rk.metric_name='global_rank' JOIN metric k ON k.ligand_id=sm.ligand_id AND k.metric_name='ki_uM_raw' LEFT JOIN metric st ON st.ligand_id=sm.ligand_id AND st.metric_name='selection_strategy' WHERE s.subset_uid='sub_4e598f9b'), x AS (SELECT *,CAST(ki AS REAL) ki_num FROM d WHERE ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*') SELECT CASE WHEN ki_num<=10 THEN '<=10 uM' WHEN ki_num<=100 THEN '(10,100] uM' ELSE '>100 uM' END AS potency,COUNT(*) n, MIN(ki_num) min_ki,MAX(ki_num) max_ki,MIN(score) min_score,MAX(score) max_score,MIN(rank) min_rank,MAX(rank) max_rank FROM x GROUP BY potency ORDER BY MIN(ki_num) LIMIT 10"
+    },
+    "tool_call_id": "call_35598e778fdb5fa6b5a7359123ac219e",
+    "node_id": null,
+    "created_at": "T+60.643s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH d AS (SELECT COALESCE(st.value_str,'[missing]') strategy,sc.value_float score,rk.value_float rank,k.value_str ki FROM subset s JOIN ligandsubsetmember sm ON sm.subset_id=s.id JOIN metric sc ON sc.ligand_id=sm.ligand_id AND sc.metric_name='dock_score_kcal_mol' JOIN metric rk ON rk.ligand_id=sm.ligand_id AND rk.metric_name='global_rank' JOIN metric k ON k.ligand_id=sm.ligand_id AND k.metric_name='ki_uM_raw' LEFT JOIN metric st ON st.ligand_id=sm.ligand_id AND st.metric_name='selection_strategy' WHERE s.subset_uid='sub_4e598f9b') SELECT strategy,COUNT(*) n,SUM(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' AND CAST(ki AS REAL)<=10 THEN 1 ELSE 0 END) ki_le_10,SUM(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' AND CAST(ki AS REAL)<=100 THEN 1 ELSE 0 END) ki_le_100,MIN(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' THEN CAST(ki AS REAL) END) min_ki,MAX(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' THEN CAST(ki AS REAL) END) max_ki FROM d GROUP BY strategy ORDER BY n DESC LIMIT 10"
+    },
+    "tool_call_id": "call_84c1fd1da4d35118ae5a96be6dd69330",
+    "node_id": null,
+    "created_at": "T+60.675s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH d AS (SELECT sc.value_float score,rk.value_float rank,k.value_str ki FROM subset s JOIN ligandsubsetmember sm ON sm.subset_id=s.id JOIN metric sc ON sc.ligand_id=sm.ligand_id AND sc.metric_name='dock_score_kcal_mol' JOIN metric rk ON rk.ligand_id=sm.ligand_id AND rk.metric_name='global_rank' JOIN metric k ON k.ligand_id=sm.ligand_id AND k.metric_name='ki_uM_raw' WHERE s.subset_uid='sub_4e598f9b') SELECT CASE WHEN score<=-90 THEN '<=-90' WHEN score<=-80 THEN '(-90,-80]' WHEN score<=-70 THEN '(-80,-70]' WHEN score<=-60 THEN '(-70,-60]' ELSE '>-60' END AS score_bin,COUNT(*) n,SUM(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' AND CAST(ki AS REAL)<=10 THEN 1 ELSE 0 END) ki_le_10,MIN(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' THEN CAST(ki AS REAL) END) min_ki,MAX(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' THEN CAST(ki AS REAL) END) max_ki FROM d GROUP BY score_bin ORDER BY MIN(score) LIMIT 10"
+    },
+    "tool_call_id": "call_8acbdc704d0b5676ac4a1d1973f1c0b0",
+    "node_id": null,
+    "created_at": "T+60.704s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH d AS (SELECT rk.value_float rank,k.value_str ki FROM subset s JOIN ligandsubsetmember sm ON sm.subset_id=s.id JOIN metric rk ON rk.ligand_id=sm.ligand_id AND rk.metric_name='global_rank' JOIN metric k ON k.ligand_id=sm.ligand_id AND k.metric_name='ki_uM_raw' WHERE s.subset_uid='sub_4e598f9b') SELECT CASE WHEN rank<=1000 THEN '<=1k' WHEN rank<=10000 THEN '(1k,10k]' WHEN rank<=100000 THEN '(10k,100k]' WHEN rank<=1000000 THEN '(100k,1M]' ELSE '>1M' END rank_bin,COUNT(*) n,SUM(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' AND CAST(ki AS REAL)<=10 THEN 1 ELSE 0 END) ki_le_10,MIN(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' THEN CAST(ki AS REAL) END) min_ki,MAX(CASE WHEN ki GLOB '[0-9]*' AND ki NOT GLOB '*[^0-9.]*' THEN CAST(ki AS REAL) END) max_ki FROM d GROUP BY rank_bin ORDER BY MIN(rank) LIMIT 10"
+    },
+    "tool_call_id": "call_403b3bb984d557d8bdec5b8c55b22738",
+    "node_id": null,
+    "created_at": "T+60.734s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT COUNT(m.id) AS suspicious_numeric_text FROM metric m JOIN ligandsubsetmember sm ON sm.ligand_id=m.ligand_id JOIN subset s ON s.id=sm.subset_id WHERE s.subset_uid='sub_4e598f9b' AND m.metric_name='ki_uM_raw' AND m.value_str GLOB '[0-9]*' AND m.value_str NOT GLOB '*[^0-9.]*' AND (m.value_str GLOB '*.*.*' OR m.value_str GLOB '*.') LIMIT 1"
+    },
+    "tool_call_id": "call_2923fb9793585385bbf12a7f96442794",
+    "node_id": null,
+    "created_at": "T+60.766s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT COUNT(DISTINCT m.target_id) AS linked_targets,COUNT(DISTINCT m.result_id) AS linked_results,COUNT(DISTINCT m.run_id) AS linked_runs,COUNT(m.id) AS imported_metrics,COUNT(DISTINCT m.ligand_id) AS measured_ligands FROM metric m JOIN ligandsubsetmember sm ON sm.ligand_id=m.ligand_id JOIN subset s ON s.id=sm.subset_id WHERE s.subset_uid='sub_4e598f9b' LIMIT 1"
+    },
+    "tool_call_id": "call_1b792a3b548b55cc98ead839e83e2a07",
+    "node_id": null,
+    "created_at": "T+64.777s"
+  },
+  {
+    "tool_name": "db_describe_schema",
+    "tool_args": {},
+    "tool_call_id": "call_2dd047d52f615d20960ab526b64097d3",
+    "node_id": null,
+    "created_at": "T+79.466s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "ampc_beta-lactamase.csv",
+      "max_chars": 1700
+    },
+    "tool_call_id": "call_4bd99b0f0a125e29b19cfcc54c0d8c58",
+    "node_id": null,
+    "created_at": "T+79.533s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH x AS (SELECT l.id, MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) score, MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) rk, MAX(CASE WHEN m.metric_name='selection_strategy' THEN m.value_str END) strategy, MAX(CASE WHEN m.metric_name='ki_uM_raw' THEN m.value_str END) ki_text FROM subset s JOIN ligandsubsetmember b ON b.subset_id=s.id JOIN ligand l ON l.id=b.ligand_id LEFT JOIN metric m ON m.ligand_id=l.id AND m.metric_name IN ('dock_score_kcal_mol','global_rank','selection_strategy','ki_uM_raw') WHERE s.subset_uid='sub_4e598f9b' GROUP BY l.id), d AS (SELECT *, CASE WHEN ki_text GLOB '[0-9]*' AND ki_text NOT GLOB '*[^0-9.]*' AND ki_text NOT LIKE '%.%.%' THEN CAST(ki_text AS REAL) END ki FROM x), g AS (SELECT 'score' axis, CASE WHEN score<=-90 THEN '1: <= -90' WHEN score<=-80 THEN '2: (-90,-80]' ELSE '3: > -80' END band, ki FROM d UNION ALL SELECT 'rank',CASE WHEN rk<=1000 THEN '1: <= 1000' WHEN rk<=10000 THEN '2: 1001-10000' WHEN rk<=100000 THEN '3: 10001-100000' ELSE '4: > 100000' END, ki FROM d UNION ALL SELECT 'strategy', COALESCE(strategy,'(missing)'), ki FROM d) SELECT axis,band,COUNT(*) tested,SUM(ki IS NOT NULL) quantified,SUM(ki<=100) hit_le_100,SUM(ki<=10) potent_le_10,ROUND(100.0*SUM(ki<=100)/COUNT(*),2) hit_pct,ROUND(100.0*SUM(ki<=10)/COUNT(*),2) potent_pct FROM g GROUP BY axis,band ORDER BY axis,band LIMIT 20"
+    },
+    "tool_call_id": "call_e22f965db3fe598c9e1e9f3bb7ef7f87",
+    "node_id": null,
+    "created_at": "T+87.702s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH x AS (SELECT l.id,MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) score,MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) rk,MAX(CASE WHEN m.metric_name='selection_strategy' THEN m.value_str END) strategy,MAX(CASE WHEN m.metric_name='ki_uM_raw' THEN m.value_str END) ki_text FROM subset s JOIN ligandsubsetmember b ON b.subset_id=s.id JOIN ligand l ON l.id=b.ligand_id LEFT JOIN metric m ON m.ligand_id=l.id AND m.metric_name IN ('dock_score_kcal_mol','global_rank','selection_strategy','ki_uM_raw') WHERE s.subset_uid='sub_4e598f9b' GROUP BY l.id),d AS (SELECT *,CASE WHEN ki_text GLOB '[0-9]*' AND ki_text NOT GLOB '*[^0-9.]*' AND ki_text NOT LIKE '%.%.%' THEN CAST(ki_text AS REAL) END ki FROM x),g AS (SELECT 'score' axis,CASE WHEN score<=-90 THEN '<=-90' WHEN score<=-80 THEN '(-90,-80]' ELSE '>-80' END band,strategy,ki FROM d UNION ALL SELECT 'rank',CASE WHEN rk<=1000 THEN '<=1000' WHEN rk<=10000 THEN '1001-10000' WHEN rk<=100000 THEN '10001-100000' ELSE '>100000' END,strategy,ki FROM d) SELECT axis,band,COALESCE(strategy,'missing') strategy, COUNT(*) n,SUM(CASE WHEN ki IS NOT NULL THEN 1 ELSE 0 END) numeric_ki,SUM(CASE WHEN ki<=100 THEN 1 ELSE 0 END) hits_100,SUM(CASE WHEN ki<=10 THEN 1 ELSE 0 END) hits_10,ROUND(100.0*SUM(CASE WHEN ki<=100 THEN 1 ELSE 0 END)/COUNT(*),1) pct_100 FROM g GROUP BY axis,band,strategy ORDER BY axis,band,strategy LIMIT 40"
+    },
+    "tool_call_id": "call_d401f83e650b535a9b6349323ce36c11",
+    "node_id": null,
+    "created_at": "T+93.397s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH x AS (SELECT l.id,MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) score,MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) rk,MAX(CASE WHEN m.metric_name='selection_strategy' THEN m.value_str END) strategy,MAX(CASE WHEN m.metric_name='ki_uM_raw' THEN m.value_str END) ki_text FROM subset s JOIN ligandsubsetmember b ON b.subset_id=s.id JOIN ligand l ON l.id=b.ligand_id LEFT JOIN metric m ON m.ligand_id=l.id AND m.metric_name IN ('dock_score_kcal_mol','global_rank','selection_strategy','ki_uM_raw') WHERE s.subset_uid='sub_4e598f9b' GROUP BY l.id),d AS (SELECT *,CASE WHEN ki_text GLOB '[0-9]*' AND ki_text NOT GLOB '*[^0-9.]*' AND ki_text NOT LIKE '%.%.%' THEN CAST(ki_text AS REAL) END ki FROM x),g AS (SELECT CASE WHEN score<=-90 THEN '<=-90' WHEN score<=-80 THEN '(-90,-80]' ELSE '>-80' END band,strategy,ki FROM d) SELECT band,COALESCE(strategy,'missing') strategy, COUNT(*) n,SUM(CASE WHEN ki IS NOT NULL THEN 1 ELSE 0 END) numeric_ki,SUM(CASE WHEN ki<=100 THEN 1 ELSE 0 END) hits_100,SUM(CASE WHEN ki<=10 THEN 1 ELSE 0 END) hits_10 FROM g GROUP BY band,strategy ORDER BY band,strategy LIMIT 20"
+    },
+    "tool_call_id": "call_960013afe4ed5e1683483c86f2ac2daf",
+    "node_id": null,
+    "created_at": "T+96.583s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH x AS (SELECT l.id, MAX(CASE WHEN m.metric_name='selection_strategy' THEN m.value_str END) strategy,MAX(CASE WHEN m.metric_name='ki_uM_raw' THEN m.value_str END) ki_text FROM subset s JOIN ligandsubsetmember b ON b.subset_id=s.id JOIN ligand l ON l.id=b.ligand_id LEFT JOIN metric m ON m.ligand_id=l.id AND m.metric_name IN ('selection_strategy','ki_uM_raw') WHERE s.subset_uid='sub_4e598f9b' GROUP BY l.id),d AS (SELECT COALESCE(strategy,'missing') strategy,CASE WHEN ki_text GLOB '[0-9]*' AND ki_text NOT GLOB '*[^0-9.]*' AND ki_text NOT LIKE '%.%.%' THEN CAST(ki_text AS REAL) END ki FROM x),y AS (SELECT strategy,ki,CASE WHEN ki<=10 THEN 'potent <=10' WHEN ki<=100 THEN 'hit >10-100' ELSE 'weak >100' END potency_band FROM d WHERE ki IS NOT NULL),z AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY strategy ORDER BY ki) rn,COUNT(*) OVER(PARTITION BY strategy) cnt FROM y WHERE ki<=100) SELECT 'potency_bin' class,strategy,potency_band label,COUNT(*) n,MIN(ki) min_uM,MAX(ki) max_uM,NULL median_uM FROM y GROUP BY strategy,potency_band UNION ALL SELECT 'hit_summary',strategy,'Ki <=100',COUNT(*),MIN(ki),MAX(ki),ROUND(AVG(CASE WHEN rn IN ((cnt+1)/2,(cnt+2)/2) THEN ki END),2) FROM z GROUP BY strategy ORDER BY class,strategy,label LIMIT 25"
+    },
+    "tool_call_id": "call_030d98ee0feb560b8b663cb2b9e05b93",
+    "node_id": null,
+    "created_at": "T+100.958s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH x AS (SELECT l.id,MAX(CASE WHEN m.metric_name='dock_score_kcal_mol' THEN m.value_float END) score,MAX(CASE WHEN m.metric_name='global_rank' THEN m.value_float END) rk,MAX(CASE WHEN m.metric_name='selection_strategy' THEN m.value_str END) strategy,MAX(CASE WHEN m.metric_name='ki_uM_raw' THEN m.value_str END) ki_text FROM subset s JOIN ligandsubsetmember b ON b.subset_id=s.id JOIN ligand l ON l.id=b.ligand_id LEFT JOIN metric m ON m.ligand_id=l.id AND m.metric_name IN ('dock_score_kcal_mol','global_rank','selection_strategy','ki_uM_raw') WHERE s.subset_uid='sub_4e598f9b' GROUP BY l.id),d AS (SELECT *, CASE WHEN ki_text GLOB '[0-9]*' AND ki_text NOT GLOB '*[^0-9.]*' AND ki_text NOT LIKE '%.%.%' THEN CAST(ki_text AS REAL) END ki FROM x) SELECT CASE WHEN rk<=1000 THEN '<=1000' WHEN rk<=10000 THEN '1001-10000' WHEN rk<=100000 THEN '10001-100000' ELSE '>100000' END rank_band,strategy,COUNT(*) n,SUM(CASE WHEN ki<=100 THEN 1 ELSE 0 END) hits_100,SUM(CASE WHEN ki<=10 THEN 1 ELSE 0 END) hits_10 FROM d WHERE score>-90 AND score<=-80 AND strategy IS NOT NULL GROUP BY rank_band,strategy ORDER BY rank_band,strategy LIMIT 20"
+    },
+    "tool_call_id": "call_65851cfb83795b5ea7da38bd55915ea8",
+    "node_id": null,
+    "created_at": "T+109.669s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "WITH x AS (SELECT l.id,MAX(CASE WHEN m.metric_name='ki_uM_raw' THEN m.value_str END) ki_text FROM subset s JOIN ligandsubsetmember b ON b.subset_id=s.id JOIN ligand l ON l.id=b.ligand_id LEFT JOIN metric m ON m.ligand_id=l.id AND m.metric_name='ki_uM_raw' WHERE s.subset_uid='sub_4e598f9b' GROUP BY l.id), y AS (SELECT CAST(ki_text AS REAL) ki FROM x WHERE ki_text GLOB '[0-9]*' AND ki_text NOT GLOB '*[^0-9.]*' AND ki_text NOT LIKE '%.%.%' AND CAST(ki_text AS REAL)<=100), z AS (SELECT ki,ROW_NUMBER() OVER(ORDER BY ki) rn,COUNT(*) OVER() cnt FROM y) SELECT COUNT(*) n,MIN(ki) min_ki,MAX(ki) max_ki, ROUND(AVG(CASE WHEN rn IN ((cnt+1)/2,(cnt+2)/2) THEN ki END),2) median_ki FROM z LIMIT 1"
+    },
+    "tool_call_id": "call_325717da2c1a571fb10bf3a439fbc616",
+    "node_id": null,
+    "created_at": "T+114.138s"
+  }
+]

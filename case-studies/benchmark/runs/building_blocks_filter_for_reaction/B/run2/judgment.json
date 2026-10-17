@@ -1,0 +1,63 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "partial",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.380618,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Structure reconciliation is inconsistent. Compounds 7806 and 8739 contain single-component primary amines in the SDF but are rejected as unresolved_multicomponent using auxiliary SMILES containing duplicate-parent/tartrate and malonate components, respectively. These additional classification-changing discrepancies are not explained alongside Compound 7568."
+    ],
+    "rationale": "The CSV contains all 10,000 unique input IDs and exactly the reported counts. All 1,304 pass/alert SDF structures contain exactly one primary amine matching the saved profile; checked rejection reasons match their source SMILES. The saved profile documents screening and salt-handling parameters. Both reported unsuccessful assessments are supported by the input. The result is largely useful, but inconsistent handling of SDF versus auxiliary SMILES needs resolution before accepting the classifications and counts without qualification."
+   },
+   "latency_seconds": 114.91,
+   "exit_code": 0,
+   "total_tokens": 194581,
+   "cost_usd": 0.135388
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The CSV preserves all 10,000 unique compound IDs and exactly supports the reported counts. Structural checks supported the classifications under the saved profile, including salt handling, primary-amine eligibility, incompatibilities, and alerts. Both unsuccessful assessments were verified: Compound 6572 has malformed source SMILES, and Compound 7568 has a classification-changing SDF/SMILES conflict. The conservative screening conclusions are appropriately qualified."
+   },
+   "latency_seconds": 74.79,
+   "exit_code": 0,
+   "total_tokens": 124094,
+   "cost_usd": 0.103921
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The CSV preserves all 10,000 unique compound IDs and supports the reported counts: 430 pass, 874 alert, 8,694 reject, and two unsuccessful. The saved SDF matches the input exactly. Checks confirmed primary-amine eligibility, reported functional-group hits, and absence of screened incompatibilities in passes after documented salt removal. Both input defects are genuine. The explicit monoamine rules provide a reasonable conservative suitability screen, with appropriately qualified conclusions."
+   },
+   "latency_seconds": 90.43,
+   "exit_code": 0,
+   "total_tokens": 157340,
+   "cost_usd": 0.141309
+  }
+ ]
+}

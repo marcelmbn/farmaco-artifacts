@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.364268,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected outputs/farmaco.db and confirmed its 369 ligand records match the input CSV. Independent RDKit checks reproduced every saved descriptor, PAINS result, selection count, and all 76 selected IDs. Every reported table value matches the saved results at the displayed precision. Compound 143 fails phosphorus-valence validation and was correctly excluded. The response accurately explains that passing does not establish PGK2 binding or selectivity."
+   },
+   "latency_seconds": 120.42,
+   "exit_code": 0,
+   "total_tokens": 115686,
+   "cost_usd": 0.105855
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The input CSV and saved copy are identical, and outputs/farmaco.db contains assessments for all 369 compounds. Independent RDKit verification reproduced every stored descriptor and PAINS count. All 76 selected IDs and all 532 reported property values match the evidence; selection totals and catalogue-specific alert counts are correct. Compound 143 is appropriately excluded as invalid. The response correctly explains that passing establishes neither PGK2 binding nor selectivity."
+   },
+   "latency_seconds": 90.75,
+   "exit_code": 0,
+   "total_tokens": 145253,
+   "cost_usd": 0.108927
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected outputs/farmaco.db and confirmed all 369 stored structures match the input CSV. Independent RDKit checks reproduced every saved descriptor and PAINS finding, all 76 selected IDs, every reported table value, and all summary counts. Each selection satisfies all five property limits. Compound 143 fails parsing because of excessive phosphorus valence and was correctly excluded. The response accurately explains that passing does not establish PGK2 binding, potency, selectivity, or synthetic feasibility."
+   },
+   "latency_seconds": 162.43,
+   "exit_code": 0,
+   "total_tokens": 250402,
+   "cost_usd": 0.149486
+  }
+ ]
+}

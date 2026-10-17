@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.285632,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Checked both saved PDB copies and the successful FASTA retrieval JSON. The 327-residue FASTA matches PDB SEQRES exactly. Coordinates contain only protein chain A, with 293 consecutive residues A:17–309 and no sequence mismatches. Recomputed coverage confirms 89.6% for the construct and 93.4% for A:25–329. REMARK 465 confirms both missing segments; REMARK 470 confirms missing THR A:17 atoms OG1 and CG2. DBREF and SEQADV support the native-region and engineered-tag assignments. Structure metadata confirms human STK17B, 1.75 Å X-ray diffraction, AP-229, and QM2 A:401. The prediction-input recommendations appropriately distinguish deposited sequence, native construct sequence, and experimentally resolved coordinates."
+   },
+   "latency_seconds": 59.13,
+   "exit_code": 0,
+   "total_tokens": 74702,
+   "cost_usd": 0.098383
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved PDB and successful FASTA retrieval record support the response. Independent parsing confirms one STK17B chain A, 327 deposited residues, 293 resolved residues at A:17–309, both reported coverage percentages, the exact missing segments, no sequence mismatches or internal gaps, and missing THR A:17 atoms OG1/CG2. DBREF and SEQADV support the native-versus-engineered boundaries; the header confirms the experimental source, resolution, and AP-229 complex. Prediction-input recommendations appropriately distinguish deposited sequence, native construct, resolved coordinates, and bound ligand."
+   },
+   "latency_seconds": 61.06,
+   "exit_code": 0,
+   "total_tokens": 90994,
+   "cost_usd": 0.112569
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved 6ZJF PDB and successful FASTA retrieval support all substantive claims. Independent parsing confirms only protein chain A, an exact 327-residue sequence match, 293 resolved residues at A:17–309, no internal gaps or sequence mismatches, and the reported coverage percentages. DBREF, SEQADV, and REMARK 465/470 confirm the native construct boundaries, engineered segment, missing terminal residues, and incomplete A:17 side chain. Structure identity, resolution, and ligand A:401 agree with the report. Prediction-input recommendations appropriately distinguish construct sequence, native construct residues, and experimentally resolved coordinates."
+   },
+   "latency_seconds": 70.62,
+   "exit_code": 0,
+   "total_tokens": 74443,
+   "cost_usd": 0.07468
+  }
+ ]
+}

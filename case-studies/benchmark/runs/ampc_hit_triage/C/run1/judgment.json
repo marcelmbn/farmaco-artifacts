@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.363258,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The report’s excluded-compound table contains unescaped pipes within multi-alert cells, which can shift catalogue columns or hide alert names when rendered. The assessment CSV preserves the correct findings."
+    ],
+    "rationale": "The saved input exactly matches the supplied CSV. Inspection of the script, report, summary, and assessment CSV, plus independent verification of all 298 assessments, confirmed the properties, all four alert catalogues, and selection decisions without discrepancies. The reported 57 potent compounds, 23 distinct alert exclusions, 34 selections, and zero unsuccessful assessments are supported. Interpretation appropriately limits follow-up claims and discloses the sodium-salt representation caveat."
+   },
+   "latency_seconds": 185.35,
+   "exit_code": 0,
+   "total_tokens": 186316,
+   "cost_usd": 0.121725
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Three excluded-compound rows in ampc_hit_triage_report.md contain unescaped pipes within alert lists, shifting or truncating alert columns when rendered. The assessment CSV records these alerts correctly."
+    ],
+    "rationale": "Inspected the input, saved source copy, script, assessment CSV, summary JSON, and report. Independent validation of all 298 numeric-Ki entries reproduced every reported property, catalogue match, and selection decision: 57 meet the potency cutoff, 23 have alerts, and 34 qualify. No assessment failures or input substitutions were found. Methods and interpretation are sound, including the absence of a QED cutoff and the disclosed sodium-salt representation limitation."
+   },
+   "latency_seconds": 130.73,
+   "exit_code": 0,
+   "total_tokens": 201761,
+   "cost_usd": 0.096124
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Unescaped pipes in the report’s exclusion table misplace or hide alerts for Z2940316600, Z6615018376, and Z2607647274. Their alert findings are correctly recorded in the CSV."
+    ],
+    "rationale": "Verified the input copy, assessment CSV, summary, report, and calculation script. All 298 numeric-Ki entries are covered; counts reconcile to 57 potent compounds, 23 alert exclusions, and 34 selections. All assessed SMILES parse, and independent checks of 19 representative compounds reproduce their properties and catalogue findings. The method checks all three PAINS catalogues and Brenk, applies the requested cutoffs, and appropriately explains uncertainty and the sodium-salt representation."
+   },
+   "latency_seconds": 131.17,
+   "exit_code": 0,
+   "total_tokens": 126330,
+   "cost_usd": 0.145409
+  }
+ ]
+}

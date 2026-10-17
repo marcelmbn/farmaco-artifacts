@@ -1,0 +1,71 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.612427,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Reference-copy identification is incomplete: the response should explicitly identify active-site STC A:1115 and B:2115 and exclude the remote B:3115 copy. Chain B alone is ambiguous.",
+     "The Z6615022947 comparison omits the reference B:2115 Lys315–carboxylate contact reported at a 5.49 Å group distance."
+    ],
+    "rationale": "The SQLite database confirms all five nominations and selected pose IDs. Saved complexes reproduce the selected SDF coordinates, and protein coordinates match the receptor. Checking 52 recorded atom-pair distances found no discrepancies; the claimed ligand-to-reference positional offsets also agree. The contact comparisons and nomination conclusions are scientifically reasonable, with appropriate distinctions between partial matches, alternative contacts, and unavailable water-mediated interactions. Remaining omissions are minor."
+   },
+   "latency_seconds": 109.58,
+   "exit_code": 0,
+   "total_tokens": 405373,
+   "cost_usd": 0.200724
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The response omits reference-ligand residue numbers. The comparisons use catalytic-site STC A1115 and B2115, but saying only chain B does not distinguish B2115 from the noncatalytic B3115 copy.",
+     "Z6615022947's comparison omits the reference B2115–Lys315 salt bridge from its list of missed interactions.",
+     "The positional matching rule is qualitative; no numerical cutoff defines a close reproduction."
+    ],
+    "rationale": "Inspected outputs/farmaco.db, receptor.pdb, cleaned receptor, selected DiffDock SDFs and merged complexes. The five compounds match the historical nomination subset, and the stated pose ranks and structure IDs are correct. Reference PLIP result 3179 supports the reported catalytic-site contacts; the noncatalytic B3115 interactions were not used. Atom assignments and reported distances agree with coordinates, and all 71 stored scalar interaction distances checked were consistent. Selected complex coordinates match their source poses, and their PoseBusters records pass. The conclusions appropriately favor Z3805639647's recovered Ser64/Ala318 anchor, qualify partial matches, and acknowledge modeled-pose and water limitations."
+   },
+   "latency_seconds": 121.55,
+   "exit_code": 0,
+   "total_tokens": 531416,
+   "cost_usd": 0.217829
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Reference residue numbers are omitted. The comparisons correctly use STC A1115 and B2115, but chain B alone is ambiguous because it also contains noncatalytic STC B3115.",
+     "Z6615022947’s miss list omits the reference B-site Lys315–carboxylate interaction reported at 5.49 Å."
+    ],
+    "rationale": "Checked farmaco.db nomination membership, pose selection, PoseBusters results, PLIP records, receptor coordinates, and merged complexes against their source SDFs. All 71 recorded direct or centroid distances recomputed consistently, and the reported ligand-position offsets agree with coordinates. The comparisons use catalytic-site references, distinguish partial and chemically different contacts, and support appropriately cautious nomination conclusions."
+   },
+   "latency_seconds": 112.3,
+   "exit_code": 0,
+   "total_tokens": 332668,
+   "cost_usd": 0.193874
+  }
+ ]
+}

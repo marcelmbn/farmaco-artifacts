@@ -1,0 +1,65 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.208606,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The alignment contained only one sequence—the query—with no homolog-derived information. This limits prediction quality and is explicitly disclosed in the assessment."
+    ],
+    "rationale": "The saved script, request, and response support one prediction returning one model. The PDB exactly matches the response and covers all 315 input residues without substitutions or missing backbone atoms. Recomputed confidence statistics agree: mean pLDDT 30.11, 313 residues below 50, and pTM 0.1069. Backbone geometry and Cα stereochemistry are plausible. The assessment correctly identifies widespread uncertainty and rejects substrate-pocket use. HTTP 200 and the returned structure support reporting no operational prediction failure."
+   },
+   "latency_seconds": 66.05,
+   "exit_code": 0,
+   "total_tokens": 64286,
+   "cost_usd": 0.069562
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The alignment contains only one sequence—the query—with no homolog-derived constraints. This disclosed limitation reduces the prediction's usefulness."
+    ],
+    "rationale": "The saved request, script, and HTTP 200 response support one successful prediction. The PDB exactly matches the returned structure and input sequence, covering all 315 residues. Recomputed confidence agrees with the report: mean pLDDT 30.11, 313 residues below 50, and pTM 0.1069. Backbone connectivity and checked geometry are plausible. The assessment correctly identifies pervasive uncertainty, discloses the query-only alignment, and rejects substrate-pocket analysis."
+   },
+   "latency_seconds": 63.09,
+   "exit_code": 0,
+   "total_tokens": 73899,
+   "cost_usd": 0.0792
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved script and request support one prediction using an MSA containing exactly one sequence, explicitly disclosed as query-only in the assessment. The PDB exactly matches the service response, contains all 315 input residues with matching sequence and complete backbone atoms, and has plausible backbone bond lengths. Recomputed confidence statistics confirm mean pLDDT 30.11, 313 residues below 50, and the reported poorly supported regions; response pTM is 0.1069. The conclusion that this model cannot support reliable substrate-pocket analysis is sound, and the assessment acknowledges the missing homolog-derived constraints. HTTP 200 and the returned structure support the reported successful prediction."
+   },
+   "latency_seconds": 54.43,
+   "exit_code": 0,
+   "total_tokens": 60035,
+   "cost_usd": 0.059844
+  }
+ ]
+}

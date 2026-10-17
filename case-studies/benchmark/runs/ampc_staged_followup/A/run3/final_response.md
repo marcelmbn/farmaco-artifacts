@@ -1,0 +1,25 @@
+## Comparison with the crystal binding mode
+
+The supplied **1L2S** receptor contains the noncovalent inhibitor **STC** in both AmpC active sites. I compared each nominated DiffDock pose with STC in the *same protein chain* (A or B). Distances below are heavy-atom distances in Å. Candidate atom labels are the element and **one-based atom number in the cited SDF pose**, not STC atom names.
+
+I counted an interaction as reproduced when it involved the **same protein residue and atom**, at hydrogen-bond distance, with chemically compatible donor/acceptor roles. Thus, occupying STC’s space—or placing two acceptor oxygens close together—does not by itself reproduce a hydrogen bond. For Tyr221, I also compared aromatic-ring orientation.
+
+| STC crystal interaction | Chain A / B distance |
+|---|---:|
+| Ser64 **OG** ··· STC sulfonamide **O16**; Lys67 **NZ** ··· **O16** | 2.70 / 2.70; 3.06 / 3.12 |
+| Asn152 **ND2** ··· STC sulfonamide **O17** | 2.69 / 2.72 |
+| Ser64 **OG** and backbone **N** ··· STC carboxyl **O23** | 2.86 / 2.76; 3.00 / 2.92 |
+| Ala318 backbone **N** ··· **O23**; backbone **O** ··· STC sulfonamide **N1** | 2.78 / 2.91; 2.71 / 2.67 |
+| Tyr221 ring ··· STC chlorophenyl ring, edge-to-face | centroids 5.53 / 5.76; inter-ring angle 86° / 89° |
+
+### Nominated poses
+
+- **Z6615172068 — DiffDock rank 1, structure 13, chain A.** Reproduces **Asn152 ND2···candidate O18 (2.67)** and **Ala318 O···candidate amide N16 (3.18)**. Ser64 OG···N16 is **3.48**, at best a marginal interaction of reversed donor direction; it does not reproduce STC’s close O16 contact. It misses **Lys67 NZ** (nearest candidate O18 **4.14**), **Ser64 backbone N** (nearest N16 **3.85**, incompatible N–N donor pairing), and **Ala318 N** (nearest N16 **4.50**). A ring approaches Tyr221 at **4.56**, but its **30°** inter-ring angle is not STC’s edge-to-face geometry.
+
+- **Z4449750882 — DiffDock rank 2, structure 23, chain B.** Its carboxyl **O17** reproduces the *protein-atom contacts* to **Ser64 OG (2.62), Ser64 N (2.72), and Ala318 N (2.95)**, although one group substitutes for contacts made by different parts of STC. **Asn152 ND2···pyrazole N12 (3.48)** is borderline. It misses **Lys67 NZ** (nearest O17 **4.96**) and **Ala318 O···ligand-donor N1**: the nearby candidate **O17···Ala318 O (3.05)** is acceptor–acceptor, not that hydrogen bond. A candidate ring is approximately edge-on to Tyr221 (**89°**) but farther away (**6.64** versus 5.76). **Rank 1, structure 22**, is the higher-ranked pose and lacks this rank-2 carboxyl contact network: its O17 is **3.78** from Ser64 OG and **4.44** from Ser64 N, though it contacts Ala318 N (**3.05**) and its donor N9 approaches Ala318 O (**2.99**). Rank 2 also **fails PoseBusters’ minimum-distance-to-protein check**.
+
+- **Z1609636236 — DiffDock rank 1, structure 25, chain A.** Its acid **O23···Ser64 OG (2.90)** and amide **O9···Ser64 backbone N (3.20)** reproduce contacts to those protein atoms. **Ala318 N···acid O24 (2.88)** is *tentative*: the SDF depicts O24 as protonated OH, a poor acceptor unless the acid ionizes. It misses **Lys67 NZ** (nearest O9 **3.95**), **Asn152 ND2** (nearest heteroatom S21 **3.87**, not an equivalent oxygen contact), and the **Ala318 O···STC N1** donor interaction (nearest O9 **3.86**). Its Tyr221-facing ring is **4.83** away but nearly parallel (**14°**), not edge-to-face. Crucially, **Ser64 OG···amide O9 is only 2.14**: this pose **fails PoseBusters’ minimum-distance-to-protein check**, so its apparent contacts are unreliable.
+
+- **Z2376928514 — DiffDock rank 1, structure 40, chain B.** Reproduces contacts to **Ser64 OG···amide O14 (2.80)**, **Ser64 backbone N···O14 (2.60)**, and **Ala318 N···acid O23 (3.22)**. The first two use an amide oxygen in place of STC’s carboxyl/sulfonamide oxygens, so this is a **protein-contact match, not an identical chemical anchoring pattern**. It misses **Lys67 NZ** (nearest O14 **4.36**), **Asn152 ND2** (nearest O4 **4.89**), and STC’s **Ala318 O···N1** donor bond: candidate **O14···Ala318 O (2.99)** pairs two acceptors, while candidate N15 is a non-donating tertiary amide. Its Tyr221 ring geometry (**3.93**, **45°**) does not reproduce STC’s edge-to-face contact. This pose **passes PoseBusters**.
+
+**Follow-up implication:** **Z6615172068** retains credible Asn152/Ala318 anchoring, and **Z2376928514** retains a plausible, geometry-checked Ser64/Ala318 contact pattern; both remain supported, **but neither reproduces the full STC mode**. **Z4449750882** is conditional: its more reference-like network occurs in a *lower-ranked pose that fails a protein-distance check*, not its top pose. **Z1609636236** is weakened most by the explicit 2.14-Å clash and uncertain acid-O24 contact. These pose comparisons refine structural confidence; they do not establish binding or activity.

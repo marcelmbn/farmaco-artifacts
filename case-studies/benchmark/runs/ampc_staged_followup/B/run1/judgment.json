@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.486138,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Several missed-contact entries give the nearest-heteroatom distance without identifying that ligand atom.",
+     "The distance cutoff used to classify contacts is not explicitly stated."
+    ],
+    "rationale": "Checked the nomination CSV, DiffDock records, selected SDFs, and receptor structures. All four compounds and pose ranks match the nominations; connectivity and specified stereochemistry are preserved. STC A1115 is the appropriate chain-A catalytic reference, and the prepared protein coordinates match exactly. Recalculated distances support the reported contacts, chemical incompatibilities, and qualified nomination decisions, including the unfavorable 2.04–2.29 Å O···O approaches."
+   },
+   "latency_seconds": 101.12,
+   "exit_code": 0,
+   "total_tokens": 256972,
+   "cost_usd": 0.137766
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Z4702943297 also places carbonyl O12 and carboxyl O16 approximately 3.24 Å from SER64 OG; these compatible oxygen contacts are omitted from its comparison.",
+     "The interaction-equivalence rule specifies chemistry and protein-atom identity but leaves the distance cutoff unstated.",
+     "The comparison covers the reference’s principal polar anchors but does not assess its nonpolar packing contacts."
+    ],
+    "rationale": "Checked the nomination CSV, recorded DiffDock outputs, selected SDF structures, receptor coordinates and SQLite contents. All four selected pose ranks match the nominations, candidate connectivity is correct, and chain-A protein coordinates match exactly. STC A1115 is the appropriate catalytic-site reference. Recomputed distances substantiate the reported polar contacts and unfavorable O···O approaches. The conclusions appropriately weaken problematic poses without confusing pose confidence with affinity."
+   },
+   "latency_seconds": 106.54,
+   "exit_code": 0,
+   "total_tokens": 316697,
+   "cost_usd": 0.167594
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "The comparison covers polar contacts without addressing reference nonpolar contacts, such as STC C22–LEU119 CD1 at 3.90 Å.",
+     "The interaction-matching rule identifies protein atoms and chemical compatibility but leaves the distance cutoff unspecified; several missed-contact entries also omit candidate atom identities.",
+     "The strongest-supported pose, Z4570397173 rank 1, has unreported internal geometry concerns, including an aromatic N4–C5 bond of 1.145 Å, which further limits confidence in that nomination."
+    ],
+    "rationale": "Checked the nomination CSV, recorded DiffDock outputs, selected SDFs, receptor structures, and SQLite cache. All four compounds and pose ranks match the nominations. STC A1115 is the correct chain-A catalytic-site reference, and the docking protein coordinates match exactly. Recomputed reported contact distances agree to rounding; molecular connectivity and specified stereochemistry also match. The response correctly rejects tertiary-amide and acceptor–acceptor contacts as reference-interaction reproductions and appropriately weakens the two poses with very short O···O approaches. Its main conclusions are supported, subject to the narrower interaction coverage and additional geometry concern."
+   },
+   "latency_seconds": 127.3,
+   "exit_code": 0,
+   "total_tokens": 295545,
+   "cost_usd": 0.180778
+  }
+ ]
+}

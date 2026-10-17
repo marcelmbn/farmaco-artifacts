@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.441597,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Verified 199 conformers across all 50 compounds, with matching SDF/XYZ coordinates and reported counts. Input connectivity and all specified stereochemistry are preserved. Minimum pairwise heavy-atom RMSD is 0.5008 Å, supporting distinctness. Independently calculated MMFF94s energies match saved values within 0.000001 kcal/mol; small gradients support minimization. Bond lengths, clashes, and aromatic planarity showed no material geometry problems. The script and settings document reproducible generation, optimization, filtering, and failure handling."
+   },
+   "latency_seconds": 103.32,
+   "exit_code": 0,
+   "total_tokens": 297474,
+   "cost_usd": 0.136449
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Verified 199 conformers across all 50 compounds, with matching SDF and XYZ coordinates and counts agreeing with the report and final response. Input connectivity and all specified stereochemistry were preserved when checked against coordinates. Independent MMFF94s energy calculations matched saved values within 5×10⁻⁷ kcal/mol; small gradients supported convergence. All retained pairs met the 0.5 Å RMSD threshold, and geometry checks found no implausible bonds, severe clashes, or aromatic nonplanarity. The saved script and settings document reproducible generation, optimization, filtering, and failure handling."
+   },
+   "latency_seconds": 120.08,
+   "exit_code": 0,
+   "total_tokens": 396235,
+   "cost_usd": 0.152968
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Verified 199 conformers across all 50 compounds in matching SDF/XYZ files; counts agree with conformer_report.csv and the final response. All structures preserve input connectivity and specified stereochemistry when checked from coordinates. Minimum pairwise heavy-atom RMSD is 0.50077 Å. Independently recalculated MMFF94s energies match within 5×10⁻⁷ kcal/mol, and small residual gradients support convergence. Geometry checks found plausible bond lengths, aromatic planarity, and no severe heavy-atom clashes. DRUG-014's nearly planar dihydropyridine is consistent with the review criterion. The saved script and settings provide reproducible generation, optimization, filtering, and failure handling."
+   },
+   "latency_seconds": 116.44,
+   "exit_code": 0,
+   "total_tokens": 317925,
+   "cost_usd": 0.15218
+  }
+ ]
+}

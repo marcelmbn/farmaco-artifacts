@@ -1,0 +1,794 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_1366e6cf7d1358dba9e9f6d2bfd37af4",
+    "node_id": null,
+    "created_at": "T+4.376s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "ampc_ligands.csv"
+    },
+    "tool_call_id": "call_cbf89c8fbe7555f5897573283b66ed05",
+    "node_id": null,
+    "created_at": "T+6.322s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\np=Path('receptor.pdb'); lines=p.read_text().splitlines(); print('lines',len(lines)); print('\\n'.join(lines[:15])); print('ATOM chains',Counter(l[21] for l in lines if l.startswith('ATOM  '))); print('HET residues',Counter((l[17:20].strip(),l[21]) for l in lines if l.startswith('HETATM')).most_common(25)); print('end', '\\n'.join(lines[-5:]))"
+    },
+    "tool_call_id": "call_c097747b4ecb5ff981acd2047edaa243",
+    "node_id": null,
+    "created_at": "T+6.360s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\nls=Path('receptor.pdb').read_text().splitlines(); print('STC', [(l[21],l[22:26],l[30:54]) for l in ls if l.startswith('HETATM') and l[17:20]=='STC'][:4]); print('chains', {c:(min(int(l[22:26]) for l in ls if l.startswith('ATOM  ') and l[21]==c),max(int(l[22:26]) for l in ls if l.startswith('ATOM  ') and l[21]==c)) for c in ('A','B')}); print('active site',[(l[21],l[17:26].strip(),l[30:54]) for l in ls if l.startswith('ATOM  ') and l[12:16].strip()=='OG' and l[17:20]=='SER' and int(l[22:26])==64][:4])"
+    },
+    "tool_call_id": "call_8cad6eededf75fb788f762f6c70bb1cf",
+    "node_id": null,
+    "created_at": "T+13.132s"
+  },
+  {
+    "tool_name": "raw_clean_protein_structure",
+    "tool_args": {
+      "pdb_path": "receptor.pdb"
+    },
+    "tool_call_id": "call_6a071f63945454fb82f87c7373559e89",
+    "node_id": null,
+    "created_at": "T+16.681s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('receptor_clean_ef41cca3.pdb'); ls=p.read_text().splitlines(); out=[l for l in ls if l.startswith('ATOM  ') and l[21]=='A']; Path('ampc_chain_A_clean.pdb').write_text('\\n'.join(out+['TER','END'])+'\\n'); print('created ampc_chain_A_clean.pdb',len(out),'ATOM records', 'residues',len(set(l[22:27] for l in out)))"
+    },
+    "tool_call_id": "call_f976c65669a35515a9da39ce2e100286",
+    "node_id": null,
+    "created_at": "T+18.625s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "COC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)C=1C=CC=C(Cl)C1O"
+    },
+    "tool_call_id": "call_be6df6baa26e59d58526edbb46ce9227",
+    "node_id": null,
+    "created_at": "T+27.717s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC1=NC(=CS1)C2=CC=C(CNS(=O)(=O)C=3C=C(Cl)C=C(Cl)C3O)O2"
+    },
+    "tool_call_id": "call_3ccffb180b495287ae936caa5cab166d",
+    "node_id": null,
+    "created_at": "T+27.765s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC(NS(=O)(=O)C=1C=NN(C)C1C(=O)O)C2=NC(=CS2)C=3C=CC=CC3"
+    },
+    "tool_call_id": "call_685819cd176c5fd5b8d08359828fc0f1",
+    "node_id": null,
+    "created_at": "T+27.822s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)CC=1C=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1C"
+    },
+    "tool_call_id": "call_7a93b341b8e15327a1f6141430fa48bd",
+    "node_id": null,
+    "created_at": "T+27.866s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CCSC=3C=CC(Cl)=CC23"
+    },
+    "tool_call_id": "call_d1e97a1f71765bd6b9f3d4e3e0619998",
+    "node_id": null,
+    "created_at": "T+27.904s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CC(C)(C)OC=3C=CC(F)=CC23"
+    },
+    "tool_call_id": "call_4318ba9dcc92596c86b704bb502db10b",
+    "node_id": null,
+    "created_at": "T+27.952s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC(CC=1C=CC(NS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)=CC1)C(=O)O"
+    },
+    "tool_call_id": "call_b4e060c7b0da500685ce00fd5a426a96",
+    "node_id": null,
+    "created_at": "T+28.004s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC=2C=CC(CN3CCCC3=O)=CC2"
+    },
+    "tool_call_id": "call_972cb7019b9155e1b03cb33f93efb13f",
+    "node_id": null,
+    "created_at": "T+28.107s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC1CSC=2C=CC(Br)=CC2C1NS(=O)(=O)C=3C=NN(C)C3C(=O)O"
+    },
+    "tool_call_id": "call_5da9f064559d55038be932d7ac4fb7da",
+    "node_id": null,
+    "created_at": "T+28.191s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)NC=1C(F)=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1F"
+    },
+    "tool_call_id": "call_7453a7581ea951e3b733bcff29a9cdc5",
+    "node_id": null,
+    "created_at": "T+28.242s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CCOC(=O)C(CC(C)CC)NS(=O)(=O)C=1C=CC=C(Cl)C1O"
+    },
+    "tool_call_id": "call_4b30169554ad541c9f1b1a8eb08cd079",
+    "node_id": null,
+    "created_at": "T+28.285s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC(C)CC=1C=CC(=CC1)C(NS(=O)(=O)C=2C=NN(C)C2C(=O)O)C3CC3"
+    },
+    "tool_call_id": "call_b7a37db835fb5ce1b85230950445cde9",
+    "node_id": null,
+    "created_at": "T+28.329s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC=1C=CC(NS(=O)(=O)C=2C=CC(F)=CC2O)=CC1N3CCOC3=O"
+    },
+    "tool_call_id": "call_96c74d21fb60525db628980e04612177",
+    "node_id": null,
+    "created_at": "T+28.369s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NCCC=2C=CC=CC2[N+](=O)[O-]"
+    },
+    "tool_call_id": "call_48c79fd4c63b5e5284abc2079128f055",
+    "node_id": null,
+    "created_at": "T+28.406s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CCOC(=O)C1=NN=C(CNS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)S1"
+    },
+    "tool_call_id": "call_60fae6741c87515cb6961b0a9111dca1",
+    "node_id": null,
+    "created_at": "T+28.448s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC(Cl)=CC1S(=O)(=O)NC2CC(COC=3C=CC=CC3)C2"
+    },
+    "tool_call_id": "call_59508d99065a58deae29fb33c3409499",
+    "node_id": null,
+    "created_at": "T+28.498s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)C=1C=C(NS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)C=CC1F"
+    },
+    "tool_call_id": "call_7c339b3279c95320966fb1a58dcb9a40",
+    "node_id": null,
+    "created_at": "T+28.541s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "CC(CC=1C(Cl)=CC=CC1Cl)NS(=O)(=O)C=2C=NN(C)C2C(=O)O"
+    },
+    "tool_call_id": "call_2eddfbbd72d95a4a9a97f4f5fd55e9d1",
+    "node_id": null,
+    "created_at": "T+28.588s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC(Cl)=CC1S(=O)(=O)NCCCOC=2C=CC=CC2F"
+    },
+    "tool_call_id": "call_f38c5f162f375830b4a5677495d1bc76",
+    "node_id": null,
+    "created_at": "T+28.629s"
+  },
+  {
+    "tool_name": "raw_generate_ligand_conformer",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC2(CC2)C=3C=CC=CC3C(F)(F)F"
+    },
+    "tool_call_id": "call_26b688eb81c15264a1d46a528428600c",
+    "node_id": null,
+    "created_at": "T+28.670s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "COC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)C=1C=CC=C(Cl)C1O",
+      "ligand_conformer_sdf_path": "COC_O_C_H_CCSC_F_F_F_NS_O_O_C_1C_CC_C_Cl_e9bdf3b0_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_224db930ba805d18827de08b36c152f8",
+    "node_id": null,
+    "created_at": "T+39.532s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "CC1=NC(=CS1)C2=CC=C(CNS(=O)(=O)C=3C=C(Cl)C=C(Cl)C3O)O2",
+      "ligand_conformer_sdf_path": "CC1_NC_CS1_C2_CC_C_CNS_O_O_C_3C_C_Cl_C_C_2c351d16_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_28dd3c862da454d986a20171f4c15ab4",
+    "node_id": null,
+    "created_at": "T+39.569s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "CC(NS(=O)(=O)C=1C=NN(C)C1C(=O)O)C2=NC(=CS2)C=3C=CC=CC3",
+      "ligand_conformer_sdf_path": "CC_NS_O_O_C_1C_NN_C_C1C_O_O_C2_NC_CS2_C__97b915a7_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_f63e1b26eecb54f68b557bab43d91bf7",
+    "node_id": null,
+    "created_at": "T+39.607s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "CS(=O)CC=1C=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1C",
+      "ligand_conformer_sdf_path": "CS_O_CC_1C_CC_C_NS_O_O_C_2C_CC_C_Cl_C2O__c5d8b47a_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_cb2b15ad35415277af0d0030d3df8a96",
+    "node_id": null,
+    "created_at": "T+39.645s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CCSC=3C=CC(Cl)=CC23",
+      "ligand_conformer_sdf_path": "CN1N_CC_C1C_O_O_S_O_O_NC2CCSC_3C_CC_Cl_C_6c8edc85_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_eff3ec0b3ef05352a5d7b859fef2f633",
+    "node_id": null,
+    "created_at": "T+39.683s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CC(C)(C)OC=3C=CC(F)=CC23",
+      "ligand_conformer_sdf_path": "CN1N_CC_C1C_O_O_S_O_O_NC2CC_C_C_OC_3C_CC_c1ca5756_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_974a3e51247e5e748d8f11c52a43b836",
+    "node_id": null,
+    "created_at": "T+39.724s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "CC(CC=1C=CC(NS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)=CC1)C(=O)O",
+      "ligand_conformer_sdf_path": "CC_CC_1C_CC_NS_O_O_C_2C_C_Cl_C_C_Cl_C2O__5d037709_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_ec7755110fa45f0aa02e16f5142f7ccd",
+    "node_id": null,
+    "created_at": "T+39.764s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC=2C=CC(CN3CCCC3=O)=CC2",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_CC1S_O_O_NC_2C_CC_CN3CCCC3_O_9a79c8fd_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_cc41ee637f6c584f9121a70afb0920c1",
+    "node_id": null,
+    "created_at": "T+39.804s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "CC1CSC=2C=CC(Br)=CC2C1NS(=O)(=O)C=3C=NN(C)C3C(=O)O",
+      "ligand_conformer_sdf_path": "CC1CSC_2C_CC_Br_CC2C1NS_O_O_C_3C_NN_C_C3_e07c4d2b_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_278ea9eb7eee5445a1d589982994c25b",
+    "node_id": null,
+    "created_at": "T+39.842s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)NC=1C(F)=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1F",
+      "ligand_conformer_sdf_path": "CC_O_NC_1C_F_CC_C_NS_O_O_C_2C_CC_C_Cl_C2_19f3926d_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_4a356864b0a456d5af526e680d208996",
+    "node_id": null,
+    "created_at": "T+39.884s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "CCOC(=O)C(CC(C)CC)NS(=O)(=O)C=1C=CC=C(Cl)C1O",
+      "ligand_conformer_sdf_path": "CCOC_O_C_CC_C_CC_NS_O_O_C_1C_CC_C_Cl_C1O_f54fd395_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_9a5f4f0f2f43515fb9e893df1403f362",
+    "node_id": null,
+    "created_at": "T+39.924s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "CC(C)CC=1C=CC(=CC1)C(NS(=O)(=O)C=2C=NN(C)C2C(=O)O)C3CC3",
+      "ligand_conformer_sdf_path": "CC_C_CC_1C_CC_CC1_C_NS_O_O_C_2C_NN_C_C2C_dfb8a0de_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_56811e5217fd5e3bb40bc9f78c5dde32",
+    "node_id": null,
+    "created_at": "T+39.960s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "CC=1C=CC(NS(=O)(=O)C=2C=CC(F)=CC2O)=CC1N3CCOC3=O",
+      "ligand_conformer_sdf_path": "CC_1C_CC_NS_O_O_C_2C_CC_F_CC2O_CC1N3CCOC_2c2628dc_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_59b398ca7d725e7bbc10a348a72578e2",
+    "node_id": null,
+    "created_at": "T+40.002s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NCCC=2C=CC=CC2[N+](=O)[O-]",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_CC1S_O_O_NCCC_2C_CC_CC2_N_O__b88f11fa_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_78e0869496845fc1aa1100164f48bd64",
+    "node_id": null,
+    "created_at": "T+40.037s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "CCOC(=O)C1=NN=C(CNS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)S1",
+      "ligand_conformer_sdf_path": "CCOC_O_C1_NN_C_CNS_O_O_C_2C_C_Cl_C_C_Cl__f3f7f687_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_3f0e9c49af0955a580b7c7368555b33b",
+    "node_id": null,
+    "created_at": "T+40.075s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC(Cl)=CC1S(=O)(=O)NC2CC(COC=3C=CC=CC3)C2",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_Cl_CC1S_O_O_NC2CC_COC_3C_CC__a5314715_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_feb268bb60e75c4987b19284c6b92275",
+    "node_id": null,
+    "created_at": "T+40.116s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "CC(=O)C=1C=C(NS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)C=CC1F",
+      "ligand_conformer_sdf_path": "CC_O_C_1C_C_NS_O_O_C_2C_C_Cl_C_C_Cl_C2O__8652fe41_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_09de7ce037e25ac4800b16a8fbfb76ab",
+    "node_id": null,
+    "created_at": "T+40.156s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "CC(CC=1C(Cl)=CC=CC1Cl)NS(=O)(=O)C=2C=NN(C)C2C(=O)O",
+      "ligand_conformer_sdf_path": "CC_CC_1C_Cl_CC_CC1Cl_NS_O_O_C_2C_NN_C_C2_fba31106_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_f8d03bd228855570946515e484746cf1",
+    "node_id": null,
+    "created_at": "T+40.197s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC(Cl)=CC1S(=O)(=O)NCCCOC=2C=CC=CC2F",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_Cl_CC1S_O_O_NCCCOC_2C_CC_CC2_09d54a74_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_f54a52c54ac25f2c8bd571b2c023c754",
+    "node_id": null,
+    "created_at": "T+40.237s"
+  },
+  {
+    "tool_name": "raw_diffdock_predict",
+    "tool_args": {
+      "ligand_smiles": "OC=1C(Cl)=CC=CC1S(=O)(=O)NC2(CC2)C=3C=CC=CC3C(F)(F)F",
+      "ligand_conformer_sdf_path": "OC_1C_Cl_CC_CC1S_O_O_NC2_CC2_C_3C_CC_CC3_61f75c65_conf_001.sdf",
+      "protein_pdb_path": "ampc_chain_A_clean.pdb",
+      "num_poses": 3
+    },
+    "tool_call_id": "call_0719c165c11857908c6cbc8cbff8394e",
+    "node_id": null,
+    "created_at": "T+40.270s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import importlib.util\nfor x in ['rdkit','scipy','posebusters','Bio'] : print(x, bool(importlib.util.find_spec(x)))\nfrom pathlib import Path\nimport json,csv\nj=list(Path('.').glob('diffdock_*.json')); print('diffdock files',len(j)); print('sample keys',json.loads(j[0].read_text()).keys());print(j[0].name);print('pdb lines',len(Path('ampc_chain_A_clean.pdb').read_text().splitlines()))"
+    },
+    "tool_call_id": "call_85bcc571309a51408a6a4066eb27f71c",
+    "node_id": null,
+    "created_at": "T+228.236s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,csv\nfrom pathlib import Path\nfrom rdkit import Chem\nrow=next(csv.DictReader(open('ampc_ligands.csv'))); j=next(json.loads(p.read_text()) for p in Path('.').glob('diffdock_*.json') if json.loads(p.read_text())['ligand_smiles']==row['SMILES']); m=Chem.SDMolSupplier(j['structure_paths'][0],removeHs=False)[0];print('atoms',m.GetNumAtoms(),'heavy',m.GetNumHeavyAtoms(),'conf',m.GetNumConformers(),'smiles',Chem.MolToSmiles(Chem.RemoveHs(m))); print('first pose',j['structure_paths'][0]);print(Path(j['structure_paths'][0]).read_text()[:450])"
+    },
+    "tool_call_id": "call_58061aa4d35f5fc3a536f3ba912cffb2",
+    "node_id": null,
+    "created_at": "T+269.187s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,csv,numpy as np\nfrom pathlib import Path\nfrom rdkit import Chem\nfrom rdkit.Chem import AllChem\nfrom collections import Counter\nrecs=list(csv.DictReader(open('ampc_ligands.csv'))); js={x['ligand_smiles']:x for p in Path('.').glob('diffdock_*.json') for x in [json.loads(p.read_text())]}\nprot=[l for l in Path('ampc_chain_A_clean.pdb').read_text().splitlines() if l.startswith('ATOM  ') and l[76:78].strip().upper() not in ('H','D')]\nxyz=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in prot]); sites=np.array([int(l[22:26]) for l in prot]); labels=np.array([l[17:20].strip()+str(int(l[22:26])) for l in prot]); atoms=np.array([l[12:16].strip() for l in prot]); pels=np.array([l[76:78].strip().upper() for l in prot]); og=xyz[(sites==64)&(atoms=='OG')][0]\nreport=[]\nfor rec in recs:\n j=js[rec['SMILES']]\n for rank,path in enumerate(j['structure_paths'],1):\n  m=Chem.SDMolSupplier(path,removeHs=False)[0]\n  if m is None: print('INVALID',rec['Compound_ID'],rank);continue\n  pos=np.array(m.GetConformer().GetPositions()); els=np.array([a.GetSymbol() for a in m.GetAtoms()]); d=np.linalg.norm(pos[:,None,:]-xyz[None,:,:],axis=2)\n  pairs=np.argwhere(d<3.5); near=Counter(labels[k] for a,k in pairs if d[a,k]>2.2)\n  pol=[(labels[k],atoms[k],els[a],round(float(d[a,k]),1)) for a,k in pairs if els[a] in ('N','O','S') and pels[k] in ('N','O','S') and 2.55<=d[a,k]<=3.5]; pol=sorted(pol,key=lambda q:q[-1]);\n  minprot=np.min(d,axis=1); clashpairs=int(np.sum(d<2.2)); close=int(np.sum(d<2.5)); ser=float(np.min(np.linalg.norm(pos-og,axis=1))); oxy=float(np.min(np.linalg.norm(pos[els=='O']-og,axis=1))) if 'O' in els else 99\n  active=int(np.any(np.min(d[:,np.isin(sites,[64,67,120,150,152,318,320])],axis=0)<4))\n  # detect internal deviations from RDKit bond distance targets through model-only UFF minimization\n  mh=Chem.AddHs(m,addCoords=True);ff=AllChem.UFFGetMoleculeForceField(mh);energy=ff.CalcEnergy() if ff else None\n  opt=AllChem.UFFGetMoleculeForceField(mh); status=opt.Minimize(maxIts=300) if opt else -1; strain=(energy-opt.CalcEnergy()) if opt else None\n  report.append(dict(id=rec['Compound_ID'],rank=rank,confidence=round(j['response_payload']['position_confidence'][rank-1],3),clash=clashpairs,close=close,ser=round(ser,1),oxy=round(oxy,1),contacts=near.most_common(7),pol=pol[:8],strain=round(strain,1) if strain is not None else None,uffstatus=status,active=active))\nPath('ampc_pose_assessment.json').write_text(json.dumps(report,indent=2));print('poses',len(report));\nfor r in report:\n print(r['id'],r['rank'],'conf',r['confidence'],'clash',r['clash'],'ser',r['ser'],'UFFd',r['strain'],'near',','.join(x[0] for x in r['contacts'][:4]),'polar',','.join(x[0]+':'+str(x[-1]) for x in r['pol'][:5]))"
+    },
+    "tool_call_id": "call_1ad98e70b973534da644ac8c7247d433",
+    "node_id": null,
+    "created_at": "T+316.751s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_COC_O_C_H_CCSC_F_F_F_NS_O_O_C_1C_CC_C_Cl_e8fbbe43_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_aa71774ecf21597697ed9d3eb81721ce",
+    "node_id": null,
+    "created_at": "T+372.577s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CC1_NC_CS1_C2_CC_C_CNS_O_O_C_3C_C_Cl_C_C_80498b7a_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_422c24d64cbd56059a236378d69ee8ee",
+    "node_id": null,
+    "created_at": "T+374.514s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CC_NS_O_O_C_1C_NN_C_C1C_O_O_C2_NC_CS2_C__e74b47ff_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_0f9f303fdd435d7d9872b9dfca6549df",
+    "node_id": null,
+    "created_at": "T+375.503s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CS_O_CC_1C_CC_C_NS_O_O_C_2C_CC_C_Cl_C2O__4aabf8c4_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_54f5cd2b6f6e500cbd3de87d91b63d7c",
+    "node_id": null,
+    "created_at": "T+375.824s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CN1N_CC_C1C_O_O_S_O_O_NC2CCSC_3C_CC_Cl_C_3baa7683_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_3b512543c5e35679a4c0a8579b054fe3",
+    "node_id": null,
+    "created_at": "T+376.408s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CN1N_CC_C1C_O_O_S_O_O_NC2CC_C_C_OC_3C_CC_1c185630_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_c6d51a64abf15d9790b6bb7851e5f86a",
+    "node_id": null,
+    "created_at": "T+376.811s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CC_CC_1C_CC_NS_O_O_C_2C_C_Cl_C_C_Cl_C2O__137f976e_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_2f196adacf345f5e8b1d1bf41e496602",
+    "node_id": null,
+    "created_at": "T+377.085s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_OC_1C_Cl_CC_CC1S_O_O_NC_2C_CC_CN3CCCC3_O_00f33888_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_659ec9c38e13531aa3af7bc5658cc35f",
+    "node_id": null,
+    "created_at": "T+377.357s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CC1CSC_2C_CC_Br_CC2C1NS_O_O_C_3C_NN_C_C3_8cbb960b_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_4b5846dcbe965ebca6fdacee00ff2cb9",
+    "node_id": null,
+    "created_at": "T+377.628s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CC_O_NC_1C_F_CC_C_NS_O_O_C_2C_CC_C_Cl_C2_20118ba9_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_9723dccc18ef589c83e85036f7d5f25b",
+    "node_id": null,
+    "created_at": "T+377.903s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CCOC_O_C_CC_C_CC_NS_O_O_C_1C_CC_C_Cl_C1O_be43a90c_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_e363c03eacc852649256d27df29d1bbf",
+    "node_id": null,
+    "created_at": "T+378.180s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CC_C_CC_1C_CC_CC1_C_NS_O_O_C_2C_NN_C_C2C_b654d7c0_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_d65e6134f0af5479ab98a5500ba30473",
+    "node_id": null,
+    "created_at": "T+378.452s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CC_1C_CC_NS_O_O_C_2C_CC_F_CC2O_CC1N3CCOC_6b6edf71_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_4187656fcc5a50b79ea4aa67ceae4871",
+    "node_id": null,
+    "created_at": "T+378.723s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_OC_1C_Cl_CC_CC1S_O_O_NCCC_2C_CC_CC2_N_O__88c5779b_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_89c38b019b8b50188778827674ac7e15",
+    "node_id": null,
+    "created_at": "T+378.991s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CCOC_O_C1_NN_C_CNS_O_O_C_2C_C_Cl_C_C_Cl__3118bf0c_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_2461cb2417d45cc2a1429c2cec59e4eb",
+    "node_id": null,
+    "created_at": "T+379.259s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_OC_1C_Cl_CC_Cl_CC1S_O_O_NC2CC_COC_3C_CC__e01ffbaf_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_efd61f882a38595a9f7b0954830e83a3",
+    "node_id": null,
+    "created_at": "T+379.536s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CC_O_C_1C_C_NS_O_O_C_2C_C_Cl_C_C_Cl_C2O__53ed11a6_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_ff76bb89e57a5591b1961ffde1393e56",
+    "node_id": null,
+    "created_at": "T+379.806s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CC_CC_1C_Cl_CC_CC1Cl_NS_O_O_C_2C_NN_C_C2_ec0882d0_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_68fb5233dee25b809df749a5e5d7667a",
+    "node_id": null,
+    "created_at": "T+380.083s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_OC_1C_Cl_CC_Cl_CC1S_O_O_NCCCOC_2C_CC_CC2_f85dac18_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_f1aba85b1183509bbcd15439cbe0fdd9",
+    "node_id": null,
+    "created_at": "T+380.360s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_OC_1C_Cl_CC_CC1S_O_O_NC2_CC2_C_3C_CC_CC3_24ca8573_pose_rank1.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_65cce9c8ef885e28aca1945c9c57d4c2",
+    "node_id": null,
+    "created_at": "T+380.631s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,csv,numpy as np\nfrom pathlib import Path\nfrom rdkit import Chem\nrecs=list(csv.DictReader(open('ampc_ligands.csv'))); js={x['ligand_smiles']:x for p in Path('.').glob('diffdock_*.json') for x in [json.loads(p.read_text())]};prot=[l for l in Path('ampc_chain_A_clean.pdb').read_text().splitlines() if l.startswith('ATOM  ') and l[76:78].strip().upper() not in ('H','D')]; xyz=np.array([[float(l[i:i+8]) for i in (30,38,46)] for l in prot]); names=[l[17:20].strip()+l[22:26].strip()+':'+l[12:16].strip() for l in prot]\nfor idx,rank in [(6,1),(7,3),(10,1),(17,1),(3,1),(2,2),(5,2),(13,2),(15,1),(20,1)]:\n rec=recs[idx-1];m=Chem.SDMolSupplier(js[rec['SMILES']]['structure_paths'][rank-1],removeHs=False)[0];pos=m.GetConformer().GetPositions();d=np.linalg.norm(pos[:,None,:]-xyz[None,:,:],axis=2);print('\\n',rec['Compound_ID'],rank)\n for a in m.GetAtoms():\n  if a.GetSymbol() not in ('O','N'):continue\n  i=a.GetIdx(); nearby=sorted([(float(d[i,k]), names[k]) for k in range(len(prot)) if prot[k][76:78].strip() in ('O','N') and d[i,k]<3.55])[:4]\n  if nearby:print(i,a.GetSymbol(), 'neighbors',[x.GetSymbol()+str(x.GetIdx()) for x in a.GetNeighbors()],[(round(v,1),n) for v,n in nearby])\n nearclashes=np.argwhere(d<2.2);print('clashes',[(m.GetAtomWithIdx(int(a)).GetSymbol()+str(a),names[k],round(float(d[a,k]),2)) for a,k in nearclashes[:6]])"
+    },
+    "tool_call_id": "call_70a496fbd72f520cb8dd3c8ef1d5e909",
+    "node_id": null,
+    "created_at": "T+386.803s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CN1N_CC_C1C_O_O_S_O_O_NC2CCSC_3C_CC_Cl_C_3baa7683_pose_rank2.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_680e2b362816528ba4990d9f57be6642",
+    "node_id": null,
+    "created_at": "T+437.717s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CC_CC_1C_CC_NS_O_O_C_2C_C_Cl_C_C_Cl_C2O__137f976e_pose_rank3.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_3601be32519b58698e21a9812463a6f0",
+    "node_id": null,
+    "created_at": "T+438.395s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CC_1C_CC_NS_O_O_C_2C_CC_F_CC2O_CC1N3CCOC_6b6edf71_pose_rank2.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_65df5c86fca75961afb49d6bcc3e563e",
+    "node_id": null,
+    "created_at": "T+438.832s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CC1CSC_2C_CC_Br_CC2C1NS_O_O_C_3C_NN_C_C3_8cbb960b_pose_rank2.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_80248eacada15d5080b45e1354b30dfb",
+    "node_id": null,
+    "created_at": "T+439.178s"
+  },
+  {
+    "tool_name": "raw_posebusters_validate",
+    "tool_args": {
+      "molecule_path": "ampc_chain_A_clean_CC1_NC_CS1_C2_CC_C_CNS_O_O_C_3C_C_Cl_C_C_80498b7a_pose_rank2.sdf",
+      "conditioning_pdb_path": "ampc_chain_A_clean.pdb",
+      "config": "dock"
+    },
+    "tool_call_id": "call_df1e0bcc5c7651cf8dd081fecc6cb998",
+    "node_id": null,
+    "created_at": "T+446.159s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import json,csv\nfrom pathlib import Path\nr=json.loads(Path('ampc_pose_assessment.json').read_text()); p={x['molecule_path']:x for f in Path('.').glob('posebusters_*.json') for x in [json.loads(f.read_text())]};rec=list(csv.DictReader(open('ampc_ligands.csv')));js={x['ligand_smiles']:x for f in Path('.').glob('diffdock_*.json') for x in [json.loads(f.read_text())]}; picks={2:2,5:2,7:3,8:2,9:2,12:2,13:2};\nfor i,x in enumerate(rec,1):\n a=[v for v in r if v['id']==x['Compound_ID']]; sel=a[picks.get(i,1)-1];j=js[x['SMILES']];pp=p.get(j['structure_paths'][sel['rank']-1]);print(i,x['Compound_ID'],'/'.join(str(y['confidence']) for y in a),'choose',sel['rank'],'clashes all','/'.join(str(y['clash']) for y in a),'PB', ('FAIL:'+','.join(pp['failed_checks']) if pp and pp['failed_checks'] else 'pass' if pp else 'not tested'), 'contacts',','.join(z[0] for z in sel['contacts'][:5]))"
+    },
+    "tool_call_id": "call_36f9545146655708ac876f53597c2caa",
+    "node_id": null,
+    "created_at": "T+452.018s"
+  }
+]

@@ -1,0 +1,359 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_fa715310690d5a8aa76ac8f30e5f85d4",
+    "node_id": null,
+    "created_at": "T+3.831s"
+  },
+  {
+    "tool_name": "db_describe_schema",
+    "tool_args": {},
+    "tool_call_id": "call_459fa4f29c5f526bb210eddf53832ba1",
+    "node_id": null,
+    "created_at": "T+3.870s"
+  },
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_names": [
+        "ligand_template_pose",
+        "molecular_shape_feature_compare_ref",
+        "posebusters_bust_structure",
+        "plip_analyze_complex",
+        "merge_protein_ligand_structure"
+      ]
+    },
+    "tool_call_id": "call_419249a0b3455c0e84258316e3a10001",
+    "node_id": null,
+    "created_at": "T+3.905s"
+  },
+  {
+    "tool_name": "data_ingestion_expert",
+    "tool_args": {
+      "message2agent": "Import all 12 analogues from candidate_ligands.csv to Farmaco SQL, map ligand SMILES and compound IDs/name strictly according to supported keys; verify counts and give ID/name/SMILES mapping and import failures if any. No irrelevant metrics."
+    },
+    "tool_call_id": "call_81468badd0fd56e58c0a8a6cca64c05d",
+    "node_id": null,
+    "created_at": "T+8.503s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom pathlib import Path\np=Path('lig_ejm_42.sdf'); ms=list(Chem.SDMolSupplier(str(p), removeHs=False)); print('reference molecules',len(ms));\nfor m in ms:\n if m: print('name',m.GetProp('_Name'), 'smiles',Chem.MolToSmiles(Chem.RemoveHs(m)), 'atoms',m.GetNumAtoms(), 'confs',m.GetNumConformers(), 'props',m.GetPropNames())\nprint('protein first 12 lines:', '\\n'.join(Path('protein.pdb').read_text().splitlines()[:12])); print('protein last 8 lines:', '\\n'.join(Path('protein.pdb').read_text().splitlines()[-8:]))"
+    },
+    "tool_call_id": "call_d65548e6c6f45fdb88076584bd8044d9",
+    "node_id": null,
+    "created_at": "T+8.545s"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_3c6e7b692e6055c2a515497506a72396",
+    "node_id": null,
+    "created_at": "T+13.743s"
+  },
+  {
+    "tool_name": "inspect_csv",
+    "tool_args": {
+      "path": "candidate_ligands.csv"
+    },
+    "tool_call_id": "call_c54d17e7ae4d5dd7b98f17726d6d8935",
+    "node_id": null,
+    "created_at": "T+14.953s"
+  },
+  {
+    "tool_name": "db_import_csv",
+    "tool_args": {
+      "path": "candidate_ligands.csv",
+      "column_mapping": "{\"ligand:smiles\":\"SMILES\",\"ligand:name\":\"Compound_ID\"}"
+    },
+    "tool_call_id": "call_2d5bb933547a5765ad6f86853dd362b9",
+    "node_id": null,
+    "created_at": "T+16.082s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT id, name, smiles FROM ligands WHERE name IN ('lig_jmc_27','lig_ejm_43','lig_ejm_31','lig_ejm_47','lig_ejm_46') LIMIT 12"
+    },
+    "tool_call_id": "call_07e7ea92ff3755d8933071251d0d5017",
+    "node_id": null,
+    "created_at": "T+19.386s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT name, sql FROM sqlite_master WHERE type = 'table' AND (name LIKE '%ligand%' OR name LIKE '%subset%') LIMIT 20"
+    },
+    "tool_call_id": "call_3e58303dc67d596e8fd4d398f2147fd2",
+    "node_id": null,
+    "created_at": "T+21.724s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT l.id, l.name, l.smiles FROM subset s JOIN ligandsubsetmember m ON m.subset_id = s.id JOIN ligand l ON l.id = m.ligand_id WHERE s.subset_uid = 'sub_13b38054' ORDER BY m.position LIMIT 20",
+      "limit": 20
+    },
+    "tool_call_id": "call_6e76664a31955f378d4d4cf1fd1d954d",
+    "node_id": null,
+    "created_at": "T+25.638s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT COUNT(*) AS member_count, COUNT(DISTINCT m.ligand_id) AS distinct_ligand_count, SUM(CASE WHEN l.name IS NULL OR l.smiles IS NULL THEN 1 ELSE 0 END) AS missing_name_or_smiles FROM subset s JOIN ligandsubsetmember m ON m.subset_id = s.id JOIN ligand l ON l.id = m.ligand_id WHERE s.subset_uid = 'sub_13b38054' LIMIT 1",
+      "limit": 1
+    },
+    "tool_call_id": "call_9541cd2354e35c608fe3e62d54fe3b69",
+    "node_id": null,
+    "created_at": "T+25.680s"
+  },
+  {
+    "tool_name": "db_get_or_create_target",
+    "tool_args": {
+      "targets": [
+        {
+          "name": "TYK2 JH1 (local 4GIH protein structure)"
+        }
+      ]
+    },
+    "tool_call_id": "call_b84dff4a2b5156a0946a78bff500e76c",
+    "node_id": null,
+    "created_at": "T+33.872s"
+  },
+  {
+    "tool_name": "db_get_or_create_ligand",
+    "tool_args": {
+      "ligands": [
+        {
+          "name": "lig_ejm_42",
+          "smiles": "CCC(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1"
+        }
+      ]
+    },
+    "tool_call_id": "call_6bfa395adbbe5fc4a4c2dd7af4e89328",
+    "node_id": null,
+    "created_at": "T+33.912s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT id, name, smiles FROM ligand WHERE name IN ('lig_ejm_31','lig_ejm_43','lig_ejm_45','lig_ejm_46','lig_ejm_47','lig_ejm_48','lig_ejm_50','lig_ejm_54','lig_ejm_55','lig_jmc_23','lig_jmc_27','lig_jmc_28') ORDER BY id LIMIT 15"
+    },
+    "tool_call_id": "call_e7c007f511465716b638acc8c6fef740",
+    "node_id": null,
+    "created_at": "T+33.952s"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "protein.pdb",
+      "target_id": 1,
+      "kind": "protein_structure",
+      "format": "pdb"
+    },
+    "tool_call_id": "call_a9956f74587c5989b86e9138b25caadb",
+    "node_id": null,
+    "created_at": "T+36.645s"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "lig_ejm_42.sdf",
+      "ligand_id": 13,
+      "kind": "ligand_conformer",
+      "format": "sdf"
+    },
+    "tool_call_id": "call_cb003709dd165d099bd1b18bfa555ae3",
+    "node_id": null,
+    "created_at": "T+36.685s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from collections import Counter\nfrom pathlib import Path\nfrom rdkit import Chem\nfrom scipy.spatial import cKDTree\nimport numpy as np\nlines=Path('protein.pdb').read_text().splitlines(); print('HET residues:',Counter((s[17:20].strip(),s[21],s[22:26].strip()) for s in lines if s.startswith('HETATM')).most_common(18)); print('protein chains:',Counter(s[21] for s in lines if s.startswith('ATOM')));m=Chem.SDMolSupplier('lig_ejm_42.sdf',removeHs=False)[0]; xyz=np.array(m.GetConformer().GetPositions()); v=[s for s in lines if s.startswith('ATOM') and s[76:78].strip() not in ('H','D')]; coords=np.array([[float(s[i:i+8]) for i in (30,38,46)] for s in v]);d,inds=cKDTree(coords).query(xyz,k=1);print('reference proximity min/median/max heavy atom nearest',np.min(d),np.median(d),np.max(d));print('reference closest',[(m.GetAtomWithIdx(i).GetSymbol(),round(float(d[i]),2),v[inds[i]][12:26].strip()) for i in range(m.GetNumAtoms()) if m.GetAtomWithIdx(i).GetSymbol()!='H'][:35])"
+    },
+    "tool_call_id": "call_781a6f3238c952dfa691dcdd9316fb19",
+    "node_id": null,
+    "created_at": "T+40.833s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom collections import Counter\np=Path('protein.pdb').read_text().splitlines()\nprint(len(p)); print(Counter(x[17:20] for x in p if x.startswith('HETATM')).most_common(12));print(Counter(x[21] for x in p if x.startswith('ATOM')))"
+    },
+    "tool_call_id": "call_3263b1325aa95165be93f95e36576dd8",
+    "node_id": null,
+    "created_at": "T+45.154s"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "ligand_template_pose",
+      "subset_id": "sub_13b38054",
+      "task_description": "Create at most 3 distinct ranked reference-templated SDF pose hypotheses per each of 12 analogue SMILES using the 3D bound reference structure id 2 lig_ejm_42.sdf in the original TYK2 protein.pdb coordinate frame. Require meaningful maximal shared-core match (benzamide dichlorophenyl, pyridine, connecting amide and the acylamide as feasible), preserve any stereochemistry, use sufficient conformer sampling for substituent orientations; max_poses=3, reference_structure_id=2. Summarize failures individually."
+    },
+    "tool_call_id": "call_14b6bad1da565fc28ffaf7f089be3cbb",
+    "node_id": null,
+    "created_at": "T+49.644s"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "posebusters_bust_structure",
+      "subset_description": "All 23 ligand-only ranked template-generated pose structures from ligand_template_pose run id 2, and no reference ligand structure; evaluate each against imported receptor protein structure id 1 in dock mode for receptor clashes and geometry.",
+      "task_description": "Run PoseBusters dock mode explicitly config=dock and protein_structure_id=1 for all templated poses in original protein.pdb coordinate frame. Record detailed receptor clashes as well as internal and stereo validity."
+    },
+    "tool_call_id": "call_d79468527a285091927d9cac67822f59",
+    "node_id": null,
+    "created_at": "T+64.850s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT l.name, r.id AS result_id, json_extract(r.data,'$.mapped_core_atoms') AS core_atoms, json_extract(r.data,'$.probe_core_coverage') AS probe_coverage, json_extract(r.data,'$.reference_core_coverage') AS ref_coverage, json_extract(r.data,'$.generated_num_poses') AS num_poses, json_extract(r.data,'$.rejected_num_conformers') AS rejected FROM result r JOIN ligand l ON l.id=r.ligand_id WHERE r.run_id=2 ORDER BY l.name LIMIT 20"
+    },
+    "tool_call_id": "call_4a0605b7927b53f38acb6531ee4e126a",
+    "node_id": null,
+    "created_at": "T+64.920s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT l.name,s.id,s.rank,s.path FROM structure s JOIN ligand l ON l.id=s.ligand_id WHERE s.source_run_id=2 ORDER BY l.name,s.rank LIMIT 40"
+    },
+    "tool_call_id": "call_08cf4cdbf1d15b6ea1cdc62746e9ef6c",
+    "node_id": null,
+    "created_at": "T+64.981s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom rdkit import Chem\nfrom scipy.spatial import cKDTree\nimport numpy as np\np=Path('protein.pdb').read_text().splitlines(); m=Chem.SDMolSupplier('lig_ejm_42.sdf',removeHs=True)[0]; a=np.array(m.GetConformer().GetPositions()); rec=[s for s in p if s.startswith('ATOM') and s[76:78].strip() not in ('H','D')]; b=np.array([[float(s[i:i+8]) for i in (30,38,46)] for s in rec]); d,idx=cKDTree(b).query(a,k=1); print('reference min median max nearest receptor A',round(float(d.min()),2),round(float(np.median(d)),2),round(float(d.max()),2)); print('contacts within 4 A',[(x[17:26].strip(),round(float(np.linalg.norm(a-b[j])),2)) for x in [] for j in []]); print('receptor residues within 4A:',sorted(set((rec[i][17:26].strip()) for i in set(sum((cKDTree(b).query_ball_point(v,4) for v in a),[])))))"
+    },
+    "tool_call_id": "call_3de613de66e05b5bb40d2eec62608b88",
+    "node_id": null,
+    "created_at": "T+65.043s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT l.name,s.rank,s.id AS sid, ROUND(MAX(CASE WHEN m.metric_name='template_pose_mapped_core_rmsd' THEN m.value_float END),2) AS rmsd,ROUND(MAX(CASE WHEN m.metric_name='template_pose_combo_score' THEN m.value_float END),2) AS combo, MAX(CASE WHEN m.metric_name='posebusters_num_pairwise_clashes_protein' THEN m.value_float END) AS clashes,ROUND(MAX(CASE WHEN m.metric_name='posebusters_volume_overlap_protein' THEN m.value_float END),2) AS overlap,MAX(CASE WHEN m.metric_name='posebusters_fail_count' THEN m.value_float END) AS failed FROM structure s JOIN ligand l ON l.id=s.ligand_id LEFT JOIN metric m ON m.structure_id=s.id WHERE s.source_run_id=2 GROUP BY l.name,s.rank,s.id ORDER BY l.name,s.rank LIMIT 40",
+      "limit": 40
+    },
+    "tool_call_id": "call_39e90ad4d3b454969eb804c47467d799",
+    "node_id": null,
+    "created_at": "T+123.230s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom pathlib import Path\nimport numpy as np\nfrom scipy.spatial import cKDTree\nm=Chem.SDMolSupplier('lig_ejm_42.sdf',removeHs=True)[0]\nrec=[s for s in Path('protein.pdb').read_text().splitlines() if s.startswith('ATOM') and s[76:78].strip() not in ('H','D')]\np=np.array([[float(s[k:k+8]) for k in (30,38,46)] for s in rec]); tree=cKDTree(p)\na=np.array(m.GetConformer().GetPositions()); d,ids=tree.query(a)\nprint('heavy atoms',len(a),'min',d.min(),'median',np.median(d),'max',d.max())\nnear=tree.query_ball_point(a,4.0); ii=set(sum(near,[])); print('residues',sorted(set(rec[i][17:26].strip() for i in ii)))\nprint('hetero atoms neighbors:',[(at.GetIdx(),at.GetSymbol(), round(float(d[at.GetIdx()]),2),rec[ids[at.GetIdx()]][12:26].strip()) for at in m.GetAtoms() if at.GetSymbol() in ('N','O')])"
+    },
+    "tool_call_id": "call_bb68a1f5d6e8516fbd8a946635bb33ed",
+    "node_id": null,
+    "created_at": "T+129.891s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom pathlib import Path\nimport numpy as np\nm=Chem.SDMolSupplier('lig_ejm_42.sdf',removeHs=True)[0]; rec=[s for s in Path('protein.pdb').read_text().splitlines() if s.startswith('ATOM') and s[76:78].strip() not in ('H','D')]; p=np.array([[float(s[k:k+8]) for k in (30,38,46)] for s in rec]); a=np.array(m.GetConformer().GetPositions()); dd=np.linalg.norm(a[:,None,:]-p[None,:,:],axis=2); near=np.where(dd<4); print('reference heavy',len(a),'min',round(dd.min(),2),'residues',sorted({rec[i][17:26].strip() for i in near[1]}));print('ligand heteros',[(at.GetIdx(),at.GetSymbol(), round(dd[at.GetIdx()].min(),2),rec[int(dd[at.GetIdx()].argmin())][12:26].strip()) for at in m.GetAtoms() if at.GetSymbol() in ('N','O')])"
+    },
+    "tool_call_id": "call_a74175e148085412be5f317b9d95f99f",
+    "node_id": null,
+    "created_at": "T+146.889s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT l.name,s.rank,r.data FROM result r JOIN structure s ON s.id=json_extract(r.data,'$.source_structure_id') JOIN ligand l ON l.id=s.ligand_id WHERE r.run_id=3 AND s.rank=1 AND l.name IN ('lig_ejm_31','lig_ejm_43','lig_ejm_47','lig_ejm_50','lig_ejm_54','lig_ejm_55') ORDER BY l.name LIMIT 6",
+      "limit": 6
+    },
+    "tool_call_id": "call_f846581ac56a5bf0a7b9a20d46e52cb4",
+    "node_id": null,
+    "created_at": "T+169.002s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT l.name,s.rank,s.path FROM structure s JOIN ligand l ON l.id=s.ligand_id WHERE s.source_run_id=2 AND s.id>=21 ORDER BY s.id LIMIT 5"
+    },
+    "tool_call_id": "call_018c75560f6e532babbfdb7fa0ffa1e0",
+    "node_id": null,
+    "created_at": "T+174.896s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT l.name,json_extract(r.data,'$.atom_map') AS atom_map, json_extract(r.data,'$.core_smarts') AS core_smarts FROM result r JOIN ligand l ON l.id=r.ligand_id WHERE r.run_id=2 AND l.name IN ('lig_ejm_31','lig_ejm_47') LIMIT 2"
+    },
+    "tool_call_id": "call_664e33f9db86552d80a16d02b7ee9ae5",
+    "node_id": null,
+    "created_at": "T+179.734s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom pathlib import Path\np=Path('ligand_reference_geometry');fs=sorted(p.glob('template_pose_*.sdf'));print('files',len(fs));\nfor f in fs[:7]:\n m=Chem.SDMolSupplier(str(f),removeHs=True)[0];print(f.name,m.GetProp('_Name') if m else 'INVALID',list(m.GetPropNames())[:5] if m else '')"
+    },
+    "tool_call_id": "call_6f5451b888615e0bb8092be1a82d0cc5",
+    "node_id": null,
+    "created_at": "T+182.667s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom pathlib import Path\nimport numpy as np\nm=Chem.SDMolSupplier('lig_ejm_42.sdf',removeHs=True)[0];rec=[s for s in Path('protein.pdb').read_text().splitlines() if s.startswith('ATOM') and s[17:20]=='VAL' and s[22:26].strip()=='981']; print('VAL981 backbone',[(s[12:16].strip(),s[30:54].strip()) for s in rec if s[12:16].strip() in ('N','O')]);\nfor a in m.GetAtoms():\n if a.GetSymbol() in ('N','O'): print('ref',a.GetIdx(),a.GetSymbol(),[x.GetIdx() for x in a.GetNeighbors()],np.round(m.GetConformer().GetAtomPosition(a.GetIdx()),2))"
+    },
+    "tool_call_id": "call_db229f333e6c5a84b003c68824b62851",
+    "node_id": null,
+    "created_at": "T+200.651s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom pathlib import Path\nm=Chem.SDMolSupplier('ligand_reference_geometry/template_pose_01_17712e82b642.sdf',removeHs=True)[0];print([(k,m.GetProp(k)[:180]) for k in m.GetPropNames()])"
+    },
+    "tool_call_id": "call_28c96d1c0b0c5f2ba4a461b4d5c1c778",
+    "node_id": null,
+    "created_at": "T+220.123s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom pathlib import Path\nimport numpy as np,ast\nf={'31':'24824e6da8d8','43':'4f38352c6abf','45':'312565d703be','46':'acb7f923cbcf','47':'c23e7f548cf6','48':'25180b156b73','50':'64974bccae73','54':'17712e82b642','55':'7fc814beed5b','j23':'024fb7d03ee8','j27':'606b982bf5c4','j28':'34073c511738'}\nrec=[s for s in Path('protein.pdb').read_text().splitlines() if s.startswith('ATOM') and s[76:78].strip() not in ('H','D')]; xyz=np.array([[float(s[k:k+8]) for k in (30,38,46)] for s in rec]); v={a:np.array([float(s[k:k+8]) for k in (30,38,46)]) for s in rec if s[17:20]=='VAL' and s[22:26].strip()=='981' for a in [s[12:16].strip()] if a in ('N','O')}; ref=Chem.SDMolSupplier('lig_ejm_42.sdf',removeHs=False)[0]; refx=np.array(ref.GetConformer().GetPositions())\nfor name,suff in f.items():\n m=Chem.SDMolSupplier('ligand_reference_geometry/template_pose_01_'+suff+'.sdf',removeHs=False)[0]; x=np.array(m.GetConformer().GetPositions()); mp=ast.literal_eval(m.GetProp('FARMACO_atom_map')); core={i for i,j in mp}; extra=[a.GetIdx() for a in m.GetAtoms() if a.GetSymbol()!='H' and a.GetIdx() not in core]; dd=np.linalg.norm(x[extra,None,:]-xyz[None,:,:],axis=2) if extra else np.zeros((0,len(rec))); contacts=sorted([(round(float(dd[i,j]),2),rec[j][17:26].strip(),m.GetAtomWithIdx(extra[i]).GetSymbol()) for i,j in enumerate(np.argmin(dd,axis=1))]) if extra else []; nmap={j:i for i,j in mp}; hinge=[round(float(np.linalg.norm(x[nmap[refi]]-v[prot])),2) if refi in nmap else None for refi,prot in ((13,'N'),(16,'O'))]; print(name,'extra',len(extra),'nearest',contacts[:3], 'hinge',hinge)"
+    },
+    "tool_call_id": "call_10a17d6c47d355e5a3f7ed28adbfd3b1",
+    "node_id": null,
+    "created_at": "T+241.682s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nimport numpy as np,ast\nr=Chem.SDMolSupplier('lig_ejm_42.sdf',removeHs=False)[0];m=Chem.SDMolSupplier('ligand_reference_geometry/template_pose_01_24824e6da8d8.sdf',removeHs=False)[0];mp=ast.literal_eval(m.GetProp('FARMACO_atom_map')); print('ref13/16',[(i,r.GetAtomWithIdx(i).GetSymbol(),np.round(r.GetConformer().GetAtomPosition(i),2)) for i in (13,16)]);print('probe matching',( [(i,j,m.GetAtomWithIdx(i).GetSymbol(),r.GetAtomWithIdx(j).GetSymbol(),np.round(m.GetConformer().GetAtomPosition(i),2)) for i,j in mp if j in (13,16)]));print('probe atoms closest to ref hinge',[(j, min([(round(float(np.linalg.norm(np.array(m.GetConformer().GetAtomPosition(i))-np.array(r.GetConformer().GetAtomPosition(j)))),2),i,m.GetAtomWithIdx(i).GetSymbol()) for i in range(m.GetNumAtoms())]) ) for j in (13,16)])"
+    },
+    "tool_call_id": "call_a5f09953348c5871a6ac8d616866f2ee",
+    "node_id": null,
+    "created_at": "T+262.790s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nimport numpy as np\nr=Chem.SDMolSupplier('lig_ejm_42.sdf',removeHs=False)[0]\nprint([(a.GetIdx(),a.GetSymbol(),np.round(r.GetConformer().GetAtomPosition(a.GetIdx()),2).tolist()) for a in r.GetAtoms() if a.GetSymbol() in ('N','O')])"
+    },
+    "tool_call_id": "call_f502345b77a952849949fc657491aeb2",
+    "node_id": null,
+    "created_at": "T+279.695s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom pathlib import Path\nimport numpy as np,ast\nf={'31':'24824e6da8d8','43':'4f38352c6abf','45':'312565d703be','46':'acb7f923cbcf','47':'c23e7f548cf6','48':'25180b156b73','50':'64974bccae73','54':'17712e82b642','55':'7fc814beed5b','j23':'024fb7d03ee8','j27':'606b982bf5c4','j28':'34073c511738'}\nrec=[s for s in Path('protein.pdb').read_text().splitlines() if s.startswith('ATOM') and s[17:20]=='VAL' and s[22:26].strip()=='981'];v={s[12:16].strip():np.array([float(s[k:k+8]) for k in (30,38,46)]) for s in rec if s[12:16].strip() in ('N','O')}\nfor name,suff in f.items():\n m=Chem.SDMolSupplier('ligand_reference_geometry/template_pose_01_'+suff+'.sdf',removeHs=False)[0];mp=dict((j,i) for i,j in ast.literal_eval(m.GetProp('FARMACO_atom_map')));x=np.array(m.GetConformer().GetPositions());print(name, [(refi,prot,round(float(np.linalg.norm(x[mp[refi]]-v[prot])),2) if refi in mp else None) for refi,prot in ((16,'N'),(20,'O'))])"
+    },
+    "tool_call_id": "call_67ffd78d3810562f9b2625b97697c63b",
+    "node_id": null,
+    "created_at": "T+298.270s"
+  }
+]

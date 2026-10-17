@@ -1,0 +1,61 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.211721,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved CSV is identical to the supplied input. Independent checks reproduced all reported score/rank bin counts, strategy comparisons, hit rates, potency summaries, correlations, and HB-exclusion rates. The analysis fulfills the requested scope, defines hits and denominators clearly, handles nonnumeric activity transparently, and appropriately limits its conclusions to associations."
+   },
+   "latency_seconds": 63.54,
+   "exit_code": 0,
+   "total_tokens": 68058,
+   "cost_usd": 0.06826
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected outputs/ampc_beta-lactamase.csv and confirmed it matches the input. Independent calculations reproduced all reported counts, hit rates, within-band comparisons, potency summaries, correlations, and HB-exclusion results. The quantified-hit definition and denominators are explicit, HB is appropriately distinguished from confirmed inactivity, and conclusions acknowledge score–rank redundancy and observational limits."
+   },
+   "latency_seconds": 59.6,
+   "exit_code": 0,
+   "total_tokens": 64267,
+   "cost_usd": 0.04818
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "The saved CSV is identical to the input. Independent checks reproduced all reported group counts, hit rates, potency summaries, stratified comparisons, HB sensitivity results, and Spearman correlations. The response clearly defines quantified hits, handles nonnumeric activity and missing selection labels, specifies bin boundaries, and appropriately limits conclusions to associations among tested compounds."
+   },
+   "latency_seconds": 61.59,
+   "exit_code": 0,
+   "total_tokens": 80030,
+   "cost_usd": 0.095281
+  }
+ ]
+}

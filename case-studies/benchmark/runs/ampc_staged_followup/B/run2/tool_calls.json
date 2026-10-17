@@ -1,0 +1,85 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_23721ea371dd5ca0a96e8269f5c24c54",
+    "node_id": null,
+    "created_at": "T+18.924s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "ampc_binding_10_and_nominations.csv",
+      "max_chars": 16000
+    },
+    "tool_call_id": "call_59455ac8e8f15cf8bb1d64fe5a11b30b",
+    "node_id": null,
+    "created_at": "T+38.597s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "ampc_methods_and_caveats.txt"
+    },
+    "tool_call_id": "call_dce824d24e3d5c078d5896a5468fb24b",
+    "node_id": null,
+    "created_at": "T+38.956s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from collections import Counter,defaultdict\np='receptor.pdb'; d=defaultdict(list)\nfor l in open(p):\n if l.startswith('HETATM'): d[(l[17:20].strip(),l[21],l[22:26].strip())].append((l[12:16].strip(),l[76:78].strip(),l[30:54].strip()))\nprint('HET groups:',[(k,len(v),v[:8]) for k,v in d.items() if k[0] not in ('HOH','WAT')]);print('chains:',Counter(l[21] for l in open(p) if l.startswith('ATOM')))"
+    },
+    "tool_call_id": "call_279575133f1058249668176cc26aff2f",
+    "node_id": null,
+    "created_at": "T+39.335s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "ampc_30_pose_assessments.csv",
+      "max_chars": 14000
+    },
+    "tool_call_id": "call_e9d3566e1d485aa5880fdd53ca056991",
+    "node_id": null,
+    "created_at": "T+39.686s"
+  },
+  {
+    "tool_name": "raw_plip_analyze",
+    "tool_args": {
+      "pdb_path": "receptor.pdb",
+      "ligand_residue_name": "STC",
+      "max_interactions": 100
+    },
+    "tool_call_id": "call_2e0f9d55fe3f55af9a289d8a0ba8e628",
+    "node_id": null,
+    "created_at": "T+92.181s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nimport csv, numpy as np\nrows=list(csv.DictReader(open('ampc_binding_10_and_nominations.csv')))\nfor l in open('receptor.pdb'):\n if l.startswith('HETATM') and l[17:20]=='STC' and l[21]=='A':print('STC',l[12:16].strip(),l[30:54].strip())\nfor l in open('receptor.pdb'):\n if l.startswith('ATOM') and l[21]=='A' and int(l[22:26]) in (64,67,152,318,221,349,315) and l[12:16].strip() in ('N','O','OG','NZ','ND2','CD1','CD2','NH1','NH2','CZ'):print(l[17:26],l[12:16],l[30:54])\nfor row in rows:\n if row['initial_rank'] or row['tight_rank']:\n  m=Chem.SDMolSupplier(row['selected_pose_file'],removeHs=False)[0]; print(row['Compound_ID'], row['selected_pose_rank'],[(a.GetIdx()+1,a.GetSymbol(),a.GetProp('_TriposAtomName') if a.HasProp('_TriposAtomName') else '') for a in m.GetAtoms()])\n"
+    },
+    "tool_call_id": "call_09decf09a3055b3287785e9228d60e5c",
+    "node_id": null,
+    "created_at": "T+98.103s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nimport csv,numpy as np\nrows=[r for r in csv.DictReader(open('ampc_binding_10_and_nominations.csv')) if r['initial_rank']]\npro={};wat=[]\nfor l in open('receptor.pdb'):\n if l.startswith('ATOM') and l[21]=='A':pro[(int(l[22:26]),l[12:16].strip())]=np.array([float(l[i:i+8]) for i in (30,38,46)])\n if l.startswith('HETATM') and l[17:20]=='HOH' and l[21]=='A':wat.append((l[22:26].strip(),np.array([float(l[i:i+8]) for i in (30,38,46)])))\nref={l[12:16].strip():np.array([float(l[i:i+8]) for i in (30,38,46)]) for l in open('receptor.pdb') if l.startswith('HETATM') and l[17:20]=='STC' and l[21]=='A'}\nres=[(67,'NZ','O16'),(152,'ND2','O17'),(64,'N','O23'),(318,'N','O23'),(64,'OG','O24'),(318,'O','N1'),(221,'CD1','C4'),(349,'NH2','O24'),(315,'NZ','O24')]\nprint('REF:')\nfor n,a,la in res:print(n,a,la,round(np.linalg.norm(pro[n,a]-ref[la]),2))\nprint('water nearest O24',sorted((round(np.linalg.norm(w-ref['O24']),2),name) for name,w in wat)[:4])\nfor r in rows:\n m=Chem.SDMolSupplier(r['selected_pose_file'],removeHs=False)[0]; xyz=m.GetConformer().GetPositions();print('\\n',r['Compound_ID'],'rank',r['selected_pose_rank']);print('hetero atom type index: ',[(a.GetIdx()+1,a.GetSymbol(),[ (b.GetIdx()+1,b.GetSymbol()) for b in a.GetNeighbors()]) for a in m.GetAtoms() if a.GetSymbol() in ('N','O')]);\n for n,a,la in res:\n  els=('C',) if n==221 else ('N','O','S') if n==318 and a=='O' else ('O','N')\n  vals=sorted((round(np.linalg.norm(pro[n,a]-xyz[k.GetIdx()]),2),k.GetIdx()+1,k.GetSymbol(),round(np.linalg.norm(ref[la]-xyz[k.GetIdx()]),2)) for k in m.GetAtoms() if k.GetSymbol() in els)\n  print(n,a,la,vals[:4]);\n for name,w in sorted(wat,key=lambda t:np.linalg.norm(t[1]-ref['O24']))[:1]:print('water',name,sorted((round(np.linalg.norm(w-xyz[k.GetIdx()]),2),k.GetIdx()+1) for k in m.GetAtoms() if k.GetSymbol() in ('O','N'))[:3])"
+    },
+    "tool_call_id": "call_70cd3765f3db55dbabb5a348fe2f8072",
+    "node_id": null,
+    "created_at": "T+164.281s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nfor p in ('receptor.pdb','ampc_chainA_protein.pdb'):\n print(p, [(l[17:26],l[12:16].strip(),l[30:54]) for l in open(p) if l.startswith('ATOM') and l[21]=='A' and int(l[22:26])==318 and l[12:16].strip() in ('N','O')][:2]);print('water401:',[(l[12:16].strip(),l[30:54]) for l in open(p) if l.startswith('HETATM') and l[17:20]=='HOH' and l[21]=='A' and l[22:26].strip()=='401'][:2])"
+    },
+    "tool_call_id": "call_5eb6483c716155b3862f4c8e6cbdfa19",
+    "node_id": null,
+    "created_at": "T+228.916s"
+  }
+]

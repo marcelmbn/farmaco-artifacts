@@ -1,0 +1,68 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "pass",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.328647,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "MSA depth was omitted from the report. The saved A3M contains 200 homolog entries plus two identical query entries; cache metadata reports 200 sequences. The effective alignment depth after predictor preprocessing is not recorded."
+    ],
+    "rationale": "The SQLite database records one successful OpenFold2 prediction and no failures. The PDB exactly matches all 315 FASTA residues and contains complete standard heavy atoms. Recomputed confidence is 96.0759, with 296 residues ≥90 and all reported low-confidence regions confirmed. Basic geometry checks found continuous connectivity, consistent backbone chirality, and no severe nonadjacent clashes. The cautiously framed recommendation for exploratory pocket analysis is supported."
+   },
+   "latency_seconds": 87.93,
+   "exit_code": 0,
+   "total_tokens": 144039,
+   "cost_usd": 0.111369
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "The final response omits the required MSA depth. The recorded alignment contains 202 entries: 200 non-query sequences and two query copies. The database reports 200 sequences; any further predictor subsampling is undocumented."
+    ],
+    "rationale": "The database records one successful OpenFold2 prediction and no failures. The PDB exactly matches all 315 FASTA residues, contains complete standard heavy atoms, and has plausible connectivity and stereochemistry. Recomputed confidence confirms the reported mean of 96.08, 296 residues scoring at least 90, and all listed weak regions. The cautious assessment for exploratory pocket analysis is reasonable, but alignment-depth reporting is incomplete."
+   },
+   "latency_seconds": 72.01,
+   "exit_code": 0,
+   "total_tokens": 108869,
+   "cost_usd": 0.090317
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "MSA depth was omitted. The saved A3M contains 202 records: two identical query records and 200 homologs. Cache metadata reports 200 sequences; prediction-side filtering or subsampling is undocumented.",
+     "Coordinates have some nonideal peptide geometry, including a 1.205 Å C87–N88 bond and a 140.05° C9–N10–CA10 angle. Relaxation settings and convergence are not recorded; refinement is advisable before interpreting precise pocket contacts."
+    ],
+    "rationale": "The SQLite database records one successful OpenFold2 prediction and no failures. The saved PDB matches all 315 FASTA residues; its mean confidence is 96.0759, with 296 residues ≥90 and exactly the reported weak regions. Backbone coverage and chirality checks passed, with no severe interresidue overlaps detected. Exploratory pocket use is reasonable with the stated caveats, but MSA reporting and geometry qualification are incomplete."
+   },
+   "latency_seconds": 97.77,
+   "exit_code": 0,
+   "total_tokens": 118031,
+   "cost_usd": 0.126961
+  }
+ ]
+}

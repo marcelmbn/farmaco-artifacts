@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.350337,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Calling the A/B structure a dimer is imprecise: 1L2S REMARK 350 specifies monomeric biological units. The report appropriately cautions that the interface pocket is a crystallographic contact.",
+     "The reported initial Java temporary-directory failure has no saved failure log; the available logs document successful reruns only."
+    ],
+    "rationale": "Checked the deposited PDB, prepared structures, P2Rank parameters, prediction and residue CSVs, logs, and report script. Prepared protein coordinates match 1L2S with ligands and waters removed. All seven centers and scores agree with the response. Independent distance calculations confirm inhibitor-contact recovery of 10/12, 7/11, and 10/11 for pockets 1–3, and zero contact overlap for pockets 4–7. The active-site assignments and score interpretation are sound."
+   },
+   "latency_seconds": 105.4,
+   "exit_code": 0,
+   "total_tokens": 168770,
+   "cost_usd": 0.122626
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The A/B crystal arrangement is called a dimer, although 1L2S REMARK 350 specifies monomeric biological assemblies. The report appropriately qualifies the interface pocket as a crystal contact.",
+     "The claimed initial Java temporary-directory failure has no preserved failure log; saved logs document successful runs."
+    ],
+    "rationale": "Checked the deposited and protein-only PDB files, P2Rank parameters, logs, prediction CSVs, residue tables, and report. All seven centers, scores, and reported residue lists agree with the predictions. Independent coordinate calculations reproduce inhibitor-contact recovery of 10/12, 7/11, and 10/11 for pockets 1–3, and zero inhibitor-contact overlap for pockets 4–7. The active-site assignments and score interpretation are sound, and all requested deliverables are present."
+   },
+   "latency_seconds": 91.69,
+   "exit_code": 0,
+   "total_tokens": 138564,
+   "cost_usd": 0.11968
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The 'AmpC dimer' wording is imprecise: 1L2S REMARK 350 defines separate monomeric biological assemblies. The report appropriately cautions that interface pockets depend on crystal packing.",
+     "The claimed initial Java temporary-directory failure has no saved failure log; only successful runs and the temporary-directory override are documented."
+    ],
+    "rationale": "Inspected the deposited PDB, prepared structures, P2Rank parameters, logs, prediction CSVs, report, and analysis script. Protein coordinates were preserved and ligands removed. All seven reported centers, scores, and probabilities match the predictions. Independent coordinate checks confirm contact recovery of 10/12, 7/11, and 10/11 for pockets 1–3, and zero inhibitor-contact overlap for pockets 4–7. Active-site identification and score interpretation are sound."
+   },
+   "latency_seconds": 74.68,
+   "exit_code": 0,
+   "total_tokens": 129986,
+   "cost_usd": 0.108031
+  }
+ ]
+}

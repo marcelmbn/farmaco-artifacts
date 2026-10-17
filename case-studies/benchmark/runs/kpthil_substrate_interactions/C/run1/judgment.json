@@ -1,0 +1,75 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.389045,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Omits Gln172-mediated recognition: in site A, HOH S:357 links Gln172 NE2 to TPS N1A with distances of 3.23/3.05 Å and modeled hydrogen-bond angles of 160°/178°. Site B has a corresponding plausible contact through HOH S:486, whose hydrogens are absent.",
+     "Omits supported Asp47–water–phosphate bridges. Examples include HOH S:148 in site A and S:420 in site B; their modeled hydrogen directions support both bridge legs. Unusually short contacts involving other waters do not invalidate these assignments.",
+     "Unnecessarily downgrades the site-B His190 water bridge. HOH S:114 can donate to both unprotonated His190 NE2 and TPS N3A, with modeled angles of approximately 136° and 171°, respectively."
+    ],
+    "rationale": "The saved PDB is identical to the supplied input. Inspection of the analysis scripts, PLIP XML/text reports, and independently measured coordinates confirms the reported ligand identities, occupancies, principal hydrogen bonds, hydrophobic contacts, partner-chain distances, and Mg distances. The response appropriately questions PLIP's histidine salt-bridge assignment and distinguishes observed TPS sites from an unobserved ATP site. However, omitted supported water-mediated interactions leave the recognition inventory and comparison of recurring residues incomplete."
+   },
+   "latency_seconds": 101.08,
+   "exit_code": 0,
+   "total_tokens": 207741,
+   "cost_usd": 0.123624
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Omits supported Asp47–water–phosphate contacts: A via HOH S:276 (3.14/2.68 Å) and B via HOH S:420 (2.79/2.86 Å), with compatible modeled hydrogen directions.",
+     "Misses recurring Gln172 recognition. A has a supported bridge through HOH S:357 to TPS N1A (3.23/3.05 Å; donor angles 160°/178°). B has a plausible analogous bridge through S:486 and a marginal direct contact requiring discussion.",
+     "Underassesses the B His190 bridge: unprotonated NE2 can accept from water S:114. Modeled water hydrogen angles support donation to both His190 and TPS N3A (136° and 171°).",
+     "The partner-chain conclusion overlooks a plausible indirect contact: TPS A:403 O3–HOH S:503–Asp B:122 OD2 has distances 2.91/2.89 Å and a water-centered angle of 123°. Missing water hydrogens limit certainty, but this warrants reporting."
+    ],
+    "rationale": "The saved PDB is identical to the input. Independent coordinate checks confirm the quoted distances, angles, occupancies, hydrophobic contacts, and absence of direct partner-chain or Mg–TPS coordination. The PLIP reports and analysis scripts support most claims, and the ATP distinction is appropriate. However, omitted water networks leave the recurring-residue comparison and partner-chain assessment incomplete."
+   },
+   "latency_seconds": 127.91,
+   "exit_code": 0,
+   "total_tokens": 209535,
+   "cost_usd": 0.130315
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 8,
+    "scientific_correctness": 8,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Omits the supported Gln172 A–HOH S:357–TPS A:N1A bridge: heavy-atom distances 3.23/3.05 Å and modeled hydrogen-bond angles 160°/178°. This interaction also appears in the saved PLIP report.",
+     "Omits supported phosphate–water–Asp47 bridges. For example, HOH S:420 connects TPS B:O3 and Asp47 B:OD1 at 2.79/2.86 Å, with modeled donor angles 166°/163°. These contacts do not have the unusually short separations cited to withhold other phosphate-water assignments.",
+     "The site-B His190 bridge assessment overlooks water acting as the donor to unprotonated His190 NE2. HOH S:114 donates toward TPS N3A and His190 NE2 with angles 171° and 136°, respectively; absence of an NE2 proton does not invalidate this geometry.",
+     "Explicit interaction-classification cutoffs and PLIP preparation parameters are not documented, limiting reproducibility of the assignments."
+    ],
+    "rationale": "Checked both PDBs, the saved analysis scripts, and PLIP TXT/XML reports, and independently measured distances and hydrogen angles. The output PDB is identical to the input; ligand identities, occupancies, principal contacts, opposite-chain distances, and Mg distances agree with the response. The distinction between observed TPS sites and an inferred ATP site is sound. The core analysis is useful and well supported, but the water-mediated recognition network is incomplete and the site-B bridge interpretation needs correction."
+   },
+   "latency_seconds": 74.21,
+   "exit_code": 0,
+   "total_tokens": 184202,
+   "cost_usd": 0.135106
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.406943,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "GenMol model/version and stochastic sampling settings are not recorded, limiting generation reproducibility.",
+     "ID 24's saved alert records label both aldehyde matches BRENK; independent RDKit screening assigns one to BRENK and one to NIH. The original RDKit version is unspecified, and the reported total remains correct."
+    ],
+    "rationale": "Inspected outputs/farmaco.db, including generation runs, ligand provenance, rejection records, subset membership, descriptors and alerts. All 38 products are distinct, connected elaborations retaining the required scaffold; two unchanged-scaffold samples were correctly rejected. The reported 30-member subset exists, and independently recalculated MW, MolLogP, QED and SA exactly match saved values. All alert totals agree, including 12 alert-free molecules and all seven selections. Grouping and selection reasons are reasonable, with appropriately limited claims about TBXT activity."
+   },
+   "latency_seconds": 188.99,
+   "exit_code": 0,
+   "total_tokens": 344358,
+   "cost_usd": 0.166474
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "GenMol model/version and sampling settings are not recorded, limiting generation reproducibility."
+    ],
+    "rationale": "Inspected outputs/farmaco.db: two recorded GenMol runs produced 38 distinct, connected scaffold-retaining elaborations and recorded two unchanged-scaffold rejections. The assessed subset contains exactly 30 molecules with matching generation provenance. Independent RDKit checks reproduced all saved descriptors and alert matches, confirming 12 alert-free members and all seven selected compounds. Reported SMILES, properties and counts agree with the database. Selection reasons balance properties and chemical diversity without claiming demonstrated TBXT activity."
+   },
+   "latency_seconds": 83.65,
+   "exit_code": 0,
+   "total_tokens": 121577,
+   "cost_usd": 0.108853
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "GenMol provenance identifies runs, prompts and scaffold constraints, but omits model version, random seed and sampling settings, limiting generation reproducibility."
+    ],
+    "rationale": "Inspected outputs/farmaco.db, including generation runs, ligand identities, subset membership, descriptors, alerts and rejection records. RDKit independently confirmed 38 distinct, connected scaffold-retaining elaborations and the 30-member assessed subset. All saved MW, MolLogP, QED, SA scores and alert totals reproduced exactly. The two unchanged-scaffold rejections, eight exclusions, 12 alert-free molecules and seven alert-free priorities match the response. Grouping and selection reasons are reasonable, and no unsupported TBXT activity is claimed."
+   },
+   "latency_seconds": 128.67,
+   "exit_code": 0,
+   "total_tokens": 274919,
+   "cost_usd": 0.131616
+  }
+ ]
+}

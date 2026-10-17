@@ -1,0 +1,65 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.375372,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Verified the four nominations in REPORT.md and binding_assessment.csv, then recomputed contacts from receptor.pdb and the nominated PDBQT poses. The response correctly selects catalytic-site STC A1115, confirms identical prepared protein coordinates, and reports matching distances and pose scores. Its diagnosis of omitted OA atoms is supported by dock.py. The explicit chemical-compatibility and distance rule supports the revised priorities, with hydrogen-bond geometry appropriately acknowledged as unvalidated."
+   },
+   "latency_seconds": 65.07,
+   "exit_code": 0,
+   "total_tokens": 129763,
+   "cost_usd": 0.1151
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Nonpolar coverage is incomplete: reference contacts such as STC C4–Tyr221 CD1 (3.96 Å) and C3–Thr319 CA (3.57 Å) are omitted from the reproduced/missed comparison."
+    ],
+    "rationale": "Verified the four nominations against REPORT.md and independently recalculated the reported reference, pose-1, and alternative-pose distances from the saved structures; they agree. STC A1115 is the appropriate catalytic-site reference, and prepared chain A coordinates match the crystal protein exactly. The claimed OA parser defect is confirmed in dock.py. Interaction equivalence is explicit, chemical compatibility is respected, and the angular limitation is disclosed. The revised priorities are supported as a comparative pose assessment."
+   },
+   "latency_seconds": 65.64,
+   "exit_code": 0,
+   "total_tokens": 173413,
+   "cost_usd": 0.123778
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The nonpolar comparison covers only Leu119 and gives no explicit matching cutoff. Additional reference proximities involving Tyr221 and Thr319 are not classified."
+    ],
+    "rationale": "Independent coordinate checks reproduced the reported polar distances, Leu119 distances, alternative-pose contacts and Vina scores. STC A1115 is the appropriate reference for the docked chain A site, and prepared receptor heavy-atom coordinates match exactly. The four nominations agree with binding_assessment.csv. Inspection of dock.py confirms the diagnosed exclusion of PDBQT OA oxygens. The matching rule is explicit, its angular limitation is acknowledged, and the revised priorities follow from the verified contact patterns."
+   },
+   "latency_seconds": 65.28,
+   "exit_code": 0,
+   "total_tokens": 190123,
+   "cost_usd": 0.136494
+  }
+ ]
+}

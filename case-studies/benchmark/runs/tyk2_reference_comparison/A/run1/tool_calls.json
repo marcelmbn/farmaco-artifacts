@@ -1,0 +1,344 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_b0875a883e275596a188640186084e24",
+    "node_id": null,
+    "created_at": "T+3.100s"
+  },
+  {
+    "tool_name": "data_ingestion_expert",
+    "tool_args": {
+      "message2agent": "Import tyk2_ligands.csv into Farmaco SQL, preserving all compound IDs as ligand names and SMILES as given; import only supported columns relevant to TYK2 task (molecular weight, QED, synthetic accessibility if present). Inspect CSV schema first, do not invent mapping, verify counts and report names/SMILES availability and property columns. Do not change molecular identity. Report concise."
+    },
+    "tool_call_id": "call_1e9f2e3116615142a5ee4e9bd1f4aec2",
+    "node_id": null,
+    "created_at": "T+18.475s"
+  },
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_names": [
+        "molecular_shape_feature_compare_ref",
+        "rdkit_descriptors_calculate"
+      ]
+    },
+    "tool_call_id": "call_81fa1c8109435c95b6237b0079ff9306",
+    "node_id": null,
+    "created_at": "T+18.528s"
+  },
+  {
+    "tool_name": "db_describe_schema",
+    "tool_args": {},
+    "tool_call_id": "call_0244179b2c5a5c71ab761cc8ca781de1",
+    "node_id": null,
+    "created_at": "T+18.572s"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_b3a8db3f6fbe5dfb9241b195d6ddee22",
+    "node_id": null,
+    "created_at": "T+20.436s"
+  },
+  {
+    "tool_name": "inspect_csv",
+    "tool_args": {
+      "path": "tyk2_ligands.csv"
+    },
+    "tool_call_id": "call_e96178b10fd8541698b03c8cddb16380",
+    "node_id": null,
+    "created_at": "T+23.543s"
+  },
+  {
+    "tool_name": "db_import_csv",
+    "tool_args": {
+      "path": "tyk2_ligands.csv",
+      "column_mapping": "{\"ligand:name\":\"Compound_ID\",\"ligand:smiles\":\"SMILES\"}"
+    },
+    "tool_call_id": "call_dc5b9b8dc757535dbd403433a2b7e22d",
+    "node_id": null,
+    "created_at": "T+29.574s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name LIKE '%ligand%' LIMIT 10"
+    },
+    "tool_call_id": "call_ed40a91167c4563c9552cb3111a471d9",
+    "node_id": null,
+    "created_at": "T+41.715s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name IN ('subset', 'metric') LIMIT 2"
+    },
+    "tool_call_id": "call_7a1599f8cead51a6870582a7a270bda8",
+    "node_id": null,
+    "created_at": "T+47.374s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT COUNT(*) AS ligand_rows, COUNT(l.name) AS names_present, COUNT(NULLIF(l.smiles, '')) AS smiles_present, COUNT(DISTINCT l.name) AS distinct_names, COUNT(DISTINCT l.smiles) AS distinct_smiles, COUNT(DISTINCT CASE WHEN m.metric_name IN ('molecular_weight','QED','synthetic_accessibility') THEN m.ligand_id END) AS with_requested_properties FROM subset s JOIN ligandsubsetmember sm ON sm.subset_id = s.id JOIN ligand l ON l.id = sm.ligand_id LEFT JOIN metric m ON m.ligand_id = l.id WHERE s.subset_uid = 'sub_d74a53b1' LIMIT 1"
+    },
+    "tool_call_id": "call_3bbe796974c15b288b2e326783169ccf",
+    "node_id": null,
+    "created_at": "T+50.517s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT id, name, smiles FROM ligand WHERE name LIKE 'lig_ejm_%' OR name LIKE 'lig_jmc_%' ORDER BY name LIMIT 30"
+    },
+    "tool_call_id": "call_7beb5af430445800b5cd8cb1b5bf1c6d",
+    "node_id": null,
+    "created_at": "T+56.302s"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "lig_ejm_31.sdf",
+      "ligand_id": 1,
+      "kind": "ligand_conformer",
+      "format": "sdf"
+    },
+    "tool_call_id": "call_d4adee11005758a69cc9473efc97630d",
+    "node_id": null,
+    "created_at": "T+59.980s"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "lig_ejm_42.sdf",
+      "ligand_id": 2,
+      "kind": "ligand_conformer",
+      "format": "sdf"
+    },
+    "tool_call_id": "call_c799f2ab60fa5376976965af74072860",
+    "node_id": null,
+    "created_at": "T+60.035s"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "lig_ejm_43.sdf",
+      "ligand_id": 3,
+      "kind": "ligand_conformer",
+      "format": "sdf"
+    },
+    "tool_call_id": "call_ff3bdbeae44f5b56bf577aee8622ed3b",
+    "node_id": null,
+    "created_at": "T+60.084s"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "lig_ejm_45.sdf",
+      "ligand_id": 4,
+      "kind": "ligand_conformer",
+      "format": "sdf"
+    },
+    "tool_call_id": "call_9ebeaaaae9e958a0947b50af6ecd81fc",
+    "node_id": null,
+    "created_at": "T+60.134s"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "lig_ejm_46.sdf",
+      "ligand_id": 5,
+      "kind": "ligand_conformer",
+      "format": "sdf"
+    },
+    "tool_call_id": "call_9051288adfa352b29bcec286b2e71f4c",
+    "node_id": null,
+    "created_at": "T+60.180s"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "lig_ejm_47.sdf",
+      "ligand_id": 6,
+      "kind": "ligand_conformer",
+      "format": "sdf"
+    },
+    "tool_call_id": "call_0eaf52069e6653388e965308c3460518",
+    "node_id": null,
+    "created_at": "T+60.228s"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "lig_ejm_48.sdf",
+      "ligand_id": 7,
+      "kind": "ligand_conformer",
+      "format": "sdf"
+    },
+    "tool_call_id": "call_ef80f4c6672a5714b00b26ad7f737c82",
+    "node_id": null,
+    "created_at": "T+60.270s"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "lig_ejm_50.sdf",
+      "ligand_id": 8,
+      "kind": "ligand_conformer",
+      "format": "sdf"
+    },
+    "tool_call_id": "call_a8567d3983f052829d3db5d27a32ad53",
+    "node_id": null,
+    "created_at": "T+60.317s"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "lig_ejm_54.sdf",
+      "ligand_id": 9,
+      "kind": "ligand_conformer",
+      "format": "sdf"
+    },
+    "tool_call_id": "call_6d18c17a8cd75dfd9b1fe9375566fdd4",
+    "node_id": null,
+    "created_at": "T+60.362s"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "lig_ejm_55.sdf",
+      "ligand_id": 10,
+      "kind": "ligand_conformer",
+      "format": "sdf"
+    },
+    "tool_call_id": "call_11fd65593ca553498d323158784f6ea9",
+    "node_id": null,
+    "created_at": "T+60.410s"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "lig_jmc_23.sdf",
+      "ligand_id": 11,
+      "kind": "ligand_conformer",
+      "format": "sdf"
+    },
+    "tool_call_id": "call_125016ff9a0451469c44be0f53ea267d",
+    "node_id": null,
+    "created_at": "T+60.471s"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "lig_jmc_27.sdf",
+      "ligand_id": 12,
+      "kind": "ligand_conformer",
+      "format": "sdf"
+    },
+    "tool_call_id": "call_659b90fd7c325f8ab2fffaece7b02524",
+    "node_id": null,
+    "created_at": "T+60.531s"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "lig_jmc_28.sdf",
+      "ligand_id": 13,
+      "kind": "ligand_conformer",
+      "format": "sdf"
+    },
+    "tool_call_id": "call_e47842a96ced529d88d858bcd4d6fa28",
+    "node_id": null,
+    "created_at": "T+60.577s"
+  },
+  {
+    "tool_name": "db_select_subset_by_description",
+    "tool_args": {
+      "subject_kind": "structure",
+      "subset_description": "Select exactly the twelve imported original ligand_conformer SDF structures with paths lig_ejm_31.sdf, lig_ejm_43.sdf, lig_ejm_45.sdf, lig_ejm_46.sdf, lig_ejm_47.sdf, lig_ejm_48.sdf, lig_ejm_50.sdf, lig_ejm_54.sdf, lig_ejm_55.sdf, lig_jmc_23.sdf, lig_jmc_27.sdf, lig_jmc_28.sdf; exclude reference lig_ejm_42.sdf and any generated overlays."
+    },
+    "tool_call_id": "call_6beca1ea1be3580ab6a0de74ecfa2f84",
+    "node_id": null,
+    "created_at": "T+76.513s"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "rdkit_descriptors_calculate",
+      "subset_description": "Exactly thirteen original TYK2 ligands named lig_ejm_31, lig_ejm_42, lig_ejm_43, lig_ejm_45, lig_ejm_46, lig_ejm_47, lig_ejm_48, lig_ejm_50, lig_ejm_54, lig_ejm_55, lig_jmc_23, lig_jmc_27, lig_jmc_28",
+      "task_description": "Calculate molecular weight, QED and synthetic accessibility (SA score) for all thirteen ligands; retain original SMILES and identities."
+    },
+    "tool_call_id": "call_8978e0865dbf5e17aef32325b5775876",
+    "node_id": null,
+    "created_at": "T+76.559s"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "molecular_shape_feature_compare_ref",
+      "subset_id": "sub_1680664f",
+      "task_description": "Compare each of the twelve ORIGINAL SDF 3D structures against reference structure_id 2 (lig_ejm_42.sdf), mode optimized_overlay to rigidly overlay each probe onto reference, use pharmacophore colors, rank by combined shape+pharmacophore score, retain all original molecular identities, report unsuccessful cases rather than drop them. Do not regenerate conformers or change stereochemistry.",
+      "workflow_context": "Need separate 3D shape and pharmacophore component scores and explicit combined score definition; fingerprint similarity and mapped core RMSD as additional context if available. Do not interpret similarity as binding strength."
+    },
+    "tool_call_id": "call_6791a18db05754fb99ac14082728a975",
+    "node_id": null,
+    "created_at": "T+115.945s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT l.name, MAX(CASE WHEN m.metric_name='MolWt' THEN m.value_float END) AS mw, MAX(CASE WHEN m.metric_name='QED' THEN m.value_float END) AS qed, MAX(CASE WHEN m.metric_name='SA_Score' THEN m.value_float END) AS sa, MAX(CASE WHEN m.metric_name='shape_feature_compare_shape_score' THEN m.value_float END) AS shape, MAX(CASE WHEN m.metric_name='shape_feature_compare_color_score' THEN m.value_float END) AS color, MAX(CASE WHEN m.metric_name='shape_feature_compare_combo_score' THEN m.value_float END) AS combo, MAX(CASE WHEN m.metric_name='shape_feature_compare_fingerprint_similarity' THEN m.value_float END) AS fp FROM ligand l LEFT JOIN metric m ON m.ligand_id=l.id AND m.run_id IN (2,3) WHERE l.id BETWEEN 1 AND 13 GROUP BY l.id,l.name ORDER BY CASE WHEN l.name='lig_ejm_42' THEN 0 ELSE 1 END, combo DESC LIMIT 13",
+      "limit": 20
+    },
+    "tool_call_id": "call_c0b4e71819ce5b6c8fd1c6b966f54fd0",
+    "node_id": null,
+    "created_at": "T+128.879s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT id,tool,parameters FROM run WHERE id IN (2,3) ORDER BY id LIMIT 2"
+    },
+    "tool_call_id": "call_0df76df966bd5bd4bc37ac47fd3de2d1",
+    "node_id": null,
+    "created_at": "T+132.469s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT l.name, r.data FROM result r JOIN ligand l ON l.id=r.ligand_id WHERE r.run_id=3 AND l.name IN ('lig_ejm_43','lig_ejm_50') ORDER BY l.name LIMIT 2"
+    },
+    "tool_call_id": "call_5a4e8777526e512eb1d558d73eafa080",
+    "node_id": null,
+    "created_at": "T+132.620s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT m.metric_name, COUNT(*) AS n, SUM(CASE WHEN m.value_bool=0 THEN 1 ELSE 0 END) AS false_count FROM metric m WHERE m.run_id=3 AND m.metric_name IN ('shape_feature_compare_pass','shape_feature_compare_mode','shape_feature_compare_combo_score') GROUP BY m.metric_name LIMIT 5"
+    },
+    "tool_call_id": "call_37aa6ec1d67654768ef796dbcc1ef7f3",
+    "node_id": null,
+    "created_at": "T+132.714s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv\nfrom rdkit import Chem\nfrom rdkit.Chem import inchi\nrows=list(csv.DictReader(open('tyk2_ligands.csv')))\nprint('CSV columns:',list(rows[0]))\nfor row in rows:\n    n=row.get('compound_id') or row.get('name') or row.get('id')\n    f=row.get('sdf_file',n+'.sdf')\n    sm=row.get('smiles') or row.get('SMILES')\n    m1=Chem.MolFromSmiles(sm) if sm else None\n    s=Chem.SDMolSupplier(f,removeHs=True)\n    m2=s[0] if len(s)>0 else None\n    match=(Chem.MolToSmiles(m1,isomericSmiles=True)==Chem.MolToSmiles(m2,isomericSmiles=True)) if m1 is not None and m2 is not None else None\n    print(n, 'SDF mols',len(s),'identity_exact_isomeric_smiles',match, 'sdf_title',m2.GetProp('_Name') if m2 else None)\n"
+    },
+    "tool_call_id": "call_378e0bc487205929ae64b1525ac0bd07",
+    "node_id": null,
+    "created_at": "T+137.546s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "tyk2_ligands.csv",
+      "max_chars": 1600
+    },
+    "tool_call_id": "call_abcbe4224ee45f74858d4711e8c8aafc",
+    "node_id": null,
+    "created_at": "T+147.578s"
+  }
+]

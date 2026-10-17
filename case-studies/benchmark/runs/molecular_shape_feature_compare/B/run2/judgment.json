@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "partial",
+  "pass"
+ ],
+ "judge_cost_usd": 0.495158,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "DRUG-023's aromatic ring is strongly puckered: maximum deviation from its best-fit plane is 0.393 Å, with one internal angle approximately 101°. This strained geometry warrants validation before accepting its overlay score.",
+     "Conformer-generation, minimization, and alignment parameters are undocumented, including optimization status and the shape/color weighting used during alignment."
+    ],
+    "rationale": "Inspected all 50 conformers, 49 aligned structures, and ranked_scores.csv. Structures preserve supplied connectivity and specified stereochemistry; overlays preserve internal geometry. All 49 scores reproduce using RDKit scoring within 0.000009, and identities, rankings, sums, and reported values agree. The result is complete and well supported, but the questionable DRUG-023 geometry and missing methodological records limit scientific acceptance."
+   },
+   "latency_seconds": 208.04,
+   "exit_code": 0,
+   "total_tokens": 278752,
+   "cost_usd": 0.150362
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "DRUG-023 has several severely stretched C–C bonds (1.675–1.786 Å), making its conformer and resulting overlay questionable. No geometry-quality warning accompanies this result.",
+     "No saved method record establishes conformer-generation settings, minimization convergence, or shape-versus-color alignment weighting."
+    ],
+    "rationale": "Verified the identical input snapshot, all 50 conformers, 49 aligned structures, and complete ranked CSV. Connectivity and all specified stereochemistry are preserved. Rankings, names, and score sums are correct; fixed-pose RDKit shape/color scores reproduce every reported score within 0.000009. The disclosed single-conformer limitation is appropriate, but the strained DRUG-023 geometry and missing methodological parameters limit acceptance."
+   },
+   "latency_seconds": 179.78,
+   "exit_code": 0,
+   "total_tokens": 293545,
+   "cost_usd": 0.181882
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Conformer-generation settings, optimization status, alignment objective and search parameters are not documented.",
+     "The policy for selecting configurations at unspecified stereocenters is not documented; rankings represent the saved individual configurations."
+    ],
+    "rationale": "Inspected all 50 conformers, 49 aligned structures, the input copy and ranked CSV. All input connectivities and specified stereochemistry are preserved; coordinates have plausible bond lengths and no severe heavy-atom clashes. The table contains every required comparison in descending combined-score order, with correct sums and reported values. RDKit evaluation of the saved overlays reproduces both scores within 0.000009, consistent with coordinate rounding. The disclosed single-conformer limitation is appropriate."
+   },
+   "latency_seconds": 179.18,
+   "exit_code": 0,
+   "total_tokens": 220974,
+   "cost_usd": 0.162914
+  }
+ ]
+}

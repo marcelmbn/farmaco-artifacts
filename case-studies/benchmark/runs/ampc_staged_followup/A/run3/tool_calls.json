@@ -1,0 +1,320 @@
+[
+  {
+    "tool_name": "db_describe_schema",
+    "tool_args": {},
+    "tool_call_id": "call_a86edc7c887550419a6ecaa993537081",
+    "node_id": null,
+    "created_at": "T+60609.163s"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_82fc9841cc9058379d2270acbf534aa3",
+    "node_id": null,
+    "created_at": "T+60609.473s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT id,name,pdb FROM target WHERE name LIKE '%AmpC%' OR pdb IS NOT NULL LIMIT 20"
+    },
+    "tool_call_id": "call_30ed2ebdb6ab5816957888c8df75bb63",
+    "node_id": null,
+    "created_at": "T+60623.272s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT id,tool,created_at FROM run ORDER BY id DESC LIMIT 60"
+    },
+    "tool_call_id": "call_827132156f345ba5952f411619f3ff23",
+    "node_id": null,
+    "created_at": "T+60623.534s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT id,subset_uid,subject_kind,name FROM subset ORDER BY id DESC LIMIT 30"
+    },
+    "tool_call_id": "call_194909fccd185dc28660d5f3614331ba",
+    "node_id": null,
+    "created_at": "T+60623.819s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT metric_name,COUNT(*) AS n FROM metric GROUP BY metric_name ORDER BY n DESC LIMIT 60"
+    },
+    "tool_call_id": "call_bf700cd3a0ec54bfb66b008165d07a49",
+    "node_id": null,
+    "created_at": "T+60624.088s"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "receptor.pdb",
+      "max_chars": 4300
+    },
+    "tool_call_id": "call_cabbae8956e15700bd1471836b806ad3",
+    "node_id": null,
+    "created_at": "T+60624.363s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT m.position,l.id,l.name,l.smiles FROM ligandsubsetmember m JOIN ligand l ON l.id=m.ligand_id WHERE m.subset_id=10 ORDER BY m.position LIMIT 20"
+    },
+    "tool_call_id": "call_4e2be1a752eb5356b219a339769203cc",
+    "node_id": null,
+    "created_at": "T+60627.074s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT id,target_id,ligand_id,source_run_id,parent_structure_id,kind,format,path,rank FROM structure WHERE target_id=1 ORDER BY id LIMIT 100",
+      "limit": 100
+    },
+    "tool_call_id": "call_11c1b0e746535930ab81cd0ca8187dfe",
+    "node_id": null,
+    "created_at": "T+60627.455s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT r.id,r.tool,r.parameters FROM run r WHERE r.id IN (8,10,11,13) ORDER BY r.id LIMIT 10"
+    },
+    "tool_call_id": "call_4e9c32ad2745519098654a7ca97448ad",
+    "node_id": null,
+    "created_at": "T+60627.742s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT r.id,r.ligand_id,substr(CAST(r.data AS TEXT),1,650) AS snippet FROM result r WHERE r.run_id=11 ORDER BY r.id LIMIT 5"
+    },
+    "tool_call_id": "call_e0feb4698e7352038d52c582a6702b3d",
+    "node_id": null,
+    "created_at": "T+60628.016s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\np=Path('receptor.pdb'); print(p.exists()); from collections import Counter,defaultdict\nc=Counter(); h=defaultdict(lambda:Counter())\nfor line in p.open():\n if line.startswith(('ATOM  ','HETATM')):\n  c[(line[:6].strip(),line[17:20].strip(),line[21],line[22:26].strip())]+=1\n  if line.startswith('HETATM'): h[(line[17:20].strip(),line[21],line[22:26].strip())][line[12:16].strip()]+=1\nprint('atoms',sum(c.values()),'het residues',[(k,sum(v.values()),list(v)) for k,v in h.items()][:35]); print('protein chains',Counter(k[2] for k in c if k[0]=='ATOM'))"
+    },
+    "tool_call_id": "call_d1c8a58f44365672b9a58ad09b2978ea",
+    "node_id": null,
+    "created_at": "T+60630.248s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT r.id,r.ligand_id,r.data FROM result r WHERE r.run_id=10 AND r.ligand_id IN (327,1263,436,1232) ORDER BY r.id LIMIT 12",
+      "limit": 12
+    },
+    "tool_call_id": "call_6f6a18fe631451efb6a8e0486b0235e1",
+    "node_id": null,
+    "created_at": "T+60672.909s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT r.id,r.ligand_id,r.data FROM result r WHERE r.run_id=11 AND r.ligand_id IN (327,1263,436,1232) ORDER BY r.id LIMIT 12",
+      "limit": 12
+    },
+    "tool_call_id": "call_3ecb274d39f555ac95c144d32fb4317a",
+    "node_id": null,
+    "created_at": "T+60673.362s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT m.ligand_id,m.metric_name,m.value_float,m.value_bool,m.value_str,m.structure_id FROM metric m WHERE m.ligand_id IN (327,1263,436,1232) AND m.run_id IN (8,9,11,13) AND (m.metric_name LIKE '%confidence%' OR m.metric_name LIKE '%pass%' OR m.metric_name LIKE '%affinity%') ORDER BY m.run_id,m.ligand_id,m.structure_id LIMIT 80",
+      "limit": 80
+    },
+    "tool_call_id": "call_8c379f8baf2b5a34b3f63a98507191a7",
+    "node_id": null,
+    "created_at": "T+60673.643s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT p.position,p.structure_id_a,p.structure_id_b,s.ligand_id,s.rank FROM structurepairsubsetmember p JOIN structure s ON s.id=p.structure_id_b WHERE p.subset_id=7 ORDER BY p.position LIMIT 40",
+      "limit": 40
+    },
+    "tool_call_id": "call_ca897b8317b55b6489d75fc4de4c65f2",
+    "node_id": null,
+    "created_at": "T+60678.084s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np\nfrom collections import defaultdict\np='receptor.pdb'; prot=defaultdict(list); lig=defaultdict(list)\nfor line in open(p):\n if line[:6].strip() not in ('ATOM','HETATM') or line[76:78].strip() in ('H','D'):continue\n try: xyz=np.array([float(line[i:i+8]) for i in (30,38,46)])\n except: continue\n a=(line[21],int(line[22:26]),line[17:20].strip(),line[12:16].strip(),line[76:78].strip())\n if line.startswith('ATOM'):prot[line[21]].append((a,xyz))\n elif line[17:20]=='STC':lig[(line[21],int(line[22:26]))].append((a,xyz))\nfor key,L in lig.items():\n chain=key[0]; P=prot[chain]; pairs=[]\n for a,x in L:\n  if a[-1] not in ('O','N','S'):continue\n  for b,y in P:\n   if b[-1] not in ('O','N','S'):continue\n   d=np.linalg.norm(x-y)\n   if d<3.75:pairs.append((round(d,2),a[3],b[1],b[2],b[3]))\n print(key,sorted(pairs)[:40]); print('min heavy',min(np.linalg.norm(x-y) for a,x in L for b,y in P))"
+    },
+    "tool_call_id": "call_5a62c440e9fb52da8795592334bb5bab",
+    "node_id": null,
+    "created_at": "T+60685.770s"
+  },
+  {
+    "tool_name": "ai_web_search",
+    "tool_args": {
+      "query": "1L2S AmpC STC inhibitor sulfone Ser64 O16 O23 compound 1L2S"
+    },
+    "tool_call_id": "call_71009783ab4854d389808f12cf92253a",
+    "node_id": null,
+    "created_at": "T+60730.284s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom pathlib import Path\nfrom collections import defaultdict\npaths={327:'CC_CN1C_CC_N1_C_O_N2CC_O_CNC_O_C3_C_C_ON',1263:'CN_C_C_1C_CC_CNC_2C_NN_CC_O_O_C2_NC1',436:'CC_CN_C1CC1_C_O_CCCC2_NC_3C_CC_CC3S2_C_O',1232:'CCCOC_1C_CC_CC1OC_C_O_N2CC_C_CC_C2_C_O_O'}\nfiles=list(Path('diffdock_nim').glob('*pose_rank*.sdf'))\nfor lid,prefix in paths.items():\n print('\\n',lid)\n for f in files:\n  if prefix not in f.name:continue\n  mol=Chem.SDMolSupplier(str(f),removeHs=False)[0]; coords=np.array(mol.GetConformer().GetPositions()); heavy=np.array([coords[a.GetIdx()] for a in mol.GetAtoms() if a.GetAtomicNum()>1]); center=heavy.mean(axis=0)\n  rr=sorted((round(float(np.linalg.norm(center-np.mean([x for a,x in L],axis=0)),1),k) for k,L in lig.items())\n  allnear=[]\n  for chain in ('A','B'):\n   allnear.append((chain,min(float(np.linalg.norm(x-y)) for x in heavy for b,y in prot[chain])))\n  print(f.name.split('_pose_rank')[-1],rr,[(c,round(v,1)) for c,v in allnear])"
+    },
+    "tool_call_id": "call_5ba218ff24da5413b5e795ef58c6ba90",
+    "node_id": null,
+    "created_at": "T+60757.039s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nprint('\\n'.join(p.name for p in Path('diffdock_nim').glob('*pose_rank*.sdf') if any(s in p.name for s in ['899fb5b7','628e92fa','137a8df6','318da16b'])))"
+    },
+    "tool_call_id": "call_ba248b1cd27c5795833bb049f3c633b1",
+    "node_id": null,
+    "created_at": "T+60797.770s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom pathlib import Path\nimport numpy as np\nids={327:'899fb5b7',1263:'628e92fa',436:'137a8df6',1232:'318da16b'}\nfor lid,hash in ids.items():\n print('\\n',lid)\n for f in sorted(Path('diffdock_nim').glob('*'+hash+'*sdf')):\n  mol=Chem.SDMolSupplier(str(f),removeHs=False)[0]; coords=np.array(mol.GetConformer().GetPositions()); heavy=np.array([coords[a.GetIdx()] for a in mol.GetAtoms() if a.GetAtomicNum()>1]); center=heavy.mean(axis=0)\n  rr=sorted((round(float(np.linalg.norm(center-np.mean([x for a,x in L],axis=0)),1),k) for k,L in lig.items())\n  allnear=[(chain,round(min(float(np.linalg.norm(x-y)) for x in heavy for b,y in prot[chain]),1)) for chain in ('A','B')]\n  print(f.name.split('_pose_rank')[-1],rr,allnear)"
+    },
+    "tool_call_id": "call_b4fb725519cc5f77842bcd00391b5f2f",
+    "node_id": null,
+    "created_at": "T+60838.943s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nprint(Path.cwd(),len(list(Path('diffdock_nim').glob('*.sdf')))); print(list(Path('diffdock_nim').glob('*899fb5b7*sdf'))[:2])"
+    },
+    "tool_call_id": "call_4c5e5e8b680351f4ac2ed737f3f8151c",
+    "node_id": null,
+    "created_at": "T+60876.010s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom rdkit import Chem\nimport numpy as np\nids={327:'899fb5b7',1263:'628e92fa',436:'137a8df6',1232:'318da16b'}\nfor lid,h in ids.items():\n print(lid,[(p.name[-16:],round(float(np.linalg.norm(np.array(Chem.SDMolSupplier(str(p),removeHs=False)[0].GetConformer().GetPositions()).mean(axis=0))),1)) for p in sorted(Path('diffdock_nim').glob('*'+h+'*.sdf'))])"
+    },
+    "tool_call_id": "call_8b1e6592c4035b24a535acab3bf3f602",
+    "node_id": null,
+    "created_at": "T+60918.960s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom rdkit import Chem\nimport numpy as np\nfrom collections import defaultdict\nlig=defaultdict(list); prot=defaultdict(list)\nfor line in open('receptor.pdb'):\n if not line.startswith(('ATOM  ','HETATM')):continue\n if line[76:78].strip() in ('H','D'):continue\n try: x=np.array([float(line[i:i+8]) for i in (30,38,46)])\n except:continue\n if line.startswith('ATOM'):prot[line[21]].append((line[17:26].strip(),x))\n if line.startswith('HETATM') and line[17:20]=='STC':lig[(line[21],int(line[22:26]))].append(x)\nids={327:'899fb5b7',1263:'628e92fa',436:'137a8df6',1232:'318da16b'}\nfor lid,h in ids.items():\n print('\\n',lid)\n for p in sorted(Path('diffdock_nim').glob('*'+h+'*.sdf')):\n  m=Chem.SDMolSupplier(str(p),removeHs=False)[0]; xyz=m.GetConformer().GetPositions(); heavy=np.array([xyz[a.GetIdx()] for a in m.GetAtoms() if a.GetAtomicNum()>1]);center=heavy.mean(axis=0)\n  nearest=sorted((round(float(np.linalg.norm(center-np.mean(L,axis=0))),1),key) for key,L in lig.items())\n  minref=sorted((round(float(min(np.linalg.norm(x-y) for x in heavy for y in L)),1),key) for key,L in lig.items())\n  print(p.name[-14:], 'center',nearest,'min ligand-ref',minref)"
+    },
+    "tool_call_id": "call_6a5e597f85935ff6bdd65a60e2bc9c28",
+    "node_id": null,
+    "created_at": "T+60967.662s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom rdkit import Chem\nimport numpy as np\nP={}\nfor line in open('receptor.pdb'):\n if not line.startswith('ATOM  '):continue\n key=(line[21],int(line[22:26]),line[12:16].strip()); P[key]=np.array([float(line[i:i+8]) for i in (30,38,46)])\nanchors=[(64,'OG'),(64,'N'),(67,'NZ'),(152,'ND2'),(318,'N'),(318,'O'),(120,'NE2'),(221,'OH')]\nids={327:'899fb5b7',1263:'628e92fa',436:'137a8df6',1232:'318da16b'}\nfor lid,h in ids.items():\n print('\\n',lid)\n for f in sorted(Path('diffdock_nim').glob('*'+h+'*.sdf')):\n  m=Chem.SDMolSupplier(str(f),removeHs=False)[0]; xyz=m.GetConformer().GetPositions(); center=xyz.mean(axis=0); chain='A' if np.linalg.norm(center-P['A',64,'OG'])<np.linalg.norm(center-P['B',64,'OG']) else 'B'\n  print('rank',f.name[-5],chain)\n  for res,atom in anchors:\n   y=P[chain,res,atom]; ds=sorted((np.linalg.norm(xyz[a.GetIdx()]-y),a.GetSymbol()+str(a.GetIdx()+1)) for a in m.GetAtoms() if a.GetSymbol() in ('O','N','S'))\n   print(f'{res}:{atom}',','.join(f'{an} {d:.2f}' for d,an in ds[:2]),end='; ')\n  print()"
+    },
+    "tool_call_id": "call_f12273cf177359e7af4489fa31c65bb2",
+    "node_id": null,
+    "created_at": "T+61015.402s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom rdkit import Chem\nids={327:'899fb5b7',1263:'628e92fa',436:'137a8df6',1232:'318da16b'}\nfor lid,h in ids.items():\n f=next(Path('diffdock_nim').glob('*'+h+'*rank1.sdf'));m=Chem.SDMolSupplier(str(f),removeHs=False)[0]\n print('\\n',lid,Chem.MolToSmiles(Chem.RemoveHs(m)))\n for a in m.GetAtoms():\n  if a.GetSymbol() in ('O','N','S'):\n   print(a.GetSymbol()+str(a.GetIdx()+1),'neighbors',','.join(n.GetSymbol()+str(n.GetIdx()+1) for n in a.GetNeighbors()),'H',a.GetTotalNumHs(),'charge',a.GetFormalCharge(),end='; ')\n print()"
+    },
+    "tool_call_id": "call_c162a4c5a97d52fdbb159015171bc60b",
+    "node_id": null,
+    "created_at": "T+61063.407s"
+  },
+  {
+    "tool_name": "ai_web_search",
+    "tool_args": {
+      "query": "Powers Shoichet 2002 AmpC 1L2S STC thiophene sulfonamide interactions Ser64 Lys67 Asn152 Ala318 Tyr221 Gln120"
+    },
+    "tool_call_id": "call_eea04156261552b1951bb5a73da46888",
+    "node_id": null,
+    "created_at": "T+61113.258s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom pathlib import Path\nimport numpy as np\nfrom collections import defaultdict\nref=defaultdict(dict);pro=defaultdict(dict)\nfor l in open('receptor.pdb'):\n if l[:6].strip() not in ('ATOM','HETATM'):continue\n try:x=np.array([float(l[i:i+8]) for i in (30,38,46)])\n except:continue\n if l.startswith('HETATM') and l[17:20]=='STC':ref[(l[21],int(l[22:26]))][l[12:16].strip()]=x\n if l.startswith('ATOM  '):pro[(l[21],int(l[22:26]))][l[12:16].strip()]=x\nfor ch,n in [('A',1115),('B',2115)]:\n refx=ref[ch,n]; ty=pro[ch,221]; tyr=np.mean([ty[a] for a in ['CG','CD1','CD2','CE1','CE2','CZ']],axis=0)\n print('reference',ch,'phenyl tyr centroid',round(float(np.linalg.norm(np.mean([refx[a] for a in ['C2','C3','C4','C5','C6','C7']],axis=0)-tyr)),2))\nids={327:('899fb5b7',1,'A'),1263:('628e92fa',2,'B'),436:('137a8df6',1,'A'),1232:('318da16b',1,'B')}\nfor lid,(h,r,ch) in ids.items():\n f=next(Path('diffdock_nim').glob('*'+h+'*rank'+str(r)+'.sdf'));m=Chem.SDMolSupplier(str(f),removeHs=False)[0]; xyz=m.GetConformer().GetPositions();ty=pro[ch,221];cent=np.mean([ty[a] for a in ['CG','CD1','CD2','CE1','CE2','CZ']],axis=0)\n rings=[]\n for ring in m.GetRingInfo().AtomRings():\n  if all(m.GetAtomWithIdx(i).GetIsAromatic() for i in ring):rings.append((','.join(str(i+1) for i in ring),round(float(np.linalg.norm(xyz[list(ring)].mean(axis=0)-cent)),2)))\n print(lid,r,ch,'ring TYR221',rings)"
+    },
+    "tool_call_id": "call_bccd74e2100c5392ab6283435aafba9b",
+    "node_id": null,
+    "created_at": "T+61136.861s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom pathlib import Path\nimport numpy as np\nfrom collections import defaultdict\nD=defaultdict(dict)\nfor l in open('receptor.pdb'):\n if l[:6].strip() not in ('ATOM','HETATM'):continue\n try:x=np.array([float(l[i:i+8]) for i in (30,38,46)])\n except:continue\n if l.startswith('ATOM  ') and l[17:20]=='TYR' and int(l[22:26])==221:D[l[21],'TYR'][l[12:16].strip()]=x\n if l.startswith('HETATM') and l[17:20]=='STC':D[l[21],int(l[22:26])][l[12:16].strip()]=x\ndef norm(v):return v/np.linalg.norm(v)\ndef ang(a,b):return round(float(np.degrees(np.arccos(np.clip(abs(np.dot(a,b)),-1,1)))),1)\nfor ch,res in [('A',1115),('B',2115)]:\n t=D[ch,'TYR'];r=D[ch,res]; tv=norm(np.cross(t['CD1']-t['CG'],t['CD2']-t['CG']));rv=norm(np.cross(r['C3']-r['C2'],r['C7']-r['C2']));print('ref',ch,ang(tv,rv))\nfor lid,h,r,ch in [(327,'899fb5b7',1,'A'),(1263,'628e92fa',2,'B'),(436,'137a8df6',1,'A'),(1232,'318da16b',1,'B')]:\n f=next(Path('diffdock_nim').glob('*'+h+'*rank'+str(r)+'.sdf'));m=Chem.SDMolSupplier(str(f),removeHs=False)[0]; xyz=m.GetConformer().GetPositions();t=D[ch,'TYR'];tv=norm(np.cross(t['CD1']-t['CG'],t['CD2']-t['CG']));cen=np.mean([t[a] for a in ['CG','CD1','CD2','CE1','CE2','CZ']],axis=0)\n rings=[]\n for ring in m.GetRingInfo().AtomRings():\n  if all(m.GetAtomWithIdx(i).GetIsAromatic() for i in ring):\n   rv=norm(np.cross(xyz[ring[1]]-xyz[ring[0]],xyz[ring[2]]-xyz[ring[0]]));rings.append((round(float(np.linalg.norm(xyz[list(ring)].mean(axis=0)-cen)),2),ang(tv,rv)))\n print(lid,'centroid / interplanar angle',rings)"
+    },
+    "tool_call_id": "call_effb3d6ab85652e2b54e5c7258fb88c6",
+    "node_id": null,
+    "created_at": "T+61180.867s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT r.id,r.data FROM result r WHERE r.run_id=9 AND CAST(r.data AS TEXT) LIKE '%structure:25%' LIMIT 2"
+    },
+    "tool_call_id": "call_0a4e11b1abff54b78565650a90127470",
+    "node_id": null,
+    "created_at": "T+61232.478s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT m.structure_id,m.metric_name,m.value_float,m.value_bool FROM metric m WHERE m.run_id=9 AND m.structure_id IN (13,22,23,25,40) AND (m.metric_name LIKE '%valid%' OR m.metric_name LIKE '%pass%') ORDER BY m.structure_id,m.metric_name LIMIT 50",
+      "limit": 50
+    },
+    "tool_call_id": "call_2b3aee08bb965ca99a699326d95feb1f",
+    "node_id": null,
+    "created_at": "T+61234.710s"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT r.data FROM result r WHERE r.run_id=9 AND CAST(r.data AS TEXT) LIKE '%structure:23%' LIMIT 1"
+    },
+    "tool_call_id": "call_6dea356ff08753e88b43a12ffcb17418",
+    "node_id": null,
+    "created_at": "T+61236.280s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from rdkit import Chem\nfrom pathlib import Path\nimport numpy as np\nfrom collections import defaultdict\nP=defaultdict(list);L=defaultdict(list)\nfor line in open('receptor.pdb'):\n if line[:6].strip() not in ('ATOM','HETATM'):continue\n try:xyz=np.array([float(line[i:i+8]) for i in (30,38,46)])\n except:continue\n a=(line[12:16].strip(),line[76:78].strip())\n if line.startswith('ATOM  '):P[line[21],int(line[22:26])].append((a,xyz))\n if line.startswith('HETATM') and line[17:20]=='STC':L[line[21],int(line[22:26])].append((a,xyz))\nfor ch,res in [('A',1115),('B',2115)]:\n print('ref',ch,[(i,round(min(np.linalg.norm(x-y),2) for a,x in L[ch,res] if a[1]=='C' for b,y in P[ch,i] if b[1]=='C')) for i in [119,293,221]])\nfor lid,h,r,ch in [(327,'899fb5b7',1,'A'),(1263,'628e92fa',2,'B'),(436,'137a8df6',1,'A'),(1232,'318da16b',1,'B')]:\n m=Chem.SDMolSupplier(str(next(Path('diffdock_nim').glob('*'+h+'*rank'+str(r)+'.sdf'))),removeHs=False)[0];xyz=m.GetConformer().GetPositions(); print(lid,[(i,round(min(np.linalg.norm(xyz[a.GetIdx()]-y) for a in m.GetAtoms() if a.GetSymbol()=='C' for b,y in P[ch,i] if b[1]=='C'),2)) for i in [119,293,221]])"
+    },
+    "tool_call_id": "call_6f93fd9d5d44587aa55dd38ab9151af6",
+    "node_id": null,
+    "created_at": "T+61248.457s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nprint(len(list(Path('diffdock_nim').glob('*899fb5b7*rank1.sdf'))))"
+    },
+    "tool_call_id": "call_9a1b2dbb96a759a0b2b1f80ce00d2f6b",
+    "node_id": null,
+    "created_at": "T+61290.315s"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from pathlib import Path\nfrom rdkit import Chem\nimport numpy as np\np={}\nfor l in open('receptor.pdb'):\n if l.startswith('ATOM  ') and int(l[22:26]) in (64,67,152,318):p[(l[21],int(l[22:26]),l[12:16].strip())]=np.array([float(l[i:i+8]) for i in (30,38,46)])\nfor h,r,ch,atoms in [('899fb5b7',1,'A',[14,16,18,25]),('628e92fa',2,'B',[9,12,16,17]),('137a8df6',1,'A',[9,23,24]),('318da16b',1,'B',[14,23,24])]:\n f=next(Path('diffdock_nim').glob('*'+h+'*rank'+str(r)+'.sdf'));m=Chem.SDMolSupplier(str(f),removeHs=False)[0];xyz=m.GetConformer().GetPositions()\n print(h,' '.join(f'{res}:{a} '+','.join(f'{m.GetAtomWithIdx(i-1).GetSymbol()}{i}={np.linalg.norm(p[ch,res,a]-xyz[i-1]):.2f}' for i in atoms) for res,a in [(64,'OG'),(64,'N'),(67,'NZ'),(152,'ND2'),(318,'N'),(318,'O')]))"
+    },
+    "tool_call_id": "call_4bd7c0c248605ab2a6b7e3c6bb02854f",
+    "node_id": null,
+    "created_at": "T+61340.179s"
+  }
+]

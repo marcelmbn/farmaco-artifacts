@@ -1,0 +1,70 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.267546,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "The table stars 11 compounds, exceeding the requested maximum of ten. The narrative incorrectly calls them ten and refers to 40 remaining compounds; there are 39.",
+     "Saved run metadata records the requested endpoints but omits the model/checkpoint version and structure-preprocessing settings, limiting reproducibility."
+    ],
+    "rationale": "Inspected both CSVs and outputs/farmaco.db. All 50 database structures match the original inputs; all assessments succeeded, and all 350 requested endpoint values are finite and match the response after rounding. Reported extrema and comparative tradeoffs are supported. Endpoint units and favorable directions are scientifically appropriate, with clear cautions about predictive uncertainty and widespread DILI signals. The comparison is useful, but the shortlist needs correction to meet the explicit size limit."
+   },
+   "latency_seconds": 59.5,
+   "exit_code": 0,
+   "total_tokens": 89992,
+   "cost_usd": 0.116024
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "The table and explanation shortlist 11 compounds, exceeding the requested maximum of ten. Consequently, the claim that the other 40 were excluded is incorrect; 39 are unselected.",
+     "The saved run records the requested endpoints but omits the ADMET-AI version and model/checkpoint identity, limiting reproducibility."
+    ],
+    "rationale": "The SQLite database contains 50 successful assessments and 350 complete endpoint metrics. All prediction SMILES match the original inputs, the saved CSV is identical, and every reported table value matches the database after rounding. Endpoint units, favorable directions, extrema, and toxicity caveats are scientifically appropriate, and the selections have defensible tradeoffs. The result is useful but requires correcting the shortlist and exclusion counts."
+   },
+   "latency_seconds": 67.22,
+   "exit_code": 0,
+   "total_tokens": 100692,
+   "cost_usd": 0.082838
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "The table and explanation shortlist 11 compounds, exceeding the requested maximum of ten. Consequently, the statements 'these ten' and 'the other 40' are incorrect; 39 compounds are excluded.",
+     "The saved run records identify ADMET-AI and the endpoints but omit model/software versions, checkpoint identifiers, and structure-preprocessing settings, limiting reproducibility."
+    ],
+    "rationale": "Inspected both CSVs and outputs/farmaco.db. All 50 original compound IDs and SMILES match the recorded prediction inputs; all assessments succeeded, and all 350 endpoint values are finite and match the response after rounding. Units, favorable directions, extrema, and the batch-wide DILI warning are scientifically appropriate. The comparison and tradeoffs are useful, but the shortlist exceeds the explicit limit and its counts need correction."
+   },
+   "latency_seconds": 57.91,
+   "exit_code": 0,
+   "total_tokens": 88798,
+   "cost_usd": 0.068684
+  }
+ ]
+}

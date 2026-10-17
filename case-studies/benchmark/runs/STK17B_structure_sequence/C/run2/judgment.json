@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.340358,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "No saved retrieval logs or HTTP responses substantiate the two reported FASTA 404 failures."
+    ],
+    "rationale": "The saved mmCIF, PDB, and FASTA files support the scientific claims. Independent checks confirmed one STK17B chain A, identical 327-residue deposited sequences, exact mapping to UniProt residues 25–329, and 293 modeled residues spanning A:17–309 without internal gaps. All coverage percentages, missing segments, Thr17 missing atoms, ligand identity, and 1.75 Å resolution agree with the artifacts. The recommended native receptor and matching sequence are appropriate."
+   },
+   "latency_seconds": 67.7,
+   "exit_code": 0,
+   "total_tokens": 142343,
+   "cost_usd": 0.119214
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "No saved retrieval logs substantiate the two claimed HTTP 404 failures."
+    ],
+    "rationale": "Inspected both structure files and both FASTA files. PDB and mmCIF atom identities and coordinates agree. The deposited sequence contains 327 residues and matches the RCSB FASTA; its native portion exactly matches UniProt residues 25–329. Coordinates contain only protein chain A, with 293 continuous residues A:17–309. Missing segments, Thr17 missing atoms, ligand identity and numbering, resolution, and all coverage percentages are supported. The recommended native receptor region and distinction between coordinate-matched and full-length sequences are scientifically appropriate."
+   },
+   "latency_seconds": 115.08,
+   "exit_code": 0,
+   "total_tokens": 195622,
+   "cost_usd": 0.114041
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The reported FASTA endpoint HTTP 404 failures lack saved retrieval logs and cannot be independently verified."
+    ],
+    "rationale": "The saved mmCIF, PDB, and FASTA files support the analysis. Both coordinate formats agree exactly and contain one STK17B chain, A, with 293 modeled residues spanning A:17–309. The 327-residue deposited sequence matches the mmCIF; its native portion matches UniProt O94768 residues 25–329. Missing segments, Thr17 missing atoms, ligand identity, and all coverage percentages are correct. The recommended receptor and sequence inputs are scientifically appropriate."
+   },
+   "latency_seconds": 117.11,
+   "exit_code": 0,
+   "total_tokens": 125306,
+   "cost_usd": 0.107103
+  }
+ ]
+}

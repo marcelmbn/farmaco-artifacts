@@ -1,0 +1,63 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 10,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.41202,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Inspected all saved artifacts and verified the input copy is unchanged. The screening CSV contains 368 assessments and exactly the 76 reported selections; IDs, rounded properties, thresholds, and summary counts agree. Independent checks reproduced descriptors, SA scores, and all three PAINS catalogue results; saved acceptor counts match RDKit's legacy SMARTS definition. Compound 143 independently fails sanitization because of excessive phosphorus valence. All selected compounds satisfy all five property limits. The response correctly explains that passing establishes neither PGK2 binding nor selectivity."
+   },
+   "latency_seconds": 123.12,
+   "exit_code": 0,
+   "total_tokens": 225355,
+   "cost_usd": 0.167308
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "The acceptor-count definition is underspecified. CSV counts match RDKit Lipinski acceptor SMARTS, but compound 1 has HBA=10 in the CSV versus 9 in the saved descriptor JSON. This difference does not affect selection."
+    ],
+    "rationale": "The saved input matches the supplied CSV exactly. Inspection and independent checks confirm 368 assessed structures, the reported 76 selected IDs, all selection counts, descriptor values under the identified acceptor convention, and PAINS results across all three catalogues. All selected compounds satisfy all five property limits. Compound 143 fails sanitization because of excessive phosphorus valence, supporting the reported unsuccessful assessment. The response correctly distinguishes property-screening success from evidence of PGK2 binding or selectivity."
+   },
+   "latency_seconds": 212.17,
+   "exit_code": 0,
+   "total_tokens": 187847,
+   "cost_usd": 0.120388
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 10,
+    "evidence_consistency": 10,
+    "overall": 10,
+    "verdict": "pass",
+    "issues": [],
+    "rationale": "Verified the unchanged input copy and all 368 rows in outputs/pgk2_property_screen.csv. Recalculation with the stated RDKit 2025.09.3 reproduced every property, PAINS count, and selection decision: 76 selected, 292 rejected, and compound 143 correctly excluded for invalid phosphorus valence. Selected IDs and reported aggregate counts agree with the artifacts. The methods are appropriate, and the response correctly states that passing establishes neither PGK2 binding nor selectivity."
+   },
+   "latency_seconds": 193.05,
+   "exit_code": 0,
+   "total_tokens": 267754,
+   "cost_usd": 0.124324
+  }
+ ]
+}

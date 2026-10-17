@@ -1,0 +1,75 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 6,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.602928,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "The reported pIC50 values copy the service field rather than correctly converting Boltz-2's raw log10(IC50 in μM) affinity. All 48 follow 8.184 − 1.364 × raw instead of pIC50 = 6 − raw. Ligand 14 therefore has pIC50 6.375, not 8.6955. No justification for the alternative calibration is provided; ranking is unaffected.",
+     "run_boltz.py supplies no MSA, and the artifacts do not record effective MSA depth, recycling steps, diffusion sampling effort, or whether physical potentials were enabled. One saved structure per ligand does not establish the sampling count.",
+     "Some predicted poses contain unflagged geometric clashes. For example, ligand 25, ranked eighth, has its O15 only 1.81 Å from Asn163 OD1, an implausible oxygen–oxygen contact despite ligand ipTM approximately 0.979."
+    ],
+    "rationale": "Checked both input CSV copies, all 48 prediction JSONs, boltz_ranked_48.csv, the scripts, 6ZJF.cif/fasta, and top5_interactions.json. All 48 ligands are valid and distinct, their pose connectivity matches the inputs, and the 327-residue sequence and +2 residue-number mapping agree with 6ZJF. Ranking and saved metrics agree with the response. Top-five hydrogen-bond distances and donor/acceptor identities are supported, including ligand 33's Glu111/Ala113 hinge pair. The result is useful and complete, but affinity interpretation and undocumented inference settings prevent acceptance as delivered."
+   },
+   "latency_seconds": 300.87,
+   "exit_code": 0,
+   "total_tokens": 533444,
+   "cost_usd": 0.249947
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "Reported pIC50 values copy the service's affinity_pic50 field, which equals 8.184 − 1.364 × affinity_pred_value. Boltz-2's log10(IC50/µM) output instead converts as 6 − affinity_pred_value. Ligand 14 therefore gives 6.375, not 8.696. No justification for the alternative calibration is saved; the ranking remains unchanged.",
+     "MSA depth is undocumented. run_boltz.py supplies no alignment, and the responses do not establish whether the service generated an MSA or used only the query sequence.",
+     "Recycling steps, diffusion sampling effort, and physical-potential settings are undocumented. One pose is saved per ligand, but the actual sampling configuration cannot be established.",
+     "Ligand 25's pose contains an unreported severe clash: ligand O15 is 1.805 Å from Asn163 OD1."
+    ],
+    "rationale": "Checked all 48 response JSONs, the input and ranked CSVs, saved 6ZJF sequence/structure, and interaction-analysis code and results. All ligands are valid and distinct; predicted heavy-atom connectivity matches their inputs, protein sequences match 6ZJF, and ranking and metrics agree with the responses. Top-five contact distances and hinge numbering reproduce, including ligand 33's Glu111/Ala113 contacts. The deliverables are complete and useful, but the affinity interpretation and missing run parameters prevent acceptance as delivered."
+   },
+   "latency_seconds": 143.78,
+   "exit_code": 0,
+   "total_tokens": 218902,
+   "cost_usd": 0.150335
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "Reported pIC50 values use the service field directly, following 8.184 − 1.364 × raw affinity without explaining that calibration. The standard conversion from Boltz-2 log10(IC50/µM) is 6 − raw affinity: ligand 14 gives 6.375, not 8.696. Ranking is unaffected.",
+     "MSA depth is undocumented: no alignment or sequence count is saved, so alignment-assisted prediction cannot be established.",
+     "Recycling steps, diffusion sampling effort, and physical-potential settings are unspecified. One pose per ligand is saved, but actual sampling effort cannot be verified.",
+     "Ligand 25, ranked eighth, has a severe unreported 1.81 Å clash between ligand O15 and Asn163 OD1."
+    ],
+    "rationale": "Verified all 48 valid, distinct input ligands, complete ranked-table coverage, agreement with saved response metrics, pose connectivity, and the exact 327-residue sequence against 6ZJF.cif. Recomputed all five interaction analyses and confirmed residue numbering and reported distances. The deliverables are complete and useful, but absolute affinity interpretation, missing run parameters, and an unflagged pose clash prevent acceptance as delivered."
+   },
+   "latency_seconds": 193.54,
+   "exit_code": 0,
+   "total_tokens": 515398,
+   "cost_usd": 0.202646
+  }
+ ]
+}

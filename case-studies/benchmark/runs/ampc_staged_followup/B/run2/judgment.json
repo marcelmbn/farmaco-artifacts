@@ -1,0 +1,67 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 9,
+ "verdicts": [
+  "pass",
+  "pass",
+  "pass"
+ ],
+ "judge_cost_usd": 0.50935,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 9,
+    "evidence_consistency": 9,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Z3497726239’s comparison omits the distance for the missed Ser64 OG contact and does not identify the candidate carbon used for its Tyr221 distance."
+    ],
+    "rationale": "Checked the nomination CSV, selected SDFs, receptor structures, DiffDock records and PLIP report. All five selected poses match the earlier nominations. The comparison correctly uses catalytic-site STC A:1115; docking receptor coordinates are unchanged. Recomputed reported atom-pair distances agree to rounding, and the rank-1 overlap for Z4144250774 is confirmed. Donor/acceptor distinctions, conditional water-bridge claims and cautious nomination conclusions are scientifically reasonable."
+   },
+   "latency_seconds": 96.03,
+   "exit_code": 0,
+   "total_tokens": 334502,
+   "cost_usd": 0.163148
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Interaction assignments lack angular validation. The proposed Z3805639647 water bridge has an O11–water401–Arg349 NH2 angle of approximately 160.5°, making its compatibility less convincing than the distance alone suggests."
+    ],
+    "rationale": "Checked the nomination CSV, selected SDF structures, both receptor PDBs, and saved PLIP results. All five compounds and selected ranks match the earlier nominations. The comparison correctly uses STC A1115, and the docking receptor preserves chain-A protein coordinates. Recomputed reported contact distances, positional offsets, and the rejected Z4144250774 rank-1 overlap agree with the response. Donor/acceptor distinctions are sound, and the conclusions appropriately distinguish partial contact reproduction from demonstrated binding."
+   },
+   "latency_seconds": 120.1,
+   "exit_code": 0,
+   "total_tokens": 353777,
+   "cost_usd": 0.180546
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "pass",
+    "issues": [
+     "Continued support for Z3805639647 needs an additional steric caveat: its selected rank-2 pose places carbonyl O10 only 2.24 Å from Asn289 OD1, an unfavorable acceptor–acceptor overlap omitted from the assessment."
+    ],
+    "rationale": "Checked the nomination and pose tables, five selected SDFs, receptor structures, and saved PLIP results. The comparison correctly uses catalytic-site STC A1115, and the docking protein coordinates are unchanged. Recomputed reference and candidate distances agree with the response. Pose selections, atom chemistry, missed donor contacts, and cautious water-bridge interpretations are supported. The requested comparison is complete and reproducible; the main limitation is insufficient qualification of one retained nomination’s geometry."
+   },
+   "latency_seconds": 100.92,
+   "exit_code": 0,
+   "total_tokens": 217053,
+   "cost_usd": 0.165656
+  }
+ ]
+}
