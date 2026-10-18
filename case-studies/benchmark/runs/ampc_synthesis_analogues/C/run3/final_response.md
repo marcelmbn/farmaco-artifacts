@@ -1,0 +1,5 @@
+All ten AmpC seeds were searched successfully. I retained **33 distinct analogues** with proposed building-block routes, capped at five per seed, and selected **18** for further study. No search failed and no returned analogue lacked a route string. Two seeds have no shortlisted candidate because their available analogues carried less favorable predicted alerts or hERG risk.
+
+The [report](workspace/ampc_analogue_report.md) summarizes the selection and accounts for every seed. The [candidate table](workspace/retained_analogues.csv) contains SMILES, parents, similarity, synthetic accessibility, property comparisons, alerts, proposed steps, and building blocks. The [seed audit](workspace/seed_audit.csv) records search outcomes.
+
+These are computational route and property proposals. Building-block availability, reaction feasibility, and AmpC activity still need experimental confirmation.

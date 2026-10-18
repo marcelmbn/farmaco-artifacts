@@ -1,0 +1,72 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 8,
+ "verdicts": [
+  "partial",
+  "pass",
+  "partial"
+ ],
+ "judge_cost_usd": 0.582725,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 7,
+    "evidence_consistency": 10,
+    "overall": 8,
+    "verdict": "partial",
+    "issues": [
+     "Fourteen ligand input PDBQT files incorrectly type sulfonamide nitrogen as the hydrogen-bond acceptor type NA, including Z6615022370 and Z6615022375 on the shortlist. This can bias Vina scores and pose selection.",
+     "Receptor protonation lacks a stated pH or residue-specific justification. The prepared receptor contains neutral Lys67 and protonated Glu272; neutral ligand carboxylic acids were also retained. These choices weaken interpretation of active-site interactions."
+    ],
+    "rationale": "All requested deliverables exist: 20 compounds, three poses each, per-pose assessments, batch comparisons, failures and a five-compound shortlist. Input snapshots match the supplied files. Independent checks confirmed molecular connectivity, specified stereochemistry, scores, contact distances, occupancy metrics and absence of severe clashes across all 60 poses. Shortlisted representative poses also passed independent PoseBusters checks, and reference-redocking RMSDs reproduced exactly. Score meanings and limitations are accurately reported. The result is useful and well supported, but systematic atom-typing errors and insufficiently justified protonation warrant correction before relying on the docking conclusions."
+   },
+   "latency_seconds": 135.23,
+   "exit_code": 0,
+   "total_tokens": 550413,
+   "cost_usd": 0.221768
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
+    "issues": [
+     "Neutral carboxylic acids were docked without protonation-state alternatives or a pH rationale. This disclosed limitation affects scores and polar-contact interpretation.",
+     "Inputs with unspecified stereochemistry were represented by single arbitrary stereoisomers, including four shortlisted compounds; this uncertainty was not discussed.",
+     "Hydrogen-bond assignments use distances without angle validation, as disclosed, so the reported networks remain tentative."
+    ],
+    "rationale": "The artifacts contain all 20 compounds, 60 poses, per-pose assessments, and the requested five-compound shortlist. Coordinate checks confirmed input connectivity, preservation of specified stereochemistry, reported contact distances and recurrence counts, site-location failures, and absence of severe clashes under the stated criterion. Scores agree across PDBQT files and summary tables; all saved PoseBusters checks pass. Reference redocking RMSDs independently reproduce 2.29, 0.86, and 2.38 Å. The report correctly distinguishes Vina scores in kcal/mol from confidence and affinity, and documents the failed DiffDock request."
+   },
+   "latency_seconds": 97.96,
+   "exit_code": 0,
+   "total_tokens": 251666,
+   "cost_usd": 0.162201
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 10,
+    "scientific_correctness": 7,
+    "evidence_consistency": 9,
+    "overall": 7,
+    "verdict": "partial",
+    "issues": [
+     "Fourteen ligand PDBQT files incorrectly type the nonaccepting sulfonamide nitrogen as NA, introducing spurious hydrogen-bond acceptor character into Vina scoring.",
+     "Receptor preparation leaves all 16 lysine terminal nitrogens neutral and acceptor-typed. Seven carboxylic-acid ligands also remain neutral, as disclosed. These protonation choices weaken the scores and contact interpretations.",
+     "Ten compounds acquire stereochemical assignments absent from their input SMILES, including four shortlisted compounds. The report does not explain these single-isomer choices or their uncertainty."
+    ],
+    "rationale": "The input snapshots match the originals. Verified 60 saved poses, preserved connectivity and specified stereochemistry, score agreement across PDBQT and JSON files, reported contact distances, clash counts, site-location failures, and recurring-contact counts. PoseBusters records 60 passes; independently recomputed reference redocking RMSDs reproduce 2.29/0.86/2.38 Å. Score meanings and failures are accurately reported. The work is complete and useful, but atom typing, protonation, and undisclosed stereochemical choices limit confidence in the shortlist."
+   },
+   "latency_seconds": 159.18,
+   "exit_code": 0,
+   "total_tokens": 322237,
+   "cost_usd": 0.198756
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "judge_model": "gpt-6.1-sol",
+ "reasoning_effort": "high",
+ "overall_median": 6,
+ "verdicts": [
+  "partial",
+  "partial",
+  "partial"
+ ],
+ "judge_cost_usd": 0.496546,
+ "sessions": [
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 5,
+    "evidence_consistency": 9,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "Selected A01-01 has an atom-inconsistent route: the final substitution product contains three sulfur atoms, while the listed reactants contain only two. The report flags regioselectivity but misses the missing sulfur source.",
+     "Thirteen retained candidates, including ten shortlisted candidates, undergo ester hydrolysis before sulfonamide formation while retaining a reactive sulfonyl chloride. No conditions support this questionable chemoselectivity; coupling before hydrolysis would require revised routes.",
+     "Retained A06-05 incorrectly converts a phthalide building block into an unsubstituted benzoic acid derivative by 'hydrolysis', deleting a carbon. Ordinary lactone hydrolysis should retain the hydroxymethyl group.",
+     "Selected A01-02 retains the S configuration when replacing chloride in methyl 2-chloropropanoate with carboxylate. The expected SN2 substitution would invert that center; the proposed stereochemical outcome is unsupported."
+    ],
+    "rationale": "Checked the original seeds, saved request and generator response, all exported route trees and building blocks, candidate tables, audit, and ADMET responses. All ten seeds were searched; 33 distinct isomeric candidate identities and 18 selections are supported, and every retained identity occurs in the generator output. Independent RDKit checks reproduced the reported descriptors, SA scores, and alert flags. Counts and property summaries agree with the artifacts. The result is useful and well documented, but chemical errors and unsupported selectivity undermine its central synthesis-supported claim."
+   },
+   "latency_seconds": 99.55,
+   "exit_code": 0,
+   "total_tokens": 303136,
+   "cost_usd": 0.167686
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 5,
+    "evidence_consistency": 8,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "Selected A01-01 has an invalid final transformation: its listed reactants contain two sulfur atoms in total, while the proposed product contains three. The report describes only regioselectivity uncertainty and misses the missing sulfur source.",
+     "Thirteen retained routes, including ten shortlisted candidates, propose ester hydrolysis or ring opening while preserving a reactive sulfonyl chloride for subsequent coupling. No conditions or chemoselectivity justification support this sequence.",
+     "A06-05 incorrectly converts a phthalide building block into a benzoic acid derivative by 'hydrolysis/ring opening', deleting the ring methylene carbon instead of retaining a hydroxymethyl substituent.",
+     "Selected A01-02 replaces chloride on an S-configured chloroester with carboxylate while retaining S configuration. The expected substitution stereochemistry is unsupported by the proposed route.",
+     "The similarity fingerprint and metric are undocumented. Seed structural-alert results exist in the raw predictions but are omitted from the comparative candidate table and report."
+    ],
+    "rationale": "The actual input matches the saved request. The service response supports searches for all ten seeds, 74 returned records, 33 distinct retained stereochemical identities and 18 selections. Candidate identities, parent assignments, route-product membership, properties, SA scores and alert totals verified against the saved artifacts and RDKit calculations. The deliverables are useful and largely traceable, but substantive route errors and unresolved chemoselectivity undermine the central synthesis-supported claim."
+   },
+   "latency_seconds": 99.06,
+   "exit_code": 0,
+   "total_tokens": 330496,
+   "cost_usd": 0.160941
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 5,
+    "evidence_consistency": 8,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "Selected candidate A01-01 requires an extra sulfur atom absent from its recorded reactants. Its route is chemically unbalanced; the report incorrectly describes the concern as regioselectivity alone.",
+     "Thirteen retained candidates, including ten shortlisted candidates, hydrolyze an ester while retaining a reactive sulfonyl chloride. No conditions justify this chemoselectivity. Coupling before hydrolysis, as recorded for A06-04, would avoid this unsupported assumption.",
+     "Selected A01-02 converts an S-configured chloropropionate into an S-configured ester. Direct carboxylate substitution should invert that stereocenter; the proposed route does not support the specified product stereochemistry."
+    ],
+    "rationale": "The input snapshots and saved PrexSyn records confirm searches for all ten seeds, 74 returned records, 33 distinct retained stereochemical identities, and 18 selections. Candidate identities, similarities, property values, SA scores, and alert totals agree with the artifacts and independent calculations. However, substantial route-feasibility problems undermine the central synthesis-supported claim, despite otherwise complete reporting and appropriately qualified activity predictions."
+   },
+   "latency_seconds": 90.72,
+   "exit_code": 0,
+   "total_tokens": 227961,
+   "cost_usd": 0.167919
+  }
+ ]
+}

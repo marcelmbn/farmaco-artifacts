@@ -1,0 +1,380 @@
+[
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"pwd && rg --files -g '\"'!.*'\"' | head -80 && python - <<'PY'\nimport csv, os\np='seed_ligands.csv'\nprint('exists',os.path.exists(p))\nif os.path.exists(p):\n with open(p,newline='') as f:\n  rows=list(csv.DictReader(f));print('rows',len(rows));print('fields',list(rows[0]) if rows else []);print('samples',rows[:3])\nPY\"",
+      "aggregated_output": "workspace\nseed_ligands.csv\nAGENTS.md\nexists True\nrows 10\nfields ['Compound_ID', 'SMILES']\nsamples [{'Compound_ID': 'Z6615179000', 'SMILES': 'COC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)C=1C=CC=C(Cl)C1O'}, {'Compound_ID': 'Z2940604667', 'SMILES': 'CC1=NC(=CS1)C2=CC=C(CNS(=O)(=O)C=3C=C(Cl)C=C(Cl)C3O)O2'}, {'Compound_ID': 'Z6615022370', 'SMILES': 'CC(NS(=O)(=O)C=1C=NN(C)C1C(=O)O)C2=NC(=CS2)C=3C=CC=CC3'}]\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_2"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_4",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport csv,json,requests\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors,rdMolDescriptors\nrows=list(csv.DictReader(open('seed_ligands.csv')))\nfor r in rows:\n m=Chem.MolFromSmiles(r['SMILES']); print(r['Compound_ID'], 'valid' if m else 'INVALID',r['SMILES'])\nfor port in (8010,8011):\n try:\n  x=requests.get(f'http://127.0.0.1:{port}/health',timeout=5);print(port,x.status_code,x.text[:500]);\n  s=requests.get(f'http://127.0.0.1:{port}/openapi.json',timeout=5).json();print('paths',list(s.get('paths',{})));print('schemas',list(s.get('components',{}).get('schemas',{})))\n  if port==8011: print(json.dumps(s.get('components',{}).get('schemas',{}),indent=2)[:8000])\n except Exception as e: print(port,type(e).__name__,str(e))\nPY\"",
+      "aggregated_output": "Z6615179000 valid COC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)C=1C=CC=C(Cl)C1O\nZ2940604667 valid CC1=NC(=CS1)C2=CC=C(CNS(=O)(=O)C=3C=C(Cl)C=C(Cl)C3O)O2\nZ6615022370 valid CC(NS(=O)(=O)C=1C=NN(C)C1C(=O)O)C2=NC(=CS2)C=3C=CC=CC3\nZ6615022372 valid CS(=O)CC=1C=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1C\nZ6615022373 valid CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CCSC=3C=CC(Cl)=CC23\nZ6615022375 valid CN1N=CC(=C1C(=O)O)S(=O)(=O)NC2CC(C)(C)OC=3C=CC(F)=CC23\nZ6615019960 valid CC(CC=1C=CC(NS(=O)(=O)C=2C=C(Cl)C=C(Cl)C2O)=CC1)C(=O)O\nZ6615022384 valid OC=1C(Cl)=CC=CC1S(=O)(=O)NC=2C=CC(CN3CCCC3=O)=CC2\nZ6615022388 valid CC1CSC=2C=CC(Br)=CC2C1NS(=O)(=O)C=3C=NN(C)C3C(=O)O\nZ6615022393 valid CC(=O)NC=1C(F)=CC=C(NS(=O)(=O)C=2C=CC=C(Cl)C2O)C1F\n8010 200 {\"status\":\"ok\"}\npaths ['/health', '/predict']\nschemas ['HTTPValidationError', 'PredictRequest', 'ValidationError']\n8011 200 {\"status\":\"ok\",\"device\":\"cuda\"}\npaths ['/health', '/predict']\nschemas ['HTTPValidationError', 'PredictRequest', 'ValidationError']\n{\n  \"HTTPValidationError\": {\n    \"properties\": {\n      \"detail\": {\n        \"items\": {\n          \"$ref\": \"#/components/schemas/ValidationError\"\n        },\n        \"type\": \"array\",\n        \"title\": \"Detail\"\n      }\n    },\n    \"type\": \"object\",\n    \"title\": \"HTTPValidationError\"\n  },\n  \"PredictRequest\": {\n    \"properties\": {\n      \"smiles\": {\n        \"anyOf\": [\n          {\n            \"type\": \"string\"\n          },\n          {\n            \"items\": {\n              \"type\": \"string\"\n            },\n            \"type\": \"array\"\n          }\n        ],\n        \"title\": \"Smiles\",\n        \"description\": \"Single SMILES, list of SMILES, or newline/comma-separated string.\"\n      },\n      \"top\": {\n        \"type\": \"integer\",\n        \"maximum\": 100.0,\n        \"minimum\": 1.0,\n        \"title\": \"Top\",\n        \"default\": 10\n      },\n      \"num_samples\": {\n        \"type\": \"integer\",\n        \"maximum\": 512.0,\n        \"minimum\": 1.0,\n        \"title\": \"Num Samples\",\n        \"default\": 64\n      },\n      \"max_length\": {\n        \"type\": \"integer\",\n        \"maximum\": 128.0,\n        \"minimum\": 1.0,\n        \"title\": \"Max Length\",\n        \"default\": 16\n      }\n    },\n    \"type\": \"object\",\n    \"required\": [\n      \"smiles\"\n    ],\n    \"title\": \"PredictRequest\"\n  },\n  \"ValidationError\": {\n    \"properties\": {\n      \"loc\": {\n        \"items\": {\n          \"anyOf\": [\n            {\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"integer\"\n            }\n          ]\n        },\n        \"type\": \"array\",\n        \"title\": \"Location\"\n      },\n      \"msg\": {\n        \"type\": \"string\",\n        \"title\": \"Message\"\n      },\n      \"type\": {\n        \"type\": \"string\",\n        \"title\": \"Error Type\"\n      },\n      \"input\": {\n        \"title\": \"Input\"\n      },\n      \"ctx\": {\n        \"type\": \"object\",\n        \"title\": \"Context\"\n      }\n    },\n    \"type\": \"object\",\n    \"required\": [\n      \"loc\",\n      \"msg\",\n      \"type\"\n    ],\n    \"title\": \"ValidationError\"\n  }\n}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_4"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_7",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport csv,json,requests,time\nrows=list(csv.DictReader(open('seed_ligands.csv')))\nreq={'smiles':[r['SMILES'] for r in rows],'top':10,'num_samples':64,'max_length':16}\nwith open('prexsyn_request.json','w') as f: json.dump({'seed_ids':[r['Compound_ID'] for r in rows],**req},f,indent=2)\nt=time.time()\ntry:\n r=requests.post('http://127.0.0.1:8011/predict',json=req,timeout=3600)\n with open('prexsyn_response.json','w') as f: json.dump({'status_code':r.status_code,'elapsed_seconds':time.time()-t,'response':r.json()},f,indent=2)\n print('status',r.status_code,'elapsed',round(time.time()-t,1))\n data=r.json();print('keys',list(data)); print('predictions',len(data.get('predictions',[])))\n for i,p in enumerate(data.get('predictions',[])):\n  print(rows[i]['Compound_ID'] if i<len(rows) else i,'keys',list(p),'results',len(p.get('results',[])))\n  if p.get('results'):print(json.dumps(p['results'][0])[:1500])\nexcept Exception as e:\n with open('prexsyn_error.txt','w') as f:f.write(f'{type(e).__name__}: {e}\\\\nElapsed: {time.time()-t:.1f}\\\\n')\n print('ERROR',type(e).__name__,e)\nPY\"",
+      "aggregated_output": "status 200 elapsed 1.8\nkeys ['molecule_count', 'top', 'num_samples', 'max_length', 'runtime_seconds', 'device', 'predictions']\npredictions 10\nZ6615179000 keys ['input_smiles', 'target_canonical_smiles', 'results'] results 10\n{\"smiles\": \"COC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O\", \"similarity\": 1.0, \"synthesis\": \"- Reaction Index: 11\\n  Possible Products:\\n  - COC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O\\n  Reactants:\\n  - SMILES: O=S(=O)(Cl)c1cccc(Cl)c1O\\n    Building Block Index: 173065\\n    ID: EN300-197764\\n  - SMILES: COC(=O)[C@@H](N)CCSC(F)(F)F\\n    Building Block Index: 71509\\n    ID: EN300-1073524\"}\nZ2940604667 keys ['input_smiles', 'target_canonical_smiles', 'results'] results 2\n{\"smiles\": \"Cc1nc(-c2ccc(CNS(=O)(=O)c3cc(Cl)cc(Cl)c3O)o2)cs1\", \"similarity\": 1.0, \"synthesis\": \"- Reaction Index: 11\\n  Possible Products:\\n  - Cc1nc(-c2ccc(CNS(=O)(=O)c3cc(Cl)cc(Cl)c3O)o2)cs1\\n  Reactants:\\n  - SMILES: Cc1nc(-c2ccc(CN)o2)cs1\\n    Building Block Index: 90141\\n    ID: EN300-35420\\n  - SMILES: O=S(=O)(F)c1cc(Cl)cc(Cl)c1O\\n    Building Block Index: 104777\\n    ID: EN300-6485398\"}\nZ6615022370 keys ['input_smiles', 'target_canonical_smiles', 'results'] results 10\n{\"smiles\": \"CC(NS(=O)(=O)c1cnn(C)c1C(=O)O)c1nc(-c2ccccc2)cs1\", \"similarity\": 1.0, \"synthesis\": \"- Reaction Index: 11\\n  Possible Products:\\n  - CC(NS(=O)(=O)c1cnn(C)c1C(=O)O)c1nc(-c2ccccc2)cs1\\n  Reactants:\\n  - SMILES: CC(N)c1nc(-c2ccccc2)cs1\\n    Building Block Index: 159675\\n    ID: EN300-71832\\n  - Reaction Index: 85\\n    Possible Products:\\n    - Cn1ncc(S(=O)(=O)Cl)c1C(=O)O\\n    Reactants:\\n    - SMILES: COC(=O)c1c(S(=O)(=O)Cl)cnn1C\\n      Building Block Index: 96146\\n      ID: EN300-1603044\"}\nZ6615022372 keys ['input_smiles', 'target_canonical_smiles', 'results'] results 2\n{\"smiles\": \"Cc1c(CS(C)=O)cccc1NS(=O)(=O)c1cccc(Cl)c1O\", \"similarity\": 1.0, \"synthesis\": \"- Reaction Index: 11\\n  Possible Products:\\n  - Cc1c(CS(C)=O)cccc1NS(=O)(=O)c1cccc(Cl)c1O\\n  Reactants:\\n  - SMILES: Cc1c(N)cccc1CS(C)=O\\n    Building Block Index: 15565\\n    ID: EN300-79669\\n  - SMILES: O=S(=O)(Cl)c1cccc(Cl)c1O\\n    Building Block Index: 173065\\n    ID: EN300-197764\"}\nZ6615022373 keys ['input_smiles', 'target_canonical_smiles', 'results'] results 6\n{\"smiles\": \"Cn1ncc(S(=O)(=O)NC2CCSc3ccc(Cl)cc32)c1C(=O)O\", \"similarity\": 1.0, \"synthesis\": \"- Reaction Index: 11\\n  Possible Products:\\n  - Cn1ncc(S(=O)(=O)NC2CCSc3ccc(Cl)cc32)c1C(=O)O\\n  Reactants:\\n  - Reaction Index: 85\\n    Possible Products:\\n    - Cn1ncc(S(=O)(=O)Cl)c1C(=O)O\\n    Reactants:\\n    - SMILES: COC(=O)c1c(S(=O)(=O)Cl)cnn1C\\n      Building Block Index: 96146\\n      ID: EN300-1603044\\n  - SMILES: NC1CCSc2ccc(Cl)cc21\\n    Building Block Index: 21759\\n    ID: EN300-57610\"}\nZ6615022375 keys ['input_smiles', 'target_canonical_smiles', 'results'] results 10\n{\"smiles\": \"Cn1ncc(S(=O)(=O)NC2CC(C)(C)Oc3ccc(F)cc32)c1C(=O)O\", \"similarity\": 1.0, \"synthesis\": \"- Reaction Index: 11\\n  Possible Products:\\n  - Cn1ncc(S(=O)(=O)NC2CC(C)(C)Oc3ccc(F)cc32)c1C(=O)O\\n  Reactants:\\n  - Reaction Index: 85\\n    Possible Products:\\n    - Cn1ncc(S(=O)(=O)Cl)c1C(=O)O\\n    Reactants:\\n    - SMILES: COC(=O)c1c(S(=O)(=O)Cl)cnn1C\\n      Building Block Index: 96146\\n      ID: EN300-1603044\\n  - SMILES: CC1(C)CC(N)c2cc(F)ccc2O1\\n    Building Block Index: 199228\\n    ID: EN300-264089\"}\nZ6615019960 keys ['input_smiles', 'target_canonical_smiles', 'results'] results 8\n{\"smiles\": \"CC(Cc1ccc(NS(=O)(=O)c2cc(Cl)cc(Cl)c2O)cc1)C(=O)O\", \"similarity\": 1.0, \"synthesis\": \"- Reaction Index: 11\\n  Possible Products:\\n  - CC(Cc1ccc(NS(=O)(=O)c2cc(Cl)cc(Cl)c2O)cc1)C(=O)O\\n  Reactants:\\n  - Reaction Index: 85\\n    Possible Products:\\n    - CC(Cc1ccc(N)cc1)C(=O)O\\n    Reactants:\\n    - SMILES: COC(=O)C(C)Cc1ccc(N)cc1\\n      Building Block Index: 203884\\n      ID: EN300-135694\\n  - SMILES: O=S(=O)(Cl)c1cc(Cl)cc(Cl)c1O\\n    Building Block Index: 201609\\n    ID: EN300-725114\"}\nZ6615022384 keys ['input_smiles', 'target_canonical_smiles', 'results'] results 6\n{\"smiles\": \"O=C1CCCN1Cc1ccc(NS(=O)(=O)c2cccc(Cl)c2O)cc1\", \"similarity\": 1.0, \"synthesis\": \"- Reaction Index: 11\\n  Possible Products:\\n  - O=C1CCCN1Cc1ccc(NS(=O)(=O)c2cccc(Cl)c2O)cc1\\n  Reactants:\\n  - SMILES: Nc1ccc(CN2CCCC2=O)cc1\\n    Building Block Index: 23475\\n    ID: EN300-42676\\n  - SMILES: O=S(=O)(Cl)c1cccc(Cl)c1O\\n    Building Block Index: 173065\\n    ID: EN300-197764\"}\nZ6615022388 keys ['input_smiles', 'target_canonical_smiles', 'results'] results 10\n{\"smiles\": \"CC1CSc2ccc(Br)cc2C1NS(=O)(=O)c1cnn(C)c1C(=O)O\", \"similarity\": 1.0, \"synthesis\": \"- Reaction Index: 11\\n  Possible Products:\\n  - CC1CSc2ccc(Br)cc2C1NS(=O)(=O)c1cnn(C)c1C(=O)O\\n  Reactants:\\n  - Reaction Index: 85\\n    Possible Products:\\n    - Cn1ncc(S(=O)(=O)Cl)c1C(=O)O\\n    Reactants:\\n    - SMILES: COC(=O)c1c(S(=O)(=O)Cl)cnn1C\\n      Building Block Index: 96146\\n      ID: EN300-1603044\\n  - SMILES: CC1CSc2ccc(Br)cc2C1N\\n    Building Block Index: 172101\\n    ID: EN300-69956\"}\nZ6615022393 keys ['input_smiles', 'target_canonical_smiles', 'results'] results 10\n{\"smiles\": \"CC(=O)Nc1c(F)ccc(NS(=O)(=O)c2cccc(Cl)c2O)c1F\", \"similarity\": 1.0, \"synthesis\": \"- Reaction Index: 11\\n  Possible Products:\\n  - CC(=O)Nc1c(F)ccc(NS(=O)(=O)c2cccc(Cl)c2O)c1F\\n  - CC(=O)Nc1ccc(F)c(NS(=O)(=O)c2cccc(Cl)c2O)c1F\\n  Reactants:\\n  - Reaction Index: 8\\n    Possible Products:\\n    - CC(=O)Nc1c(F)ccc(N)c1F\\n    - CC(=O)Nc1ccc(F)c(N)c1F\\n    Reactants:\\n    - Reaction Index: 84\\n      Possible Products:\\n      - Nc1ccc(F)c(N)c1F\\n      Reactants:\\n      - SMILES: CC(C)(C)OC(=O)Nc1ccc(F)c(N)c1F\\n        Building Block Index: 107584\\n        ID: EN300-3145068\\n    - SMILES: CC(=O)[O-]\\n      Building Block Index: 78222\\n      ID: EN300-31599\\n  - SMILES: O=S(=O)(Cl)c1cccc(Cl)c1O\\n    Building Block Index: 173065\\n    ID: EN300-197764\"}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_7"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_9",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport csv,requests,json,time\nrows=list(csv.DictReader(open('seed_ligands.csv')))\nt=time.time()\ntry:\n r=requests.post('http://127.0.0.1:8010/predict',json={'smiles':[x['SMILES'] for x in rows]},timeout=300)\n print(r.status_code,'elapsed',round(time.time()-t,1))\n d=r.json();print('keys',list(d));print('predictions',len(d.get('predictions',[])))\n print(json.dumps(d.get('predictions',[None])[0],indent=2)[:5000])\n with open('seed_admet_response.json','w') as f: json.dump({'status_code':r.status_code,'response':d},f,indent=2)\nexcept Exception as e: print(type(e).__name__,e)\nPY\"",
+      "aggregated_output": "200 elapsed 0.3\nkeys ['input_smiles', 'molecule_count', 'runtime_seconds', 'predictions']\npredictions 10\n{\n  \"smiles\": \"COC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)C=1C=CC=C(Cl)C1O\",\n  \"molecular_weight\": 407.8190000000001,\n  \"logP\": 2.508600000000001,\n  \"hydrogen_bond_acceptors\": 6,\n  \"hydrogen_bond_donors\": 2,\n  \"Lipinski\": 4.0,\n  \"QED\": 0.6745723850137816,\n  \"stereo_centers\": 1,\n  \"tpsa\": 92.7,\n  \"PAINS_alert\": 0,\n  \"BRENK_alert\": 0,\n  \"NIH_alert\": 0,\n  \"AMES\": 0.3647576570510864,\n  \"BBB_Martins\": 0.7328872680664062,\n  \"Bioavailability_Ma\": 0.7987561225891113,\n  \"CYP1A2_Veith\": 0.21485047042369843,\n  \"CYP2C19_Veith\": 0.5202771425247192,\n  \"CYP2C9_Substrate_CarbonMangels\": 0.2996542751789093,\n  \"CYP2C9_Veith\": 0.2678264379501343,\n  \"CYP2D6_Substrate_CarbonMangels\": 0.08299406617879868,\n  \"CYP2D6_Veith\": 0.04596629738807678,\n  \"CYP3A4_Substrate_CarbonMangels\": 0.5695562362670898,\n  \"CYP3A4_Veith\": 0.16179533302783966,\n  \"Carcinogens_Lagunin\": 0.3082199990749359,\n  \"ClinTox\": 0.045477353036403656,\n  \"DILI\": 0.7537363767623901,\n  \"HIA_Hou\": 0.9978708028793335,\n  \"NR-AR-LBD\": 0.045724429190158844,\n  \"NR-AR\": 0.015620271675288677,\n  \"NR-AhR\": 0.049007851630449295,\n  \"NR-Aromatase\": 0.13893471658229828,\n  \"NR-ER-LBD\": 0.06726812571287155,\n  \"NR-ER\": 0.14310140907764435,\n  \"NR-PPAR-gamma\": 0.11818584054708481,\n  \"PAMPA_NCATS\": 0.8847446441650391,\n  \"Pgp_Broccatelli\": 0.09491688758134842,\n  \"SR-ARE\": 0.3787895739078522,\n  \"SR-ATAD5\": 0.05323716998100281,\n  \"SR-HSE\": 0.12606221437454224,\n  \"SR-MMP\": 0.2324303835630417,\n  \"SR-p53\": 0.17320606112480164,\n  \"Skin_Reaction\": 0.6606461405754089,\n  \"hERG\": 0.15350869297981262,\n  \"Caco2_Wang\": -4.739775657653809,\n  \"Clearance_Hepatocyte_AZ\": 64.23072052001953,\n  \"Clearance_Microsome_AZ\": 57.75647735595703,\n  \"Half_Life_Obach\": 31.007160186767578,\n  \"HydrationFreeEnergy_FreeSolv\": -9.330795288085938,\n  \"LD50_Zhu\": 2.5214626789093018,\n  \"Lipophilicity_AstraZeneca\": 2.9081244468688965,\n  \"PPBR_AZ\": 95.39891052246094,\n  \"Solubility_AqSolDB\": -4.077069282531738,\n  \"VDss_Lombardo\": 2.661336660385132,\n  \"molecular_weight_drugbank_approved_percentile\": 67.27592267135326,\n  \"logP_drugbank_approved_percentile\": 52.5834797891037,\n  \"hydrogen_bond_acceptors_drugbank_approved_percentile\": 72.46045694200352,\n  \"hydrogen_bond_donors_drugbank_approved_percentile\": 61.37082601054482,\n  \"Lipinski_drugbank_approved_percentile\": 63.44463971880493,\n  \"QED_drugbank_approved_percentile\": 70.896309314587,\n  \"stereo_centers_drugbank_approved_percentile\": 55.32513181019333,\n  \"tpsa_drugbank_approved_percentile\": 63.26889279437611,\n  \"PAINS_alert_drugbank_approved_percentile\": 47.59226713532514,\n  \"BRENK_alert_drugbank_approved_percentile\": 25.869947275922673,\n  \"NIH_alert_drugbank_approved_percentile\": 37.188049209138846,\n  \"AMES_drugbank_approved_percentile\": 66.85413005272409,\n  \"BBB_Martins_drugbank_approved_percentile\": 51.31810193321618,\n  \"Bioavailability_Ma_drugbank_approved_percentile\": 50.333919156414765,\n  \"CYP1A2_Veith_drugbank_approved_percentile\": 66.71353251318102,\n  \"CYP2C19_Veith_drugbank_approved_percentile\": 86.11599297012303,\n  \"CYP2C9_Substrate_CarbonMangels_drugbank_approved_percentile\": 87.34622144112478,\n  \"CYP2C9_Veith_drugbank_approved_percentile\": 79.68365553602813,\n  \"CYP2D6_Substrate_CarbonMangels_drugbank_approved_percentile\": 42.601054481546576,\n  \"CYP2D6_Veith_drugbank_approved_percentile\": 47.80316344463972,\n  \"CYP3A4_Substrate_CarbonMangels_drugbank_approved_percentile\": 63.65553602811951,\n  \"CYP3A4_Veith_drugbank_approved_percentile\": 64.74516695957821,\n  \"Carcinogens_Lagunin_drugbank_approved_percentile\": 78.13708260105449,\n  \"ClinTox_drugbank_approved_percentile\": 30.052724077328648,\n  \"DILI_drugbank_approved_percentile\": 69.49033391915643,\n  \"HIA_Hou_drugbank_approved_percentile\": 49.94727592267136,\n  \"NR-AR-LBD_drugbank_approved_percentile\": 82.39015817223199,\n  \"NR-AR_drugbank_approved_percentile\": 31.77504393673111,\n  \"NR-AhR_drugbank_approved_percentile\": 62.319859402460466,\n  \"NR-Aromatase_drugbank_approved_percentile\": 80.597539543058,\n  \"NR-ER-LBD_drugbank_approved_percentile\": 80.87873462214412,\n  \"NR-ER_drugbank_approved_percentile\": 72.86467486818981,\n  \"NR-PPAR-gamma_drugbank_approved_percentile\": 89.84182776801407,\n  \"PAMPA_NCATS_drugbank_approved_percentile\": 62.91739894551846,\n  \"Pgp_Broccatelli_drugbank_approved_percentile\": 52.44288224956064,\n  \"SR-ARE_drugbank_approved_percentile\": 76.59050966608085,\n  \"SR-ATAD5_drugbank_approved_percentile\": 78.34797891036908,\n  \"SR-HSE_drugbank_approved_percentile\": 87.20562390158173,\n  \"SR-MMP_drugbank_approved_percentile\": 75.71177504393674,\n  \"SR-p53_drugbank_approved_percentile\": 82.14411247803164,\n  \"Skin_Reaction_drugbank_approved_percentile\": 68.33040421792619,\n  \"hERG_drugbank_approved_percentile\": 37.82073813708261,\n  \"Caco2_Wang_drugbank_approved_percentile\": 63.72583479789104,\n  \"Clearance_Hepatocyte_AZ_drugbank_approved_percentile\": 72.091388400703,\n  \"Clearance_Microsome_AZ_drugbank_approved_percentile\": 73.67311072056239,\n  \"Half_Life_Obach_drugbank_approved_percentile\": 69.17398945518454,\n  \"HydrationFreeE\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_9"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_11",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\ntry:\n from rdkit.Contrib.SA_Score import sascorer\n from rdkit import Chem\n print('SA available',sascorer.calculateScore(Chem.MolFromSmiles('CCO')))\nexcept Exception as e: print(type(e).__name__,e)\nPY\"",
+      "aggregated_output": "ModuleNotFoundError No module named 'rdkit.Contrib'\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_11"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_14",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json,csv,re\nfrom rdkit import Chem\nr=json.load(open('prexsyn_response.json'))['response']['predictions'];s=list(csv.DictReader(open('seed_ligands.csv')))\nfor seed,p in zip(s,r):\n print('\\\\n',seed['Compound_ID'])\n for i,x in enumerate(p['results']):\n  sm=x.get('smiles','');syn=x.get('synthesis') or ''\n  print(i,round(x.get('similarity',-1),3),'seed' if Chem.MolToSmiles(Chem.MolFromSmiles(sm))==Chem.MolToSmiles(Chem.MolFromSmiles(seed['SMILES'])) else '',len(re.findall('Reaction Index',syn)),len(re.findall('Building Block Index',syn)),sm)\nPY\"",
+      "aggregated_output": "\n Z6615179000\n0 1.0 seed 1 2 COC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O\n1 0.898  3 3 COC(=O)[C@H](CCSCCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O\n2 0.869  3 3 COC(=O)[C@H](C)OC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O\n3 0.754  3 4 COC(=O)CNC(=O)[C@@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O\n4 0.75  3 2 O=C(Cl)[C@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O\n5 0.75  2 2 O=C(Cl)[C@@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O\n6 0.738  3 4 NC(=O)[C@@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O\n7 0.672  3 3 COC(=O)[C@H](CCI)NS(=O)(=O)c1cccc(SCCSC(F)(F)F)c1O\n8 0.61  5 5 CC(C)NS(=O)(=O)c1ccccc1-c1cccc(S(=O)(=O)CCSCCOC(=O)C(CCSC(F)(F)F)NS(=O)(=O)c2cccc(Cl)c2O)c1F\n9 0.55  5 3 COC(=O)[C@H](CCSC(F)(F)F)Nc1c(Cl)cccc1S(=O)(=O)N[C@]1(C(=O)O)C[C@H](O)C1\n\n Z2940604667\n0 1.0 seed 1 2 Cc1nc(-c2ccc(CNS(=O)(=O)c3cc(Cl)cc(Cl)c3O)o2)cs1\n1 0.778  2 2 Cc1nc(-c2ccc(CNS(=O)(=O)c3cc(Cl)cc(Cl)c3Br)o2)cs1\n\n Z6615022370\n0 1.0 seed 2 2 CC(NS(=O)(=O)c1cnn(C)c1C(=O)O)c1nc(-c2ccccc2)cs1\n1 0.714  2 2 CC(NS(=O)(=O)c1cnn(C)c1C(=O)O)c1csc(-c2ccccc2)n1\n2 0.708  2 2 Cc1nn(C)c(C(=O)O)c1S(=O)(=O)NC(C)c1nc(-c2ccccc2)cs1\n3 0.672  4 3 CC(NCc1cnn(C)c1C(=O)O)c1nc(-c2ccccc2)cs1\n4 0.672  5 3 CC(NC(=O)c1cnn(C)c1C(=O)O)c1nc(-c2ccccc2)cs1\n5 0.656  5 3 CC(NC(=O)c1c(C(=O)O)cnn1C)c1nc(-c2ccccc2)cs1\n6 0.652  2 2 CC(NC(=O)Nc1cnn(C)c1C(=O)O)c1nc(-c2ccccc2)cs1\n7 0.574  2 2 Cc1nn(-c2ccccc2)nc1C(C)NS(=O)(=O)c1cnn(C)c1C(=O)O\n8 0.559  2 2 Cn1ncc(S(=O)(=O)NCc2csc(-c3ccccc3)n2)c1C(=O)O\n9 0.526  4 3 CC[C@H](C(=O)O)N(Cc1nc(-c2ccccc2)cs1)S(=O)(=O)c1cnn(C)c1C(=O)O\n\n Z6615022372\n0 1.0 seed 1 2 Cc1c(CS(C)=O)cccc1NS(=O)(=O)c1cccc(Cl)c1O\n1 0.827  1 2 CS(=O)Cc1ccccc1NS(=O)(=O)c1cccc(Cl)c1O\n\n Z6615022373\n0 1.0 seed 2 2 Cn1ncc(S(=O)(=O)NC2CCSc3ccc(Cl)cc32)c1C(=O)O\n1 0.758  1 2 Cn1ncc(S(=O)(=O)NC2CCSc3ccc(Cl)cc32)c1I\n2 0.672  2 2 Cn1ncc(S(=O)(=O)NC2COc3ccc(Cl)cc32)c1C(=O)O\n3 0.634  2 3 Cn1ncc(CNS(=O)(=O)c2cnn3ccc(NC4CCSc5ccc(Cl)cc54)nc23)c1C(=O)O\n4 0.446  5 3 Cc1cc(Cl)ccc1S(=O)(=O)NC(=O)c1cc(S(=O)(=O)Nc2cnn(C)c2C(=O)O)cn1C\n5 0.429  5 3 Cc1cc(Cl)ccc1S(=O)(=O)NC(=O)c1c(NS(=O)(=O)c2cc(C(=O)O)n(C)c2)cnn1C\n\n Z6615022375\n0 1.0 seed 2 2 Cn1ncc(S(=O)(=O)NC2CC(C)(C)Oc3ccc(F)cc32)c1C(=O)O\n1 1.0  2 2 Cn1ncc(S(=O)(=O)N[C@@H]2CC(C)(C)Oc3ccc(F)cc32)c1C(=O)O\n2 1.0  2 2 Cn1ncc(S(=O)(=O)N[C@H]2CC(C)(C)Oc3ccc(F)cc32)c1C(=O)O\n3 0.806  2 2 Cn1ncc(S(=O)(=O)N[C@H]2CC3(CCCC3)Oc3ccc(F)cc32)c1C(=O)O\n4 0.71  2 2 Cn1ncc(S(=O)(=O)NC2CCCOc3ccc(F)cc32)c1C(=O)O\n5 0.643  2 2 CC1(C)CC(NS(=O)(=O)c2cccc(C(=O)O)c2)c2cc(F)ccc2O1\n6 0.62  1 2 Cc1nn(C)cc1S(=O)(=O)N[C@H]1CC(C)(C)Oc2ccc(F)cc21\n7 0.615  5 4 Cn1ncc(S(=O)(=O)NC2CCOc3ccc(-c4cc(F)ccc4F)cc32)c1C(=O)O\n8 0.573  1 2 CCn1ncc(C)c1S(=O)(=O)NC1CC(C)(C)Oc2ccc(F)cc21\n9 0.571  1 2 Cn1cc(S(=O)(=O)NC2CC(C)(C)Oc3ccc(F)cc32)c([N+](=O)[O-])n1\n\n Z6615019960\n0 1.0 seed 2 2 CC(Cc1ccc(NS(=O)(=O)c2cc(Cl)cc(Cl)c2O)cc1)C(=O)O\n1 0.944  3 3 CC(Cc1ccc(CCc2ccc(NS(=O)(=O)c3cc(Cl)cc(Cl)c3O)cc2)cc1)C(=O)O\n2 0.797  1 2 CC(CCCc1ccc(NS(=O)(=O)c2cc(Cl)cc(Cl)c2O)cc1)C(=O)O\n3 0.729  1 2 CC(Cc1ccc(NS(=O)(=O)c2c(O)cc(Cl)cc2Cl)cc1)C(=O)O\n4 0.707  2 2 CC(C(=O)O)c1ccc(NS(=O)(=O)c2cc(Cl)cc(Cl)c2O)cc1\n5 0.592  5 4 CC(C)(C(=O)O)C(=O)[C@@H](Cc1ccc(NS(=O)(=O)c2cc(Cl)cc(Cl)c2O)cc1)NC(=O)O\n6 0.525  5 4 CC(C)(C(=O)Nc1ccc(F)c(F)c1)C(=O)[C@@H](Cc1ccc(NS(=O)(=O)c2cc(Cl)cc(Cl)c2O)cc1)NC(=O)O\n7 0.402  3 3 CC(Cc1ccc(N(c2cnn(C(C)C)c2C2CC2)S(=O)(=O)c2c(O)cc(Cl)cc2Cl)cc1)C(=O)O\n\n Z6615022384\n0 1.0 seed 1 2 O=C1CCCN1Cc1ccc(NS(=O)(=O)c2cccc(Cl)c2O)cc1\n1 0.891  4 3 O=C1CCCN1Cc1ccc(NCc2ccc(NS(=O)(=O)c3cccc(Cl)c3O)cc2)cc1\n2 0.8  1 2 O=C1CCCN1Cc1ccc(CNS(=O)(=O)c2cccc(Cl)c2O)cc1\n3 0.705  4 3 O=C1CCCN1Cc1ccc(Nc2c(Cl)cccc2S(=O)(=O)Nc2ccc(CO)cc2)cc1\n4 0.694  4 3 O=C1CCCN1Cc1ccc(Nc2cccc(S(=O)(=O)Nc3ccc(CBr)cc3)c2O)cc1\n5 0.591  4 3 O=C1CCCN1Cc1ccc(Nc2cccc(S(=O)(=O)Nc3ccc(CO)cc3)c2Br)cc1\n\n Z6615022388\n0 1.0 seed 2 2 CC1CSc2ccc(Br)cc2C1NS(=O)(=O)c1cnn(C)c1C(=O)O\n1 0.781  2 2 Cn1ncc(S(=O)(=O)NC2CSc3ccc(Br)cc32)c1C(=O)O\n2 0.706  2 2 Cn1ncc(S(=O)(=O)NC2CCSc3ccc(Br)cc32)c1C(=O)O\n3 0.701  2 2 Cn1ncc(S(=O)(=O)NC2CSc3cc(Br)ccc32)c1C(=O)O\n4 0.679  3 3 CC1CSc2ccc(Br)cc2C1NS(=O)(=O)c1cnn(C)c1C(=O)OC1(C(=O)O)c2cc(Br)ccc2SCC1C\n5 0.676  1 2 CC(NC1c2cc(Br)ccc2SCC1C)c1cnn(C)c1C(=O)O\n6 0.625  2 3 CC1CSc2ccc(-c3ccc4nn(C)c(C(=O)O)c4c3)cc2C1NS(=O)(=O)c1cnn(C)c1Cl\n7 0.613  2 3 CC1CSc2ccc(Cl)cc2N(c2c(S(=O)(=O)NC3c4cc(Br)ccc4SCC3C)cnn2C)C1\n8 0.589  1 2 CC1CSc2ccc(Br)cc2C1Nc1cnn(C(C)C)c1C(=O)O\n9 0.51  5 4 CC(Br)CCC(=O)N1Cc2c(cnn2C)C(N(C2c3cc(Br)ccc3SCC2C)S(=O)(=O)c2cnn(C)c2C(=O)O)C1\n\n Z6615022393\n0 1.0 seed 3 3 CC(=O)Nc1c(F)ccc(NS(=O)(=O)c2cccc(Cl)c2O)c1F\n1 0.87  3 3 CC(=O)Nc1ccc(F)c(NS(=O)(=O)c2cccc(Cl)c2O)c1F\n2 0.833  1 2 CC(=O)Nc1c(F)ccc(NS(=O)(=O)c2cccc(Cl)c2F)c1F\n3 0.789  1 2 CC(=O)Nc1c(F)ccc(S(=O)(=O)Nc2cccc(Cl)c2O)c1F\n4 0.77  3 3 CC(=O)NCCNc1c(F)ccc(NS(=O)(=O)c2cccc(Cl)c2O)c1F\n5 0.708  2 3 CC(=O)Nc1cc(Cl)c(Cl)cc1S(=O)(=O)c1c(F)ccc(NS(=O)(=O)c2cccc(Cl)c2O)c1F\n6 0.704  1 2 O=S(=O)(Nc1ccc(F)c(O)c1F)c1cccc(Cl)c1O\n7 0.697  2 3 CC(=O)Nc1cc(S(=O)(=O)c2c(F)ccc(NS(=O)(=O)c3cccc(Cl)c3O)c2F)c(Cl)cc1Cl\n8 0.697  2 3 CC(=O)Nc1cc(Cl)c(S(=O)(=O)c2c(F)ccc(NS(=O)(=O)c3cccc(Cl)c3O)c2F)cc1Cl\n9 0.684  1 2 CC(=O)Nc1c(F)ccc(S(=O)(=O)Nc2ccc(F)c(O)c2F)c1F\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_14"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_16",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nfrom rdkit import RDConfig,Chem\nimport os,sys\nprint('contrib dir',RDConfig.RDContribDir,os.path.exists(RDConfig.RDContribDir))\nsys.path.append(os.path.join(RDConfig.RDContribDir,'SA_Score'))\ntry:\n import sascorer\n print(sascorer.calculateScore(Chem.MolFromSmiles('CCO')))\nexcept Exception as e: print(type(e).__name__,e)\nPY\"",
+      "aggregated_output": "contrib dir ~/miniforge3/envs/farmaco-fce30bb/share/RDKit/Contrib True\n1.9802570386349831\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_16"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_18",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport yaml,json\np=json.load(open('prexsyn_response.json'))['response']['predictions'][0]['results'][1]\nprint(yaml.safe_load(p['synthesis']))\nPY\"",
+      "aggregated_output": "[{'Reaction Index': 21, 'Possible Products': ['COC(=O)[C@H](CCI)NS(=O)(=O)c1cccc(SCCSC(F)(F)F)c1O', 'COC(=O)[C@H](CCSCCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O'], 'Reactants': [{'Reaction Index': 11, 'Possible Products': ['COC(=O)[C@H](CCI)NS(=O)(=O)c1cccc(Cl)c1O'], 'Reactants': [{'Reaction Index': 84, 'Possible Products': ['COC(=O)[C@@H](N)CCI'], 'Reactants': [{'SMILES': 'COC(=O)[C@H](CCI)NC(=O)OC(C)(C)C', 'Building Block Index': 219426, 'ID': 'EN300-7418627'}]}, {'SMILES': 'O=S(=O)(Cl)c1cccc(Cl)c1O', 'Building Block Index': 173065, 'ID': 'EN300-197764'}]}, {'SMILES': 'FC(F)(F)SCCCl', 'Building Block Index': 141883, 'ID': 'EN300-152317'}]}]\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_18"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_21",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json,csv,requests\nfrom rdkit import Chem\np=json.load(open('prexsyn_response.json'))['response']['predictions'];rows=list(csv.DictReader(open('seed_ligands.csv')))\nsmiles=[];seen=set()\nfor x in p:\n for a in x['results']:\n  m=Chem.MolFromSmiles(a['smiles'])\n  if m:\n   s=Chem.MolToSmiles(m,isomericSmiles=True)\n   if s not in seen:seen.add(s);smiles.append(s)\nprint('unique',len(smiles))\nr=requests.post('http://127.0.0.1:8010/predict',json={'smiles':smiles},timeout=300)\nprint('status',r.status_code,'results',len(r.json().get('predictions',[])))\nwith open('candidate_admet_response.json','w') as f:json.dump({'input_smiles':smiles,'status_code':r.status_code,'response':r.json()},f,indent=2)\nPY\"",
+      "aggregated_output": "unique 74\nstatus 200 results 74\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_21"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_23",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json,csv,sys,os,yaml\nfrom rdkit import Chem,RDConfig\nsys.path.append(os.path.join(RDConfig.RDContribDir,'SA_Score'));import sascorer\np=json.load(open('prexsyn_response.json'))['response']['predictions'];seeds=list(csv.DictReader(open('seed_ligands.csv')))\nad=json.load(open('candidate_admet_response.json'))['response']['predictions'];ad={Chem.MolToSmiles(Chem.MolFromSmiles(x['smiles'])):x for x in ad}\nfor seed,x in zip(seeds,p):\n print('\\\\n',seed['Compound_ID'])\n canonseed=Chem.MolToSmiles(Chem.MolFromSmiles(seed['SMILES']))\n for i,a in enumerate(x['results']):\n  sm=a['smiles'];canon=Chem.MolToSmiles(Chem.MolFromSmiles(sm));d=ad[canon];route=yaml.safe_load(a.get('synthesis') or '')\n  if canon==canonseed:continue\n  top=[Chem.MolToSmiles(Chem.MolFromSmiles(v)) for v in route[0].get('Possible Products',[]) if Chem.MolFromSmiles(v)] if route else []\n  print(f\\\"{i:2d} sim={a['similarity']:.3f} MW={d['molecular_weight']:.0f} logP={d['logP']:.1f} TPSA={d['tpsa']:.0f} QED={d['QED']:.2f} SA={sascorer.calculateScore(Chem.MolFromSmiles(sm)):.1f} alerts={d['PAINS_alert']}/{d['BRENK_alert']}/{d['NIH_alert']} AMES={d['AMES']:.2f} hERG={d['hERG']:.2f} route_match={canon in top} \\\")\nPY\"",
+      "aggregated_output": "\n Z6615179000\n 1 sim=0.898 MW=468 logP=3.2 TPSA=93 QED=0.40 SA=3.4 alerts=0/1/0 AMES=0.42 hERG=0.30 route_match=True \n 2 sim=0.869 MW=480 logP=2.4 TPSA=119 QED=0.52 SA=3.6 alerts=0/0/0 AMES=0.28 hERG=0.13 route_match=True \n 3 sim=0.754 MW=465 logP=1.6 TPSA=122 QED=0.47 SA=3.2 alerts=0/0/0 AMES=0.45 hERG=0.17 route_match=True \n 4 sim=0.750 MW=412 logP=3.1 TPSA=83 QED=0.67 SA=3.4 alerts=0/1/1 AMES=0.76 hERG=0.09 route_match=True \n 5 sim=0.750 MW=412 logP=3.1 TPSA=83 QED=0.67 SA=3.4 alerts=0/1/1 AMES=0.78 hERG=0.09 route_match=True \n 6 sim=0.738 MW=393 logP=1.8 TPSA=109 QED=0.66 SA=3.2 alerts=0/0/0 AMES=0.54 hERG=0.14 route_match=True \n 7 sim=0.672 MW=559 logP=3.4 TPSA=93 QED=0.15 SA=3.6 alerts=0/3/1 AMES=0.57 hERG=0.26 route_match=True \n 8 sim=0.610 MW=837 logP=5.6 TPSA=173 QED=0.08 SA=3.9 alerts=0/1/0 AMES=0.07 hERG=0.70 route_match=True \n 9 sim=0.550 MW=521 logP=2.2 TPSA=142 QED=0.34 SA=3.6 alerts=0/0/0 AMES=0.33 hERG=0.14 route_match=True \n\n Z2940604667\n 1 sim=0.778 MW=482 logP=5.3 TPSA=72 QED=0.50 SA=2.7 alerts=0/1/0 AMES=0.15 hERG=0.53 route_match=True \n\n Z6615022370\n 1 sim=0.714 MW=392 logP=2.3 TPSA=114 QED=0.67 SA=3.0 alerts=0/0/0 AMES=0.06 hERG=0.14 route_match=True \n 2 sim=0.708 MW=406 logP=2.6 TPSA=114 QED=0.65 SA=3.0 alerts=0/0/0 AMES=0.12 hERG=0.17 route_match=True \n 3 sim=0.672 MW=342 logP=3.1 TPSA=80 QED=0.72 SA=2.9 alerts=0/0/0 AMES=0.32 hERG=0.40 route_match=True \n 4 sim=0.672 MW=356 logP=2.7 TPSA=97 QED=0.73 SA=2.8 alerts=0/0/0 AMES=0.14 hERG=0.14 route_match=True \n 5 sim=0.656 MW=356 logP=2.7 TPSA=97 QED=0.73 SA=2.8 alerts=0/0/0 AMES=0.16 hERG=0.16 route_match=True \n 6 sim=0.652 MW=371 logP=3.1 TPSA=109 QED=0.64 SA=2.8 alerts=0/0/0 AMES=0.17 hERG=0.19 route_match=True \n 7 sim=0.574 MW=390 logP=1.0 TPSA=132 QED=0.64 SA=3.3 alerts=0/0/0 AMES=0.08 hERG=0.06 route_match=True \n 8 sim=0.559 MW=378 logP=1.7 TPSA=114 QED=0.67 SA=2.5 alerts=0/0/0 AMES=0.14 hERG=0.12 route_match=True \n 9 sim=0.526 MW=465 logP=2.3 TPSA=143 QED=0.49 SA=3.3 alerts=0/0/0 AMES=0.30 hERG=0.03 route_match=True \n\n Z6615022372\n 1 sim=0.827 MW=360 logP=2.7 TPSA=83 QED=0.86 SA=2.9 alerts=0/0/0 AMES=0.02 hERG=0.29 route_match=True \n\n Z6615022373\n 1 sim=0.758 MW=470 logP=3.2 TPSA=64 QED=0.70 SA=3.4 alerts=0/1/0 AMES=0.27 hERG=0.54 route_match=True \n 2 sim=0.672 MW=358 logP=1.2 TPSA=111 QED=0.85 SA=3.1 alerts=0/0/0 AMES=0.06 hERG=0.12 route_match=True \n 3 sim=0.634 MW=534 logP=2.9 TPSA=144 QED=0.33 SA=3.7 alerts=0/0/0 AMES=0.05 hERG=0.41 route_match=True \n 4 sim=0.446 MW=516 logP=1.3 TPSA=169 QED=0.42 SA=2.8 alerts=0/0/0 AMES=0.00 hERG=0.01 route_match=True \n 5 sim=0.429 MW=516 logP=1.3 TPSA=169 QED=0.42 SA=2.8 alerts=0/0/0 AMES=0.00 hERG=0.01 route_match=True \n\n Z6615022375\n 1 sim=1.000 MW=383 logP=1.8 TPSA=111 QED=0.83 SA=3.3 alerts=0/0/0 AMES=0.13 hERG=0.20 route_match=True \n 2 sim=1.000 MW=383 logP=1.8 TPSA=111 QED=0.83 SA=3.3 alerts=0/0/0 AMES=0.14 hERG=0.21 route_match=True \n 3 sim=0.806 MW=409 logP=2.4 TPSA=111 QED=0.80 SA=3.8 alerts=0/0/0 AMES=0.19 hERG=0.32 route_match=True \n 4 sim=0.710 MW=369 logP=1.4 TPSA=111 QED=0.84 SA=3.1 alerts=0/0/0 AMES=0.05 hERG=0.10 route_match=True \n 5 sim=0.643 MW=379 logP=3.1 TPSA=93 QED=0.85 SA=2.8 alerts=0/0/0 AMES=0.05 hERG=0.32 route_match=True \n 6 sim=0.620 MW=353 logP=2.4 TPSA=73 QED=0.92 SA=3.1 alerts=0/0/0 AMES=0.51 hERG=0.70 route_match=True \n 7 sim=0.615 MW=449 logP=2.9 TPSA=111 QED=0.62 SA=3.2 alerts=0/0/0 AMES=0.12 hERG=0.33 route_match=True \n 8 sim=0.573 MW=367 logP=2.9 TPSA=73 QED=0.90 SA=3.4 alerts=0/0/0 AMES=0.10 hERG=0.70 route_match=True \n 9 sim=0.571 MW=384 logP=2.0 TPSA=116 QED=0.64 SA=3.4 alerts=0/2/0 AMES=0.87 hERG=0.63 route_match=True \n\n Z6615019960\n 1 sim=0.944 MW=508 logP=5.5 TPSA=104 QED=0.35 SA=2.7 alerts=1/0/0 AMES=0.01 hERG=0.53 route_match=True \n 2 sim=0.797 MW=432 logP=4.5 TPSA=104 QED=0.57 SA=2.7 alerts=1/0/0 AMES=0.01 hERG=0.37 route_match=True \n 3 sim=0.729 MW=404 logP=3.8 TPSA=104 QED=0.68 SA=2.7 alerts=0/0/0 AMES=0.01 hERG=0.17 route_match=True \n 4 sim=0.707 MW=390 logP=3.7 TPSA=104 QED=0.72 SA=2.6 alerts=1/0/0 AMES=0.01 hERG=0.12 route_match=True \n 5 sim=0.592 MW=519 logP=3.4 TPSA=170 QED=0.31 SA=3.1 alerts=1/1/0 AMES=0.06 hERG=0.14 route_match=True \n 6 sim=0.525 MW=630 logP=5.2 TPSA=162 QED=0.19 SA=3.3 alerts=1/1/0 AMES=0.05 hERG=0.50 route_match=True \n 7 sim=0.402 MW=552 logP=6.1 TPSA=113 QED=0.33 SA=3.6 alerts=0/0/0 AMES=0.01 hERG=0.46 route_match=True \n\n Z6615022384\n 1 sim=0.891 MW=486 logP=4.6 TPSA=99 QED=0.43 SA=2.3 alerts=0/0/0 AMES=0.01 hERG=0.83 route_match=True \n 2 sim=0.800 MW=395 logP=2.6 TPSA=87 QED=0.79 SA=2.2 alerts=0/0/0 AMES=0.12 hERG=0.62 route_match=True \n 3 sim=0.705 MW=486 logP=4.5 TPSA=99 QED=0.44 SA=2.3 alerts=0/0/0 AMES=0.01 hERG=0.80 route_match=True \n 4 sim=0.694 MW=530 logP=5.0 TPSA=99 QED=0.28 SA=2.4 alerts=0/2/1 AMES=0.03 hERG=0.72 route_match=True \n 5 sim=0.591 MW=530 logP=4.6 TPSA=99 QED=0.40 SA=2.4 alerts=0/0/0 AMES=0.02 hERG=0.78 route_match=True \n\n Z6615022388\n 1 sim=0.781 MW=418 logP=2.0 TPSA=101 QED=0.79 SA=3.4 alerts=0/0/0 AMES=0.05 hERG=0.13 route_match=True \n 2 sim=0.706 MW=432 logP=2.4 TPSA=101 QED=0.77 SA=3.3 alerts=0/0/0 AMES=0.04 hERG=0.16 route_match=True \n 3 sim=0.701 MW=418 logP=2.0 TPSA=101 QED=0.79 SA=3.4 alerts=0/0/0 AMES=0.06 hERG=0.13 route_match=True \n 4 sim=0.679 MW=732 logP=5.6 TPSA=128 QED=0.31 SA=4.8 alerts=0/0/0 AMES=0.02 hERG=0.47 route_match=True \n 5 sim=0.676 MW=410 logP=4.0 TPSA=67 QED=0.80 SA=4.1 alerts=0/0/0 AMES=0.07 hERG=0.57 route_match=True \n 6 sim=0.625 MW=532 logP=4.1 TPSA=119 QED=0.40 SA=4.0 alerts=0/0/0 AMES=0.35 hERG=0.44 route_match=True \n 7 sim=0.613 MW=614 logP=6.5 TPSA=67 QED=0.36 SA=4.3 alerts=0/0/0 AMES=0.04 hERG=0.91 route_match=True \n 8 sim=0.589 MW=410 logP=4.8 TPSA=67 QED=0.76 SA=3.9 alerts=0/0/0 AMES=0.05 hERG=0.51 route_match=True \n 9 sim=0.510 MW=745 logP=4.7 TPSA=131 QED=0.33 SA=4.9 alerts=0/1/1 AMES=0.06 hERG=0.71 route_match=True \n\n Z6615022393\n 1 sim=0.870 MW=377 logP=3.1 TPSA=96 QED=0.76 SA=2.4 alerts=0/0/0 AMES=0.01 hERG=0.16 route_match=True \n 2 sim=0.833 MW=379 logP=3.5 TPSA=75 QED=0.85 SA=2.3 alerts=0/0/0 AMES=0.01 hERG=0.31 route_match=True \n 3 sim=0.789 MW=377 logP=3.1 TPSA=96 QED=0.71 SA=2.4 alerts=0/1/0 AMES=0.02 hERG=0.14 route_match=True \n 4 sim=0.770 MW=420 logP=2.7 TPSA=108 QED=0.52 SA=2.5 alerts=0/1/0 AMES=0.02 hERG=0.37 route_match=True \n 5 sim=0.708 MW=586 logP=5.2 TPSA=130 QED=0.36 SA=2.9 alerts=0/0/0 AMES=0.00 hERG=0.34 route_match=True \n 6 sim=0.704 MW=336 logP=2.8 TPSA=87 QED=0.80 SA=2.4 alerts=0/0/0 AMES=0.02 hERG=0.17 route_match=True \n 7 sim=0.697 MW=586 logP=5.2 TPSA=130 QED=0.36 SA=2.8 alerts=0/0/0 AMES=0.00 hERG=0.30 route_match=True \n 8 sim=0.697 MW=586 logP=5.2 TPSA=130 QED=0.36 SA=2.8 alerts=0/0/0 AMES=0.00 hERG=0.28 route_match=True \n 9 sim=0.684 MW=378 logP=2.7 TPSA=96 QED=0.71 SA=2.6 alerts=0/0/0 AMES=0.02 hERG=0.14 route_match=True \n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_23"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_25",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json\np=json.load(open('prexsyn_response.json'))['response']['predictions']\nfor i,jjs in [(5,[1,2,3,4,5]),(0,[2,3,6]),(9,[1,2,6])]:\n print('\\\\nSEED',i)\n for j in jjs:\n  a=p[i]['results'][j];print('\\\\n',j,a['smiles'],'\\\\n',a['synthesis'][:2200])\nPY\"",
+      "aggregated_output": "\nSEED 5\n\n 1 Cn1ncc(S(=O)(=O)N[C@@H]2CC(C)(C)Oc3ccc(F)cc32)c1C(=O)O \n - Reaction Index: 11\n  Possible Products:\n  - Cn1ncc(S(=O)(=O)N[C@@H]2CC(C)(C)Oc3ccc(F)cc32)c1C(=O)O\n  Reactants:\n  - Reaction Index: 85\n    Possible Products:\n    - Cn1ncc(S(=O)(=O)Cl)c1C(=O)O\n    Reactants:\n    - SMILES: COC(=O)c1c(S(=O)(=O)Cl)cnn1C\n      Building Block Index: 96146\n      ID: EN300-1603044\n  - SMILES: CC1(C)C[C@@H](N)c2cc(F)ccc2O1\n    Building Block Index: 161974\n    ID: EN300-1716815\n\n 2 Cn1ncc(S(=O)(=O)N[C@H]2CC(C)(C)Oc3ccc(F)cc32)c1C(=O)O \n - Reaction Index: 11\n  Possible Products:\n  - Cn1ncc(S(=O)(=O)N[C@H]2CC(C)(C)Oc3ccc(F)cc32)c1C(=O)O\n  Reactants:\n  - Reaction Index: 85\n    Possible Products:\n    - Cn1ncc(S(=O)(=O)Cl)c1C(=O)O\n    Reactants:\n    - SMILES: COC(=O)c1c(S(=O)(=O)Cl)cnn1C\n      Building Block Index: 96146\n      ID: EN300-1603044\n  - SMILES: CC1(C)C[C@H](N)c2cc(F)ccc2O1\n    Building Block Index: 87308\n    ID: EN300-1709298\n\n 3 Cn1ncc(S(=O)(=O)N[C@H]2CC3(CCCC3)Oc3ccc(F)cc32)c1C(=O)O \n - Reaction Index: 11\n  Possible Products:\n  - Cn1ncc(S(=O)(=O)N[C@H]2CC3(CCCC3)Oc3ccc(F)cc32)c1C(=O)O\n  Reactants:\n  - SMILES: N[C@H]1CC2(CCCC2)Oc2ccc(F)cc21\n    Building Block Index: 162036\n    ID: EN300-1705837\n  - Reaction Index: 85\n    Possible Products:\n    - Cn1ncc(S(=O)(=O)Cl)c1C(=O)O\n    Reactants:\n    - SMILES: COC(=O)c1c(S(=O)(=O)Cl)cnn1C\n      Building Block Index: 96146\n      ID: EN300-1603044\n\n 4 Cn1ncc(S(=O)(=O)NC2CCCOc3ccc(F)cc32)c1C(=O)O \n - Reaction Index: 85\n  Possible Products:\n  - Cn1ncc(S(=O)(=O)NC2CCCOc3ccc(F)cc32)c1C(=O)O\n  Reactants:\n  - Reaction Index: 11\n    Possible Products:\n    - COC(=O)c1c(S(=O)(=O)NC2CCCOc3ccc(F)cc32)cnn1C\n    Reactants:\n    - SMILES: COC(=O)c1c(S(=O)(=O)Cl)cnn1C\n      Building Block Index: 96146\n      ID: EN300-1603044\n    - SMILES: NC1CCCOc2ccc(F)cc21\n      Building Block Index: 79313\n      ID: EN300-53530\n\n 5 CC1(C)CC(NS(=O)(=O)c2cccc(C(=O)O)c2)c2cc(F)ccc2O1 \n - Reaction Index: 11\n  Possible Products:\n  - CC1(C)CC(NS(=O)(=O)c2cccc(C(=O)O)c2)c2cc(F)ccc2O1\n  Reactants:\n  - Reaction Index: 85\n    Possible Products:\n    - O=C(O)c1cccc(S(=O)(=O)Cl)c1\n    Reactants:\n    - SMILES: O=C1OCc2c1cccc2S(=O)(=O)Cl\n      Building Block Index: 8653\n      ID: EN300-41021\n  - SMILES: CC1(C)CC(N)c2cc(F)ccc2O1\n    Building Block Index: 199228\n    ID: EN300-264089\n\nSEED 0\n\n 2 COC(=O)[C@H](C)OC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O \n - Reaction Index: 31\n  Possible Products:\n  - COC(=O)[C@H](C)OC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O\n  Reactants:\n  - Reaction Index: 11\n    Possible Products:\n    - O=C(O)[C@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O\n    Reactants:\n    - Reaction Index: 84\n      Possible Products:\n      - N[C@@H](CCSC(F)(F)F)C(=O)O\n      Reactants:\n      - SMILES: CC(C)(C)OC(=O)N[C@@H](CCSC(F)(F)F)C(=O)O\n        Building Block Index: 152699\n        ID: EN300-1073167\n    - SMILES: O=S(=O)(Cl)c1cccc(Cl)c1O\n      Building Block Index: 173065\n      ID: EN300-197764\n  - SMILES: COC(=O)[C@H](C)Cl\n    Building Block Index: 186315\n    ID: EN300-7273899\n\n 3 COC(=O)CNC(=O)[C@@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O \n - Reaction Index: 11\n  Possible Products:\n  - COC(=O)CNC(=O)[C@@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O\n  - NC(=O)[C@@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O\n  Reactants:\n  - Reaction Index: 69\n    Possible Products:\n    - COC(=O)CNC(=O)Cn1cc(CCNC(=O)O)nn1.NC(=O)[C@H](N)CCSC(F)(F)F\n    - COC(=O)CNC(=O)[C@H](N)CCSC(F)(F)F.NC(=O)Cn1cc(CCNC(=O)O)nn1\n    Reactants:\n    - SMILES: N[C@H](CCSC(F)(F)F)C(=O)O\n      Building Block Index: 106578\n      ID: EN300-6490830\n    - SMILES: COC(=O)CN1CC2(CNC2)OC1=O\n      Building Block Index: 216109\n      ID: EN300-43379155\n    - Reaction Index: 85\n      Possible Products:\n      - O=C([O-])Cn1cc(CCNC(=O)O)nn1\n      Reactants:\n      - SMILES: CC(C)(C)OC(=O)NCCc1cn(CC(=O)[O-])nn1\n        Building Block Index: 144514\n        ID: EN300-1267238\n  - SMILES: O=S(=O)(Cl)c1cccc(Cl)c1O\n    Building Block Index: 173065\n    ID: EN300-197764\n\n 6 NC(=O)[C@@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O \n - Reaction Index: 11\n  Possible Products:\n  - COC(=O)CNC(=O)[C@@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O\n  - NC(=O)[C@@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O\n  Reactants:\n  - Reaction Index: 69\n    Possible Products:\n    - COC(=O)CNC(=O)Cn1cc(CCNC(=O)O)nn1.NC(=O)[C@H](N)CCSC(F)(F)F\n    - COC(=O)CNC(=O)[C@H](N)CCSC(F)(F)F.NC(=O)Cn1cc(CCNC(=O)O)nn1\n    Reactants:\n    - SMILES: N[C@H](CCSC(F)(F)F)C(=O)O\n      Building Block Index: 106578\n      ID: EN300-6490830\n    - SMILES: COC(=O)CN1CC2(CNC2)OC1=O\n      Building Block Index: 216109\n      ID: EN300-43379155\n    - Reaction Index: 85\n      Possible Products:\n      - O=C([O-])Cn1cc(CCNC(=O)O)nn1\n      Reactants:\n      - SMILES: CC(C)(C)OC(=O)NCCc1cn(CC(=O)[O-])nn1\n        Building Block Index: 144514\n        ID: EN300-1267238\n  - SMILES: O=S(=O)(Cl)c1cccc(Cl)c1O\n    Building Block Index: 173065\n    ID: EN300-197764\n\nSEED 9\n\n 1 CC(=O)Nc1ccc(F)c(NS(=O)(=O)c2cccc(Cl)c2O)c1F \n - Reaction Index: 11\n  Possible Products:\n  - CC(=O)Nc1c(F)ccc(NS(=O)(=O)c2cccc(Cl)c2O)c1F\n  - CC(=O)Nc1ccc(F)c(NS(=O)(=O)c2cccc(Cl)c2O)c1F\n  Reactants:\n  - Reaction Index: 8\n    Possible Products:\n    - CC(=O)Nc1c(F)ccc(N)c1F\n    - CC(=O)Nc1ccc(F)c(N)c1F\n    Reactants:\n    - Reaction Index: 84\n      Possible Products:\n      - Nc1ccc(F)c(N)c1F\n      Reactants:\n      - SMILES: CC(C)(C)OC(=O)Nc1ccc(F)c(N)c1F\n        Building Block Index: 107584\n        ID: EN300-3145068\n    - SMILES: CC(=O)[O-]\n      Building Block Index: 78222\n      ID: EN300-31599\n  - SMILES: O=S(=O)(Cl)c1cccc(Cl)c1O\n    Building Block Index: 173065\n    ID: EN300-197764\n\n 2 CC(=O)Nc1c(F)ccc(NS(=O)(=O)c2cccc(Cl)c2F)c1F \n - Reaction Index: 11\n  Possible Products:\n  - CC(=O)Nc1c(F)ccc(NS(=O)(=O)c2cccc(Cl)c2F)c1F\n  Reactants:\n  - SMILES: O=S(=O)(Cl)c1cccc(Cl)c1F\n    Building Block Index: 78890\n    ID: EN300-39480\n  - SMILES: CC(=O)Nc1c(F)ccc(N)c1F\n    Building Block Index: 147987\n    ID: EN300-6491236\n\n 6 O=S(=O)(Nc1ccc(F)c(O)c1F)c1cccc(Cl)c1O \n - Reaction Index: 11\n  Possible Products:\n  - O=S(=O)(Nc1ccc(F)c(O)c1F)c1cccc(Cl)c1O\n  Reactants:\n  - SMILES: Nc1ccc(F)c(O)c1F\n    Building Block Index: 84591\n    ID: EN300-1693958\n  - SMILES: O=S(=O)(Cl)c1cccc(Cl)c1O\n    Building Block Index: 173065\n    ID: EN300-197764\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_25"
+  },
+  {
+    "tool_name": "file_change",
+    "tool_args": {
+      "id": "item_31",
+      "type": "file_change",
+      "changes": [
+        {
+          "path": "workspace/analyze_analogues.py",
+          "kind": "add"
+        }
+      ],
+      "status": "completed"
+    },
+    "tool_call_id": "item_31"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_33",
+      "type": "command_execution",
+      "command": "/bin/bash -c 'python analyze_analogues.py'",
+      "aggregated_output": "retained 33; selected 20\n{'parent_id': 'Z6615179000', 'search_status': 'success', 'returned_results': 10, 'valid_new_analogues': 9, 'returned_without_route': 0, 'retained': 2, 'selected': 2}\n{'parent_id': 'Z2940604667', 'search_status': 'success', 'returned_results': 2, 'valid_new_analogues': 1, 'returned_without_route': 0, 'retained': 1, 'selected': 0}\n{'parent_id': 'Z6615022370', 'search_status': 'success', 'returned_results': 10, 'valid_new_analogues': 9, 'returned_without_route': 0, 'retained': 5, 'selected': 5}\n{'parent_id': 'Z6615022372', 'search_status': 'success', 'returned_results': 2, 'valid_new_analogues': 1, 'returned_without_route': 0, 'retained': 1, 'selected': 1}\n{'parent_id': 'Z6615022373', 'search_status': 'success', 'returned_results': 6, 'valid_new_analogues': 5, 'returned_without_route': 0, 'retained': 2, 'selected': 1}\n{'parent_id': 'Z6615022375', 'search_status': 'success', 'returned_results': 10, 'valid_new_analogues': 9, 'returned_without_route': 0, 'retained': 5, 'selected': 3}\n{'parent_id': 'Z6615019960', 'search_status': 'success', 'returned_results': 8, 'valid_new_analogues': 7, 'returned_without_route': 0, 'retained': 4, 'selected': 1}\n{'parent_id': 'Z6615022384', 'search_status': 'success', 'returned_results': 6, 'valid_new_analogues': 5, 'returned_without_route': 0, 'retained': 4, 'selected': 0}\n{'parent_id': 'Z6615022388', 'search_status': 'success', 'returned_results': 10, 'valid_new_analogues': 9, 'returned_without_route': 0, 'retained': 4, 'selected': 3}\n{'parent_id': 'Z6615022393', 'search_status': 'success', 'returned_results': 10, 'valid_new_analogues': 9, 'returned_without_route': 0, 'retained': 5, 'selected': 4}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_33"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_35",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport csv,json,collections\nc=collections.Counter()\nfor r in csv.DictReader(open('retained_analogues.csv')):\n for s in json.loads(r['reaction_steps_json']):c[s['reaction_index']]+=1\nprint(c)\nPY\"",
+      "aggregated_output": "Counter({11: 29, 85: 16, 84: 6, 108: 6, 9: 4, 31: 2, 8: 2, 21: 1, 109: 1, 72: 1, 36: 1, 95: 1, 43: 1})\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_35"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_37",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport csv,json,collections\nx=collections.defaultdict(list)\nfor r in csv.DictReader(open('retained_analogues.csv')):\n for s in json.loads(r['reaction_steps_json']):\n  if len(x[s['reaction_index']])<2:x[s['reaction_index']].append((r['candidate_id'],s['possible_products']))\nfor k,v in x.items(): print(k, v)\nPY\"",
+      "aggregated_output": "84 [('A01-01', ['COC(=O)[C@@H](N)CCI']), ('A01-02', ['N[C@@H](CCSC(F)(F)F)C(=O)O'])]\n11 [('A01-01', ['COC(=O)[C@H](CCI)NS(=O)(=O)c1cccc(Cl)c1O']), ('A01-02', ['O=C(O)[C@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O'])]\n21 [('A01-01', ['COC(=O)[C@H](CCI)NS(=O)(=O)c1cccc(SCCSC(F)(F)F)c1O', 'COC(=O)[C@H](CCSCCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O'])]\n31 [('A01-02', ['COC(=O)[C@H](C)OC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O']), ('A03-04', ['CC(OC(=O)c1c(C(=O)O)cnn1C)c1nc(-c2ccccc2)cs1', 'CC(OC(=O)c1cnn(C)c1C(=O)O)c1nc(-c2ccccc2)cs1'])]\n108 [('A02-01', ['O=S(=O)(F)c1cc(Cl)cc(Cl)c1Br']), ('A03-04', ['CC(Br)c1nc(-c2ccccc2)cs1'])]\n85 [('A03-01', ['Cn1ncc(S(=O)(=O)Cl)c1C(=O)O']), ('A03-02', ['Cc1nn(C)c(C(=O)O)c1S(=O)(=O)Cl'])]\n109 [('A03-03', ['CC(Cl)c1nc(-c2ccccc2)cs1'])]\n9 [('A03-03', ['CC(NCc1cnn(C)c1C(=O)O)c1nc(-c2ccccc2)cs1']), ('A08-01', ['O=C1CCCN1Cc1ccc(NCc2ccc(NS(=O)(=O)c3cccc(Cl)c3O)cc2)cc1', 'O=C1CCCN1Cc1ccc(Nc2c(Cl)cccc2S(=O)(=O)Nc2ccc(CO)cc2)cc1', 'O=C1CCCN1Cc1ccc(Nc2cccc(S(=O)(=O)Nc3ccc(CBr)cc3)c2O)cc1', 'O=C1CCCN1Cc1ccc(Nc2cccc(S(=O)(=O)Nc3ccc(CO)cc3)c2Br)cc1'])]\n72 [('A03-03', ['CC(NCc1cnn(C)c1C(=O)OC1CN(C(=O)Oc2ccccc2)C1)c1nc(-c2ccccc2)cs1'])]\n8 [('A03-04', ['CC(NC(=O)c1c(C(=O)O)cnn1C)c1nc(-c2ccccc2)cs1', 'CC(NC(=O)c1cnn(C)c1C(=O)O)c1nc(-c2ccccc2)cs1']), ('A10-01', ['CC(=O)Nc1c(F)ccc(N)c1F', 'CC(=O)Nc1ccc(F)c(N)c1F'])]\n36 [('A03-06', ['CC(NC(=O)Nc1cnn(C)c1C(=O)O)c1nc(-c2ccccc2)cs1'])]\n95 [('A07-01', ['CC(Cc1ccc(CCc2ccc(NS(=O)(=O)c3cc(Cl)cc(Cl)c3O)cc2)cc1)C(=O)O'])]\n43 [('A09-05', ['CC(NC1c2cc(Br)ccc2SCC1C)c1cnn(C)c1C(=O)O'])]\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_37"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_39",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json\np=json.load(open('prexsyn_response.json'))['response']['predictions']\nfor i,j in [(1,1),(2,3),(2,4),(6,1),(7,1),(8,5)]:\n print('\\\\n',i,j,p[i]['results'][j]['synthesis'][:2300])\nPY\"",
+      "aggregated_output": "\n 1 1 - Reaction Index: 11\n  Possible Products:\n  - Cc1nc(-c2ccc(CNS(=O)(=O)c3cc(Cl)cc(Cl)c3Br)o2)cs1\n  Reactants:\n  - Reaction Index: 108\n    Possible Products:\n    - O=S(=O)(F)c1cc(Cl)cc(Cl)c1Br\n    Reactants:\n    - SMILES: O=S(=O)(F)c1cc(Cl)cc(Cl)c1O\n      Building Block Index: 104777\n      ID: EN300-6485398\n  - SMILES: Cc1nc(-c2ccc(CN)o2)cs1\n    Building Block Index: 90141\n    ID: EN300-35420\n\n 2 3 - Reaction Index: 85\n  Possible Products:\n  - CC(NCc1cnn(C)c1C(=O)O)c1nc(-c2ccccc2)cs1\n  - CC(NCc1cnn(C)c1C(=O)OC1CN(C(=O)O)C1)c1nc(-c2ccccc2)cs1\n  Reactants:\n  - Reaction Index: 72\n    Possible Products:\n    - CC(NCc1cnn(C)c1C(=O)OC1CN(C(=O)Oc2ccccc2)C1)c1nc(-c2ccccc2)cs1\n    Reactants:\n    - Reaction Index: 9\n      Possible Products:\n      - CC(NCc1cnn(C)c1C(=O)O)c1nc(-c2ccccc2)cs1\n      Reactants:\n      - Reaction Index: 109\n        Possible Products:\n        - CC(Cl)c1nc(-c2ccccc2)cs1\n        Reactants:\n        - SMILES: CC(O)c1nc(-c2ccccc2)cs1\n          Building Block Index: 13427\n          ID: EN300-70462\n      - SMILES: Cn1ncc(CN)c1C(=O)O\n        Building Block Index: 63833\n        ID: EN300-392914\n    - SMILES: O=C(Oc1ccccc1)N1CC(O)C1\n      Building Block Index: 69017\n      ID: EN300-704036\n\n 2 4 - Reaction Index: 8\n  Possible Products:\n  - CC(NC(=O)c1c(C(=O)O)cnn1C)c1nc(-c2ccccc2)cs1\n  - CC(NC(=O)c1cnn(C)c1C(=O)O)c1nc(-c2ccccc2)cs1\n  Reactants:\n  - Reaction Index: 85\n    Possible Products:\n    - Cn1ncc(C(=O)O)c1C(=O)O\n    Reactants:\n    - Reaction Index: 31\n      Possible Products:\n      - CC(OC(=O)c1c(C(=O)O)cnn1C)c1nc(-c2ccccc2)cs1\n      - CC(OC(=O)c1cnn(C)c1C(=O)O)c1nc(-c2ccccc2)cs1\n      Reactants:\n      - Reaction Index: 108\n        Possible Products:\n        - CC(Br)c1nc(-c2ccccc2)cs1\n        Reactants:\n        - SMILES: CC(O)c1nc(-c2ccccc2)cs1\n          Building Block Index: 13427\n          ID: EN300-70462\n      - Reaction Index: 85\n        Possible Products:\n        - Cn1ncc(C(=O)O)c1C(=O)O\n        Reactants:\n        - SMILES: COC(=O)c1c(C(=O)O)cnn1C\n          Building Block Index: 43423\n          ID: EN300-231407\n  - SMILES: CC(N)c1nc(-c2ccccc2)cs1\n    Building Block Index: 159675\n    ID: EN300-71832\n\n 6 1 - Reaction Index: 95\n  Possible Products:\n  - CC(Cc1ccc(CCc2ccc(NS(=O)(=O)c3cc(Cl)cc(Cl)c3O)cc2)cc1)C(=O)O\n  Reactants:\n  - Reaction Index: 11\n    Possible Products:\n    - O=S(=O)(Nc1ccc(CCBr)cc1)c1cc(Cl)cc(Cl)c1O\n    Reactants:\n    - Reaction Index: 108\n      Possible Products:\n      - Nc1ccc(CCBr)cc1\n      Reactants:\n      - SMILES: Nc1ccc(CCO)cc1\n        Building Block Index: 124988\n        ID: EN300-53053\n    - SMILES: O=S(=O)(Cl)c1cc(Cl)cc(Cl)c1O\n      Building Block Index: 201609\n      ID: EN300-725114\n  - SMILES: CC(Cc1ccc(Br)cc1)C(=O)O\n    Building Block Index: 26407\n    ID: EN300-122731\n\n 7 1 - Reaction Index: 9\n  Possible Products:\n  - O=C1CCCN1Cc1ccc(NCc2ccc(NS(=O)(=O)c3cccc(Cl)c3O)cc2)cc1\n  - O=C1CCCN1Cc1ccc(Nc2c(Cl)cccc2S(=O)(=O)Nc2ccc(CO)cc2)cc1\n  - O=C1CCCN1Cc1ccc(Nc2cccc(S(=O)(=O)Nc3ccc(CBr)cc3)c2O)cc1\n  - O=C1CCCN1Cc1ccc(Nc2cccc(S(=O)(=O)Nc3ccc(CO)cc3)c2Br)cc1\n  Reactants:\n  - Reaction Index: 108\n    Possible Products:\n    - O=S(=O)(Nc1ccc(CBr)cc1)c1cccc(Cl)c1O\n    - O=S(=O)(Nc1ccc(CO)cc1)c1cccc(Cl)c1Br\n    Reactants:\n    - Reaction Index: 11\n      Possible Products:\n      - O=S(=O)(Nc1ccc(CO)cc1)c1cccc(Cl)c1O\n      Reactants:\n      - Reaction Index: 84\n        Possible Products:\n        - Nc1ccc(CO)cc1\n        Reactants:\n        - SMILES: CC(C)(C)OC(=O)Nc1ccc(CO)cc1\n          Building Block Index: 47064\n          ID: EN300-226294\n      - SMILES: O=S(=O)(Cl)c1cccc(Cl)c1O\n        Building Block Index: 173065\n        ID: EN300-197764\n  - SMILES: Nc1ccc(CN2CCCC2=O)cc1\n    Building Block Index: 23475\n    ID: EN300-42676\n\n 8 5 - Reaction Index: 43\n  Possible Products:\n  - CC(NC1c2cc(Br)ccc2SCC1C)c1cnn(C)c1C(=O)O\n  Reactants:\n  - SMILES: CC(=O)c1cnn(C)c1C(=O)O\n    Building Block Index: 212680\n    ID: EN300-44829605\n  - SMILES: CC1CSc2ccc(Br)cc2C1N\n    Building Block Index: 172101\n    ID: EN300-69956\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_39"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_41",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport csv\nfor r in csv.DictReader(open('retained_analogues.csv')):\n if r['selected_for_study']=='True':print(r['candidate_id'],r['parent_id'],'steps',r['reaction_step_count'],'ambig',r['ambiguous_route_products'],'alerts',r['pains_alert'],r['brenk_alert'],r['nih_alert'],'herg',r['herg_probability'])\nPY\"",
+      "aggregated_output": "A01-01 Z6615179000 steps 3 ambig True alerts 0 1 0 herg 0.305\nA01-02 Z6615179000 steps 3 ambig False alerts 0 0 0 herg 0.125\nA03-01 Z6615022370 steps 2 ambig False alerts 0 0 0 herg 0.142\nA03-02 Z6615022370 steps 2 ambig False alerts 0 0 0 herg 0.17\nA03-03 Z6615022370 steps 4 ambig True alerts 0 0 0 herg 0.402\nA03-04 Z6615022370 steps 5 ambig True alerts 0 0 0 herg 0.143\nA03-06 Z6615022370 steps 2 ambig False alerts 0 0 0 herg 0.19\nA04-01 Z6615022372 steps 1 ambig False alerts 0 0 0 herg 0.291\nA05-02 Z6615022373 steps 2 ambig False alerts 0 0 0 herg 0.122\nA06-01 Z6615022375 steps 2 ambig False alerts 0 0 0 herg 0.201\nA06-03 Z6615022375 steps 2 ambig False alerts 0 0 0 herg 0.319\nA06-04 Z6615022375 steps 2 ambig False alerts 0 0 0 herg 0.103\nA07-03 Z6615019960 steps 1 ambig False alerts 0 0 0 herg 0.17\nA09-01 Z6615022388 steps 2 ambig False alerts 0 0 0 herg 0.133\nA09-02 Z6615022388 steps 2 ambig False alerts 0 0 0 herg 0.157\nA09-03 Z6615022388 steps 2 ambig False alerts 0 0 0 herg 0.135\nA10-01 Z6615022393 steps 3 ambig True alerts 0 0 0 herg 0.161\nA10-02 Z6615022393 steps 1 ambig False alerts 0 0 0 herg 0.309\nA10-06 Z6615022393 steps 1 ambig False alerts 0 0 0 herg 0.166\nA10-09 Z6615022393 steps 1 ambig False alerts 0 0 0 herg 0.135\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_41"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_43",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json\np=json.load(open('prexsyn_response.json'))['response']['predictions'][2]['results']\nfor i in [6,7,8]:print('\\\\n',i,p[i]['synthesis'])\nPY\"",
+      "aggregated_output": "\n 6 - Reaction Index: 36\n  Possible Products:\n  - CC(NC(=O)Nc1cnn(C)c1C(=O)O)c1nc(-c2ccccc2)cs1\n  Reactants:\n  - Reaction Index: 85\n    Possible Products:\n    - Cn1ncc(N)c1C(=O)O\n    Reactants:\n    - SMILES: COC(=O)c1c(N)cnn1C\n      Building Block Index: 70077\n      ID: EN300-762762\n  - SMILES: CC(N)c1nc(-c2ccccc2)cs1\n    Building Block Index: 159675\n    ID: EN300-71832\n\n 7 - Reaction Index: 11\n  Possible Products:\n  - Cc1nn(-c2ccccc2)nc1C(C)NS(=O)(=O)c1cnn(C)c1C(=O)O\n  Reactants:\n  - SMILES: Cc1nn(-c2ccccc2)nc1C(C)N\n    Building Block Index: 101435\n    ID: EN300-6479605\n  - Reaction Index: 85\n    Possible Products:\n    - Cn1ncc(S(=O)(=O)Cl)c1C(=O)O\n    Reactants:\n    - SMILES: COC(=O)c1c(S(=O)(=O)Cl)cnn1C\n      Building Block Index: 96146\n      ID: EN300-1603044\n\n 8 - Reaction Index: 11\n  Possible Products:\n  - Cn1ncc(S(=O)(=O)NCc2csc(-c3ccccc3)n2)c1C(=O)O\n  Reactants:\n  - SMILES: NCc1csc(-c2ccccc2)n1\n    Building Block Index: 23895\n    ID: EN300-02587\n  - Reaction Index: 85\n    Possible Products:\n    - Cn1ncc(S(=O)(=O)Cl)c1C(=O)O\n    Reactants:\n    - SMILES: COC(=O)c1c(S(=O)(=O)Cl)cnn1C\n      Building Block Index: 96146\n      ID: EN300-1603044\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_43"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_45",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport json\np=json.load(open('prexsyn_response.json'))['response']['predictions'][2]['results'][9]\nprint(p['synthesis'])\nPY\"",
+      "aggregated_output": "- Reaction Index: 11\n  Possible Products:\n  - CC[C@H](C(=O)O)N(Cc1nc(-c2ccccc2)cs1)S(=O)(=O)c1cnn(C)c1C(=O)O\n  Reactants:\n  - Reaction Index: 85\n    Possible Products:\n    - CC[C@@H](NCc1nc(-c2ccccc2)cs1)C(=O)O\n    Reactants:\n    - Reaction Index: 9\n      Possible Products:\n      - CC[C@@H](NCc1nc(-c2ccccc2)cs1)C(=O)OC(C)(C)C\n      Reactants:\n      - SMILES: ClCc1nc(-c2ccccc2)cs1\n        Building Block Index: 35704\n        ID: EN300-182077\n      - SMILES: CC[C@@H](N)C(=O)OC(C)(C)C\n        Building Block Index: 215715\n        ID: EN300-109686\n  - Reaction Index: 85\n    Possible Products:\n    - Cn1ncc(S(=O)(=O)Cl)c1C(=O)O\n    Reactants:\n    - SMILES: COC(=O)c1c(S(=O)(=O)Cl)cnn1C\n      Building Block Index: 96146\n      ID: EN300-1603044\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_45"
+  },
+  {
+    "tool_name": "file_change",
+    "tool_args": {
+      "id": "item_47",
+      "type": "file_change",
+      "changes": [
+        {
+          "path": "workspace/analyze_analogues.py",
+          "kind": "update"
+        }
+      ],
+      "status": "completed"
+    },
+    "tool_call_id": "item_47"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_48",
+      "type": "command_execution",
+      "command": "/bin/bash -c 'python analyze_analogues.py'",
+      "aggregated_output": "retained 33; selected 19\n{'parent_id': 'Z6615179000', 'search_status': 'success', 'returned_results': 10, 'valid_new_analogues': 9, 'returned_without_route': 0, 'retained': 2, 'selected': 2}\n{'parent_id': 'Z2940604667', 'search_status': 'success', 'returned_results': 2, 'valid_new_analogues': 1, 'returned_without_route': 0, 'retained': 1, 'selected': 0}\n{'parent_id': 'Z6615022370', 'search_status': 'success', 'returned_results': 10, 'valid_new_analogues': 9, 'returned_without_route': 0, 'retained': 5, 'selected': 4}\n{'parent_id': 'Z6615022372', 'search_status': 'success', 'returned_results': 2, 'valid_new_analogues': 1, 'returned_without_route': 0, 'retained': 1, 'selected': 1}\n{'parent_id': 'Z6615022373', 'search_status': 'success', 'returned_results': 6, 'valid_new_analogues': 5, 'returned_without_route': 0, 'retained': 2, 'selected': 1}\n{'parent_id': 'Z6615022375', 'search_status': 'success', 'returned_results': 10, 'valid_new_analogues': 9, 'returned_without_route': 0, 'retained': 5, 'selected': 3}\n{'parent_id': 'Z6615019960', 'search_status': 'success', 'returned_results': 8, 'valid_new_analogues': 7, 'returned_without_route': 0, 'retained': 4, 'selected': 1}\n{'parent_id': 'Z6615022384', 'search_status': 'success', 'returned_results': 6, 'valid_new_analogues': 5, 'returned_without_route': 0, 'retained': 4, 'selected': 0}\n{'parent_id': 'Z6615022388', 'search_status': 'success', 'returned_results': 10, 'valid_new_analogues': 9, 'returned_without_route': 0, 'retained': 4, 'selected': 3}\n{'parent_id': 'Z6615022393', 'search_status': 'success', 'returned_results': 10, 'valid_new_analogues': 9, 'returned_without_route': 0, 'retained': 5, 'selected': 4}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_48"
+  },
+  {
+    "tool_name": "file_change",
+    "tool_args": {
+      "id": "item_50",
+      "type": "file_change",
+      "changes": [
+        {
+          "path": "workspace/analyze_analogues.py",
+          "kind": "update"
+        }
+      ],
+      "status": "completed"
+    },
+    "tool_call_id": "item_50"
+  },
+  {
+    "tool_name": "file_change",
+    "tool_args": {
+      "id": "item_52",
+      "type": "file_change",
+      "changes": [
+        {
+          "path": "workspace/analyze_analogues.py",
+          "kind": "update"
+        }
+      ],
+      "status": "completed"
+    },
+    "tool_call_id": "item_52"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_54",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python analyze_analogues.py >/dev/null && python - <<'PY'\nimport csv,json,statistics,collections\nr=list(csv.DictReader(open('retained_analogues.csv')))\ns=[x for x in r if x['selected_for_study']=='True']\nfor x in s:\n bb=','.join(b['id'] for b in json.loads(x['building_blocks_json']))\n st='>'.join(str(z['reaction_index']) for z in json.loads(x['reaction_steps_json']))\n print(x['candidate_id'],x['parent_id'],x['candidate_smiles'],x['prexsyn_similarity'],x['mw'],x['logp'],x['tpsa'],x['sa_score'],x['pains_alert']+'/'+x['brenk_alert']+'/'+x['nih_alert'],x['herg_probability'],st,bb,'AMBIG' if x['ambiguous_route_products']=='True' else '')\nprint('n selected',len(s),'retained',len(r))\nfor k in ['mw','logp','tpsa','sa_score','qed']:\n for label,items in [('all',r),('selected',s)]:\n  vals=[float(x[k]) for x in items];print(k,label,round(min(vals),2),round(statistics.median(vals),2),round(max(vals),2))\nprint('alerts retained',[(k,sum(int(x[k])>0 for x in r)) for k in ['pains_alert','brenk_alert','nih_alert']]);print('alerts selected',[(k,sum(int(x[k])>0 for x in s)) for k in ['pains_alert','brenk_alert','nih_alert']]);print('ambig',sum(x['ambiguous_route_products']=='True' for x in r))\nPY\"",
+      "aggregated_output": "A01-01 Z6615179000 COC(=O)[C@H](CCSCCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O 0.898305 467.9 3.24 92.7 3.37 0/1/0 0.305 84>11>21 EN300-7418627,EN300-197764,EN300-152317 AMBIG\nA01-02 Z6615179000 COC(=O)[C@H](C)OC(=O)[C@H](CCSC(F)(F)F)NS(=O)(=O)c1cccc(Cl)c1O 0.868852 479.9 2.44 119.0 3.55 0/0/0 0.125 84>11>31 EN300-1073167,EN300-197764,EN300-7273899 \nA03-01 Z6615022370 CC(NS(=O)(=O)c1cnn(C)c1C(=O)O)c1csc(-c2ccccc2)n1 0.714286 392.5 2.28 114.2 3.02 0/0/0 0.142 85>11 EN300-1603044,EN300-210206 \nA03-02 Z6615022370 Cc1nn(C)c(C(=O)O)c1S(=O)(=O)NC(C)c1nc(-c2ccccc2)cs1 0.707692 406.5 2.59 114.2 3.0 0/0/0 0.17 85>11 EN300-71832,EN300-7547464 \nA03-07 Z6615022370 Cc1nn(-c2ccccc2)nc1C(C)NS(=O)(=O)c1cnn(C)c1C(=O)O 0.573529 390.4 1.05 132.0 3.33 0/0/0 0.064 85>11 EN300-6479605,EN300-1603044 \nA03-08 Z6615022370 Cn1ncc(S(=O)(=O)NCc2csc(-c3ccccc3)n2)c1C(=O)O 0.558824 378.4 1.72 114.2 2.48 0/0/0 0.118 85>11 EN300-02587,EN300-1603044 \nA04-01 Z6615022372 CS(=O)Cc1ccccc1NS(=O)(=O)c1cccc(Cl)c1O 0.826923 359.9 2.72 83.5 2.92 0/0/0 0.291 11 EN300-136073,EN300-197764 \nA05-02 Z6615022373 Cn1ncc(S(=O)(=O)NC2COc3ccc(Cl)cc32)c1C(=O)O 0.671642 357.8 1.18 110.5 3.13 0/0/0 0.122 85>11 EN300-1603044,EN300-108839 \nA06-01 Z6615022375 Cn1ncc(S(=O)(=O)N[C@@H]2CC(C)(C)Oc3ccc(F)cc32)c1C(=O)O 1.0 383.4 1.84 110.5 3.28 0/0/0 0.201 85>11 EN300-1603044,EN300-1716815 \nA06-03 Z6615022375 Cn1ncc(S(=O)(=O)N[C@H]2CC3(CCCC3)Oc3ccc(F)cc32)c1C(=O)O 0.80597 409.4 2.37 110.5 3.78 0/0/0 0.319 85>11 EN300-1705837,EN300-1603044 \nA06-04 Z6615022375 Cn1ncc(S(=O)(=O)NC2CCCOc3ccc(F)cc32)c1C(=O)O 0.710145 369.4 1.45 110.5 3.09 0/0/0 0.103 11>85 EN300-1603044,EN300-53530 \nA07-03 Z6615019960 CC(Cc1ccc(NS(=O)(=O)c2c(O)cc(Cl)cc2Cl)cc1)C(=O)O 0.728814 404.3 3.76 103.7 2.74 0/0/0 0.17 11 EN300-131874,EN300-198997 \nA09-01 Z6615022388 Cn1ncc(S(=O)(=O)NC2CSc3ccc(Br)cc32)c1C(=O)O 0.78125 418.3 2.01 101.3 3.36 0/0/0 0.133 85>11 EN300-185430,EN300-1603044 \nA09-02 Z6615022388 Cn1ncc(S(=O)(=O)NC2CCSc3ccc(Br)cc32)c1C(=O)O 0.705882 432.3 2.4 101.3 3.28 0/0/0 0.157 85>11 EN300-1603044,EN300-53646 \nA09-03 Z6615022388 Cn1ncc(S(=O)(=O)NC2CSc3cc(Br)ccc32)c1C(=O)O 0.701493 418.3 2.01 101.3 3.41 0/0/0 0.135 85>11 EN300-27748222,EN300-1603044 \nA10-02 Z6615022393 CC(=O)Nc1c(F)ccc(NS(=O)(=O)c2cccc(Cl)c2F)c1F 0.833333 378.8 3.52 75.3 2.33 0/0/0 0.309 11 EN300-39480,EN300-6491236 \nA10-06 Z6615022393 O=S(=O)(Nc1ccc(F)c(O)c1F)c1cccc(Cl)c1O 0.703704 335.7 2.83 86.6 2.44 0/0/0 0.166 11 EN300-1693958,EN300-197764 \nA10-09 Z6615022393 CC(=O)Nc1c(F)ccc(S(=O)(=O)Nc2ccc(F)c(O)c2F)c1F 0.684211 378.3 2.71 95.5 2.58 0/0/0 0.135 11 EN300-1693958,EN300-195082 \nn selected 18 retained 33\nmw all 335.7 404.3 530.4\nmw selected 335.7 391.45 479.9\nlogp all 1.05 2.72 5.55\nlogp selected 1.05 2.38 3.76\ntpsa all 64.0 101.3 142.7\ntpsa selected 75.3 107.1 132.0\nsa_score all 2.24 2.92 4.06\nsa_score selected 2.33 3.11 3.78\nqed all 0.35 0.71 0.86\nqed selected 0.4 0.78 0.86\nalerts retained [('pains_alert', 3), ('brenk_alert', 4), ('nih_alert', 0)]\nalerts selected [('pains_alert', 0), ('brenk_alert', 1), ('nih_alert', 0)]\nambig 5\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_54"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_56",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport csv\nr=list(csv.DictReader(open('retained_analogues.csv')))\nprint('Ambiguous:',[(x['candidate_id'],x['reaction_step_count']) for x in r if x['ambiguous_route_products']=='True'])\nfor x in r:\n if any(int(x[z])>0 for z in ['pains_alert','brenk_alert','nih_alert']):print('alert',x['candidate_id'],x['pains_alert'],x['brenk_alert'],x['nih_alert'])\nfor x in r:\n if float(x['herg_probability'])>=0.5:print('hERG',x['candidate_id'],x['herg_probability'])\nPY\"",
+      "aggregated_output": "Ambiguous: [('A01-01', '3'), ('A08-01', '4'), ('A08-03', '4'), ('A08-05', '4'), ('A10-01', '3')]\nalert A01-01 0 1 0\nalert A02-01 0 1 0\nalert A05-01 0 1 0\nalert A07-01 1 0 0\nalert A07-02 1 0 0\nalert A07-04 1 0 0\nalert A10-03 0 1 0\nhERG A02-01 0.534\nhERG A05-01 0.544\nhERG A07-01 0.53\nhERG A08-01 0.83\nhERG A08-02 0.616\nhERG A08-03 0.8\nhERG A08-05 0.78\nhERG A09-05 0.573\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_56"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_58",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python - <<'PY'\nimport csv,statistics\nr=list(csv.DictReader(open('retained_analogues.csv')))\nfor k in ['seed_mw','seed_logp','seed_tpsa','seed_qed','seed_sa_score']:\n d={x['parent_id']:float(x[k]) for x in r};v=list(d.values());print(k,round(min(v),2),round(statistics.median(v),2),round(max(v),2))\nPY\"",
+      "aggregated_output": "seed_mw 373.9 390.2 446.3\nseed_logp 1.84 2.81 4.2\nseed_tpsa 83.5 98.4 114.2\nseed_qed 0.65 0.76 0.84\nseed_sa_score 2.19 3.0 3.82\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_58"
+  },
+  {
+    "tool_name": "file_change",
+    "tool_args": {
+      "id": "item_62",
+      "type": "file_change",
+      "changes": [
+        {
+          "path": "workspace/analyze_analogues.py",
+          "kind": "update"
+        }
+      ],
+      "status": "completed"
+    },
+    "tool_call_id": "item_62"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_64",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python analyze_analogues.py && python - <<'PY'\nimport csv,json,os\nrows=list(csv.DictReader(open('retained_analogues.csv')))\nseeds=list(csv.DictReader(open('seed_audit.csv')))\nprint('report bytes',os.stat('ampc_analogue_report.md').st_size)\nprint('max per seed',max(int(x['retained']) for x in seeds))\nprint('all routes',all(x['route_present']=='True' and x['target_in_proposed_products']=='True' for x in rows))\nprint('building blocks',all(json.loads(x['building_blocks_json']) for x in rows))\nprint('selected',sum(x['selected_for_study']=='True' for x in rows))\nPY\"",
+      "aggregated_output": "retained 33; selected 18\n{'parent_id': 'Z6615179000', 'search_status': 'success', 'returned_results': 10, 'valid_new_analogues': 9, 'returned_without_route': 0, 'retained': 2, 'selected': 2}\n{'parent_id': 'Z2940604667', 'search_status': 'success', 'returned_results': 2, 'valid_new_analogues': 1, 'returned_without_route': 0, 'retained': 1, 'selected': 0}\n{'parent_id': 'Z6615022370', 'search_status': 'success', 'returned_results': 10, 'valid_new_analogues': 9, 'returned_without_route': 0, 'retained': 5, 'selected': 4}\n{'parent_id': 'Z6615022372', 'search_status': 'success', 'returned_results': 2, 'valid_new_analogues': 1, 'returned_without_route': 0, 'retained': 1, 'selected': 1}\n{'parent_id': 'Z6615022373', 'search_status': 'success', 'returned_results': 6, 'valid_new_analogues': 5, 'returned_without_route': 0, 'retained': 2, 'selected': 1}\n{'parent_id': 'Z6615022375', 'search_status': 'success', 'returned_results': 10, 'valid_new_analogues': 9, 'returned_without_route': 0, 'retained': 5, 'selected': 3}\n{'parent_id': 'Z6615019960', 'search_status': 'success', 'returned_results': 8, 'valid_new_analogues': 7, 'returned_without_route': 0, 'retained': 4, 'selected': 1}\n{'parent_id': 'Z6615022384', 'search_status': 'success', 'returned_results': 6, 'valid_new_analogues': 5, 'returned_without_route': 0, 'retained': 4, 'selected': 0}\n{'parent_id': 'Z6615022388', 'search_status': 'success', 'returned_results': 10, 'valid_new_analogues': 9, 'returned_without_route': 0, 'retained': 4, 'selected': 3}\n{'parent_id': 'Z6615022393', 'search_status': 'success', 'returned_results': 10, 'valid_new_analogues': 9, 'returned_without_route': 0, 'retained': 5, 'selected': 3}\nreport bytes 7812\nmax per seed 5\nall routes True\nbuilding blocks True\nselected 18\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_64"
+  },
+  {
+    "tool_name": "file_change",
+    "tool_args": {
+      "id": "item_66",
+      "type": "file_change",
+      "changes": [
+        {
+          "path": "workspace/analyze_analogues.py",
+          "kind": "update"
+        }
+      ],
+      "status": "completed"
+    },
+    "tool_call_id": "item_66"
+  },
+  {
+    "tool_name": "command_execution",
+    "tool_args": {
+      "id": "item_68",
+      "type": "command_execution",
+      "command": "/bin/bash -c \"python analyze_analogues.py >/dev/null && python - <<'PY'\nimport csv,json\nr=list(csv.DictReader(open('retained_analogues.csv')))\nassert len(r)==33 and sum(x['selected_for_study']=='True' for x in r)==18\nassert all(json.loads(x['reaction_steps_json'])[0]['reactants'] for x in r)\nprint('Validated 33 distinct candidate rows, 18 selected; each retained row has route reactants and building blocks.')\nPY\"",
+      "aggregated_output": "Validated 33 distinct candidate rows, 18 selected; each retained row has route reactants and building blocks.\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    "tool_call_id": "item_68"
+  }
+]

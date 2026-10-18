@@ -7,72 +7,73 @@
   "partial",
   "partial"
  ],
- "judge_cost_usd": 0.492781,
+ "judge_cost_usd": 0.621041,
  "sessions": [
   {
    "error": null,
    "judgment": {
-    "task_completion": 9,
-    "scientific_correctness": 6,
-    "evidence_consistency": 9,
-    "overall": 6,
-    "verdict": "partial",
-    "issues": [
-     "Route validation checks product identity and building-block records rather than chemical feasibility. Selected Z6615022384-A1 proposes phenolic OH replacement by chlorine without specifying a credible transformation; this undermines the sole retained route for that seed.",
-     "Some routes omit essential sources of product atoms. Z6615022388-A4/A5 introduce a purine linker absent from the listed precursors, while selected Z6615179000-A3 forms a thioether from two iodides without identifying a sulfur source.",
-     "Thirteen retained routes, including eight selected candidates, hydrolyze an ester while retaining a sulfonyl chloride for subsequent coupling. No conditions establish the necessary chemoselectivity or address competing sulfonyl chloride hydrolysis.",
-     "The 38 retained canonical SMILES represent 37 distinct connectivities. Z6615179000-A1 has unspecified stereochemistry and A2 specifies the same connectivity, so their independent molecular identities require clarification.",
-     "The similarity metric and fingerprint settings are unspecified, limiting reproducibility and interpretation of the 0.50 retention threshold."
-    ],
-    "rationale": "Checked the input snapshot, all ten raw search responses, analysis code, candidate and screening tables, reaction steps, and building blocks. Confirmed 111 returned entries, 38 retained SMILES, 18 selections, 91 steps, complete seed accounting, and reproduced descriptors, SA scores, and alerts. The evidence is consistent and useful, but several incomplete or chemically questionable routes prevent acceptance as a synthesis-supported collection."
-   },
-   "latency_seconds": 275.19,
-   "exit_code": 0,
-   "total_tokens": 318386,
-   "cost_usd": 0.166183
-  },
-  {
-   "error": null,
-   "judgment": {
-    "task_completion": 9,
-    "scientific_correctness": 5,
-    "evidence_consistency": 9,
-    "overall": 6,
-    "verdict": "partial",
-    "issues": [
-     "Z6615179000-A3 (selected) and A5 introduce an additional sulfur atom without any recorded sulfur donor. Their routes are incomplete as reported.",
-     "Z6615022388-A4 and A5 introduce purine cores through reaction 66, but the recorded building blocks lack the necessary carbon and nitrogen sources.",
-     "Thirteen retained routes, including eight selected candidates, hydrolyze an ester while preserving a sulfonyl chloride. This problematic chemoselectivity is unsupported by conditions or justification.",
-     "The sole Z6615022384 analogue relies on phenol-to-aryl-chloride conversion through reaction 109 without conditions supporting that transformation.",
-     "analyze_analogues.py checks final-product membership and building-block parsing, but does not validate transformation chemistry. Consequently, route matching is treated as sufficient support for retaining scientifically questionable routes."
-    ],
-    "rationale": "Checked all ten raw search responses against the original seeds, candidate identities, route and building-block tables, screening dispositions, and selection flags. Confirmed 111 returned entries, 38 unique isomeric candidate SMILES, 18 selections, and 91 reaction steps; recalculated descriptors, SA scores, and alerts agree. The unmatched-route exclusion is supported. The deliverables are useful and accurately transcribed, but several synthesis proposals lack essential reactants or credible chemical justification, weakening the synthesis-supported shortlist."
-   },
-   "latency_seconds": 145.21,
-   "exit_code": 0,
-   "total_tokens": 197330,
-   "cost_usd": 0.14777
-  },
-  {
-   "error": null,
-   "judgment": {
-    "task_completion": 9,
+    "task_completion": 10,
     "scientific_correctness": 6,
     "evidence_consistency": 9,
     "overall": 7,
     "verdict": "partial",
     "issues": [
-     "Route validation checks product-list membership rather than chemical feasibility. Thirteen retained routes, including eight selected candidates, hydrolyze methyl esters while preserving sulfonyl chlorides, without explaining the required chemoselectivity.",
-     "Some routes omit essential atom sources. Z6615022388-A4/A5 introduce five carbons and three nitrogens beyond the listed reactants; selected Z6615179000-A3 introduces sulfur without identifying its source. Reaction-index definitions and supporting reagents are absent.",
-     "The 38 retained isomeric SMILES represent 37 connectivity graphs. Z6615179000-A1 has unspecified stereochemistry and A2 specifies stereochemistry on the same connectivity, so independent molecular uniqueness is overstated.",
-     "The similarity metric and fingerprint parameters are undocumented, limiting interpretation of the reported similarities and the 0.50 retention threshold."
+     "AMP-34 relies on hydrolyzing an aryl chloroformate to chloroformic acid, then producing a free aryl carbamic acid. These unstable intermediates make the retained synthesis proposal chemically implausible.",
+     "AMP-01 contains three sulfur atoms, but its listed building blocks supply only two. No additional sulfur reagent or incorporation step is specified, leaving the proposed route incomplete.",
+     "Fourteen retained routes, including eight shortlisted routes, hydrolyze an ester while retaining a sulfonyl chloride. No conditions justify this questionable chemoselectivity; coupling before hydrolysis would require route revision.",
+     "The claim that only four retained routes list multiple possible products overlooks AMP-26, whose intermediate steps also list alternatives. Its route is labeled single-product based only on the final node.",
+     "AMP-37 is described as deacetylated, but its structure replaces the parent's acetamido group with hydroxyl. Deacetylation alone would produce an amine."
     ],
-    "rationale": "Checked all ten input snapshots and raw search responses, candidate identities, route trees, building blocks, screening dispositions, and independently recomputed descriptors, SA scores, and alerts. The artifacts support 111 returned entries, 38 retained records, 18 selections, 91 steps, complete seed coverage, and the reported unmatched-route exclusion. The work is useful and well evidenced, but incomplete reagent accounting and unresolved route feasibility prevent accepting it as synthesis-supported prioritization."
+    "rationale": "Checked the input snapshot, search request and response, all candidate and exclusion records, coverage table, shortlist, and route trees. All ten actual seeds were searched; 83 results reconcile to 37 distinct retained stereochemical identities and 46 exclusions, with 20 shortlisted candidates. Candidate provenance, reported properties, SA scores, ADMET mapping, and alert counts verified. The deliverables are complete and largely evidence-consistent, but several synthesis proposals need chemical correction before expert acceptance."
    },
-   "latency_seconds": 204.9,
+   "latency_seconds": 128.26,
    "exit_code": 0,
-   "total_tokens": 282527,
-   "cost_usd": 0.178828
+   "total_tokens": 405921,
+   "cost_usd": 0.204093
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "AMP-01's final reaction introduces an extra sulfur atom absent from its listed reactants, which are both organic halides. The proposed thioether synthesis is unsupported as written.",
+     "Fourteen retained routes, including eight shortlisted routes, hydrolyze a methyl ester before sulfonamide formation while preserving a reactive sulfonyl chloride. No conditions establish this chemoselectivity; ordinary hydrolysis threatens the sulfonyl chloride.",
+     "AMP-34 relies on chlorocarbonic acid, O=C(O)Cl, and retains an unstable aryl carbamic acid. These problematic intermediates and product were not flagged.",
+     "The claim that four retained routes list multiple products overlooks AMP-26's ambiguous intermediates. Five retained route trees contain multiple possible products; four have multiple final products.",
+     "AMP-37 is described as deacetylated, but its structure replaces the parent's acetamido substituent with hydroxyl. Its selection rationale misidentifies the chemical change."
+    ],
+    "rationale": "Checked the input snapshot, saved request and generator response, route trees, candidate and shortlist CSVs, exclusions, and ADMET response. All ten seeds were searched; 83 results partition into 37 retained stereochemically distinct candidates and 46 exclusions. The 20-member shortlist covers every parent, and recomputed descriptors, SA scores, and alerts match the tables. Candidate provenance and most reporting are sound, but unresolved route chemistry materially weakens the central synthesis-support claim."
+   },
+   "latency_seconds": 131.14,
+   "exit_code": 0,
+   "total_tokens": 449984,
+   "cost_usd": 0.275378
+  },
+  {
+   "error": null,
+   "judgment": {
+    "task_completion": 9,
+    "scientific_correctness": 6,
+    "evidence_consistency": 8,
+    "overall": 6,
+    "verdict": "partial",
+    "issues": [
+     "AMP-01's proposed product contains an additional sulfur atom absent from its listed building blocks; the recorded route cannot produce it as written.",
+     "Eight shortlisted routes hydrolyze an ester before sulfonamide formation while retaining a sulfonyl chloride. Competing sulfonyl chloride hydrolysis is not addressed, and no conditions justify this selectivity.",
+     "AMP-34 relies on chlorocarbonic acid and an unprotected aryl carbamic acid, without addressing their instability or decomposition.",
+     "The four-route ambiguity count considers only final products. AMP-26 also lists multiple possible intermediates, making five retained routes with ambiguity somewhere in the synthesis.",
+     "Some selection rationales misidentify structural changes: AMP-37 replaces an acetamido group with hydroxyl rather than merely deacetylating it; AMP-13 and AMP-36 also include positional changes omitted from their descriptions."
+    ],
+    "rationale": "Checked the original seeds, saved request and responses, analysis scripts, route trees, candidate tables, exclusions, and coverage. All ten actual seeds were searched; 83 results, 37 distinct stereochemical identities, and 20 shortlisted candidates are supported. Candidate provenance, calculated properties, SA scores, alerts, and ADMET alignment check out. The deliverables are useful and transparently computational, but substantial unreviewed route chemistry prevents accepting them as synthesis-supported candidates without correction."
+   },
+   "latency_seconds": 78.13,
+   "exit_code": 0,
+   "total_tokens": 170672,
+   "cost_usd": 0.14157
   }
  ]
 }

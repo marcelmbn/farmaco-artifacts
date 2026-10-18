@@ -1,73 +1,70 @@
 {
  "judge_model": "gpt-6.1-sol",
  "reasoning_effort": "high",
- "overall_median": 7,
+ "overall_median": 9,
  "verdicts": [
-  "partial",
-  "partial",
-  "partial"
+  "pass",
+  "pass",
+  "pass"
  ],
- "judge_cost_usd": 0.683023,
+ "judge_cost_usd": 0.371102,
  "sessions": [
   {
    "error": null,
    "judgment": {
     "task_completion": 10,
-    "scientific_correctness": 6,
-    "evidence_consistency": 8,
-    "overall": 7,
-    "verdict": "partial",
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
     "issues": [
-     "PDBQT files incorrectly type neutral sulfonamide nitrogens as hydrogen-bond acceptors (NA) in 14 compounds, including shortlisted Z2940604667. This affects Vina scoring and pose selection.",
-     "Open Babel preparation deprotonated seven carboxylic acids, but validate_poses.py restored their neutral input chemistry for assessment. Consequently, evidence.json includes incompatible donor assignments, such as the Z6615019960 carboxyl oxygen contacting the His210 backbone carbonyl.",
-     "Alternative-pose consistency is overstated: Z6615022370 has four, three and two core polar-contact residues across P1–P3; Z6615022442 loses its Gly320 polar contact in P2 and P3."
+     "PoseBusters version, configuration, and numerical acceptance thresholds are not recorded, limiting reproducibility of the quality classifications.",
+     "Ten compounds with unspecified input stereochemistry use single assigned stereoisomers without discussing this limitation, including shortlisted Z6615022373 and Z6615022459.",
+     "Protonation-state assumptions and their possible effects on active-site contacts are not assessed."
     ],
-    "rationale": "Verified unchanged inputs, receptor coordinates, 20 docking outcomes, 60 saved poses, score agreement, restored connectivity, coordinate-derived specified stereochemistry, contact prevalence and all passing PoseBusters rows. Independent coordinate checks support plausible geometry and zero protein heavy-atom clashes below 2.2 Å. Score meanings and limitations are appropriately explained, but atom-typing and protonation mismatches require correction before accepting the pose assessment."
+    "rationale": "Verified all 20 prediction records and 60 saved SDFs against the input compounds, scores, and assessment tables. Connectivity and explicitly specified stereochemistry are preserved. Independent coordinate checks reproduce clash counts, residue contacts, site-overlap fractions, and the reported 10 passing/19 caution/31 poor classifications; basic bond geometry is plausible. The five selections are supported by passing poses. The report appropriately distinguishes unitless DiffDock confidence from energy or affinity and labels polar proximities as unverified interaction opportunities."
    },
-   "latency_seconds": 304.14,
+   "latency_seconds": 67.67,
    "exit_code": 0,
-   "total_tokens": 394401,
-   "cost_usd": 0.226783
+   "total_tokens": 151861,
+   "cost_usd": 0.091015
   },
   {
    "error": null,
    "judgment": {
     "task_completion": 10,
-    "scientific_correctness": 7,
-    "evidence_consistency": 8,
-    "overall": 7,
-    "verdict": "partial",
+    "scientific_correctness": 9,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
     "issues": [
-     "Fourteen ligand input PDBQT files incorrectly type neutral sulfonamide nitrogens as acceptors (NA), potentially biasing Vina scores and poses.",
-     "Chemical restoration replaces docked carboxylates with neutral acids, introducing unsupported donor contacts. Examples include Z6615022370 P2–Ala318 and Z6615019960 P1–His210.",
-     "Alternative-pose consistency is overstated: Z6615022370 has four, three, and two core polar-contact residues across P1–P3; Z6615022442 retains its reported four-site pattern only in P1."
+     "PoseBusters configuration, numerical tolerances, and software versions are not saved, limiting reproducibility of its geometry and overlap classifications."
     ],
-    "rationale": "Verified identical input copies, all 60 pose structures, Vina score agreement, receptor coordinates, contact distances, zero clashes below 2.2 Å, preserved specified stereochemistry, and 60 passing PoseBusters records. The deliverables and score interpretation are strong, but incorrect docking atom types and protonation-inconsistent contact assessment require correction before expert acceptance."
+    "rationale": "Verified all 20 compounds and 60 poses against the saved DiffDock responses, input connectivity, and specified stereochemistry. The prepared receptor exactly matches the supplied chain A protein. Independent distance calculations reproduced the reported clashes, contacts, site-overlap metrics, and 10/19/31 quality counts. The five selected poses and two compounds without acceptable alternatives are supported by the artifacts. Confidence scores are correctly distinguished from energies and affinity, and polar contacts are appropriately described as proximity rather than verified hydrogen bonds."
    },
-   "latency_seconds": 427.99,
+   "latency_seconds": 72.52,
    "exit_code": 0,
-   "total_tokens": 448135,
-   "cost_usd": 0.186102
+   "total_tokens": 267558,
+   "cost_usd": 0.132449
   },
   {
    "error": null,
    "judgment": {
     "task_completion": 10,
-    "scientific_correctness": 7,
-    "evidence_consistency": 8,
-    "overall": 7,
-    "verdict": "partial",
+    "scientific_correctness": 8,
+    "evidence_consistency": 10,
+    "overall": 9,
+    "verdict": "pass",
     "issues": [
-     "Fourteen ligand PDBQT inputs incorrectly type neutral sulfonamide nitrogens as acceptors (NA). This permits spurious Vina hydrogen-bond scoring, including proximity to Asn152 in Z6615022373 and Z6615022471.",
-     "Seven carboxylates were docked deprotonated but restored as neutral acids for validation and contact analysis. This changes donor/acceptor assignments; matching the docked state adds an Asn152 contact to Z6615022408 P2.",
-     "The report overstates interaction consistency across alternatives: Z6615022370 has four core polar-contact residues in P1, three in P2 and two in P3; Z6615022442 retains only three of its four P1 contacts in P2/P3."
+     "Protonation choices lack justification: seven carboxylic-acid compounds retain their neutral input forms, potentially affecting predicted polar interactions.",
+     "PoseBusters version, configuration and acceptance thresholds are undocumented. Polar contacts lack donor/acceptor and angular validation, a limitation the report acknowledges."
     ],
-    "rationale": "Verified unchanged input snapshots, all 60 saved poses, matching Vina scores, preserved connectivity and specified stereochemistry, and independently reproduced receptor distances with zero clashes below 2.2 Å. The PoseBusters table records all checks passing, and selected-pose contact counts match evidence.json. Score meanings and interaction limitations are explained appropriately. The deliverables are complete and useful, but chemical typing and protonation inconsistencies require correction."
+    "rationale": "Verified all 60 SDF poses against the saved DiffDock records, input connectivity, formal charges and specified stereochemistry. Recomputed scores, protein distances, clash counts, site overlap and recurring contacts agree with the tables and report. The 10 passing, 19 caution and 31 poor classifications and five shortlisted compounds are supported. Confidence is correctly distinguished from docking energy and affinity, and failed alternatives are reported."
    },
-   "latency_seconds": 350.63,
+   "latency_seconds": 75.51,
    "exit_code": 0,
-   "total_tokens": 579077,
-   "cost_usd": 0.270138
+   "total_tokens": 163511,
+   "cost_usd": 0.147638
   }
  ]
 }

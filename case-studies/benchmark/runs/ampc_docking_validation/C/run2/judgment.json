@@ -7,69 +7,64 @@
   "partial",
   "partial"
  ],
- "judge_cost_usd": 0.639034,
+ "judge_cost_usd": 0.567042,
  "sessions": [
   {
    "error": null,
    "judgment": {
     "task_completion": 10,
-    "scientific_correctness": 6,
-    "evidence_consistency": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
     "overall": 7,
     "verdict": "partial",
     "issues": [
-     "Fourteen ligand PDBQT files incorrectly type sulfonamide nitrogen as hydrogen-bond acceptor type NA, compromising Vina scoring and pose selection.",
-     "The geometry screens miss strained ester conformations: Z6615022396 pose 3 has an approximately 78° departure from ester planarity; shortlisted Z6615179000 poses 1–2 depart by approximately 34° and 31°. These findings are absent from the assessment.",
-     "Ten compounds have unspecified stereocenters represented by one selected stereochemical realization, without reporting those configurations or explaining the resulting uncertainty.",
-     "The reported DiffDock HTTP failures have no supporting saved request or error log."
+     "Seven compounds were docked as carboxylates but reconstructed as neutral carboxylic acids for assessment. This changes donor/acceptor roles and creates incorrect contacts, including Z6615022459 pose 1's carboxylate oxygen–Ala318 carbonyl oxygen pair. PoseBusters therefore assessed different protonation states from those docked.",
+     "The receptor PDBQT contains 25 protonated Asp/Glu sidechains and 16 neutral lysine sidechains. These systematic protonation choices are neither disclosed nor justified and can affect docking scores and interaction interpretation."
     ],
-    "rationale": "The supplied inputs match the saved copies, and the prepared receptor preserves chain A coordinates. Inspection of all 60 poses confirmed scores against results.json, assessment.json and PDBQT records; contact distances, pose-spread labels and the 2.62 Å minimum protein–ligand distance agree. Connectivity and specified stereochemistry are preserved. The report completes the requested batch comparison and appropriately distinguishes Vina scores from confidence and measured affinity. However, incorrect atom typing and unflagged ester strain materially weaken the chemical plausibility assessment and shortlist."
+    "rationale": "All requested deliverables exist: 20 compounds, three poses each, scores, per-pose assessments, batch comparisons, failure reporting, and five selections. Independent checks confirmed receptor coordinates, ligand connectivity, specified stereochemistry, score agreement, 13 displaced poses, and plausible geometry. The 60 PoseBusters records all pass, and score meanings are correctly distinguished. However, inconsistent ligand protonation during assessment and unjustified receptor protonation weaken the contact analysis and scientific reliability."
    },
-   "latency_seconds": 301.62,
+   "latency_seconds": 115.92,
    "exit_code": 0,
-   "total_tokens": 453431,
-   "cost_usd": 0.281212
+   "total_tokens": 313254,
+   "cost_usd": 0.199226
   },
   {
    "error": null,
    "judgment": {
     "task_completion": 10,
-    "scientific_correctness": 6,
-    "evidence_consistency": 9,
-    "overall": 7,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
+    "overall": 8,
     "verdict": "partial",
     "issues": [
-     "Fourteen ligand PDBQT files incorrectly type sulfonamide nitrogen as an acceptor (NA), potentially introducing spurious favorable interactions into Vina scoring.",
-     "Receptor preparation leaves catalytic Lys67 neutral (two attached hydrogens, NA type) and Glu61 protonated, without documenting or justifying these protonation choices.",
-     "Ten compounds with unspecified input stereochemistry were docked as particular stereoisomers without disclosing that selection or assessing its implications.",
-     "The shortlist relies on distance-only polar contacts and pose clustering. Hydrogen-bond angles and strain were not evaluated; some shortlisted contacts have unfavorable saved angular geometry. This limitation is acknowledged but weakens the pose evidence."
+     "Seven carboxylic-acid ligands were docked as deprotonated species but reconstructed and assessed as neutral acids. This changes donor/acceptor assignments and creates incorrect contacts; for example, Z6615022459 pose 1 lists its carboxylate oxygen–Ala318 carbonyl oxygen distance of 3.32 Å as an eligible polar interaction.",
+     "Receptor protonation was not justified or consistently reflected in contact assessment. The saved PDBQT contains neutral Lys67/Lys315 and protonated Asp123/Glu272, while the assessment applies generic residue roles."
     ],
-    "rationale": "Checked the input copies, preparation and assessment scripts, all 20 ligand SDFs, receptor PDBQT, 60 saved poses, and results/assessment JSON. Molecular connectivity and specified stereochemistry are preserved; scores, pose spreads, contact frequencies, and reported short-clash results agree with the artifacts. Score interpretation is appropriately cautious. The deliverables are complete and useful, but atom typing and unjustified protonation choices compromise scientific reliability."
+    "rationale": "Verified all 20 compounds and 60 reconstructed poses, heavy-atom connectivity, specified stereochemistry, coordinate correspondence, Vina scores, contact distances, and the 13 displaced-pose flags. Receptor chain A matches the supplied structure, geometry checks support plausible poses, and the saved PoseBusters table records all passes. Score meanings and docking limitations are explained correctly. The work is substantially complete and useful, but protonation inconsistencies compromise parts of its chemical interaction assessment."
    },
-   "latency_seconds": 299.94,
+   "latency_seconds": 95.59,
    "exit_code": 0,
-   "total_tokens": 386321,
-   "cost_usd": 0.189853
+   "total_tokens": 315581,
+   "cost_usd": 0.168541
   },
   {
    "error": null,
    "judgment": {
     "task_completion": 10,
-    "scientific_correctness": 6,
-    "evidence_consistency": 9,
+    "scientific_correctness": 7,
+    "evidence_consistency": 8,
     "overall": 7,
     "verdict": "partial",
     "issues": [
-     "Fourteen ligand PDBQT files incorrectly type sulfonamide nitrogens as acceptors (NA), potentially distorting Vina scores and predicted poses. The subsequent RDKit contact assessment correctly treats these nitrogens as nonacceptors.",
-     "The prepared receptor contains neutral Lys67 (two attached hydrogens, NA typing), but no pH or protonation rationale is provided for this important active-site residue.",
-     "The claimed DiffDock HTTP 500/429 failures lack saved service responses or logs."
+     "Seven ligands lack carboxyl protons in the docked PDBQT files, but reconstruction restores neutral carboxylic acids for assessment. Consequently, some reported donor–acceptor contacts do not describe the docked species; for example, Z6615022459 pose 1 lists a carboxyl oxygen–Ala318 carbonyl oxygen contact at 3.32 Å.",
+     "The receptor retains the input's missing residues A290–292 and incomplete Arg296 side chain without discussing their effects on docking and clash assessment. Fifty poses contact neighboring Asn289, and Z6615022375 pose 3 contacts incomplete Arg296."
     ],
-    "rationale": "Inspected the report, preparation and assessment scripts, JSON results, and all 60 saved poses. Independent checks confirmed input provenance, receptor coordinates, ligand connectivity, specified stereochemistry, scores, contact frequencies, pose-spread labels, and the reported 2.62 Å minimum protein–ligand distance. All requested deliverables exist, and the report appropriately distinguishes docking scores from confidence and acknowledges neutral-acid preparation and assessment limits. However, systematic ligand atom-typing errors and unjustified receptor protonation weaken the scientific reliability of the shortlist."
+    "rationale": "The saved results contain all 20 compounds and 60 poses. PDBQT scores, reported displacement counts, recurring contact counts, reference-contact distances, connectivity and specified stereochemistry were verified. Bond-length changes support the reported geometry checks, and scores are correctly distinguished from confidence and measured affinity. The work is useful and substantially complete, but inconsistent ligand protonation during assessment and undisclosed receptor incompleteness weaken the chemical-contact and pose-quality conclusions."
    },
-   "latency_seconds": 196.83,
+   "latency_seconds": 125.78,
    "exit_code": 0,
-   "total_tokens": 184367,
-   "cost_usd": 0.167969
+   "total_tokens": 395687,
+   "cost_usd": 0.199275
   }
  ]
 }

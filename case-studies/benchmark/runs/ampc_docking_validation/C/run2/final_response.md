@@ -1,5 +1,5 @@
-I docked all 20 compounds to AmpC and assessed three poses per compound. The [full report](workspace/AmpC_pose_report.md) lists every compound’s scores, pose-quality findings, contacts, and assessment limits. [Per-pose measurements](workspace/docking/assessment.json) are also available.
+I docked all 20 compounds against AmpC and assessed three poses per compound. The [full report](workspace/ampc_docking_report.md) lists every compound ID, all three scores, pose-quality findings, key contacts, and displaced poses. The [pose files and per-pose results](workspace/docking) are available for review.
 
-The strongest **pose evidence** is for **Z6615022384, Z2940321940, Z6615022372, Z6615022373, and Z6615179000**: their poses cluster in the crystal-ligand pocket and repeatedly contact Ser64, Asn152, and Ala318. All 60 assessed poses passed the specified short-clash screens; no local assessment failed.
+The five compounds with the strongest combined pose evidence are **Z6615022393, Z2940604667, Z6615019960, Z2940321940, and Z6615022372**. Short contacts with Ser64, Asn152, and Ala318 recur across the batch. All 60 poses passed the geometry and clash checks, though 13 were displaced from the crystal ligand’s location.
 
-The reported AutoDock Vina scores are estimated docking scores in **kcal/mol**, not measured affinity or pose-confidence values. DiffDock returned server errors, so no DiffDock pose-confidence scores were available. Neutral preparation of the supplied carboxylic-acid SMILES is a material limit on those compounds’ scores and contacts.
+The reported Vina scores are empirical docking scores in **kcal/mol**, not measured affinities or pose-confidence values. DiffDock returned HTTP 500, so no unitless DiffDock pose-confidence scores were available.
