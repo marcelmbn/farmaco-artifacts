@@ -6,6 +6,8 @@ manuscript captions.
 ## Shared conventions
 
 The three modes are **Fármaco** (A), **plain tool calls** (B), and **Codex** (C).
+The dataset contains 22 tasks with three runs per task and mode: 66 runs per mode,
+198 runs overall, and 594 judge sessions (three per run; 198 per mode).
 Circles, squares, and triangles identify the modes, respectively. The palette
 uses the manuscript's AmpC/PGK2 teal (`#27866f`) and amber (`#d18b26`),
 and TBXT purple (`#7b5aa6`) to give the modes distinct hues. Verdicts use teal for
