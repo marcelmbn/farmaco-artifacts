@@ -52,7 +52,8 @@ before public release of this package.
   `nodb_cost_comparison.csv` is the per-turn cost, latency, token, and call-count comparison
   between the two configurations.
 - `scripts/`: independent re-derivations of the reported numbers and the manuscript figure.
-- `figures/`: the manuscript summary figure.
+- `figures/`: the manuscript figure focused on generated candidates: independent screening
+  criteria for the 212 analyzed candidates and Boltz-2 predictions for the ten-compound shortlist.
 
 ## The recorded conversation
 
@@ -348,7 +349,19 @@ The first script writes `analysis/ampc_tested_compounds.csv`, `docking_enrichmen
 `selection_strategy.csv`, `blinded_top50.csv`, `interaction_fingerprints.csv`,
 `admet_triage_active_hits.csv`, `generated_candidates.csv`, `generation_summary.csv`, and
 `boltz2_affinity.csv`, and exits non-zero if any reported value fails to reproduce. The second writes `analysis/pose_rmsd.csv`. The
-third writes `figures/ampc_case_study.png` and `.svg`.
+third writes `figures/ampc_case_study.png`, `.svg`, and `.pdf`.
+
+The figure uses `generation_summary.csv` for the screening counts and percentages, and joins
+`boltz2_affinity.csv` to `generated_candidates.csv` for the shortlist's compound identities and
+generation methods. Each screening column applies its criterion independently to that method's
+analyzed set; the property window jointly requires MW 250–450, logP 0–4, and TPSA 50–140 Å².
+Screening counts retain the thresholds applied to the unrounded database values. The Boltz-2
+panel uses the manuscript's converted affinity score, `6 - affinity_pred_value`, and the returned
+binding probability. Compound labels are the database ligand identifiers. The plot shows all
+ten shortlisted candidates, including their differing affinity and binding-probability rankings.
+The sets include the two incomplete PocketXMol samples and the retained twenty PrexSyn analogues
+described above. The retrospective enrichment and co-crystal comparisons remain available in
+the analysis tables and archived structures.
 
 All three are read-only with respect to `data/`.
 
