@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt
 
 from common import (
     DOUBLE_COLUMN,
+    EXTRA_METRICS,
     METRICS,
     MODE_COLORS,
     MODE_MARKERS,
@@ -28,15 +29,15 @@ from common import (
 )
 
 
-def main() -> None:
-    args = cli(__doc__.splitlines()[0])
-    runs, _ = load_runs(args.package)
+def make_tradeoff(
+    runs: list[dict], keys: list[str], figsize: tuple[float, float] = (DOUBLE_COLUMN, 2.5)
+) -> plt.Figure:
+    """Draw selected score--resource comparisons using the shared summary statistics."""
     mode_list = modes(runs)
-    keys = [k for k in METRICS if k != "overall"]
     score_stat = METRICS["overall"][2]
-    fig, axes = plt.subplots(1, len(keys), figsize=(DOUBLE_COLUMN, 2.5), sharey=True)
+    fig, axes = plt.subplots(1, len(keys), figsize=figsize, sharey=True)
     for ax, key in zip(axes, keys):
-        title, label, stat, _, _ = METRICS[key]
+        title, label, stat, _, _ = METRICS[key] if key in METRICS else EXTRA_METRICS[key]
         for mode in mode_list:
             mode_runs = [r for r in runs if r["mode"] == mode]
             tasks = sorted({r["task"] for r in mode_runs})  # fixed draw order
@@ -82,6 +83,13 @@ def main() -> None:
     axes[0].set_ylabel(METRICS["overall"][1])
     mode_legend(fig, mode_list, loc="lower center", bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(w_pad=1.2)
+    return fig
+
+
+def main() -> None:
+    args = cli(__doc__.splitlines()[0])
+    runs, _ = load_runs(args.package)
+    fig = make_tradeoff(runs, [k for k in METRICS if k != "overall"])
     save(fig, args.out, "tradeoff")
 
 

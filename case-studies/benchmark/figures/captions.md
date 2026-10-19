@@ -59,6 +59,23 @@ across the runs of one task and mode. Large markers show the mode-wide mean
 score and median metric; horizontal and vertical lines show their respective
 confidence intervals over tasks.
 
+## benchmark_summary.svg
+
+Main-text comparison of score versus search-adjusted cost and peak context.
+Small markers show each task's mean score and median resource use across three
+runs. Large markers show the mode-wide mean score and median resource use across
+66 runs, with 95% task-bootstrap confidence intervals on both axes.
+
+Search-adjusted cost subtracts the model-call charges of the web-search tool from
+modes A and B. Mode C's recorded cost is used directly. This definition is applied
+to every task marker, mode summary, and cost confidence interval. Median costs
+are $0.1488315, $0.142322, and $0.296348 for Fármaco, plain tool calls, and Codex,
+respectively. The cost axis is explicitly labelled as search-adjusted.
+
+Peak context is the largest input-token count of a model call, including cached
+input; the resource axes are logarithmic. Colors, marker shapes, and overlap
+order match the appendix figures.
+
 ## Regeneration
 
 From the repository root, run:
@@ -69,4 +86,4 @@ uv run case-studies/benchmark/scripts/make_figures.py
 
 Figure labels, task names, and palette are defined in
 `case-studies/benchmark/scripts/common.py`. These caption notes are maintained
-alongside the four SVGs.
+alongside the five SVGs.

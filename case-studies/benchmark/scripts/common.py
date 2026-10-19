@@ -132,6 +132,7 @@ def load_runs(package: Path) -> tuple[list[dict], list[dict]]:
                 "raw_latency_s": number(row["latency_s"]),
                 "latency_s": number(row["latency_adjusted_s"]),
                 "cost_usd": number(row["cost_usd"]),
+                "cost_excl_web_search_usd": number(row["cost_excl_web_search_usd"]),
                 "tokens": number(row["tokens"]),
                 "peak_context": number(row["peak_context"]),
                 "overall": number(row["score"]),
@@ -187,10 +188,18 @@ METRICS: dict[str, tuple[str, str, Callable, bool, Callable[[float], str]]] = {
     "peak_context": ("peak context", "input tokens", np.median, True, _tokens),
 }
 
+# Additional metrics for focused comparisons; the four-panel summaries use METRICS.
+EXTRA_METRICS: dict[str, tuple[str, str, Callable, bool, Callable[[float], str]]] = {
+    "cost_excl_web_search_usd": (
+        "search-adjusted cost", "search-adjusted cost (USD per run)",
+        np.median, True, lambda v: f"${v:g}",
+    ),
+}
+
 
 def metric_axis(ax: plt.Axes, key: str, axis: str = "y") -> None:
     """Scale, ticks and tick labels of one metric on the x or y axis."""
-    _, _, _, log, label = METRICS[key]
+    _, _, _, log, label = METRICS[key] if key in METRICS else EXTRA_METRICS[key]
     target = ax.yaxis if axis == "y" else ax.xaxis
     if log:
         (ax.set_yscale if axis == "y" else ax.set_xscale)("log")
