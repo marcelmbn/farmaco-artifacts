@@ -1,0 +1,67 @@
+{
+  "thread_id": "drug_discovery_expert_c077ab4c-e710-4644-bdd7-beb91e28f87a",
+  "window": {
+    "start": "2026-10-19T09:30:01.073620Z",
+    "end": "2026-10-19T10:19:01.559505Z"
+  },
+  "langsmith": {
+    "trace_id": "01a1537f-21de-7cc2-88db-5dcbd56e877e",
+    "trace_url": "https://smith.langchain.com/o/27fdbc2f-224e-4c16-b8d1-f52adab5935a/projects/p/28905472-3cfe-4c94-8cf3-a5c656dcebb0/r/01a1537f-21de-7cc2-88db-5dcbd56e877e?trace_id=01a1537f-21de-7cc2-88db-5dcbd56e877e&start_time=2026-10-19T09:30:03.103359",
+    "trace_url_error": null,
+    "models": [
+      "gpt-6-sol"
+    ],
+    "llm_call_count": 43,
+    "input_tokens": 1081466,
+    "output_tokens": 15586,
+    "cache_read_tokens": 1026725,
+    "reasoning_tokens": 3553,
+    "total_tokens": 1097052,
+    "peak_context_tokens": 46548,
+    "total_cost_usd": 0.470687
+  },
+  "logfire": {
+    "trace_ids": [
+      "01a1537f219dab00d93f0b972e03a926"
+    ],
+    "trace_urls": [],
+    "trace_url_error": null,
+    "models": [
+      "gpt-6-sol"
+    ],
+    "llm_call_count": 9,
+    "input_tokens": 11014,
+    "output_tokens": 15000,
+    "cache_read_tokens": 0,
+    "reasoning_tokens": 14345,
+    "total_tokens": 26014,
+    "peak_context_tokens": 2226,
+    "total_cost_usd": 0.172028,
+    "calls_priced_from_snapshot": 9
+  },
+  "traces": {
+    "langsmith": {
+      "trace_id": "01a1537f-21de-7cc2-88db-5dcbd56e877e",
+      "url": "https://smith.langchain.com/o/27fdbc2f-224e-4c16-b8d1-f52adab5935a/projects/p/28905472-3cfe-4c94-8cf3-a5c656dcebb0/r/01a1537f-21de-7cc2-88db-5dcbd56e877e?trace_id=01a1537f-21de-7cc2-88db-5dcbd56e877e&start_time=2026-10-19T09:30:03.103359"
+    },
+    "logfire": [
+      {
+        "trace_id": "01a1537f219dab00d93f0b972e03a926",
+        "url": null
+      }
+    ]
+  },
+  "unified": {
+    "models": [
+      "gpt-6-sol"
+    ],
+    "llm_call_count": 52,
+    "input_tokens": 1092480,
+    "output_tokens": 30586,
+    "cache_read_tokens": 1026725,
+    "reasoning_tokens": 17898,
+    "total_tokens": 1123066,
+    "peak_context_tokens": 46548,
+    "total_cost_usd": 0.642715
+  }
+}

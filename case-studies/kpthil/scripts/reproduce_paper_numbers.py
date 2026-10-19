@@ -8,6 +8,8 @@ import sqlite3
 from collections import Counter
 from pathlib import Path
 
+from audit_ranking_followup import audit_ranking_followup
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -45,7 +47,7 @@ def main():
     connections = {}
     turn_rows, run_rows = [], []
     summary = {}
-    for session in ("initial", "continuation"):
+    for session in ("initial", "continuation", "ranking_followup"):
         db = ROOT / "data" / session / "farmaco.db"
         connection = sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)
         connection.row_factory = sqlite3.Row
@@ -71,6 +73,7 @@ def main():
         summary[session] = {
             "turns": len(history["turns"]), "event_counts": dict(events),
             "model_names": sorted({t["model_name"] for t in history["turns"] if t.get("model_name")}),
+            "model_names_source": f"log/{session}/history.json:turns[].model_name",
         }
         for run in connection.execute("SELECT * FROM run ORDER BY id"):
             payloads = [payload for _, payload in results(connection, run["id"])]
@@ -164,6 +167,8 @@ def main():
         "posebusters_checks_per_conformer": 12, "prexsyn_successes": 9,
         "prexsyn_failures": 1, "prexsyn_analog_hits": len(prexsyn_rows), "diffdock_failed": len(diffdock),
     })
+    for connection in connections.values():
+        connection.close()
     write_csv("turns.csv", turn_rows)
     write_csv("run_outcomes.csv", run_rows)
     write_csv("supplier_lookups.csv", lookup_rows)
@@ -172,9 +177,9 @@ def main():
     write_csv("prospective_50.csv", ranked_rows)
     write_csv("pocketxmol_parents.csv", parents)
     write_csv("prexsyn_analogs.csv", prexsyn_rows)
+    # Lineage checks read the three source-candidate tables regenerated just above.
+    summary["ranking_followup"].update(audit_ranking_followup(ROOT))
     (ROOT / "analysis" / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    for connection in connections.values():
-        connection.close()
     print(json.dumps(summary, indent=2))
     print("All KpThiL count, provenance, database, and structure-file checks passed")
 

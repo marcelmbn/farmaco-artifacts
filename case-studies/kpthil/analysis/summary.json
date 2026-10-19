@@ -9,6 +9,7 @@
       "tool_result": 116
     },
     "model_names": [],
+    "model_names_source": "log/initial/history.json:turns[].model_name",
     "supplier_hits_by_phase": {
       "seed_enamine": 185,
       "seed_chemdiv": 4,
@@ -33,6 +34,7 @@
       "tool_result": 48
     },
     "model_names": [],
+    "model_names_source": "log/continuation/history.json:turns[].model_name",
     "pocketxmol_generated": 10,
     "pains_passed": 10,
     "descriptor_valid": 10,
@@ -42,5 +44,60 @@
     "prexsyn_failures": 1,
     "prexsyn_analog_hits": 45,
     "diffdock_failed": 3
+  },
+  "ranking_followup": {
+    "turns": 1,
+    "event_counts": {
+      "human": 1,
+      "tool_call": 60,
+      "tool_result": 60,
+      "thinking": 34,
+      "action": 2
+    },
+    "model_names": [],
+    "model_names_source": "log/ranking_followup/history.json:turns[].model_name",
+    "cost_report_model_names": [
+      "gpt-6-sol"
+    ],
+    "candidates": 105,
+    "source_counts": {
+      "enamine_catalogue": 50,
+      "pocketxmol": 10,
+      "prexsyn": 45
+    },
+    "canonical_distinct": 105,
+    "boltz2_successful": 105,
+    "admet_successful": 105,
+    "descriptor_valid": 105,
+    "pains_flagged": 1,
+    "broader_alert_flagged": 71,
+    "pocket_fit": 9,
+    "pocket_fit_zero_dimer_clash_atoms": 1,
+    "ranking_tiers": {
+      "A_pocket_low_clash": 6,
+      "B_pocket_dimer_clash": 3,
+      "C_off_TPS_pocket": 96
+    },
+    "median_receptor_ca_rmsd_A": 1.2216090943094553,
+    "predicted_pic50_range": [
+      3.5625,
+      6.66015625
+    ],
+    "final_ranking_byte_identical_replay": true,
+    "latency_seconds": 2954.67,
+    "llm_cost_report": {
+      "models": [
+        "gpt-6-sol"
+      ],
+      "llm_call_count": 52,
+      "input_tokens": 1092480,
+      "output_tokens": 30586,
+      "cache_read_tokens": 1026725,
+      "reasoning_tokens": 17898,
+      "total_tokens": 1123066,
+      "peak_context_tokens": 46548,
+      "total_cost_usd": 0.642715
+    },
+    "abfe_runs": 0
   }
 }

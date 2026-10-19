@@ -1,0 +1,51 @@
+{
+  "session_id": "9e655f74-0836-4683-b3ce-432aae2af206",
+  "backend": "farmaco",
+  "chat_uuid": "c077ab4c-e710-4644-bdd7-beb91e28f87a",
+  "agent_uuid": "c60f1ec9-fce2-4c18-b6ca-2ce7900ffd97",
+  "user_uuid": "a3049d94-277b-4b62-877a-04a1f88ee6b3",
+  "mode": "A",
+  "node_id": "drug_discovery_expert",
+  "repositories": {
+    "elagente-demo": {
+      "commit": "5c2a28b819dc617cb680d75b39a088ee64f3636d",
+      "uncommitted_changes": false
+    },
+    "ElAgente": {
+      "commit": "4d9215642c38d4df3cfce5d16b13dfdc253e73cb",
+      "uncommitted_changes": false
+    },
+    "ElAgenteFarmaco": {
+      "commit": "2a91000bc9b5ee3cc5c7f42a87a5b4d23732a2d1",
+      "uncommitted_changes": false
+    }
+  },
+  "working_dir": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497",
+  "seed_dir": null,
+  "seed_seconds": null,
+  "input_files": [
+    {
+      "source_path": "ElAgenteFarmaco/prompts/difficult/dimeric_ThiL_enzyme_followup/assets/candidates.csv",
+      "artifact_path": "input_files/candidates.csv",
+      "filename": "candidates.csv",
+      "size_bytes": 12041
+    },
+    {
+      "source_path": "ElAgenteFarmaco/prompts/difficult/dimeric_ThiL_enzyme_followup/assets/KpThiL_refine_011.pdb",
+      "artifact_path": "input_files/KpThiL_refine_011.pdb",
+      "filename": "KpThiL_refine_011.pdb",
+      "size_bytes": 1256527
+    },
+    {
+      "source_path": "ElAgenteFarmaco/prompts/difficult/dimeric_ThiL_enzyme_followup/assets/target.fasta",
+      "artifact_path": "input_files/target.fasta",
+      "filename": "target.fasta",
+      "size_bytes": 382
+    }
+  ],
+  "latency_seconds": 2954.67,
+  "error": null,
+  "history_error": null,
+  "turn_id": "48baa384-e053-4d3e-85a4-f49dc1b94131",
+  "turn_status": "completed"
+}

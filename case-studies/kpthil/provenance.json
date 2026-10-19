@@ -1,6 +1,6 @@
 {
   "source_host": "mueller@goethe",
-  "scope": "Two separate interactive KpThiL chats; complete saved exports and workspaces, without rerunning tools.",
+  "scope": "Three KpThiL sessions: initial selection, generative continuation, and a standalone Boltz-2/ADMET ranking follow-up; complete saved exports and workspaces, without rerunning scientific services.",
   "sessions": {
     "initial": {
       "source_export": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/prompt_outputs/2026-07-09/01-04-46-ui",
@@ -26,6 +26,61 @@
         "turn_id": "01a4555d-4fe4-4d52-8c34-f577c0dbbc1f",
         "turn_status": "completed",
         "source": "ui"
+      }
+    },
+    "ranking_followup": {
+      "source_export": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/prompt_outputs/2026-10-19/09-30-00",
+      "source_workspace": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497",
+      "metadata": {
+        "session_id": "9e655f74-0836-4683-b3ce-432aae2af206",
+        "backend": "farmaco",
+        "chat_uuid": "c077ab4c-e710-4644-bdd7-beb91e28f87a",
+        "agent_uuid": "c60f1ec9-fce2-4c18-b6ca-2ce7900ffd97",
+        "user_uuid": "a3049d94-277b-4b62-877a-04a1f88ee6b3",
+        "mode": "A",
+        "node_id": "drug_discovery_expert",
+        "repositories": {
+          "elagente-demo": {
+            "commit": "5c2a28b819dc617cb680d75b39a088ee64f3636d",
+            "uncommitted_changes": false
+          },
+          "ElAgente": {
+            "commit": "4d9215642c38d4df3cfce5d16b13dfdc253e73cb",
+            "uncommitted_changes": false
+          },
+          "ElAgenteFarmaco": {
+            "commit": "2a91000bc9b5ee3cc5c7f42a87a5b4d23732a2d1",
+            "uncommitted_changes": false
+          }
+        },
+        "working_dir": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497",
+        "seed_dir": null,
+        "seed_seconds": null,
+        "input_files": [
+          {
+            "source_path": "ElAgenteFarmaco/prompts/difficult/dimeric_ThiL_enzyme_followup/assets/candidates.csv",
+            "artifact_path": "input_files/candidates.csv",
+            "filename": "candidates.csv",
+            "size_bytes": 12041
+          },
+          {
+            "source_path": "ElAgenteFarmaco/prompts/difficult/dimeric_ThiL_enzyme_followup/assets/KpThiL_refine_011.pdb",
+            "artifact_path": "input_files/KpThiL_refine_011.pdb",
+            "filename": "KpThiL_refine_011.pdb",
+            "size_bytes": 1256527
+          },
+          {
+            "source_path": "ElAgenteFarmaco/prompts/difficult/dimeric_ThiL_enzyme_followup/assets/target.fasta",
+            "artifact_path": "input_files/target.fasta",
+            "filename": "target.fasta",
+            "size_bytes": 382
+          }
+        ],
+        "latency_seconds": 2954.67,
+        "error": null,
+        "history_error": null,
+        "turn_id": "48baa384-e053-4d3e-85a4-f49dc1b94131",
+        "turn_status": "completed"
       }
     }
   },
@@ -491,6 +546,1380 @@
       "source_path": "/home/mueller/source/elagente-demo/local-dir/e68a9d846c3c15e8d129675ecf9cbd4f/1a33a901738ef0d86fd04059d1b80121/8602f71d2ae95682910489c0b3dc028d/sqltools/protein_cleaner/KpThiL_refine_011_clean_efab1aa3.pdb",
       "bytes": 741611,
       "sha256": "55d018842f03d78312cee310baf6b6273424604ebf8845a73307f52ce8074bbc"
+    },
+    {
+      "path": "log/ranking_followup/costs.json",
+      "source_path": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/prompt_outputs/2026-10-19/09-30-00/costs.json",
+      "bytes": 2051,
+      "sha256": "b4bb4920dd2b3aac2e7e8fc46052b90303876e334b132e34bc0dfcec9d5d337e"
+    },
+    {
+      "path": "log/ranking_followup/final_response.md",
+      "source_path": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/prompt_outputs/2026-10-19/09-30-00/final_response.md",
+      "bytes": 2927,
+      "sha256": "611d266a17c1deb0bfdedc67df598326eb9639de212bb6b93b9f29fdadafb311"
+    },
+    {
+      "path": "log/ranking_followup/history.json",
+      "source_path": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/prompt_outputs/2026-10-19/09-30-00/history.json",
+      "bytes": 231524,
+      "sha256": "a184736c81ee6fac1285e8f9c684445fc8f52878366ae7f7866926440e273c28"
+    },
+    {
+      "path": "log/ranking_followup/input_files/KpThiL_refine_011.pdb",
+      "source_path": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/prompt_outputs/2026-10-19/09-30-00/input_files/KpThiL_refine_011.pdb",
+      "bytes": 1256527,
+      "sha256": "3af79c08e475e7345cd3eac50f81c0066f7cf8d1d55441899fa20d48b6e8f13f"
+    },
+    {
+      "path": "log/ranking_followup/input_files/candidates.csv",
+      "source_path": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/prompt_outputs/2026-10-19/09-30-00/input_files/candidates.csv",
+      "bytes": 12041,
+      "sha256": "1dfe699ad2b51c27412f14d5c2ea4726078d6e9aa3b07a7a89e3147bb821648a"
+    },
+    {
+      "path": "log/ranking_followup/input_files/target.fasta",
+      "source_path": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/prompt_outputs/2026-10-19/09-30-00/input_files/target.fasta",
+      "bytes": 382,
+      "sha256": "57f492a30fa092e4436f585527961cde9d78fbf83c99a94f1f2c88c4a86ac803"
+    },
+    {
+      "path": "log/ranking_followup/latest_turn.json",
+      "source_path": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/prompt_outputs/2026-10-19/09-30-00/latest_turn.json",
+      "bytes": 222615,
+      "sha256": "e54f13295977e90a6f4ad2ce2545717306c4248646b6e01d7429cf29283b9df2"
+    },
+    {
+      "path": "log/ranking_followup/metadata.json",
+      "source_path": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/prompt_outputs/2026-10-19/09-30-00/metadata.json",
+      "bytes": 1810,
+      "sha256": "172d8b09edf32a5dff87ffc1c4987a5d8272ab6d4a279cbf18d824111c00e4e0"
+    },
+    {
+      "path": "log/ranking_followup/prompt.md",
+      "source_path": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/prompt_outputs/2026-10-19/09-30-00/prompt.md",
+      "bytes": 2193,
+      "sha256": "54e287a726120759223be352317f82d80138fc469570292cc22d7babfbba1ca2"
+    },
+    {
+      "path": "log/ranking_followup/summary.json",
+      "source_path": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/prompt_outputs/2026-10-19/09-30-00/summary.json",
+      "bytes": 2721,
+      "sha256": "8de15b9fa2852f662fb563c2cb8b086dbe2cf4dc9f6fad224de8358d3b004065"
+    },
+    {
+      "path": "log/ranking_followup/tool_calls.json",
+      "source_path": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/prompt_outputs/2026-10-19/09-30-00/tool_calls.json",
+      "bytes": 44111,
+      "sha256": "70b351f41f6829de0f6f7dec7da3d40b01dda8a0719b4da959693063bef8301f"
+    },
+    {
+      "path": "log/ranking_followup/working_dir.txt",
+      "source_path": "/home/mueller/source/elagente-demo/ElAgente/ElAgenteFarmaco/eval/prompt_outputs/2026-10-19/09-30-00/working_dir.txt",
+      "bytes": 144,
+      "sha256": "a97f1034cef92cc1e9a470669f11129720d5d4a69fe467fa8e58e9b79efe2901"
+    },
+    {
+      "path": "data/ranking_followup/KpThiL_ranked_candidates.csv",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/KpThiL_ranked_candidates.csv",
+      "bytes": 49203,
+      "sha256": "26df73e0354007b20aa198eef87970eaa31eb9d41a7a24b7354dfc2769f0753b"
+    },
+    {
+      "path": "data/ranking_followup/KpThiL_refine_011.pdb",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/KpThiL_refine_011.pdb",
+      "bytes": 1256527,
+      "sha256": "3af79c08e475e7345cd3eac50f81c0066f7cf8d1d55441899fa20d48b6e8f13f"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Brc1cc2_nH_c_c3ccc_c4ccccc4_nH_3_nc2cc1N_a4448410_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Brc1cc2_nH_c_c3ccc_c4ccccc4_nH_3_nc2cc1N_a4448410_model_1.cif",
+      "bytes": 219780,
+      "sha256": "1f4230be422f4cc9c2691b3d9c5502f3a983773e1fac313c56ab69ed81a9a74c"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Brc1cc2_nH_c_c3ccc_c4ccccc4_nH_3_nc2cc1N_a4448410_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Brc1cc2_nH_c_c3ccc_c4ccccc4_nH_3_nc2cc1N_a4448410_output.json",
+      "bytes": 3388,
+      "sha256": "c767ac15868807704e979b1929c0056d9f3f6f825db95b3a001719f68a322858"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Brc1cc2nc_c3ccc_c4ccccc4_nH_3_nH_c2cc1NC_e4ef20b4_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Brc1cc2nc_c3ccc_c4ccccc4_nH_3_nH_c2cc1NC_e4ef20b4_model_1.cif",
+      "bytes": 220039,
+      "sha256": "5100a41858e510e1c6e6d11c59c078f9f1a49c4c74e06bea9950052a9cdb7a6a"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Brc1cc2nc_c3ccc_c4ccccc4_nH_3_nH_c2cc1NC_e4ef20b4_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Brc1cc2nc_c3ccc_c4ccccc4_nH_3_nH_c2cc1NC_e4ef20b4_output.json",
+      "bytes": 3401,
+      "sha256": "68eda3715ec9a69dd0a2ce9f11c7e5ba6d35e80bbcbe1eb1dd0d29242dc4df08"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_C1_C_C2CN_C3CCOCC3_C2_CN_c2cc_c3ccccc3_n_aa15bca0_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_C1_C_C2CN_C3CCOCC3_C2_CN_c2cc_c3ccccc3_n_aa15bca0_model_1.cif",
+      "bytes": 219779,
+      "sha256": "4bdec24d4b0e27889a2863235ca3502222ca64284408010925823e9189bb3a0d"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_C1_C_C2CN_C3CCOCC3_C2_CN_c2cc_c3ccccc3_n_aa15bca0_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_C1_C_C2CN_C3CCOCC3_C2_CN_c2cc_c3ccccc3_n_aa15bca0_output.json",
+      "bytes": 3407,
+      "sha256": "f22befa5d21da7fb1756b9f2e01cb96676e007e3739a3c942092baf232990e9e"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_C1_C_C2_c3nc4ccnn4c4c3CCCC4_CCN_C3CCOCC3_b4f9b39f_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_C1_C_C2_c3nc4ccnn4c4c3CCCC4_CCN_C3CCOCC3_b4f9b39f_model_1.cif",
+      "bytes": 220201,
+      "sha256": "b24a083bd0889f75c89df7d8ddeedd22ad59ac150fcc8e93e66f0385018518f6"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_C1_C_C2_c3nc4ccnn4c4c3CCCC4_CCN_C3CCOCC3_b4f9b39f_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_C1_C_C2_c3nc4ccnn4c4c3CCCC4_CCN_C3CCOCC3_b4f9b39f_output.json",
+      "bytes": 3397,
+      "sha256": "7b50bba60103a4d262b1ce7ed2994d0e5ce4c4d7c57602affc5488ed55b9896a"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_C1_C_C2_c3nc4ccnn4c4c3CCCC4_CCN_C3CCOCC3_dbbbeade_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_C1_C_C2_c3nc4ccnn4c4c3CCCC4_CCN_C3CCOCC3_dbbbeade_model_1.cif",
+      "bytes": 219878,
+      "sha256": "a25c73ffc4f8eda03af6470df0c011cb4fc9640b83db22f42c35f0398035e5f5"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_C1_C_C2_c3nc4ccnn4c4c3CCCC4_CCN_C3CCOCC3_dbbbeade_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_C1_C_C2_c3nc4ccnn4c4c3CCCC4_CCN_C3CCOCC3_dbbbeade_output.json",
+      "bytes": 3395,
+      "sha256": "3acc3314387c61d9a3e644f535c32dbd427c4d5ff5175298ac3011cfb63cc0c5"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1Cc2c_nc3ccccc3_n_2Cc2cnc3c_nH_ccc2_3__87f58d84_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1Cc2c_nc3ccccc3_n_2Cc2cnc3c_nH_ccc2_3__87f58d84_model_1.cif",
+      "bytes": 219186,
+      "sha256": "c78dbba83998b9c95bf78676bb1ebad67672af2de8b45ae5695695d37ea7940d"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1Cc2c_nc3ccccc3_n_2Cc2cnc3c_nH_ccc2_3__87f58d84_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1Cc2c_nc3ccccc3_n_2Cc2cnc3c_nH_ccc2_3__87f58d84_output.json",
+      "bytes": 3381,
+      "sha256": "36d76735c7c8601617ecb12de5d4fa97f5578427dc2fac74adb87a49096cb089"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_CC_C1_C_NC_O_CSC2_NC_CC_N2_C_C_325f0eeb_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_CC_C1_C_NC_O_CSC2_NC_CC_N2_C_C_325f0eeb_model_1.cif",
+      "bytes": 219078,
+      "sha256": "9dd97bd19e98abcf8cb0e6443c80534aa2b05cdc129bafdd9d3ea56c28f07c57"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_CC_C1_C_NC_O_CSC2_NC_CC_N2_C_C_325f0eeb_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_CC_C1_C_NC_O_CSC2_NC_CC_N2_C_C_325f0eeb_output.json",
+      "bytes": 3356,
+      "sha256": "d47bc5a1443281868f29741d55d5df65ee1b35b77168ac70e244b6f5424342c2"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_CC_C1_C_O_NCC2_CC_CO2_2dced0ac_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_CC_C1_C_O_NCC2_CC_CO2_2dced0ac_model_1.cif",
+      "bytes": 218351,
+      "sha256": "c09eb068388b80d3853c3b009edbb46d717d5d9259697d717df50383bba601f3"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_CC_C1_C_O_NCC2_CC_CO2_2dced0ac_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_CC_C1_C_O_NCC2_CC_CO2_2dced0ac_output.json",
+      "bytes": 3359,
+      "sha256": "fd69051d588425bacbd2d3031f76befe3e12dc39195f4fb48712e882ba408a02"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_CC_C1_C_O_NCC2_CC_CS2_d422a6dd_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_CC_C1_C_O_NCC2_CC_CS2_d422a6dd_model_1.cif",
+      "bytes": 218679,
+      "sha256": "522ef7471b779c9e3eafe72a95ba7a975b6d41c1c30d8057a825fb3e667ea5f1"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_CC_C1_C_O_NCC2_CC_CS2_d422a6dd_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_CC_C1_C_O_NCC2_CC_CS2_d422a6dd_output.json",
+      "bytes": 3352,
+      "sha256": "56ccf12de74dc14b3e16a31206100c7f6c250c951332bf8b723ed308d1c6c8e8"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_C_C_C1C_NC2_NC_NC_N2_N_8cb94ee2_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_C_C_C1C_NC2_NC_NC_N2_N_8cb94ee2_model_1.cif",
+      "bytes": 218235,
+      "sha256": "985286764efb83cf6047dac4d4ed224d349928d12659b707a14221b528bb1c2e"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_C_C_C1C_NC2_NC_NC_N2_N_8cb94ee2_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_C_C_C1C_NC2_NC_NC_N2_N_8cb94ee2_output.json",
+      "bytes": 3353,
+      "sha256": "6f59231723ee10671817d5d00e05d9e2722115767cd1cdc4090bd6d2102d8180"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_C_C_C1_C_C_O_CSC2_NC_CC_N2_C_C_1dda254d_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_C_C_C1_C_C_O_CSC2_NC_CC_N2_C_C_1dda254d_model_1.cif",
+      "bytes": 218985,
+      "sha256": "6e37c202b5a748343e112f409b586b4987b459033ffc17ab3001da16f7e34434"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_C_C_C1_C_C_O_CSC2_NC_CC_N2_C_C_1dda254d_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_C_C_C1_C_C_O_CSC2_NC_CC_N2_C_C_1dda254d_output.json",
+      "bytes": 3372,
+      "sha256": "1bc84f5bb1c6a4c6d4645c2d52fa7d4c69bbd287ce6d96ccc8b619c87d1fa306"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_C_C_C1_C_O_C_C_SC2_NC_CC_N2_C_C_6404f37a_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_C_C_C1_C_O_C_C_SC2_NC_CC_N2_C_C_6404f37a_model_1.cif",
+      "bytes": 218688,
+      "sha256": "bb6326cf00ee450165f96d1ae560d28d51879c2a1de8d2663c39fc9086632efa"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_C_C_C1_C_O_C_C_SC2_NC_CC_N2_C_C_6404f37a_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_C_C_C1_C_O_C_C_SC2_NC_CC_N2_C_C_6404f37a_output.json",
+      "bytes": 3371,
+      "sha256": "d9b616fe4111d941c63cc4de28578eb89c99ad4738558aa368b8511e81a2a2d8"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_C_C_C1_OCCSC2_NC_CC_N2_N_N_8604e64b_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_C_C_C1_OCCSC2_NC_CC_N2_N_N_8604e64b_model_1.cif",
+      "bytes": 218597,
+      "sha256": "71d72368648fc1254b0f27846bbfeb10591fa1b3db063e9fdbd722aa46442dad"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_C_C_C1_OCCSC2_NC_CC_N2_N_N_8604e64b_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_C_C_C1_OCCSC2_NC_CC_N2_N_N_8604e64b_output.json",
+      "bytes": 3366,
+      "sha256": "97f0d5eabca15eccb2635a87907164cd45746f8c5d307b4da23437fe8f85a034"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_C_O1_C_O_NC2_NC_C_S2_C_C_5e2093a1_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_C_O1_C_O_NC2_NC_C_S2_C_C_5e2093a1_model_1.cif",
+      "bytes": 218355,
+      "sha256": "3fea16ea93c81bbbe19c375135e9e23aebe25e595401d234714b4803b3b39ab4"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_C_O1_C_O_NC2_NC_C_S2_C_C_5e2093a1_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_C_O1_C_O_NC2_NC_C_S2_C_C_5e2093a1_output.json",
+      "bytes": 3343,
+      "sha256": "bb9b89b32754a164721ba3dd7d0d07ef2da3709ced11ff064df1e1c987da2cec"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_C_S1_C_O_NC2_NC_C_S2_C_C_79504ca1_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_C_S1_C_O_NC2_NC_C_S2_C_C_79504ca1_model_1.cif",
+      "bytes": 218697,
+      "sha256": "5432f6e4d47a82242b1b1d0f892654a29f517a9baf585b84253e761a0e512eba"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_C_S1_C_O_NC2_NC_C_S2_C_C_79504ca1_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_C_S1_C_O_NC2_NC_C_S2_C_C_79504ca1_output.json",
+      "bytes": 3366,
+      "sha256": "d5b694e160908700de6fd3106c14a5a1dcf448458e3ac0ad10de73715ace2c0f"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_N_N_C_C2_CC_C_O2_I_C_a800484b_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_N_N_C_C2_CC_C_O2_I_C_a800484b_model_1.cif",
+      "bytes": 218458,
+      "sha256": "5f9576e26ce9acc319ec3000f4564c6aee153d2e8cd3b98d6782e0ab114b7cb0"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_N_N_C_C2_CC_C_O2_I_C_a800484b_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_N_N_C_C2_CC_C_O2_I_C_a800484b_output.json",
+      "bytes": 3361,
+      "sha256": "801d3f7af2ed20c6b37937d7ce384c6bc12135fd27a121fc485f22645e366649"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC2_CC_C_C_C2_Cl_5c6db3a4_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC2_CC_C_C_C2_Cl_5c6db3a4_model_1.cif",
+      "bytes": 218418,
+      "sha256": "495e12a149bdb81b1daa4c05e54597b6ab955d99563d74f79e064d53f029624c"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC2_CC_C_C_C2_Cl_5c6db3a4_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC2_CC_C_C_C2_Cl_5c6db3a4_output.json",
+      "bytes": 3358,
+      "sha256": "60f10c35209c99179d9b205c107c82b10d6768629e31f13aedc184febb8b3f88"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC2_CC_C_C_C2_Cl_O_d4681439_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC2_CC_C_C_C2_Cl_O_d4681439_model_1.cif",
+      "bytes": 218498,
+      "sha256": "5ba6b80d9e16aed9dbce30dbec8355a78c0434232ce1da9f9537f16ab1db7724"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC2_CC_C_C_C2_Cl_O_d4681439_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC2_CC_C_C_C2_Cl_O_d4681439_output.json",
+      "bytes": 3362,
+      "sha256": "a637faa05e4ef227afe5d4aa20187002f195ff933c086013a23e34b278b47188"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC2_NC3_CC_CC_C3N2_C_f654325b_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC2_NC3_CC_CC_C3N2_C_f654325b_model_1.cif",
+      "bytes": 218575,
+      "sha256": "36587294347c2719950736325931c9d191a86c430679118b3d2699b4ef68bf29"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC2_NC3_CC_CC_C3N2_C_f654325b_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC2_NC3_CC_CC_C3N2_C_f654325b_output.json",
+      "bytes": 3369,
+      "sha256": "d46d078a5d06e93a6df5496f8257a6e4a4b38e7fe3975d983a4fed3e6aaf12fe"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCCOC2_CC_C_C_C2_Cl_C_ac9396da_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCCOC2_CC_C_C_C2_Cl_C_ac9396da_model_1.cif",
+      "bytes": 219031,
+      "sha256": "bbfef39b8dba7990dcc9761b9e7db63510eb278f88c4ae4e4b52869b5250cba2"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCCOC2_CC_C_C_C2_Cl_C_ac9396da_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCCOC2_CC_C_C_C2_Cl_C_ac9396da_output.json",
+      "bytes": 3365,
+      "sha256": "173ca9a88e05c24318c8fef3cb9ce3e31d16e7b0f7be680a9c5af6302e79c0bb"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC_O_C2_CC_C_C_C2_Br_C_fcc0e471_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC_O_C2_CC_C_C_C2_Br_C_fcc0e471_model_1.cif",
+      "bytes": 218491,
+      "sha256": "a4dc5f26bc88ebf56a16c1c3b62b1945fd2e1ec72c93f12df528464869769305"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC_O_C2_CC_C_C_C2_Br_C_fcc0e471_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC_O_C2_CC_C_C_C2_Br_C_fcc0e471_output.json",
+      "bytes": 3369,
+      "sha256": "72a8933a91a10eed199337ed7a1ed943ae7327d3e62acbe0252cfdf543027409"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC_O_C2_CC_C_C_C2_C_F_C_7d49c8cf_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC_O_C2_CC_C_C_C2_C_F_C_7d49c8cf_model_1.cif",
+      "bytes": 218666,
+      "sha256": "a7fd7c0f843e1b043749e2bf85aa12f59d60c246576fdeda4212abb74c918ae9"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC_O_C2_CC_C_C_C2_C_F_C_7d49c8cf_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC_O_C2_CC_C_C_C2_C_F_C_7d49c8cf_output.json",
+      "bytes": 3375,
+      "sha256": "837d8823e075252060f2fd77c6752f0dc9ddc044f557ea99ba9f49e251a05262"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC_O_C2_CC_C_C_C2_F_C_2b5b45ac_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC_O_C2_CC_C_C_C2_F_C_2b5b45ac_model_1.cif",
+      "bytes": 218565,
+      "sha256": "444ecf2d4536b916269278d95b123e951a1e70059c75e68064d65fc83eb6e6a5"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC_O_C2_CC_C_C_C2_F_C_2b5b45ac_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC_O_C2_CC_C_C_C2_F_C_2b5b45ac_output.json",
+      "bytes": 3377,
+      "sha256": "9ce683056dec51aa0ee758d1075334709b262c2dda223929d1ea2f12444fb42a"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC_O_NC2_CC_CC_C2_Cl_Cl_C_baf6595f_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC_O_NC2_CC_CC_C2_Cl_Cl_C_baf6595f_model_1.cif",
+      "bytes": 218773,
+      "sha256": "2384084b366de6c694ae9ec84d37e5a8dda6526abed138dd4b87e439bff48882"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC_O_NC2_CC_CC_C2_Cl_Cl_C_baf6595f_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC_O_NC2_CC_CC_C2_Cl_Cl_C_baf6595f_output.json",
+      "bytes": 3365,
+      "sha256": "07cd390c43d0aefb4d06557ff8c360b96ccab0ee093eb2959331d882f7e3ea44"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC_O_NC2_CC_C_C_C2_Cl_F_C_84b5c8ab_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC_O_NC2_CC_C_C_C2_Cl_F_C_84b5c8ab_model_1.cif",
+      "bytes": 218747,
+      "sha256": "29a12e63204f65a654e3291917f141a5ad4abf4a87274093c4440156805d2723"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NC_N1_SCC_O_NC2_CC_C_C_C2_Cl_F_C_84b5c8ab_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NC_N1_SCC_O_NC2_CC_C_C_C2_Cl_F_C_84b5c8ab_output.json",
+      "bytes": 3379,
+      "sha256": "0cf29a8bf8e414546f1e0d29a0019c146c8e87a4d348d90a77bd3e985c2b4bac"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NO1_NC_O_CSC2_NC_CC_N2_C_C_47e4c31d_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NO1_NC_O_CSC2_NC_CC_N2_C_C_47e4c31d_model_1.cif",
+      "bytes": 218597,
+      "sha256": "0ede2673be1c7fe63b228312bd90d6caf490a9873a6b26ffab7f1157a7cefd57"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_CC_NO1_NC_O_CSC2_NC_CC_N2_C_C_47e4c31d_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_CC_NO1_NC_O_CSC2_NC_CC_N2_C_C_47e4c31d_output.json",
+      "bytes": 3365,
+      "sha256": "d7622c44d058825840c66de3f0eb3cc173c05d31c7ec2415b5ae012cd191e23e"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_C_C_O1_NC_O_CSC2_NC_CC_N2_C_C_C_N__afda2a95_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_C_C_O1_NC_O_CSC2_NC_CC_N2_C_C_C_N__afda2a95_model_1.cif",
+      "bytes": 219170,
+      "sha256": "56c86ec28bdd48a174eb4298f9f2908973db9d2e062784796ea8013811ef444d"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_C_C_O1_NC_O_CSC2_NC_CC_N2_C_C_C_N__afda2a95_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_C_C_O1_NC_O_CSC2_NC_CC_N2_C_C_C_N__afda2a95_output.json",
+      "bytes": 3384,
+      "sha256": "88f71a60ff5b4140b2a00953a8294da06a85d22df92e919e75e2a2aca71413c6"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_C_NN1_C_SC2_NC_CC_N2_O_C_9f24c8c5_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_C_NN1_C_SC2_NC_CC_N2_O_C_9f24c8c5_model_1.cif",
+      "bytes": 218395,
+      "sha256": "e24de446541d0f7aa4cec84a70969eea1c8f3d4ee986e0640bc034019d7c9e70"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_C_NN1_C_SC2_NC_CC_N2_O_C_9f24c8c5_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_C_NN1_C_SC2_NC_CC_N2_O_C_9f24c8c5_output.json",
+      "bytes": 3350,
+      "sha256": "0d1fe95884996fa79d3b9979179f3f6babe48fd58d6dc550bd08feca92ad1b97"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_C_O_N_N1_C2_CC_CC_C2_CCO_9ac652ff_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_C_O_N_N1_C2_CC_CC_C2_CCO_9ac652ff_model_1.cif",
+      "bytes": 218320,
+      "sha256": "7e734fdb39064d93db025139cf4af4d40055bfc275659dd5c280925b7a081983"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_C_O_N_N1_C2_CC_CC_C2_CCO_9ac652ff_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_C_O_N_N1_C2_CC_CC_C2_CCO_9ac652ff_output.json",
+      "bytes": 3358,
+      "sha256": "5ca9a790f3189e1d3bfadb0e308c342ca2f213d336ab7c1196a37551428d7bb8"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_N_C_O1_SCC_O_C2_CC_CC_C2_C_d7ad5f0c_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_N_C_O1_SCC_O_C2_CC_CC_C2_C_d7ad5f0c_model_1.cif",
+      "bytes": 218426,
+      "sha256": "1e3467afd546f8e4f12b91e8588c60125e518fb07eb2173078118e4d9e38fa81"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_N_C_O1_SCC_O_C2_CC_CC_C2_C_d7ad5f0c_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_N_C_O1_SCC_O_C2_CC_CC_C2_C_d7ad5f0c_output.json",
+      "bytes": 3359,
+      "sha256": "43fbaf22e93c521878c03a61f9555b85cfb923d5641873a67a8f17d6eb2f9a5d"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_N_C_S1_NC_O_C2_CC_C_S2_Cl_C_82912a8c_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_N_C_S1_NC_O_C2_CC_C_S2_Cl_C_82912a8c_model_1.cif",
+      "bytes": 218414,
+      "sha256": "769060f93b18bbdd0711a020c49fc88e3c32b2354c4f0f7f70e51fa3f683a6d5"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_N_C_S1_NC_O_C2_CC_C_S2_Cl_C_82912a8c_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_N_C_S1_NC_O_C2_CC_C_S2_Cl_C_82912a8c_output.json",
+      "bytes": 3375,
+      "sha256": "0bed73b7f28e5c7fd335cd557d99b8896ceae2ba919f43fca2cfc2d8d42c9cde"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_N_C_S1_NC_O_COC2_CC_C_C_C2_C_C_C_2f43dee0_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_N_C_S1_NC_O_COC2_CC_C_C_C2_C_C_C_2f43dee0_model_1.cif",
+      "bytes": 218710,
+      "sha256": "0362c164adfab6e0718a69a0dc1cb8e687ab9aec89e66ac17b33040101417d38"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_N_C_S1_NC_O_COC2_CC_C_C_C2_C_C_C_2f43dee0_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_N_C_S1_NC_O_COC2_CC_C_C_C2_C_C_C_2f43dee0_output.json",
+      "bytes": 3375,
+      "sha256": "10def7f7064bb4eff5f930f3ff364fa02739b3c540dc917a3410fbd580d0e62e"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_N_C_S1_N_N_C_C2_CC_C_C_C2_Br_C_eb5fffa8_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_N_C_S1_N_N_C_C2_CC_C_C_C2_Br_C_eb5fffa8_model_1.cif",
+      "bytes": 218779,
+      "sha256": "1fcb73362d146a28759171a48640bb913ac864547a5f5b80a6c973d72f701117"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_N_C_S1_N_N_C_C2_CC_C_C_C2_Br_C_eb5fffa8_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_N_C_S1_N_N_C_C2_CC_C_C_C2_Br_C_eb5fffa8_output.json",
+      "bytes": 3355,
+      "sha256": "52440f80ac96f61bcc5f55658f16ecedd2fea992ea234d6b32bf8fecd5daec9c"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_SC2_NC3_NC_NC_C3CN12_C_CCO_ff309e2b_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_SC2_NC3_NC_NC_C3CN12_C_CCO_ff309e2b_model_1.cif",
+      "bytes": 218885,
+      "sha256": "12cb36920ac6b0e9ca269dc2e77892588e524698dd180e0df6b086552a172f68"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_SC2_NC3_NC_NC_C3CN12_C_CCO_ff309e2b_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_SC2_NC3_NC_NC_C3CN12_C_CCO_ff309e2b_output.json",
+      "bytes": 3362,
+      "sha256": "a09593535cfb27404e62f8f6fcea2e84f2eb1f8fe6f0cdf771da7195deaab4bf"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_SC_N_1CC2_CC_C_N_C2N_C_CCO_0c1384db_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_SC_N_1CC2_CC_C_N_C2N_C_CCO_0c1384db_model_1.cif",
+      "bytes": 218527,
+      "sha256": "70c46e03e39f3d68228f4ad84ed8d42c13a0824b3c44d469c8f14c91a16dd37b"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_SC_N_1CC2_CC_C_N_C2N_C_CCO_0c1384db_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_SC_N_1CC2_CC_C_N_C2N_C_CCO_0c1384db_output.json",
+      "bytes": 3364,
+      "sha256": "13c2f2488128634a431ccf7afbefb8f6026e8c3d64ac86fa6bf68e017604ad29"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_SC_N_1CC2_CN_C_N_C2N_C_CCOP_O_O_O_e5082e9b_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_SC_N_1CC2_CN_C_N_C2N_C_CCOP_O_O_O_e5082e9b_model_1.cif",
+      "bytes": 218782,
+      "sha256": "6e47ff2e66015dc9a3a6d858a580e5a94f11c7c6896dd735e3a5ad9b344c201d"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_SC_N_1CC2_CN_C_N_C2N_C_CCOP_O_O_O_e5082e9b_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_SC_N_1CC2_CN_C_N_C2N_C_CCOP_O_O_O_e5082e9b_output.json",
+      "bytes": 3385,
+      "sha256": "b76d95f8593486523eaf3e52e05aa5d69ee4a918495254e305bcde8ebcab6ddb"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_SC_N_1CC2_CN_C_N_C2N_C_CCO_3154580a_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_SC_N_1CC2_CN_C_N_C2N_C_CCO_3154580a_model_1.cif",
+      "bytes": 218510,
+      "sha256": "091b10c90f48941a7d9f7ad4acd9ad459e69953f5f83bb69c304a2417fa32a18"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_C_SC_N_1CC2_CN_C_N_C2N_C_CCO_3154580a_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_C_SC_N_1CC2_CN_C_N_C2N_C_CCO_3154580a_output.json",
+      "bytes": 3348,
+      "sha256": "e71bed12fce86d338395c4cfbffc9c3b34017533db4749a4272063c8974ca70c"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_NC_CS1_CN2CCOCC2_24cadf08_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_NC_CS1_CN2CCOCC2_24cadf08_model_1.cif",
+      "bytes": 218135,
+      "sha256": "753e96c91fa3db5e53ba175d101c99a3c0b5a22d15faa0be49e4948fb65b90b2"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_NC_CS1_CN2CCOCC2_24cadf08_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_NC_CS1_CN2CCOCC2_24cadf08_output.json",
+      "bytes": 3329,
+      "sha256": "6ddba7fbcff36affa099406c77893105da9a1684fcf388f17ef87286e9d2bca3"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_NC_C_C_N1_N_CC2_CC_C_C_C2Cl_Cl_N_be755e63_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_NC_C_C_N1_N_CC2_CC_C_C_C2Cl_Cl_N_be755e63_model_1.cif",
+      "bytes": 218556,
+      "sha256": "a898bc9e223b3171e655e16b067bc39590acea780d93ea8bb32c72b12f724790"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC1_NC_C_C_N1_N_CC2_CC_C_C_C2Cl_Cl_N_be755e63_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC1_NC_C_C_N1_N_CC2_CC_C_C_C2Cl_Cl_N_be755e63_output.json",
+      "bytes": 3350,
+      "sha256": "604f70c757e9dfd5baabe1ac0f4a6e8b5f122dc56f0c9539f558e911707dc25c"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCNC_O_CCSC1_NC_CC_N1_C_C_2d58ace9_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCNC_O_CCSC1_NC_CC_N1_C_C_2d58ace9_model_1.cif",
+      "bytes": 218679,
+      "sha256": "d1a5212054a2c4e0075fac76533c89b1c0a7553720b663db3b58337dd4540867"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCNC_O_CCSC1_NC_CC_N1_C_C_2d58ace9_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCNC_O_CCSC1_NC_CC_N1_C_C_2d58ace9_output.json",
+      "bytes": 3357,
+      "sha256": "40283a2d157b38f7dd880609ade6bf6376ed3b0a7b0b6e160550e023b7625c71"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCN_CC_C_O_CSC1_NC_CC_N1_C_C_c6daf04d_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCN_CC_C_O_CSC1_NC_CC_N1_C_C_c6daf04d_model_1.cif",
+      "bytes": 218479,
+      "sha256": "f6a0aa84ba37a1c7c937a0674c4f86d1845a224d8b3e21c07939feb92da99eb9"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCN_CC_C_O_CSC1_NC_CC_N1_C_C_c6daf04d_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCN_CC_C_O_CSC1_NC_CC_N1_C_C_c6daf04d_output.json",
+      "bytes": 3359,
+      "sha256": "e6bbfa61306ef25ff7e48232bfa7f52c1c1e6721a0afe4b2cc32350cfa71b1c7"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC_C_C_OC_O_N1CCC2_CNC_O_C2_CC1_32ee56d3_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC_C_C_OC_O_N1CCC2_CNC_O_C2_CC1_32ee56d3_model_1.cif",
+      "bytes": 218633,
+      "sha256": "9cf3cbc3d536eff45ba65c9ca08c30634ed4d4dc47b721d38b8210311fee4ddc"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC_C_C_OC_O_N1CCC2_CNC_O_C2_CC1_32ee56d3_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC_C_C_OC_O_N1CCC2_CNC_O_C2_CC1_32ee56d3_output.json",
+      "bytes": 3366,
+      "sha256": "a8515755701330f5071fc6f3bfe9fb14b3b28038886843a516fe0ca6a9acdfde"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC_C_NC_O_CSC1_NC_CC_N1_N_N_ccafce2a_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC_C_NC_O_CSC1_NC_CC_N1_N_N_ccafce2a_model_1.cif",
+      "bytes": 218399,
+      "sha256": "ec63bf2945a97671581ffae659ac1a5b7675e1fd9c4fe43b2efa36d8c963b973"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC_C_NC_O_CSC1_NC_CC_N1_N_N_ccafce2a_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC_C_NC_O_CSC1_NC_CC_N1_N_N_ccafce2a_output.json",
+      "bytes": 3356,
+      "sha256": "e07652b9813d294ca9026aab23cb6ec9934fc0150264f31fafeaa3ae82e654fd"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC_O_C1_C_N_C_S1_COC2_CC_CC_C2_Cl_C_140b67ff_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC_O_C1_C_N_C_S1_COC2_CC_CC_C2_Cl_C_140b67ff_model_1.cif",
+      "bytes": 218545,
+      "sha256": "2568e826f06198ec715b2049e42e92ed2b61a547359c62f166fcec41722aa1ae"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC_O_C1_C_N_C_S1_COC2_CC_CC_C2_Cl_C_140b67ff_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC_O_C1_C_N_C_S1_COC2_CC_CC_C2_Cl_C_140b67ff_output.json",
+      "bytes": 3372,
+      "sha256": "e544ec2896893a691c8411529f04719dd9df554edc0eef573de6b22ddfe3105c"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC_O_C1_C_N_C_S1_COC2_CC_CC_C2_Cl_Cl_C_302a9244_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC_O_C1_C_N_C_S1_COC2_CC_CC_C2_Cl_Cl_C_302a9244_model_1.cif",
+      "bytes": 218623,
+      "sha256": "48d383485d6e2e479ef11bce2405e516cbbbd1b384bba498ea35127f75f0ea09"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CC_O_C1_C_N_C_S1_COC2_CC_CC_C2_Cl_Cl_C_302a9244_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CC_O_C1_C_N_C_S1_COC2_CC_CC_C2_Cl_Cl_C_302a9244_output.json",
+      "bytes": 3373,
+      "sha256": "c86b733db5256bbbba14f60f984ff236d2f62e9d332e75ac0b32e91e330ec7f1"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCn1c2nc3c_c1_O_CCN_C3_CC_O_CNc1nc3cccc__28624040_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCn1c2nc3c_c1_O_CCN_C3_CC_O_CNc1nc3cccc__28624040_model_1.cif",
+      "bytes": 219705,
+      "sha256": "bff4b942b436ca93ac05a74c041597fff86f0b6c8321577100b2876cb9e06d93"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCn1c2nc3c_c1_O_CCN_C3_CC_O_CNc1nc3cccc__28624040_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCn1c2nc3c_c1_O_CCN_C3_CC_O_CNc1nc3cccc__28624040_output.json",
+      "bytes": 3385,
+      "sha256": "a88aea6b42e654994b7b862ab8a1b2c9eec1956bcc03a70cdfafc48f01d7f461"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCn1c_C_O_c2cccc3c2CCN_C_H_2CNNC_C_H_2O__5d50c6fa_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCn1c_C_O_c2cccc3c2CCN_C_H_2CNNC_C_H_2O__5d50c6fa_model_1.cif",
+      "bytes": 219509,
+      "sha256": "d07194a37dde24973bb65bd6da1fa147d85aae8382f3194b8d449c020aca283c"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCn1c_C_O_c2cccc3c2CCN_C_H_2CNNC_C_H_2O__5d50c6fa_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCn1c_C_O_c2cccc3c2CCN_C_H_2CNNC_C_H_2O__5d50c6fa_output.json",
+      "bytes": 3396,
+      "sha256": "415f6c5c5fcea54a8b5b277a9b36c3cb568f45235c3688396bcc031361f6c48b"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCn1c_C_O_c2cccc3c2CCN_C_H_2CNNC_C_H_2O__710aee23_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCn1c_C_O_c2cccc3c2CCN_C_H_2CNNC_C_H_2O__710aee23_model_1.cif",
+      "bytes": 219514,
+      "sha256": "d5544ee42a9806246975dca05f659de46ef5f1514092a92d0e01c84caf63c1b4"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCn1c_C_O_c2cccc3c2CCN_C_H_2CNNC_C_H_2O__710aee23_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCn1c_C_O_c2cccc3c2CCN_C_H_2CNNC_C_H_2O__710aee23_output.json",
+      "bytes": 3392,
+      "sha256": "c50fd398e99a52837ca9d3744ba9a2264aa442bd56fa4afc3769d733a12b9166"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCn1c_N2CCc3nc_N4C_C_H_O_CO4_nH_c3C2_nc2_02cb4ea8_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCn1c_N2CCc3nc_N4C_C_H_O_CO4_nH_c3C2_nc2_02cb4ea8_model_1.cif",
+      "bytes": 219360,
+      "sha256": "02bcbbbcf419820c22854fd063ee534f4ecd675275f49b063019eeeb4da5d7d7"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCn1c_N2CCc3nc_N4C_C_H_O_CO4_nH_c3C2_nc2_02cb4ea8_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCn1c_N2CCc3nc_N4C_C_H_O_CO4_nH_c3C2_nc2_02cb4ea8_output.json",
+      "bytes": 3393,
+      "sha256": "704b8cc98bc7215f1247bf5adf3e0e4ffd6b39acf5c2d058d9a5eccb664fbd11"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCn1c_O_c_O_C_H_2CNNC_C_H_2N2CC_O_Cc3ccc_8ce569d4_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCn1c_O_c_O_C_H_2CNNC_C_H_2N2CC_O_Cc3ccc_8ce569d4_model_1.cif",
+      "bytes": 219951,
+      "sha256": "11982bd7cdc3999a5f030ecc04ade175a5185986f00afed3c2108573bded4afe"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCn1c_O_c_O_C_H_2CNNC_C_H_2N2CC_O_Cc3ccc_8ce569d4_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCn1c_O_c_O_C_H_2CNNC_C_H_2N2CC_O_Cc3ccc_8ce569d4_output.json",
+      "bytes": 3408,
+      "sha256": "da1578ae9ac14b69c124062968f7f3cc691ee83798ab372ae8d615e2f7ee5d0b"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCn1c_c2nc3c_nH_2_CCN_C_H_2CNOC2_C3_nc2c_4f0b35fa_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCn1c_c2nc3c_nH_2_CCN_C_H_2CNOC2_C3_nc2c_4f0b35fa_model_1.cif",
+      "bytes": 219285,
+      "sha256": "5eeebfddf0b0969a660c6d4be0de1e6d949e57d6c8262333d4f1f6bed6f41a2b"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CCn1c_c2nc3c_nH_2_CCN_C_H_2CNOC2_C3_nc2c_4f0b35fa_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CCn1c_c2nc3c_nH_2_CCN_C_H_2CNOC2_C3_nc2c_4f0b35fa_output.json",
+      "bytes": 3400,
+      "sha256": "bc4f64fd88c9c367fd514bfa17e42295114eee9bdaea87fb2f7956201988bc59"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CN1CCC_CC1_CN2CCNCC2_d45d6477_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CN1CCC_CC1_CN2CCNCC2_d45d6477_model_1.cif",
+      "bytes": 218604,
+      "sha256": "a875b14943d6f91c17ceefb597447a725f757ca89ffe2bf0e6d20120beb02e76"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CN1CCC_CC1_CN2CCNCC2_d45d6477_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CN1CCC_CC1_CN2CCNCC2_d45d6477_output.json",
+      "bytes": 3316,
+      "sha256": "3fae27be1d603988b4b070b6f1da63fb5e3e4283017b1c074bce8f111a593ecd"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CN1C_O_CN_C1_N_C2_NC_CC_N2_C_C_b8f611f3_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CN1C_O_CN_C1_N_C2_NC_CC_N2_C_C_b8f611f3_model_1.cif",
+      "bytes": 218363,
+      "sha256": "0652c28f32b83f27e7673cb85461d4cd0f1e9baad44634c1c001de7a3441f98e"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CN1C_O_CN_C1_N_C2_NC_CC_N2_C_C_b8f611f3_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CN1C_O_CN_C1_N_C2_NC_CC_N2_C_C_b8f611f3_output.json",
+      "bytes": 3359,
+      "sha256": "f956a211448d33e1075409fc3e35a006cc9f5a00870768a74546380a8f0a633f"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CN_C_C_O_CCSC1_NC_CC_N1_C_C_99965c7a_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CN_C_C_O_CCSC1_NC_CC_N1_C_C_99965c7a_model_1.cif",
+      "bytes": 218183,
+      "sha256": "a07b7af76528f48a13c5ca67284af49ee577e25519559ef792d1bb41d71703d2"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CN_C_C_O_CCSC1_NC_CC_N1_C_C_99965c7a_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CN_C_C_O_CCSC1_NC_CC_N1_C_C_99965c7a_output.json",
+      "bytes": 3355,
+      "sha256": "7dc8b63a63f1a3d2d3f4b6aa10fc4e1afd152ca003690c935ed7e44a9df0f522"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_COC1_CC_CC_C1OCCSC2_NC_CC_N2_C_C_e10c2f9a_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_COC1_CC_CC_C1OCCSC2_NC_CC_N2_C_C_e10c2f9a_model_1.cif",
+      "bytes": 218748,
+      "sha256": "707ddafc0699b66ea10503873432c2d7052cbeccda526d5f450b4080865aa2e9"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_COC1_CC_CC_C1OCCSC2_NC_CC_N2_C_C_e10c2f9a_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_COC1_CC_CC_C1OCCSC2_NC_CC_N2_C_C_e10c2f9a_output.json",
+      "bytes": 3356,
+      "sha256": "419685a9c36c8c6f8afcbfcdac6d3578b078e9d1caf3cac7213dc84ad881f466"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_COC1_CC_C_C_C1OC_CC2_CN_C_N_C2N_N_C_2feddd3d_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_COC1_CC_C_C_C1OC_CC2_CN_C_N_C2N_N_C_2feddd3d_model_1.cif",
+      "bytes": 218575,
+      "sha256": "85e5b12ba08e8658ced5475b814fe54657817dfa78d5f942e7ac8e1561e251de"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_COC1_CC_C_C_C1OC_CC2_CN_C_N_C2N_N_C_2feddd3d_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_COC1_CC_C_C_C1OC_CC2_CN_C_N_C2N_N_C_2feddd3d_output.json",
+      "bytes": 3361,
+      "sha256": "61cf8744ff4fe902d1b7a4dd82050289f10bcb74491061ad746e59e929e910ec"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_COC1_CC_C_C_C1OC_CC2_CN_C_N_C2N_N_a302d79b_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_COC1_CC_C_C_C1OC_CC2_CN_C_N_C2N_N_a302d79b_model_1.cif",
+      "bytes": 218587,
+      "sha256": "468e7320850cb095fa1aba5a8020ea9307134501257aaa6bb077447f6c53df7f"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_COC1_CC_C_C_C1OC_CC2_CN_C_N_C2N_N_a302d79b_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_COC1_CC_C_C_C1OC_CC2_CN_C_N_C2N_N_a302d79b_output.json",
+      "bytes": 3342,
+      "sha256": "aaa52ed0ec7464e5d94ad8449e238e99c881c3b8cdcd5d51b8e53fb379f6a0e5"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_COC1_CC_C_C_C1_CC2_C_N_C_N_C2N_C_N_55bdc3c5_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_COC1_CC_C_C_C1_CC2_C_N_C_N_C2N_C_N_55bdc3c5_model_1.cif",
+      "bytes": 218871,
+      "sha256": "e33cc51c7d7868735a2bd8f129cbfca4de46be9ef9f5fd2f386c3718d860cb60"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_COC1_CC_C_C_C1_CC2_C_N_C_N_C2N_C_N_55bdc3c5_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_COC1_CC_C_C_C1_CC2_C_N_C_N_C2N_C_N_55bdc3c5_output.json",
+      "bytes": 3365,
+      "sha256": "1330acea2c8ff1ca7f91a82cced77fcc630c764a739ecc24634112593c05ea39"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_COC_O_C1_CC_C_C_C1_C2_CC_NC_N2_N_e4f67d49_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_COC_O_C1_CC_C_C_C1_C2_CC_NC_N2_N_e4f67d49_model_1.cif",
+      "bytes": 218466,
+      "sha256": "6c80e87f54cc3fc386243d044ae5cae79e0d35d981c26e0339ad5ca2d8d42884"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_COC_O_C1_CC_C_C_C1_C2_CC_NC_N2_N_e4f67d49_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_COC_O_C1_CC_C_C_C1_C2_CC_NC_N2_N_e4f67d49_output.json",
+      "bytes": 3370,
+      "sha256": "efb5ccce9a1576057285e5b7d96836a61ffb6626d9316e7428f7beb7a917fb3f"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_COC_O_C1_CC_C_C_C1_CSC2_NC_CC_N2_C_C_207b3059_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_COC_O_C1_CC_C_C_C1_CSC2_NC_CC_N2_C_C_207b3059_model_1.cif",
+      "bytes": 218746,
+      "sha256": "f6b5a73ab6d1442e61f33407628e1df2e0602441820be0be890d057b679d7b68"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_COC_O_C1_CC_C_C_C1_CSC2_NC_CC_N2_C_C_207b3059_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_COC_O_C1_CC_C_C_C1_CSC2_NC_CC_N2_C_C_207b3059_output.json",
+      "bytes": 3362,
+      "sha256": "cb853b09289a596990d77a6784d65e0111b446c7a6d4adb67a946cd2d24048db"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_COCc1c_C_nc2c_c_C_nc3ccccc32_c1C_fce9ebf9_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_COCc1c_C_nc2c_c_C_nc3ccccc32_c1C_fce9ebf9_model_1.cif",
+      "bytes": 218697,
+      "sha256": "3ed420d9ce62988b0d2f24ebc87bab6bd8ac514a2ed01d64d173ac40c2ef9af3"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_COCc1c_C_nc2c_c_C_nc3ccccc32_c1C_fce9ebf9_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_COCc1c_C_nc2c_c_C_nc3ccccc32_c1C_fce9ebf9_output.json",
+      "bytes": 3357,
+      "sha256": "aa36ff78e12785d60766ae47ade1bb1ab94ec236d9c7f3b3cb6e2d37c8e85976"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CSC1_NN_C_S1_NC_O_CSC2_NC_CC_N2_C_C_a41b1e0b_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CSC1_NN_C_S1_NC_O_CSC2_NC_CC_N2_C_C_a41b1e0b_model_1.cif",
+      "bytes": 218683,
+      "sha256": "e6d6ea2006dbef2b6f008d9cef4e67633514ba8e648f4cdcb7fc1e4697b6b754"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CSC1_NN_C_S1_NC_O_CSC2_NC_CC_N2_C_C_a41b1e0b_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CSC1_NN_C_S1_NC_O_CSC2_NC_CC_N2_C_C_a41b1e0b_output.json",
+      "bytes": 3365,
+      "sha256": "e71b200b9f7c43ea65d0dd6dadf514cdaafb128a4f63e60d065bb2ef94b11b93"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CSC1_NN_C_S1_NC_O_CSC2_NC_CC_N2_N_N_7288e16e_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CSC1_NN_C_S1_NC_O_CSC2_NC_CC_N2_N_N_7288e16e_model_1.cif",
+      "bytes": 219028,
+      "sha256": "5201f62d9d905ba8ec5793135fa8711e3b374d7fcb2bb786838af09bd029de0d"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_CSC1_NN_C_S1_NC_O_CSC2_NC_CC_N2_N_N_7288e16e_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_CSC1_NN_C_S1_NC_O_CSC2_NC_CC_N2_N_N_7288e16e_output.json",
+      "bytes": 3373,
+      "sha256": "2f96ffdfd18c6cb1ecd90ce476d9db53eb02213d88054e555e15330a5adbde90"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Cc1cc_c2cocn2_nc2c1c_C_nc1ccccc12_1cd5f466_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Cc1cc_c2cocn2_nc2c1c_C_nc1ccccc12_1cd5f466_model_1.cif",
+      "bytes": 218782,
+      "sha256": "2c27166fa4494447fcf8a6587d5ad7e6ff3713b7975fa442d2c1937f7056f5d5"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Cc1cc_c2cocn2_nc2c1c_C_nc1ccccc12_1cd5f466_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Cc1cc_c2cocn2_nc2c1c_C_nc1ccccc12_1cd5f466_output.json",
+      "bytes": 3363,
+      "sha256": "0e93710e139a13c21821735e92b11389903a0bdd00aa2459032c8d99ea57c5f0"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Cc1nc2c3cocc3c3ncc4c_O_nc5cccc6c1c2c3c4c_0526b353_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Cc1nc2c3cocc3c3ncc4c_O_nc5cccc6c1c2c3c4c_0526b353_model_1.cif",
+      "bytes": 219573,
+      "sha256": "77d0fb0260e97186fb209d60c45a96b623b7dab7f62d746d11c4b5b28d03f3f6"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Cc1nc2c3cocc3c3ncc4c_O_nc5cccc6c1c2c3c4c_0526b353_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Cc1nc2c3cocc3c3ncc4c_O_nc5cccc6c1c2c3c4c_0526b353_output.json",
+      "bytes": 3396,
+      "sha256": "ca5790d81097a8395f29e8e57c85e4cf7f6d24c25d2dd6ea73d67f5c0ac79f15"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Cc1nc2c_c_C_nc3ccccc32_c_C_c1_c1ccoc1_4eea2f2f_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Cc1nc2c_c_C_nc3ccccc32_c_C_c1_c1ccoc1_4eea2f2f_model_1.cif",
+      "bytes": 219228,
+      "sha256": "f4de037d0748a863e13f15b4c3cbbafadc0e183d68f7dc4351a1efce4e370f96"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Cc1nc2c_c_C_nc3ccccc32_c_C_c1_c1ccoc1_4eea2f2f_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Cc1nc2c_c_C_nc3ccccc32_c_C_c1_c1ccoc1_4eea2f2f_output.json",
+      "bytes": 3373,
+      "sha256": "c26f5adfb793b08216cc33a6a85a4adf71783a0096ee826c9c9070b606d04df5"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Cc1nc2c_c_C_nc3ccccc32_c_C_c1_c1cnoc1_0092ec64_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Cc1nc2c_c_C_nc3ccccc32_c_C_c1_c1cnoc1_0092ec64_model_1.cif",
+      "bytes": 218875,
+      "sha256": "9ecc49868a4fd976d3fb25d50f18d4d9fbcba489561f7b888c02aa66e6a4af20"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Cc1nc2c_c_C_nc3ccccc32_c_C_c1_c1cnoc1_0092ec64_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Cc1nc2c_c_C_nc3ccccc32_c_C_c1_c1cnoc1_0092ec64_output.json",
+      "bytes": 3370,
+      "sha256": "01e00e729e92d528779f9c7bd4fd20d33b91f7a0dc4560cffcb4a2bdda7cfd2b"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Cc1nc2c_c_C_nc3ccccc32_c_C_c1_c1coc2cccc_d76d8a6d_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Cc1nc2c_c_C_nc3ccccc32_c_C_c1_c1coc2cccc_d76d8a6d_model_1.cif",
+      "bytes": 219113,
+      "sha256": "c0c5fd6960f128018e8e1f50b6f2bd1b01990d8e70f7524f4d3a6bcc72e17afa"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Cc1nc2c_c_C_nc3ccccc32_c_C_c1_c1coc2cccc_d76d8a6d_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Cc1nc2c_c_C_nc3ccccc32_c_C_c1_c1coc2cccc_d76d8a6d_output.json",
+      "bytes": 3381,
+      "sha256": "82d26e61e37990f398078a7d71a4f0b61924edb477cbf2b70486ee4f9ff513a7"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Cn1nc_c2ccc3ccccc3c2_cc_c2c_nH_c3cccnc23_0c53e1ee_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Cn1nc_c2ccc3ccccc3c2_cc_c2c_nH_c3cccnc23_0c53e1ee_model_1.cif",
+      "bytes": 219635,
+      "sha256": "8609fab75930077273e511237645840f1f46c880d69dbf87a0eb352301f49084"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Cn1nc_c2ccc3ccccc3c2_cc_c2c_nH_c3cccnc23_0c53e1ee_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Cn1nc_c2ccc3ccccc3c2_cc_c2c_nH_c3cccnc23_0c53e1ee_output.json",
+      "bytes": 3389,
+      "sha256": "0733a03be05d98cc2c0e632f6d9b5f59fa3017bc65748046b49b86f952ed8e6f"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Fc1ccc2ncccc2c1N1CCN_Cc2ccccn2_CC1_a1642276_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Fc1ccc2ncccc2c1N1CCN_Cc2ccccn2_CC1_a1642276_model_1.cif",
+      "bytes": 219020,
+      "sha256": "b177a1829df23f1f57ea5d9857bb462395d3238e068e3f26814962126c84ea0b"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Fc1ccc2ncccc2c1N1CCN_Cc2ccccn2_CC1_a1642276_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Fc1ccc2ncccc2c1N1CCN_Cc2ccccn2_CC1_a1642276_output.json",
+      "bytes": 3375,
+      "sha256": "9028cf239e379db379aca5555a3442c6839697c28f8d80c1aebe98d162af34e5"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_N_Cc1cc2nc_c3ccccc3_nH_c2cc1NCCCN1CCCOCC_56ba03e4_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_N_Cc1cc2nc_c3ccccc3_nH_c2cc1NCCCN1CCCOCC_56ba03e4_model_1.cif",
+      "bytes": 219695,
+      "sha256": "54b60cbe7d2e81da5c1227f2d154ce044f5512b1ac7736f27688ea7ee2155874"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_N_Cc1cc2nc_c3ccccc3_nH_c2cc1NCCCN1CCCOCC_56ba03e4_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_N_Cc1cc2nc_c3ccccc3_nH_c2cc1NCCCN1CCCOCC_56ba03e4_output.json",
+      "bytes": 3357,
+      "sha256": "db8477658c26802d556b510b3fb9ac5d135b0deb25b0ed792d5df0b04e226508"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Nc1cc_C_C2CCCOC2N2CCCN_C3CCOCC3_CC2_N2C3_757d7184_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Nc1cc_C_C2CCCOC2N2CCCN_C3CCOCC3_CC2_N2C3_757d7184_model_1.cif",
+      "bytes": 220016,
+      "sha256": "c2a2efe7e7b678b7c33bb0b274f71a4ebea0cc4fd6150f89e239a88f6b80378a"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_Nc1cc_C_C2CCCOC2N2CCCN_C3CCOCC3_CC2_N2C3_757d7184_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_Nc1cc_C_C2CCCOC2N2CCCN_C3CCOCC3_CC2_N2C3_757d7184_output.json",
+      "bytes": 3389,
+      "sha256": "4a86d6ed7ba2c025e6f42a3639afdfc982aa495e7b5528400253a8bbfaab92c8"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_C_C_CC_C_C_c1ccccc1_C_c1ccccc1_c1oc2_509c5753_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_C_C_CC_C_C_c1ccccc1_C_c1ccccc1_c1oc2_509c5753_model_1.cif",
+      "bytes": 220333,
+      "sha256": "e5fb888cf0e715e2bd405c1a7e1da0a2f527f648c040abaef514a394db5309ca"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_C_C_CC_C_C_c1ccccc1_C_c1ccccc1_c1oc2_509c5753_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_C_C_CC_C_C_c1ccccc1_C_c1ccccc1_c1oc2_509c5753_output.json",
+      "bytes": 3394,
+      "sha256": "812f5f404a18b5ee466cf946ca36857574030b2b88ee1926b936f379a7bdf1da"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_O_c1cnc2cccnc2c1N1CCN_Cc2ccccn2_CC1_5ad7ca7b_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_O_c1cnc2cccnc2c1N1CCN_Cc2ccccn2_CC1_5ad7ca7b_model_1.cif",
+      "bytes": 219182,
+      "sha256": "8a5768bcef32cfb81c2fd9ca80aad6e5a556e508b53c4391a998dbc8929269b8"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_O_c1cnc2cccnc2c1N1CCN_Cc2ccccn2_CC1_5ad7ca7b_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_O_c1cnc2cccnc2c1N1CCN_Cc2ccccn2_CC1_5ad7ca7b_output.json",
+      "bytes": 3383,
+      "sha256": "9bf5e8e92db062e543d00697452c7af1e6eb42cd77d04a01f2998bd40f8d4e3a"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_c1cccc2_nH_c_c3ccco3_nc12_N1CCOCC1_79be4ba1_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_c1cccc2_nH_c_c3ccco3_nc12_N1CCOCC1_79be4ba1_model_1.cif",
+      "bytes": 218872,
+      "sha256": "c94d1029f603c9e42b9bd688348419b42ffc8f987ea01626431f31cff5662fd0"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_c1cccc2_nH_c_c3ccco3_nc12_N1CCOCC1_79be4ba1_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_c1cccc2_nH_c_c3ccco3_nc12_N1CCOCC1_79be4ba1_output.json",
+      "bytes": 3382,
+      "sha256": "35695b977509638164bf5de115ccc6850654c22fc6b1bfae4c6b371ca53e04a5"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_c1cccc2_nH_c_c3nc4ccccc4_nH_3_ccc12__9e7f271f_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_c1cccc2_nH_c_c3nc4ccccc4_nH_3_ccc12__9e7f271f_model_1.cif",
+      "bytes": 219261,
+      "sha256": "62398ab9bf6928db3a1f0567ed2f08e0ac9ef71ff36680882aa0101c17f9af8c"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_c1cccc2_nH_c_c3nc4ccccc4_nH_3_ccc12__9e7f271f_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_c1cccc2_nH_c_c3nc4ccccc4_nH_3_ccc12__9e7f271f_output.json",
+      "bytes": 3391,
+      "sha256": "a7c35bff419207476f739e3a7bdc12a05faa67c8c24377996ad6eaac0a36be40"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_c1cccc2c_c3nc4ccccc4_nH_3_cccc12_N1C_b68ef1b0_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_c1cccc2c_c3nc4ccccc4_nH_3_cccc12_N1C_b68ef1b0_model_1.cif",
+      "bytes": 219160,
+      "sha256": "3c9e11b875f601519f59b681ffd785666a7b1cad0e3907eea493c7d3fba31316"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_c1cccc2c_c3nc4ccccc4_nH_3_cccc12_N1C_b68ef1b0_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_c1cccc2c_c3nc4ccccc4_nH_3_cccc12_N1C_b68ef1b0_output.json",
+      "bytes": 3385,
+      "sha256": "f0d3b8bfa5a7d2acc8bcfd79226f24ee38367b7825ab51a7ba42892136e0ebac"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_c1cccc2nc_c3ccco3_nH_c12_N1CCOCC1_2aa37d3d_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_c1cccc2nc_c3ccco3_nH_c12_N1CCOCC1_2aa37d3d_model_1.cif",
+      "bytes": 219198,
+      "sha256": "e7366b1e0f818e677c54af15b754086bfb8c668037ae15ee4d325aa71b9b3503"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_c1cccc2nc_c3ccco3_nH_c12_N1CCOCC1_2aa37d3d_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_c1cccc2nc_c3ccco3_nH_c12_N1CCOCC1_2aa37d3d_output.json",
+      "bytes": 3376,
+      "sha256": "96fee193d4a023aea0333f3534cc587101c9e1b1242095ae297e08f3f2724893"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_c1ccccc1N1CCN_c2nc3ccccc3_nH_2_CC1_N_a8e4eebf_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_c1ccccc1N1CCN_c2nc3ccccc3_nH_2_CC1_N_a8e4eebf_model_1.cif",
+      "bytes": 219495,
+      "sha256": "71f7f1711082cb90f6d11d43de63a3a1aea296e92c60207cdba774b7150405bc"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_c1ccccc1N1CCN_c2nc3ccccc3_nH_2_CC1_N_a8e4eebf_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_c1ccccc1N1CCN_c2nc3ccccc3_nH_2_CC1_N_a8e4eebf_output.json",
+      "bytes": 3389,
+      "sha256": "573cf8095ad856b091028c264590789b28f48912fd0d89aa3ff15b0802034ef7"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_c1ccccc1_c1oc2ccccc2c1NC_C_C_C_c1ccc_da23b7a3_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_c1ccccc1_c1oc2ccccc2c1NC_C_C_C_c1ccc_da23b7a3_model_1.cif",
+      "bytes": 220184,
+      "sha256": "1c20f82abf287734c7a1bff2ae856d435d8798befa9b9581619221d7317df646"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_c1ccccc1_c1oc2ccccc2c1NC_C_C_C_c1ccc_da23b7a3_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_c1ccccc1_c1oc2ccccc2c1NC_C_C_C_c1ccc_da23b7a3_output.json",
+      "bytes": 3396,
+      "sha256": "6170f9ce0666c04b2b5d0aafef55010970ebf6f69cf4fdf4b3b5e2408e5a266f"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_c1nc2ccccc2_nH_1_N1CCCOCC1_348d81e3_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_c1nc2ccccc2_nH_1_N1CCCOCC1_348d81e3_model_1.cif",
+      "bytes": 218703,
+      "sha256": "683fd08010c33d6b788068f94af15d40971d2c49b071efdb982d05a7103aab1c"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_C_c1nc2ccccc2_nH_1_N1CCCOCC1_348d81e3_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_C_c1nc2ccccc2_nH_1_N1CCCOCC1_348d81e3_output.json",
+      "bytes": 3353,
+      "sha256": "934ad748f45d5f3300efd76457bb74baef0b8d92967225297d3e3302efbfa621"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_S_O_C_C_C_c1ccccc1_c1nc_NCc2ccccc2_c2o_f2790a53_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_S_O_C_C_C_c1ccccc1_c1nc_NCc2ccccc2_c2o_f2790a53_model_1.cif",
+      "bytes": 219771,
+      "sha256": "2b33a36786fd34e792e01cb08e2e4d6250d01fa86162b1cd210477d0cb3d6ba8"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_S_O_C_C_C_c1ccccc1_c1nc_NCc2ccccc2_c2o_f2790a53_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_S_O_C_C_C_c1ccccc1_c1nc_NCc2ccccc2_c2o_f2790a53_output.json",
+      "bytes": 3383,
+      "sha256": "ac6545dcdfbbb63b57712e8ee714033e338540fd3f30bcb9696ba7376de0ae5e"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_S_O_C_C_C_c1ccccc1_c1nc_NCc2ccccc2_nc2_d5ab521f_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_S_O_C_C_C_c1ccccc1_c1nc_NCc2ccccc2_nc2_d5ab521f_model_1.cif",
+      "bytes": 219447,
+      "sha256": "1dc565ca51a87372dba569424306fdf04e062f03b5509952d677aac77ece857d"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_S_O_C_C_C_c1ccccc1_c1nc_NCc2ccccc2_nc2_d5ab521f_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_S_O_C_C_C_c1ccccc1_c1nc_NCc2ccccc2_nc2_d5ab521f_output.json",
+      "bytes": 3383,
+      "sha256": "d294c3baf719326bfcffaf2cd70c4f8d9f445ef3053a53d329090aec07dd017a"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_c1c2nc_nc3ccnn13_CN1CCCCC1CCOCCNc1cccc_53420e52_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_c1c2nc_nc3ccnn13_CN1CCCCC1CCOCCNc1cccc_53420e52_model_1.cif",
+      "bytes": 219477,
+      "sha256": "2bb61e136a3f916a5cc6bae9d96b1ba13401184116a0b770fab206cec5b4e974"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_c1c2nc_nc3ccnn13_CN1CCCCC1CCOCCNc1cccc_53420e52_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_c1c2nc_nc3ccnn13_CN1CCCCC1CCOCCNc1cccc_53420e52_output.json",
+      "bytes": 3368,
+      "sha256": "06407e83842e254943b302cb373b9811866cfb4477999c86436bda98285dde67"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_c1c_C_C_C_C_c2ccccc2_c_NC2CS_O_O_CC2NC_a81d3be0_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_c1c_C_C_C_C_c2ccccc2_c_NC2CS_O_O_CC2NC_a81d3be0_model_1.cif",
+      "bytes": 220096,
+      "sha256": "0e7ceb9a198345edf5b32b20482a3680833aaa0baa5e2e5f1baf291a8a9291e8"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_c1c_C_C_C_C_c2ccccc2_c_NC2CS_O_O_CC2NC_a81d3be0_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_c1c_C_C_C_C_c2ccccc2_c_NC2CS_O_O_CC2NC_a81d3be0_output.json",
+      "bytes": 3406,
+      "sha256": "60320b61078ae8da199cbc9b6936b6d7c78e0791cc5f132105c35640440ef1b4"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_c1c_c2cc_c3ccc4ccccc4c3_nH_cn2_c_nH_c2_95618697_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_c1c_c2cc_c3ccc4ccccc4c3_nH_cn2_c_nH_c2_95618697_model_1.cif",
+      "bytes": 219323,
+      "sha256": "a451eeac7e49c9f490026c3a71f794fb30a6f66e0760050223073602b45ea79e"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_c1c_c2cc_c3ccc4ccccc4c3_nH_cn2_c_nH_c2_95618697_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_c1c_c2cc_c3ccc4ccccc4c3_nH_cn2_c_nH_c2_95618697_output.json",
+      "bytes": 3391,
+      "sha256": "b4836f3d32f632c559a306ebb8e24bca2f6d5549dd829b335ab87d6a0d7e4411"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_c1cc_c2c_nH_c3cccnc23_c2nc_c3ccc4ccccc_c2107fd5_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_c1cc_c2c_nH_c3cccnc23_c2nc_c3ccc4ccccc_c2107fd5_model_1.cif",
+      "bytes": 219873,
+      "sha256": "0602dadc7b940ba72aa2c0ac52ddc2bf535e015c5b4b459ece3428de55b10810"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_c1cc_c2c_nH_c3cccnc23_c2nc_c3ccc4ccccc_c2107fd5_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_c1cc_c2c_nH_c3cccnc23_c2nc_c3ccc4ccccc_c2107fd5_output.json",
+      "bytes": 3413,
+      "sha256": "a5bb70f80e909df1751472345d4a848ad145a040417e881f410b41e68ed263d1"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_c1cc_c2ccc3ccccc3c2_c2nc_c3c_nH_c4cccn_faa07088_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_c1cc_c2ccc3ccccc3c2_c2nc_c3c_nH_c4cccn_faa07088_model_1.cif",
+      "bytes": 219573,
+      "sha256": "40953a640b682e3ae3b69e82ca240c240db21fe699cc7c0dee4335742bef3449"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_c1cc_c2ccc3ccccc3c2_c2nc_c3c_nH_c4cccn_faa07088_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_c1cc_c2ccc3ccccc3c2_c2nc_c3c_nH_c4cccn_faa07088_output.json",
+      "bytes": 3398,
+      "sha256": "587eb6e6bc44de350dee4bc8e1bb97474ffdfa3ad97a54f6b9e2d1e9bd1c898f"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_c1oc2c_c_n_1C_Cc1ccccc1_c_NCc1ccccc1_n_d0802d6f_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_c1oc2c_c_n_1C_Cc1ccccc1_c_NCc1ccccc1_n_d0802d6f_model_1.cif",
+      "bytes": 219632,
+      "sha256": "6a3de5e8b9cd5e785d78e1d76f8632b057314f683bcbf3502d460bd695180977"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_O_c1oc2c_c_n_1C_Cc1ccccc1_c_NCc1ccccc1_n_d0802d6f_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_O_c1oc2c_c_n_1C_Cc1ccccc1_c_NCc1ccccc1_n_d0802d6f_output.json",
+      "bytes": 3393,
+      "sha256": "7347b75030708bc66b8a2238c97df5f7bda55126caf2cc58ee592e066702e64b"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2c_c1_ncc1c2c2ccccc2n2c3cc4sccc4nc3_a17130a4_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2c_c1_ncc1c2c2ccccc2n2c3cc4sccc4nc3_a17130a4_model_1.cif",
+      "bytes": 219334,
+      "sha256": "73974bb1afe4c51483f508f5826efc6960f8b64374fdd2972041161db9d4ba93"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2c_c1_ncc1c2c2ccccc2n2c3cc4sccc4nc3_a17130a4_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2c_c1_ncc1c2c2ccccc2n2c3cc4sccc4nc3_a17130a4_output.json",
+      "bytes": 3393,
+      "sha256": "36d1cb3fc8359b44602d6e278c2f67f5e687dc164b806bfb8148d49eba1f7e9a"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2c_c1_ncc1c2nc_c2cnc3ccsc3c2_n1_c1c_1d3da5db_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2c_c1_ncc1c2nc_c2cnc3ccsc3c2_n1_c1c_1d3da5db_model_1.cif",
+      "bytes": 219999,
+      "sha256": "6a734839e5ae254725bce61cf72f6f4abefdde3eb99e50d77bcce354a59b20c1"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2c_c1_ncc1c2nc_c2cnc3ccsc3c2_n1_c1c_1d3da5db_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2c_c1_ncc1c2nc_c2cnc3ccsc3c2_n1_c1c_1d3da5db_output.json",
+      "bytes": 3404,
+      "sha256": "d21b280cbb8059b2c26f3ec41305396a4bac6ec8e45b1341ae8a0fa077bb3ec2"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2c_c1_ncc1c2nc_c2csc3ccccc23_n1_c1c_fe73ca73_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2c_c1_ncc1c2nc_c2csc3ccccc23_n1_c1c_fe73ca73_model_1.cif",
+      "bytes": 219671,
+      "sha256": "53cf1a8106f3cc53d3b0a93e10e640f1f28022eb308f9e943898f6d9ca7a619f"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2c_c1_ncc1c2nc_c2csc3ccccc23_n1_c1c_fe73ca73_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2c_c1_ncc1c2nc_c2csc3ccccc23_n1_c1c_fe73ca73_output.json",
+      "bytes": 3406,
+      "sha256": "53056f7f73641c195e83d5a9f400d8906f5fac40d8361f0a7f3b989dc49bd79d"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2c_c1_ncc1nc_c3ccc4sccc4n3_nH_c12_8ce57c6d_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2c_c1_ncc1nc_c3ccc4sccc4n3_nH_c12_8ce57c6d_model_1.cif",
+      "bytes": 218862,
+      "sha256": "93ce2c916e00dde7684d54a51f0089f3cf4abfe545d7b045496b7211f856232c"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2c_c1_ncc1nc_c3ccc4sccc4n3_nH_c12_8ce57c6d_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2c_c1_ncc1nc_c3ccc4sccc4n3_nH_c12_8ce57c6d_output.json",
+      "bytes": 3381,
+      "sha256": "cea7e9211e19c338671b448f61b7ae9251ea29adbdc3ab906bf1c8109dad8923"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2c_c1_ncc1nc_c3ccc4sccc4n3_oc12_0f666155_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2c_c1_ncc1nc_c3ccc4sccc4n3_oc12_0f666155_model_1.cif",
+      "bytes": 218881,
+      "sha256": "df6c3378ff4f45fdcc1f3353110f520a66dc964b231b5d9754b082804b897800"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2c_c1_ncc1nc_c3ccc4sccc4n3_oc12_0f666155_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2c_c1_ncc1nc_c3ccc4sccc4n3_oc12_0f666155_output.json",
+      "bytes": 3381,
+      "sha256": "ed33da80c0c818e2b88f4634dc9712ae2d3b3d21dbda0a7302c69afbe311a59d"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2c_c1_ncc1nc_c3cnc4ccsc4c3_n_c3cccc_5204ac14_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2c_c1_ncc1nc_c3cnc4ccsc4c3_n_c3cccc_5204ac14_model_1.cif",
+      "bytes": 219774,
+      "sha256": "c3b1df5892f9e48a8c5b0fe826a9dd01c59b2c0da8006bcc40c21c422797f8ef"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2c_c1_ncc1nc_c3cnc4ccsc4c3_n_c3cccc_5204ac14_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2c_c1_ncc1nc_c3cnc4ccsc4c3_n_c3cccc_5204ac14_output.json",
+      "bytes": 3411,
+      "sha256": "48755666f9d4a3bafa918f5a111de4ea9bb09b9662b22158ebe97cbdda7513bc"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2cc_c3cc4cc_c5c_nH_c6cccnc56_ccc4cn_f4037298_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2cc_c3cc4cc_c5c_nH_c6cccnc56_ccc4cn_f4037298_model_1.cif",
+      "bytes": 219485,
+      "sha256": "fefd341b613b7568366618995655df7a04a759c99e52bd907f9bb77c195de3e9"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2cc_c3cc4cc_c5c_nH_c6cccnc56_ccc4cn_f4037298_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2cc_c3cc4cc_c5c_nH_c6cccnc56_ccc4cn_f4037298_output.json",
+      "bytes": 3404,
+      "sha256": "c5c074da99f41e03a52c5bd5c902d862384b27dd59750eb742e9bd42d7cec2c2"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2cc_c3ccc_c4c_nH_c5cccnc45_nn3_ccc2_4ea32d2c_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2cc_c3ccc_c4c_nH_c5cccnc45_nn3_ccc2_4ea32d2c_model_1.cif",
+      "bytes": 219137,
+      "sha256": "414eeaea636d3ccbd2acd883d47c622b54e637461e76166a3a22332e9ca39e91"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc2cc_c3ccc_c4c_nH_c5cccnc45_nn3_ccc2_4ea32d2c_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc2cc_c3ccc_c4c_nH_c5cccnc45_nn3_ccc2_4ea32d2c_output.json",
+      "bytes": 3371,
+      "sha256": "74953c4ad147ce447fe39f9ec45498ca8c6d3c94cdd068a5700cbfa39e730045"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_CN2CCN_c3c4ccccc4cc4ccccc34_CC2_nc_a10deb7f_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_CN2CCN_c3c4ccccc4cc4ccccc34_CC2_nc_a10deb7f_model_1.cif",
+      "bytes": 219619,
+      "sha256": "1f0c13b58bba94e0a61eea0214456318f0e0b98a5d66efd0a1d924412ebe9ac3"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_CN2CCN_c3c4ccccc4cc4ccccc34_CC2_nc_a10deb7f_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_CN2CCN_c3c4ccccc4cc4ccccc34_CC2_nc_a10deb7f_output.json",
+      "bytes": 3379,
+      "sha256": "3239acce84979be92b42ed21eed51bf033751fcdcbd28530999b65a1b2c277f8"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_CN2CCN_c3c4ccccc4nc4cccnc34_CC2_nc_e85d558a_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_CN2CCN_c3c4ccccc4nc4cccnc34_CC2_nc_e85d558a_model_1.cif",
+      "bytes": 219285,
+      "sha256": "1a30262533b97ad79fed96ad1f544279ef2727d700e0e0a9e2f92bba82c5b175"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_CN2CCN_c3c4ccccc4nc4cccnc34_CC2_nc_e85d558a_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_CN2CCN_c3c4ccccc4nc4cccnc34_CC2_nc_e85d558a_output.json",
+      "bytes": 3382,
+      "sha256": "8080f35d5419bfd8d3ffbc6813ec56b10d148b96f76f2c748be965e6caa8ff9b"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_CN2CCN_c3cccc4ncccc34_CC2_nc1_f7877c69_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_CN2CCN_c3cccc4ncccc34_CC2_nc1_f7877c69_model_1.cif",
+      "bytes": 218920,
+      "sha256": "acd5f06f459df3aea89e14fcb07ac0f61052e136a069e1f971c98d6902cbef59"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_CN2CCN_c3cccc4ncccc34_CC2_nc1_f7877c69_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_CN2CCN_c3cccc4ncccc34_CC2_nc1_f7877c69_output.json",
+      "bytes": 3360,
+      "sha256": "6d3ca03f668ffd472a58a778ff8849b96264f4f58c21b0cb7b9c1411414d7fb4"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_CN2CCN_c3ccnc4cccnc34_CC2_nc1_62067b3a_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_CN2CCN_c3ccnc4cccnc34_CC2_nc1_62067b3a_model_1.cif",
+      "bytes": 218937,
+      "sha256": "adf6526c2bfb0a1d10317011bb529c243e7b6a12cfbe95ccbf5b88ec6767a3f8"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_CN2CCN_c3ccnc4cccnc34_CC2_nc1_62067b3a_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_CN2CCN_c3ccnc4cccnc34_CC2_nc1_62067b3a_output.json",
+      "bytes": 3368,
+      "sha256": "e1bcd53d57f941379536c6158f37535cd2d7f5af71d9c057a3c072289b13e2b9"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_c2cc_NCCCN3CCCOCC3_c3c4c_nH_ccc4nc_04e9c1bc_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_c2cc_NCCCN3CCCOCC3_c3c4c_nH_ccc4nc_04e9c1bc_model_1.cif",
+      "bytes": 219466,
+      "sha256": "1abbd6d806376664c48dfb5937ee02e71579bb4a6b3b9865bbcbcd249e71ad24"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_c2cc_NCCCN3CCCOCC3_c3c4c_nH_ccc4nc_04e9c1bc_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_c2cc_NCCCN3CCCOCC3_c3c4c_nH_ccc4nc_04e9c1bc_output.json",
+      "bytes": 3400,
+      "sha256": "31669e233598d839ff85523286d9d6fe777fbb28490508e0040806a7b7b2f342"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_c2cc_N_C3CCOCC3_C3CCN4CCCCC34_n3nc_3292d382_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_c2cc_N_C3CCOCC3_C3CCN4CCCCC34_n3nc_3292d382_model_1.cif",
+      "bytes": 219615,
+      "sha256": "facef22d7b3728205abe9821f67eb39cce2cfabc1285ef5a8f6e0b2749329ad5"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_c2cc_N_C3CCOCC3_C3CCN4CCCCC34_n3nc_3292d382_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_c2cc_N_C3CCOCC3_C3CCN4CCCCC34_n3nc_3292d382_output.json",
+      "bytes": 3399,
+      "sha256": "15137cb2c445724e2917107a15d84d24b01671405581d188fdc08d8886b3cad9"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_c2cnc_c3c4ccccc4c_NCCCN4CCCOCC4_c4_12c2696d_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_c2cnc_c3c4ccccc4c_NCCCN4CCCOCC4_c4_12c2696d_model_1.cif",
+      "bytes": 220033,
+      "sha256": "f0a2dc5461f55682cd28bd9bf9b909c4923c6ee63523dbd0a4862f176dfeb5da"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_c2cnc_c3c4ccccc4c_NCCCN4CCCOCC4_c4_12c2696d_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_c2cnc_c3c4ccccc4c_NCCCN4CCCOCC4_c4_12c2696d_output.json",
+      "bytes": 3420,
+      "sha256": "fb2a18cd789876c608d89aa89fedcdeefaf50f23f56be203ddba887690d5e44b"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_c2cnc_c3ccc_NCCCN4CCCOCC4_c4ccccc3_1a7a9adf_model_1.cif",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_c2cnc_c3ccc_NCCCN4CCCOCC4_c4ccccc3_1a7a9adf_model_1.cif",
+      "bytes": 219596,
+      "sha256": "4cdb8e54ede21dd01be58d6f9637ad161b6c80e0ce6d3c3fb07ed8a117c3ca2e"
+    },
+    {
+      "path": "data/ranking_followup/boltz2/target_1_c1ccc_c2cnc_c3ccc_NCCCN4CCCOCC4_c4ccccc3_1a7a9adf_output.json",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/boltz2/target_1_c1ccc_c2cnc_c3ccc_NCCCN4CCCOCC4_c4ccccc3_1a7a9adf_output.json",
+      "bytes": 3387,
+      "sha256": "0098f2f4e54769189c7408cb4465708b798e6fdfa64eb7f2314c26a8013d8e8f"
+    },
+    {
+      "path": "data/ranking_followup/candidates.csv",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/candidates.csv",
+      "bytes": 12041,
+      "sha256": "1dfe699ad2b51c27412f14d5c2ea4726078d6e9aa3b07a7a89e3147bb821648a"
+    },
+    {
+      "path": "data/ranking_followup/farmaco.db",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/farmaco.db",
+      "bytes": 1769472,
+      "sha256": "3add16f18915a0acf111a635fa5129b2a38a7aafb572bdc1c67abac6a3087f41"
+    },
+    {
+      "path": "data/ranking_followup/msa_search/81093cd1d135be4a2ee78954237da0285342a0771d71e39ee2519326cc8d724f-0c5ef456631e313dcd5098fe63e7ea0eee0530688e873c0466778cc74802f2c5.a3m",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/msa_search/81093cd1d135be4a2ee78954237da0285342a0771d71e39ee2519326cc8d724f-0c5ef456631e313dcd5098fe63e7ea0eee0530688e873c0466778cc74802f2c5.a3m",
+      "bytes": 78557,
+      "sha256": "0c5ef456631e313dcd5098fe63e7ea0eee0530688e873c0466778cc74802f2c5"
+    },
+    {
+      "path": "data/ranking_followup/rank_build.py",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/rank_build.py",
+      "bytes": 7088,
+      "sha256": "7674fa9e19df886e5215ecbd74b3f8ef18fcee1d39709be7862a1c0f937a8f9f"
+    },
+    {
+      "path": "data/ranking_followup/target.fasta",
+      "source_path": "/home/mueller/source/elagente-demo/local-dir/d3f6defa049605cd4d10340bf362b2df/1a33a901738ef0d86fd04059d1b80121/e4eb3603852eeed1f1b18722d6a59497/target.fasta",
+      "bytes": 382,
+      "sha256": "57f492a30fa092e4436f585527961cde9d78fbf83c99a94f1f2c88c4a86ac803"
     }
   ],
   "retrieved_on": "2026-10-13",

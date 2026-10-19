@@ -1,0 +1,560 @@
+[
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_8dfa6f33323258ebadb3f678ceed4470",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:04.622088Z"
+  },
+  {
+    "tool_name": "data_ingestion_expert",
+    "tool_args": {
+      "message2agent": "Inspect candidates.csv and import deduplicated ligand candidates into Farmaco SQL using supported keys only; include name, smiles, and small meaningful subset provenance/source metrics if supported; report original count, deduplicated unique SMILES counts, source counts, malformed records and real database verification counts, including how to identify these rows. Do not invent schema keys; if no supported provenance metric possible explain. Do not import target from CSV unless explicitly present."
+    },
+    "tool_call_id": "call_d34aef6bd9e05e6b9dc90741d0fdfda8",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:08.451071Z"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "target.fasta",
+      "max_chars": 1000
+    },
+    "tool_call_id": "call_0b7a4f68991f5f259a4e943f45cf0420",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:08.492969Z"
+  },
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_names": [
+        "boltz2_predict",
+        "admet_ai_predict",
+        "structural_alerts_screen",
+        "rdkit_descriptors_calculate",
+        "plip_analyze_complex"
+      ]
+    },
+    "tool_call_id": "call_56df54c4157455b2921d70b1e746e8c6",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:08.534821Z"
+  },
+  {
+    "tool_name": "db_describe_schema",
+    "tool_args": {},
+    "tool_call_id": "call_aebb2132c5d25111bb474751be94ca99",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:08.575950Z"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_bd2a2318b1db5755b051cabd6b789d2b",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:09.900182Z"
+  },
+  {
+    "tool_name": "inspect_csv",
+    "tool_args": {
+      "path": "candidates.csv"
+    },
+    "tool_call_id": "call_176a8065fbdc5f41975c46a22000c3ed",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:10.766190Z"
+  },
+  {
+    "tool_name": "db_import_csv",
+    "tool_args": {
+      "path": "candidates.csv",
+      "column_mapping": "{\"ligand:name\":\"name\",\"ligand:smiles\":\"smiles\",\"metric:string:origin\":\"origin\",\"metric:string:parent_name\":\"parent_name\",\"metric:string:vendor_id\":\"vendor_id\"}"
+    },
+    "tool_call_id": "call_644fdfbd245e541bb4702a0dadf3cf64",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:17.381477Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name IN ('ligands','metrics','subsets','subset_members','subset_ligands') LIMIT 10"
+    },
+    "tool_call_id": "call_cd6168718a5d59b0809f88d0efabaf00",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:21.701859Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT table_schema, table_name, column_name, data_type FROM information_schema.columns WHERE table_name IN ('ligands','ligand','metrics','metric','subsets','subset_ligands') ORDER BY table_schema, table_name, ordinal_position LIMIT 80"
+    },
+    "tool_call_id": "call_66ebe9e4c3cc5ca9b60b2fb9f2433578",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:23.538261Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' LIMIT 40"
+    },
+    "tool_call_id": "call_8183f765f592529d88f1a43d94f47fab",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:25.488345Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT COUNT(*) AS subset_rows, COUNT(DISTINCT l.id) AS distinct_ligand_ids, COUNT(DISTINCT l.smiles) AS distinct_smiles, COUNT(DISTINCT l.name) AS distinct_names, SUM(CASE WHEN TRIM(l.smiles) = '' THEN 1 ELSE 0 END) AS empty_smiles, SUM(CASE WHEN l.name IS NULL OR TRIM(l.name) = '' THEN 1 ELSE 0 END) AS empty_names FROM subset AS s JOIN ligandsubsetmember AS sm ON sm.subset_id = s.id JOIN ligand AS l ON l.id = sm.ligand_id WHERE s.subset_uid = 'sub_7e02d748' LIMIT 1"
+    },
+    "tool_call_id": "call_a072d0f19f2e5714b731dfa5f4a8136d",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:30.396900Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT COALESCE(m.value_str,'[missing]') AS origin, COUNT(*) AS candidate_rows, COUNT(DISTINCT l.smiles) AS unique_smiles FROM subset AS s JOIN ligandsubsetmember AS sm ON sm.subset_id=s.id JOIN ligand AS l ON l.id=sm.ligand_id LEFT JOIN metric AS m ON m.ligand_id=l.id AND m.metric_name='origin' WHERE s.subset_uid='sub_7e02d748' GROUP BY COALESCE(m.value_str,'[missing]') ORDER BY candidate_rows DESC LIMIT 20"
+    },
+    "tool_call_id": "call_3d2ef510e4785b1b945815754d55d344",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:30.522031Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT m.metric_name, COUNT(*) AS metric_rows, COUNT(DISTINCT m.ligand_id) AS ligands_with_metric FROM subset AS s JOIN ligandsubsetmember AS sm ON sm.subset_id=s.id JOIN metric AS m ON m.ligand_id=sm.ligand_id WHERE s.subset_uid='sub_7e02d748' AND m.metric_name IN ('origin','parent_name','vendor_id') GROUP BY m.metric_name ORDER BY m.metric_name LIMIT 10"
+    },
+    "tool_call_id": "call_2d2b1622912a5dfa8711806b6ae2d9f9",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:30.559617Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT l.smiles, COUNT(*) AS repeat_count, GROUP_CONCAT(l.name, ', ') AS names FROM subset AS s JOIN ligandsubsetmember AS sm ON sm.subset_id=s.id JOIN ligand AS l ON l.id=sm.ligand_id WHERE s.subset_uid='sub_7e02d748' GROUP BY l.smiles HAVING COUNT(*) > 1 ORDER BY repeat_count DESC LIMIT 10"
+    },
+    "tool_call_id": "call_8dd459bebea755a9b96736df9d3d5d9d",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:30.598129Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT COUNT(*) AS total_db_ligands, (SELECT COUNT(*) FROM target) AS total_db_targets FROM ligand LIMIT 1"
+    },
+    "tool_call_id": "call_4a373d4ba8c95ef09ed1bd8314b96b0e",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:36.642533Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT SUM(CASE WHEN l.smiles IS NULL OR TRIM(l.smiles)='' THEN 1 ELSE 0 END) AS blank_smiles, SUM(CASE WHEN l.name IS NULL OR TRIM(l.name)='' THEN 1 ELSE 0 END) AS blank_names, SUM(CASE WHEN l.smiles != TRIM(l.smiles) OR INSTR(l.smiles,' ') > 0 OR INSTR(l.smiles, CHAR(9)) > 0 OR INSTR(l.smiles, CHAR(10)) > 0 THEN 1 ELSE 0 END) AS whitespace_smiles, SUM(CASE WHEN m.value_str IS NULL OR TRIM(m.value_str)='' THEN 1 ELSE 0 END) AS missing_origin FROM subset AS s JOIN ligandsubsetmember AS sm ON sm.subset_id=s.id JOIN ligand AS l ON l.id=sm.ligand_id LEFT JOIN metric AS m ON m.ligand_id=l.id AND m.metric_name='origin' WHERE s.subset_uid='sub_7e02d748' LIMIT 1"
+    },
+    "tool_call_id": "call_e1a5191be804583bbf9f67d8e868d3f2",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:36.753616Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT l.id AS ligand_id, l.name, l.smiles, m.value_str AS origin FROM subset AS s JOIN ligandsubsetmember AS sm ON sm.subset_id=s.id JOIN ligand AS l ON l.id=sm.ligand_id LEFT JOIN metric AS m ON m.ligand_id=l.id AND m.metric_name='origin' WHERE s.subset_uid='sub_7e02d748' ORDER BY sm.position LIMIT 5"
+    },
+    "tool_call_id": "call_5f15d6b0eece598aabb067fbe6cf4fc3",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:36.801830Z"
+  },
+  {
+    "tool_name": "db_get_or_create_target",
+    "tool_args": {
+      "targets": [
+        {
+          "name": "KpThiL experimental dimer (Klebsiella pneumoniae)",
+          "fasta": ">KpThiL_coordinate_supported_construct_residues_1_323\nMACGEFSLIARYFDRVKSARLDVETGIGDDCALLHIPEKKTLAISTDTLVAGNHFLPDIDPADLAYKALA\nVNLSDLAAMGAEPAWLTLALTLPEVDEVWLEAFSDSLFVQLDYYDMQLIGGDTTRGPLSMTLGIHGFVPP\nGRAMKRAGAKPGDWIYVTGTPGDSAAGLAVLQNRLTVDEPSDADYLLARHLRPMPRVLQGQALRDLATSA\nIDLSDGLISDLGHILKASGCGARIDLDAMPYSDAMLRQVDSEQALRWALAGGEDYELCFTVPELNRGALD\nVALGHLGARFTCIGQIAPESEGLQFIRDGKPVALDLKGYDHFA"
+        }
+      ]
+    },
+    "tool_call_id": "call_53d6199efdaa53f2b6658ea26ddc0409",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:44.646380Z"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "structural_alerts_screen",
+      "subset_id": "sub_7e02d748",
+      "task_description": "Screen all 105 input candidates for PAINS and broader structural alerts, report per ligand."
+    },
+    "tool_call_id": "call_3ad10e0c21385a04a8fcb5f94cf40f6a",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:44.683095Z"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "rdkit_descriptors_calculate",
+      "subset_id": "sub_7e02d748",
+      "task_description": "Compute druglike properties and validity for all 105 molecules: MW cLogP TPSA HBD HBA rotatable bonds."
+    },
+    "tool_call_id": "call_4398688a0fe350ed916fff4b76d49f33",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:44.720589Z"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "admet_ai_predict",
+      "subset_id": "sub_7e02d748",
+      "task_description": "Predict ADMET for all 105 candidates, prioritizing aqueous solubility, permeability, CYP inhibition/metabolic stability and toxicity incl hERG, Ames and DILI. Save relevant metrics."
+    },
+    "tool_call_id": "call_7918dec6508d5ef39088fe467288d0e8",
+    "node_id": null,
+    "created_at": "2026-10-19T09:30:44.762393Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "from collections import Counter,defaultdict\np='KpThiL_refine_011.pdb'; c=Counter(); het=Counter(); residues=defaultdict(set); first=[]\nfor l in open(p):\n if l.startswith(('ATOM  ','HETATM')):\n  c[(l[:6].strip(),l[21])]+=1; residues[l[21]].add((l[17:20].strip(),l[22:27].strip()))\n  if l.startswith('HETATM'):het[(l[17:20].strip(),l[21])]+=1\n elif l.startswith(('HEADER','TITLE','REMARK   2','SEQRES')) and len(first)<8:first.append(l.rstrip())\nprint('chains',c,'hetero',het,'residues',[(k,len(v)) for k,v in residues.items()]);print('\\n'.join(first))"
+    },
+    "tool_call_id": "call_857dca011b3b5c94a9b274adc1413310",
+    "node_id": null,
+    "created_at": "2026-10-19T09:33:34.050033Z"
+  },
+  {
+    "tool_name": "db_import_structure_from_file",
+    "tool_args": {
+      "path": "KpThiL_refine_011.pdb",
+      "target_id": 1,
+      "kind": "protein_ligand_complex",
+      "format": "pdb"
+    },
+    "tool_call_id": "call_b71f759b205b5d5e8ec654ec1a49c5f2",
+    "node_id": null,
+    "created_at": "2026-10-19T09:33:42.556933Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT r.id, json_extract(r.data,'$.prediction') AS prediction FROM result r WHERE r.run_id=4 AND r.ligand_id=1 LIMIT 1"
+    },
+    "tool_call_id": "call_912c64165c675dcb8b25693ce5a3c344",
+    "node_id": null,
+    "created_at": "2026-10-19T09:33:42.594178Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT metric_name, count(*) AS n, min(value_float) AS min_value, max(value_float) AS max_value FROM metric WHERE run_id IN (2,3,4) GROUP BY metric_name ORDER BY metric_name LIMIT 55"
+    },
+    "tool_call_id": "call_e42c5ea959045546aeda2e9d18af187a",
+    "node_id": null,
+    "created_at": "2026-10-19T09:33:42.627560Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT l.id, l.name, l.smiles, mo.value_str AS origin, mv.value_str AS vendor_id FROM ligand l LEFT JOIN metric mo ON mo.ligand_id=l.id AND mo.metric_name='origin' LEFT JOIN metric mv ON mv.ligand_id=l.id AND mv.metric_name='vendor_id' WHERE l.id IN (1,50,51,60,61,105) LIMIT 6"
+    },
+    "tool_call_id": "call_2d932c16c3f75f26813c137c5d6fa070",
+    "node_id": null,
+    "created_at": "2026-10-19T09:33:42.661426Z"
+  },
+  {
+    "tool_name": "db_select_subset_by_description",
+    "tool_args": {
+      "subject_kind": "protein_ligand",
+      "subset_description": "Pair target id 1 (KpThiL experimental dimer) with all 105 ligands from ligand subset sub_7e02d748, each exactly once."
+    },
+    "tool_call_id": "call_afecbe74f15f5ccc8b700e5439ea3ee0",
+    "node_id": null,
+    "created_at": "2026-10-19T09:33:46.495017Z"
+  },
+  {
+    "tool_name": "db_run_workflow",
+    "tool_args": {
+      "tool_name": "boltz2_predict",
+      "subset_id": "sub_8ddc37d3",
+      "task_description": "Run Boltz-2 cofold complex and affinity predictions on all 105 candidate KpThiL ligands, save model confidence and affinity outputs and structure pose for pocket evaluation; do not treat affinity as measured experimental IC50. Use supplied target sequence. Preserve outputs for downstream geometry and pocket evaluation.",
+      "workflow_context": "Target 1 is an unpublished experimental dimer PDB with TPS at (-22.689,-6.431,10.576) in chain A, partner chain B residues ASP122 THR123 THR124. Target FASTA contains a single 323-aa chain; model may not encode dimer, so report as monomer-only if applicable."
+    },
+    "tool_call_id": "call_ab57739966d752f48c3d34a36e4a16f8",
+    "node_id": null,
+    "created_at": "2026-10-19T09:33:54.276657Z"
+  },
+  {
+    "tool_name": "describe_workflow_tool",
+    "tool_args": {
+      "tool_names": [
+        "posebusters_bust_structure"
+      ]
+    },
+    "tool_call_id": "call_a973db32521e5a5fbe5fb8632d5134f3",
+    "node_id": null,
+    "created_at": "2026-10-19T09:56:39.340067Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT s.id,s.ligand_id,s.kind,s.path,a.type,a.path AS artifact_path FROM structure s LEFT JOIN artifact a ON a.result_id=s.result_id WHERE s.id IN (2,3,51,106) LIMIT 8"
+    },
+    "tool_call_id": "call_bc7d3a9d36cf5443a653854921171e80",
+    "node_id": null,
+    "created_at": "2026-10-19T09:56:39.959886Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT l.id,l.name, m.value_float AS predicted_pic50, bp.value_float AS binder_probability, cf.value_float AS confidence FROM ligand l JOIN metric m ON m.ligand_id=l.id AND m.run_id=5 AND m.metric_name='predicted_pic50' LEFT JOIN metric bp ON bp.ligand_id=l.id AND bp.run_id=5 AND bp.metric_name='binding_probability' LEFT JOIN metric cf ON cf.ligand_id=l.id AND cf.run_id=5 AND cf.metric_name='confidence' WHERE l.id BETWEEN 1 AND 105 ORDER BY m.value_float DESC LIMIT 15"
+    },
+    "tool_call_id": "call_80e99a29a30a54938f750cbc0f9b64e5",
+    "node_id": null,
+    "created_at": "2026-10-19T09:56:40.400616Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT r.id,r.ligand_id,json_extract(r.data,'$.structure_paths') AS structure_paths FROM result r WHERE r.run_id=5 AND r.ligand_id IN (1,51,61) LIMIT 3"
+    },
+    "tool_call_id": "call_3faebf3dd3125c54b67a7026a5e3b756",
+    "node_id": null,
+    "created_at": "2026-10-19T09:56:40.842541Z"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {
+      "path": "boltz2"
+    },
+    "tool_call_id": "call_c0589677e02b561ab8ee2fe95c3b4b23",
+    "node_id": null,
+    "created_at": "2026-10-19T09:56:43.760167Z"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "boltz2/target_1_CC1_C_SC_N_1CC2_CN_C_N_C2N_C_CCO_3154580a_output.json",
+      "max_chars": 3500
+    },
+    "tool_call_id": "call_bdca1df80a6a5addaa3e781517afd48f",
+    "node_id": null,
+    "created_at": "2026-10-19T09:57:05.859789Z"
+  },
+  {
+    "tool_name": "read_file_content",
+    "tool_args": {
+      "file_path_str": "boltz2/target_1_CC1_C_SC_N_1CC2_CN_C_N_C2N_C_CCO_3154580a_model_1.cif",
+      "max_chars": 4300
+    },
+    "tool_call_id": "call_dba5382d3dd955b1b2e9c4a4a5f621ca",
+    "node_id": null,
+    "created_at": "2026-10-19T09:57:06.284615Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT count(*) AS total, sum(CASE WHEN value_bool=0 THEN 1 ELSE 0 END) AS failed FROM metric WHERE run_id=3 AND metric_name='structural_alert_pass' LIMIT 1"
+    },
+    "tool_call_id": "call_52ed09e641b3535781e8ffcc8857889d",
+    "node_id": null,
+    "created_at": "2026-10-19T09:57:06.716990Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import os,importlib.util\nprint('cwd',os.getcwd(),'biopython',importlib.util.find_spec('Bio') is not None,'gemmi',importlib.util.find_spec('gemmi') is not None,'rdkit',importlib.util.find_spec('rdkit') is not None)\nprint('root_files',os.listdir('.')[:12]);print('db_env_keys',[x for x in os.environ if 'DATABASE' in x or 'FARMACO' in x or 'SQL' in x]);print('localdb',[x for x in os.listdir('.') if x.endswith(('.db','.sqlite'))])"
+    },
+    "tool_call_id": "call_c46c494f0dd75ddda2c1f53bd22d4096",
+    "node_id": null,
+    "created_at": "2026-10-19T09:57:15.726284Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob\np=glob.glob('boltz2/*model_1.cif')[0];print(p);f=open(p);print(''.join([next(f) for _ in range(70)]))"
+    },
+    "tool_call_id": "call_521cd08244fa55878e3a779d224c6e8e",
+    "node_id": null,
+    "created_at": "2026-10-19T09:58:23.768938Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import glob\np=glob.glob('boltz2/*model_1.cif')[0];a=open(p).readlines(); idx=next(i for i,l in enumerate(a) if l.startswith('_atom_site.'));print(''.join(a[idx:idx+32]));import sqlite3\nc=sqlite3.connect('file:farmaco.db?mode=ro',uri=True);print(c.execute('select count(*) from ligand').fetchone());print(c.execute('select id,tool from run').fetchall())"
+    },
+    "tool_call_id": "call_1e7418347661525587d130790c652535",
+    "node_id": null,
+    "created_at": "2026-10-19T09:59:32.143775Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import numpy as np, sqlite3,json,glob,os\nfrom scipy.spatial import cKDTree\nc=sqlite3.connect('file:farmaco.db?mode=ro',uri=True);c.row_factory=sqlite3.Row\nref_ca={}; refprot=[]; tps=[]\nfor line in open('KpThiL_refine_011.pdb'):\n if not line.startswith(('ATOM  ','HETATM')) or line[76:78].strip().upper() in ('H','D'):continue\n try: v=np.array([float(line[i:i+8]) for i in (30,38,46)]); n=int(line[22:26]); ch=line[21]; atom=line[12:16].strip();res=line[17:20].strip()\n except:continue\n if line.startswith('ATOM') and ch=='A' and atom=='CA':ref_ca[n]=v\n if line.startswith('ATOM') and ch in ('A','B'):refprot.append((ch,n,res,v))\n if res=='TPS' and ch=='A':tps.append(v)\nprint('ref CA',len(ref_ca),'TPS',len(tps),'TPS centroid',np.mean(tps,axis=0))\nr=dict(c.execute('select ligand_id,path from structure where source_run_id=5').fetchall());p=r[72];atoms=[];on=False\nfor line in open(p):\n if line.startswith('_atom_site.group_PDB'):on=True\n if on and line.startswith(('ATOM ','HETATM ')):\n  x=line.split();atoms.append((x[0],x[2],x[3],x[5],x[6],x[9],np.array(list(map(float,x[10:13])))))\n elif on and line.startswith('#') and atoms:break\nprint('model atom count',len(atoms),'group chains',[(x, sum(a[5]==x for a in atoms)) for x in set(a[5] for a in atoms)],'example ligand',atoms[-5:]);print('ref nums',min(ref_ca),max(ref_ca))"
+    },
+    "tool_call_id": "call_401969c3449b5364ab8c380ba6abcdc7",
+    "node_id": null,
+    "created_at": "2026-10-19T10:00:42.109862Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import sqlite3\nc=sqlite3.connect('file:farmaco.db?mode=ro',uri=True)\nprint('count',c.execute('select count(*) from structure').fetchone())\nprint('sample',c.execute('select ligand_id,path from structure where source_run_id=5 and ligand_id=72').fetchone())"
+    },
+    "tool_call_id": "call_cf1baeeb42b55d49ac3c4a07a858a9d9",
+    "node_id": null,
+    "created_at": "2026-10-19T10:01:38.486447Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import os,json,csv,sqlite3,collections,numpy as np\nfrom scipy.spatial import cKDTree\nfrom rdkit import Chem,DataStructs\nfrom rdkit.Chem import AllChem\nc=sqlite3.connect('file:farmaco.db?mode=ro',uri=True);c.row_factory=sqlite3.Row\nrefca={};refprot=[];tps=[]\nfor line in open('KpThiL_refine_011.pdb'):\n if line[:6].strip() not in ('ATOM','HETATM') or line[76:78].strip() in ('H','D'):continue\n try: xyz=np.array([float(line[i:i+8]) for i in (30,38,46)]); num=int(line[22:26]);chain=line[21];res=line[17:20].strip()\n except ValueError:continue\n if line.startswith('ATOM') and chain=='A' and line[12:16].strip()=='CA':refca[num]=xyz\n if line.startswith('ATOM') and chain in ('A','B'):refprot.append((chain,num,res,xyz))\n if res=='TPS' and chain=='A':tps.append(xyz)\nrefxyz=np.array([x[3] for x in refprot]);tree=cKDTree(refxyz);tc=np.mean(tps,axis=0);tps_tree=cKDTree(tps)\npaths={x['ligand_id']:x['path'] for x in c.execute('SELECT ligand_id,path FROM structure WHERE source_run_id=5')}\nmet=collections.defaultdict(dict)\nfor x in c.execute('SELECT ligand_id,metric_name,value_float,value_str,value_bool FROM metric WHERE ligand_id IS NOT NULL AND (run_id IN (1,2,3,4,5))'):\n met[x['ligand_id']][x['metric_name']]=x['value_float'] if x['value_float'] is not None else x['value_str'] if x['value_str'] is not None else x['value_bool']\nadm={x['ligand_id']:json.loads(x['data'])['prediction'] for x in c.execute('SELECT ligand_id,data FROM result WHERE run_id=4')}\nligs=list(c.execute('SELECT id,name,smiles FROM ligand ORDER BY id'))\ncanon=collections.defaultdict(list); fingerprints={};bad=[]\nfor l in ligs:\n m=Chem.MolFromSmiles(l['smiles']);bad.extend([l['id']] if m is None else [])\n if m is not None:canon[Chem.MolToSmiles(m,isomericSmiles=True)].append(l['id']);fingerprints[l['id']]=AllChem.GetMorganGenerator(radius=2,fpSize=2048).GetFingerprint(m)\ndef parse_cif(path):\n ca={};lp=[];pp=[];started=False\n for ln in open(path):\n  if ln.startswith('_atom_site.group_PDB'):started=True\n  if started and ln.startswith(('ATOM ','HETATM ')):\n   a=ln.split()\n   if a[2] in ('H','D'):continue\n   p=np.array([float(v) for v in a[10:13]])\n   if a[0]=='ATOM':\n    pp.append(p)\n    if a[3]=='CA':ca[int(a[6])]=p\n   elif a[0]=='HETATM':lp.append(p)\n  elif started and ln.startswith('#') and lp:break\n return ca,np.array(lp),np.array(pp)\nrows=[]\nfor l in ligs:\n i=l['id'];m=met[i];a=adm[i];ca,lig,prot=parse_cif(paths[i]);common=sorted(set(ca)&set(refca));p=np.array([ca[n] for n in common]);q=np.array([refca[n] for n in common]);p0=p.mean(0);q0=q.mean(0);u,s,vt=np.linalg.svd((p-p0).T@(q-q0));d=np.linalg.det(u@vt);rot=u@np.diag([1,1,d])@vt;matched=(p-p0)@rot+q0;rmsd=float(np.sqrt(np.mean(np.sum((matched-q)**2,axis=1))))\n aligned=(lig-p0)@rot+q0;cent=float(np.linalg.norm(aligned.mean(0)-tc));overlap=float(np.mean(tps_tree.query(aligned)[0]<=5));within=float(np.mean(np.linalg.norm(aligned-tc,axis=1)<=10));dist,ind=tree.query(aligned);clash=int(np.sum(dist<2));md=cKDTree(prot).query(lig)[0];model_clashes=int(np.sum(md<2));contacts=collections.defaultdict(set)\n for pt in aligned:\n  for ix in tree.query_ball_point(pt,4.2):\n   ch,n,res,_=refprot[ix];contacts[ch].add(f'{res}{n}')\n risk=sum(float(a.get(x,0))>=0.5 for x in ('hERG','AMES','DILI','CYP1A2_Veith','CYP2C19_Veith','CYP2C9_Veith','CYP2D6_Veith','CYP3A4_Veith'))\n nalert=sum(float(v or 0) for k,v in m.items() if k.startswith('structural_alert_') and k.endswith('_count') and not k.startswith('structural_alert_pains_'))\n pic=float(m['predicted_pic50']);sol=float(a['Solubility_AqSolDB']);caco=float(a['Caco2_Wang']);pocket=cent<9 and overlap>=0.30 and len(contacts['A'])>=2\n # hard de-prioritize offsite poses; reward purchasability but not above convincing pocket fit\n score=2.2*max(0,min(pic-4,2.8))+1.2*float(m['binding_probability'])+0.9*float(m['ligand_iptm'])+2.3*pocket+0.5*overlap-0.25*cent/10-0.5*min(clash,5)-0.9*(not pocket)-0.45*max(0,-sol-4)-0.3*max(0,-caco-5.5)-0.35*risk-0.20*min(nalert,4)+0.8*(m.get('origin')=='enamine_catalogue')\n rows.append(dict(ligand_id=i,name=l['name'],smiles=l['smiles'],origin=m.get('origin'),vendor_id=m.get('vendor_id',''),parent_name=m.get('parent_name',''),boltz_pic50=round(pic,3),boltz_estimated_ic50_uM=round(10**(6-pic),3),boltz_binder_probability=round(m['binding_probability'],3),boltz_confidence=round(m['confidence'],3),boltz_ligand_iptm=round(m['ligand_iptm'],3),receptor_ca_rmsd_A=round(rmsd,2),tps_centroid_distance_A=round(cent,2),tps_atom_overlap_fraction=round(overlap,3),fraction_within_10A_of_tps_centroid=round(within,3),pocket_fit=pocket,chainA_contacts=';'.join(sorted(contacts['A'])),chainB_contacts=';'.join(sorted(contacts['B'])),clash_atoms_experimental_dimer=clash,clash_atoms_predicted_monomer=model_clashes,MolWt=round(m['MolWt'],1),MolLogP=round(m['MolLogP'],2),TPSA=round(m['TPSA'],1),solubility_logM=round(sol,2),caco2_log_cm_s=round(caco,2),pampa_probability=round(a['PAMPA_NCATS'],3),hepatocyte_clearance_pred=round(a['Clearance_Hepatocyte_AZ'],2),microsome_clearance_pred=round(a['Clearance_Microsome_AZ'],2),cyp3a4_inhibition_probability=round(a['CYP3A4_Veith'],3),max_CYP_inhibition_probability=round(max(a[x] for x in ('CYP1A2_Veith','CYP2C19_Veith','CYP2C9_Veith','CYP2D6_Veith','CYP3A4_Veith')),3),hERG_probability=round(a['hERG'],3),AMES_probability=round(a['AMES'],3),DILI_probability=round(a['DILI'],3),PAINS_count=sum(int(m.get('structural_alert_'+x+'_count',0)) for x in ('pains_a','pains_b','pains_c')),nonPAINS_alert_count=int(nalert),risk_count=risk,priority_score=round(score,3),structure_path=paths[i]))\nrows.sort(key=lambda x:x['priority_score'],reverse=True)\nfor ix,x in enumerate(rows):\n x['rank']=ix+1;x['nearest_prior_tanimoto']=round(max([DataStructs.TanimotoSimilarity(fingerprints[x['ligand_id']],fingerprints[y['ligand_id']]) for y in rows[:ix]] or [0]),2)\n x['action']='catalogue: verify current stock and order' if x['origin']=='enamine_catalogue' else ('generated: synthesis and pose-validation required' if x['origin']=='pocketxmol' else 'route proposed: verify synthesis feasibility and availability')\nwith open('KpThiL_ranked_candidates.csv','w',newline='') as f:\n w=csv.DictWriter(f,fieldnames=['rank']+[k for k in rows[0] if k!='rank']);w.writeheader();w.writerows(rows)\nprint('counts',len(rows),'bad SMILES',bad,'canonical duplicates',[v for v in canon.values() if len(v)>1],'ref_ca',len(refca),'TPS centroid',tc,'pocket passes',sum(x['pocket_fit'] for x in rows),'low clash pocket',sum(x['pocket_fit'] and x['clash_atoms_experimental_dimer']==0 for x in rows));print('rmsd median',np.median([x['receptor_ca_rmsd_A'] for x in rows]));print('TOP 24: rank id name origin pic50 binder cent overlap fit clashes Bcontacts sol caco hERG ames dili alert score');\nfor x in rows[:24]:print(x['rank'],x['ligand_id'],x['name'],x['origin'],x['boltz_pic50'],x['boltz_binder_probability'],x['tps_centroid_distance_A'],x['tps_atom_overlap_fraction'],x['pocket_fit'],x['clash_atoms_experimental_dimer'],x['chainB_contacts'][:65],x['solubility_logM'],x['caco2_log_cm_s'],x['hERG_probability'],x['AMES_probability'],x['DILI_probability'],x['nonPAINS_alert_count'],x['priority_score']);print('output',os.path.abspath('KpThiL_ranked_candidates.csv'))"
+    },
+    "tool_call_id": "call_535c252847e75ceeb5f06b855e057dab",
+    "node_id": null,
+    "created_at": "2026-10-19T10:02:58.069120Z"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_212488d85ec054998f7da23dd470116a",
+    "node_id": null,
+    "created_at": "2026-10-19T10:03:55.709587Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "src='''import sqlite3,json,csv,collections,numpy as np,os\nfrom scipy.spatial import cKDTree\nfrom rdkit import Chem,DataStructs\nfrom rdkit.Chem import AllChem\nc=sqlite3.connect('file:farmaco.db?mode=ro',uri=True);c.row_factory=sqlite3.Row\nrefca={};refprot=[];tps=[]\nfor line in open('KpThiL_refine_011.pdb'):\n if line[:6].strip() not in ('ATOM','HETATM') or line[76:78].strip() in ('H','D'):continue\n try: xyz=np.array([float(line[i:i+8]) for i in (30,38,46)]);num=int(line[22:26]);chain=line[21];res=line[17:20].strip()\n except ValueError:continue\n if line.startswith('ATOM') and chain=='A' and line[12:16].strip()=='CA':refca[num]=xyz\n if line.startswith('ATOM') and chain in ('A','B'):refprot.append((chain,num,res,xyz))\n if res=='TPS' and chain=='A':tps.append(xyz)\ntree=cKDTree([x[3] for x in refprot]);tc=np.mean(tps,axis=0);ttree=cKDTree(tps)\npaths={x['ligand_id']:x['path'] for x in c.execute('SELECT ligand_id,path FROM structure WHERE source_run_id=5')}\nmet=collections.defaultdict(dict)\nfor x in c.execute('SELECT ligand_id,metric_name,value_float,value_str,value_bool FROM metric WHERE ligand_id IS NOT NULL AND run_id IN (1,2,3,4,5)'):\n met[x['ligand_id']][x['metric_name']]=next((x[k] for k in ('value_float','value_str','value_bool') if x[k] is not None),None)\nadm={x['ligand_id']:json.loads(x['data'])['prediction'] for x in c.execute('SELECT ligand_id,data FROM result WHERE run_id=4')}\nligs=list(c.execute('SELECT id,name,smiles FROM ligand ORDER BY id'))\ncanon=collections.defaultdict(list);fps={};bad=[]\nfor l in ligs:\n mol=Chem.MolFromSmiles(l['smiles'])\n if mol is None:bad.append(l['id']);continue\n canon[Chem.MolToSmiles(mol,isomericSmiles=True)].append(l['id'])\n fps[l['id']]=AllChem.GetMorganGenerator(radius=2,fpSize=2048).GetFingerprint(mol)\ndef cif(path):\n ca={};lp=[];pp=[];started=False\n for ln in open(path):\n  if ln.startswith('_atom_site.group_PDB'):started=True\n  if started and ln.startswith(('ATOM ','HETATM ')):\n   a=ln.split()\n   if a[2] in ('H','D'):continue\n   xyz=np.array([float(v) for v in a[10:13]])\n   if a[0]=='ATOM':\n    pp.append(xyz)\n    if a[3]=='CA':ca[int(a[6])]=xyz\n   else:lp.append(xyz)\n  elif started and ln.startswith('#') and lp:break\n return ca,np.array(lp),np.array(pp)\n'''\nopen('rank_build.py','w').write(src)\nprint(len(src),'bytes written')"
+    },
+    "tool_call_id": "call_421740f1445a564daf01e8697259389f",
+    "node_id": null,
+    "created_at": "2026-10-19T10:04:20.721017Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "src='''rows=[]\nfor l in ligs:\n i=l['id'];m=met[i];a=adm[i];ca,lig,prot=cif(paths[i]);common=sorted(set(ca)&set(refca));p=np.array([ca[n] for n in common]);q=np.array([refca[n] for n in common]);p0=p.mean(0);q0=q.mean(0);u,s,vt=np.linalg.svd((p-p0).T@(q-q0));rot=u@np.diag([1,1,np.linalg.det(u@vt)])@vt\n rmsd=float(np.sqrt(np.mean(np.sum(((p-p0)@rot+q0-q)**2,axis=1))))\n aligned=(lig-p0)@rot+q0;cent=float(np.linalg.norm(aligned.mean(0)-tc));overlap=float(np.mean(ttree.query(aligned)[0]<=5));within=float(np.mean(np.linalg.norm(aligned-tc,axis=1)<=10));dist,ind=tree.query(aligned);clash=int(np.sum(dist<2));modelclash=int(np.sum(cKDTree(prot).query(lig)[0]<2));contacts=collections.defaultdict(set)\n for pt in aligned:\n  for ix in tree.query_ball_point(pt,4.2):\n   ch,n,res,_=refprot[ix];contacts[ch].add(f'{res}{n}')\n risk=sum(float(a.get(x,0))>=0.5 for x in ('hERG','AMES','DILI','CYP1A2_Veith','CYP2C19_Veith','CYP2C9_Veith','CYP2D6_Veith','CYP3A4_Veith'))\n alert=sum(float(v or 0) for k,v in m.items() if k.startswith('structural_alert_') and k.endswith('_count') and not k.startswith('structural_alert_pains_'))\n pic=float(m['predicted_pic50']);sol=float(a['Solubility_AqSolDB']);per=float(a['Caco2_Wang']);pocket=cent<9 and overlap>=0.30 and len(contacts['A'])>=2\n score=2.2*max(0,min(pic-4,2.8))+1.2*float(m['binding_probability'])+0.9*float(m['ligand_iptm'])+2.3*pocket+0.5*overlap-0.25*cent/10-0.5*min(clash,5)-0.9*(not pocket)-0.45*max(0,-sol-4)-0.3*max(0,-per-5.5)-0.35*risk-0.2*min(alert,4)+0.8*(m.get('origin')=='enamine_catalogue')\n rows.append(dict(ligand_id=i,name=l['name'],smiles=l['smiles'],origin=m.get('origin'),vendor_id=m.get('vendor_id',''),parent_name=m.get('parent_name',''),boltz_pic50=round(pic,3),boltz_estimated_ic50_uM=round(10**(6-pic),3),boltz_binder_probability=round(m['binding_probability'],3),boltz_confidence=round(m['confidence'],3),boltz_ligand_iptm=round(m['ligand_iptm'],3),receptor_ca_rmsd_A=round(rmsd,2),tps_centroid_distance_A=round(cent,2),tps_atom_overlap_fraction=round(overlap,3),fraction_within_10A_of_tps_centroid=round(within,3),pocket_fit=pocket,chainA_contacts=';'.join(sorted(contacts['A'])),chainB_contacts=';'.join(sorted(contacts['B'])),clash_atoms_experimental_dimer=clash,clash_atoms_predicted_monomer=modelclash,MolWt=round(m['MolWt'],1),MolLogP=round(m['MolLogP'],2),TPSA=round(m['TPSA'],1),solubility_logM=round(sol,2),caco2_log_cm_s=round(per,2),pampa_probability=round(a['PAMPA_NCATS'],3),hepatocyte_clearance_pred=round(a['Clearance_Hepatocyte_AZ'],2),microsome_clearance_pred=round(a['Clearance_Microsome_AZ'],2),cyp3a4_inhibition_probability=round(a['CYP3A4_Veith'],3),max_CYP_inhibition_probability=round(max(a[x] for x in ('CYP1A2_Veith','CYP2C19_Veith','CYP2C9_Veith','CYP2D6_Veith','CYP3A4_Veith')),3),hERG_probability=round(a['hERG'],3),AMES_probability=round(a['AMES'],3),DILI_probability=round(a['DILI'],3),PAINS_count=sum(int(m.get('structural_alert_'+x+'_count',0)) for x in ('pains_a','pains_b','pains_c')),nonPAINS_alert_count=int(alert),risk_count=risk,priority_score=round(score,3),structure_path=paths[i]))\n'''\nwith open('rank_build.py','a') as f:f.write(src)\nprint(len(src),'bytes appended')"
+    },
+    "tool_call_id": "call_c84bd43316b45882a5cac76651a118b4",
+    "node_id": null,
+    "created_at": "2026-10-19T10:05:31.086437Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "src='''rows.sort(key=lambda x:x['priority_score'],reverse=True)\nfor ix,x in enumerate(rows):\n x['rank']=ix+1;x['nearest_prior_tanimoto']=round(max([DataStructs.TanimotoSimilarity(fps[x['ligand_id']],fps[y['ligand_id']]) for y in rows[:ix]] or [0]),2)\n x['action']='catalogue: verify current stock and order' if x['origin']=='enamine_catalogue' else ('generated: synthesis and pose validation required' if x['origin']=='pocketxmol' else 'route proposed: verify synthesis feasibility and availability')\nwith open('KpThiL_ranked_candidates.csv','w',newline='') as f:\n w=csv.DictWriter(f,fieldnames=['rank']+[k for k in rows[0] if k!='rank']);w.writeheader();w.writerows(rows)\nprint('counts',len(rows),'bad',bad,'canondups',[v for v in canon.values() if len(v)>1],'ref_ca',len(refca),'TPS centroid',tc,'pocket passes',sum(x['pocket_fit'] for x in rows),'low clash pocket',sum(x['pocket_fit'] and x['clash_atoms_experimental_dimer']==0 for x in rows),'rmsd median',np.median([x['receptor_ca_rmsd_A'] for x in rows]))\nfor x in rows[:25]:print(x['rank'],x['ligand_id'],x['name'],x['origin'],x['boltz_pic50'],x['boltz_binder_probability'],x['tps_centroid_distance_A'],x['tps_atom_overlap_fraction'],x['pocket_fit'],x['clash_atoms_experimental_dimer'],x['chainB_contacts'][:65],x['solubility_logM'],x['caco2_log_cm_s'],x['hERG_probability'],x['AMES_probability'],x['DILI_probability'],x['nonPAINS_alert_count'],x['priority_score'])\nprint('OUTPUT',os.path.abspath('KpThiL_ranked_candidates.csv'))\n'''\nwith open('rank_build.py','a') as f:f.write(src)\nexec(compile(open('rank_build.py').read(),'rank_build.py','exec'))"
+    },
+    "tool_call_id": "call_3f88c23fda6359b78b2eac483e2e3e45",
+    "node_id": null,
+    "created_at": "2026-10-19T10:06:35.551873Z"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_31821107d51550b9aaa5cfe7967b438c",
+    "node_id": null,
+    "created_at": "2026-10-19T10:07:32.608600Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "print('start',flush=True)\nimport subprocess\nx=subprocess.run(['python','rank_build.py'],capture_output=True,text=True,timeout=120)\nprint('code',x.returncode,'stdout',x.stdout[:4500],'stderr',x.stderr[:1300])"
+    },
+    "tool_call_id": "call_f89ee220eca75572b45f1383daa3844f",
+    "node_id": null,
+    "created_at": "2026-10-19T10:07:55.179314Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "p='rank_build.py';s=open(p).read();s=s.replace('from scipy.spatial import cKDTree','''class cKDTree:\n def __init__(self,points):self.xyz=np.asarray(points)\n def query(self,points):\n  pts=np.atleast_2d(points); dd=np.sqrt(((pts[:,None,:]-self.xyz[None,:,:])**2).sum(axis=2)); idx=dd.argmin(axis=1);return dd[np.arange(len(idx)),idx],idx\n def query_ball_point(self,point,dist):return np.where(((self.xyz-point)**2).sum(axis=1)<=dist*dist)[0]\n''');open(p,'w').write(s)\nimport subprocess\nx=subprocess.run(['python',p],capture_output=True,text=True,timeout=150)\nprint('code',x.returncode,'stdout',x.stdout[:7000],'stderr',x.stderr[:2000])"
+    },
+    "tool_call_id": "call_e1b76fe83de85bdd8f0f204e25636d00",
+    "node_id": null,
+    "created_at": "2026-10-19T10:09:04.448086Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "s=open('rank_build.py').read();print(len(s));print('TAIL',repr(s[-500:]));print('output exists',__import__('os').path.exists('KpThiL_ranked_candidates.csv'))"
+    },
+    "tool_call_id": "call_a81de6cb48df5d61884b9442b1712c43",
+    "node_id": null,
+    "created_at": "2026-10-19T10:10:22.070038Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "src='''rows.sort(key=lambda x:x['priority_score'],reverse=True)\nfor ix,x in enumerate(rows):\n x['rank']=ix+1;x['nearest_prior_tanimoto']=round(max([DataStructs.TanimotoSimilarity(fps[x['ligand_id']],fps[y['ligand_id']]) for y in rows[:ix]] or [0]),2)\n x['action']='catalogue: verify stock and order' if x['origin']=='enamine_catalogue' else ('generated: synthesis and pose validation required' if x['origin']=='pocketxmol' else 'route proposed: verify synthesis and availability')\nwith open('KpThiL_ranked_candidates.csv','w',newline='') as f:\n w=csv.DictWriter(f,fieldnames=['rank']+[k for k in rows[0] if k!='rank']);w.writeheader();w.writerows(rows)\nprint('counts',len(rows),'bad',bad,'canondups',[v for v in canon.values() if len(v)>1],'ref_ca',len(refca),'TPS centroid',tc,'pocket passes',sum(x['pocket_fit'] for x in rows),'low clash pocket',sum(x['pocket_fit'] and x['clash_atoms_experimental_dimer']==0 for x in rows),'rmsd median',np.median([x['receptor_ca_rmsd_A'] for x in rows]))\nfor x in rows[:25]:print(x['rank'],x['ligand_id'],x['name'],x['origin'],x['boltz_pic50'],x['boltz_binder_probability'],x['tps_centroid_distance_A'],x['tps_atom_overlap_fraction'],x['pocket_fit'],x['clash_atoms_experimental_dimer'],x['chainB_contacts'][:65],x['solubility_logM'],x['caco2_log_cm_s'],x['hERG_probability'],x['AMES_probability'],x['DILI_probability'],x['nonPAINS_alert_count'],x['priority_score'])\nprint('OUTPUT',os.path.abspath('KpThiL_ranked_candidates.csv'))\n'''\nwith open('rank_build.py','a') as f:f.write(src)\nprint('appended',len(src),'total',len(open('rank_build.py').read()))"
+    },
+    "tool_call_id": "call_cd7b73f796e75915ac81c3107d14a38a",
+    "node_id": null,
+    "created_at": "2026-10-19T10:11:28.285021Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import subprocess\nx=subprocess.run(['python','rank_build.py'],capture_output=True,text=True,timeout=120)\nprint('code',x.returncode,'stdout',x.stdout[:11000],'stderr',x.stderr[:2500])"
+    },
+    "tool_call_id": "call_0732f64f6c8f51bfa68ded9e05534f78",
+    "node_id": null,
+    "created_at": "2026-10-19T10:12:33.409171Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv\nr=list(csv.DictReader(open('KpThiL_ranked_candidates.csv')))\nfor x in r:\n if x['pocket_fit']=='True':print(x['rank'],x['name'],x['smiles'],x['boltz_pic50'],x['clash_atoms_experimental_dimer'],x['chainA_contacts'][:145],x['chainB_contacts'][:90],x['nonPAINS_alert_count'],x['hERG_probability'],x['AMES_probability'],x['DILI_probability'],x['solubility_logM'])\nprint('source-fit',__import__('collections').Counter(x['origin'] for x in r if x['pocket_fit']=='True'))"
+    },
+    "tool_call_id": "call_fb432dc5bc6d5d1da0bb4320e3e5aa53",
+    "node_id": null,
+    "created_at": "2026-10-19T10:13:46.192313Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv\nr=list(csv.DictReader(open('KpThiL_ranked_candidates.csv')))\nfor x in r:\n if x['pocket_fit']=='True':print(x['name'],'model clashes',x['clash_atoms_predicted_monomer'],'rmsd',x['receptor_ca_rmsd_A'],'tanimoto',x['nearest_prior_tanimoto'])\nprint('model clash distribution',__import__('collections').Counter(x['clash_atoms_predicted_monomer'] for x in r).most_common(8))"
+    },
+    "tool_call_id": "call_d8647c18d40e55e19d0a3eca6495ac69",
+    "node_id": null,
+    "created_at": "2026-10-19T10:14:57.232125Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,os\np='KpThiL_ranked_candidates.csv';r=list(csv.DictReader(open(p)));fields=list(r[0]);fields += ['ranking_tier','known_TPS_reference']\nfor x in r:\n fit=x['pocket_fit']=='True';cl=int(x['clash_atoms_experimental_dimer']);toxic=sum(float(x[k])>=0.8 for k in ('hERG_probability','AMES_probability','DILI_probability'));x['known_TPS_reference']=str(x['name']=='catalogue_003');x['ranking_tier']=('A_pocket_low_clash' if cl<=3 else 'B_pocket_dimer_clash') if fit else 'C_off_TPS_pocket'\n x['priority_score']=str(round(float(x['priority_score'])-1.8*toxic,3))\nr.sort(key=lambda x:({'A_pocket_low_clash':0,'B_pocket_dimer_clash':1,'C_off_TPS_pocket':2}[x['ranking_tier']],-float(x['priority_score'])))\nfor i,x in enumerate(r,1):x['rank']=str(i)\nwith open(p,'w',newline='') as f:w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(r)\nprint('re-ranked',len(r),'size',os.path.getsize(p));print('top 15',[(x['rank'],x['name'],x['ranking_tier'],x['priority_score']) for x in r[:15]])"
+    },
+    "tool_call_id": "call_d280a8868fd05006b66215a0df562f43",
+    "node_id": null,
+    "created_at": "2026-10-19T10:16:10.620603Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT metric_name, SUM(CASE WHEN value_float>0 THEN 1 ELSE 0 END) AS flagged, MAX(value_float) AS max_value FROM metric WHERE run_id=3 AND metric_name IN ('structural_alert_pains_a_count','structural_alert_pains_b_count','structural_alert_pains_c_count','structural_alert_brenk_count','structural_alert_nih_count') GROUP BY metric_name LIMIT 5"
+    },
+    "tool_call_id": "call_10f517ce0f9f54e592f63a23d8eb033b",
+    "node_id": null,
+    "created_at": "2026-10-19T10:17:15.247388Z"
+  },
+  {
+    "tool_name": "db_query_readonly",
+    "tool_args": {
+      "sql": "SELECT l.name,m.value_float AS pains_b FROM metric m JOIN ligand l ON l.id=m.ligand_id WHERE m.run_id=3 AND m.metric_name='structural_alert_pains_b_count' AND m.value_float>0 LIMIT 5"
+    },
+    "tool_call_id": "call_0447cb8bfa84594294bb84c5cba85f89",
+    "node_id": null,
+    "created_at": "2026-10-19T10:17:18.658492Z"
+  },
+  {
+    "tool_name": "repl_tool",
+    "tool_args": {
+      "code": "import csv,collections\nr=list(csv.DictReader(open('KpThiL_ranked_candidates.csv')))\nfor x in r[:10]:print(x['rank'],x['name'],x['boltz_estimated_ic50_uM'],x['boltz_confidence'],x['boltz_ligand_iptm'],x['tps_centroid_distance_A'],x['chainB_contacts'],x['solubility_logM'],x['caco2_log_cm_s'],x['hERG_probability'],x['AMES_probability'],x['DILI_probability'],x['PAINS_count'])\nprint('tier',collections.Counter(x['ranking_tier'] for x in r));print('rank72',next((x['rank'],x['tps_centroid_distance_A'],x['boltz_pic50']) for x in r if x['name']=='prexsyn_003_02'))"
+    },
+    "tool_call_id": "call_98e1e2c1fd295cbd94162651824521e0",
+    "node_id": null,
+    "created_at": "2026-10-19T10:17:29.411116Z"
+  },
+  {
+    "tool_name": "list_workspace_files",
+    "tool_args": {},
+    "tool_call_id": "call_8092e31f68f75a048704b45d9ae6efd3",
+    "node_id": null,
+    "created_at": "2026-10-19T10:18:36.228760Z"
+  }
+]

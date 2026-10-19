@@ -18,3 +18,8 @@ continuation,5,rdkit_descriptors_calculate,"{""metric_names"": [""MolWt"", ""Mol
 continuation,6,posebusters_bust_structure,{},10,10,0,[]
 continuation,7,diffdock_predict,"{""timeout"": 900.0, ""num_poses"": 2}",3,0,3,"[""DiffDockTool requires target.pdb to resolve protein structure.""]"
 continuation,8,prexsyn_search,"{""top"": 5}",10,9,1,"[""('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))""]"
+ranking_followup,1,csv_import,"{""csv"": ""candidates.csv""}",0,0,0,[]
+ranking_followup,2,rdkit_descriptors_calculate,"{""metric_names"": [""MolWt"", ""MolLogP"", ""TPSA"", ""NumHDonors"", ""NumHAcceptors"", ""NumRotatableBonds""]}",105,105,0,[]
+ranking_followup,3,structural_alerts_screen,"{""filters"": [""ALL""], ""include_matches"": true, ""max_matches"": 20}",105,105,0,[]
+ranking_followup,4,admet_ai_predict,"{""timeout"": 120.0, ""metric_names"": [""Solubility"", ""Caco-2"", ""PAMPA"", ""CYP1A2-inhibitor"", ""CYP2C19-inhibitor"", ""CYP2C9-inhibitor"", ""CYP2D6-inhibitor"", ""CYP3A4-inhibitor"", ""Clearance"", ""Half Life"", ""hERG"", ""AMES"", ""DILI""]}",105,105,0,[]
+ranking_followup,5,boltz2_predict,"{""out_dir"": null, ""timeout"": 600.0, ""recycling_steps"": 3, ""sampling_steps"": 50, ""diffusion_samples"": 1, ""step_scale"": 1.638, ""without_potentials"": false, ""concatenate_msas"": false, ""sampling_steps_affinity"": 50, ""diffusion_samples_affinity"": 1, ""affinity_mw_correction"": false}",105,105,0,[]
