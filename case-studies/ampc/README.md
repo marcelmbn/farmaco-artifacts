@@ -24,8 +24,13 @@ The dataset, the receptor, and the reference outcomes are from:
 `input/ampc_beta-lactamase.csv` holds the 1,521 experimentally tested compounds from that campaign
 with their DOCK score, global rank in the 1.7-billion-molecule screen, Tc, selection-strategy label,
 and Ki outcome. The docking receptor derives from PDB 1L2S; the four hit cocrystals are 9C81, 9C6P,
-9C84, and 9DHL. Redistribution terms for the CSV should be confirmed with the original authors
-before public release of this package.
+9C84, and 9DHL. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for retrieval locations and the
+redistribution review: PDB archive coordinates are CC0; the source CSV and retained study-derived
+data still need explicit redistribution terms.
+
+The retrospective [`environment-manifest.json`](environment-manifest.json) records recoverable
+request settings, file hashes, historical build settings and the inspected artifact revision. It explicitly marks missing
+execution metadata; it is not a fully pinned environment.
 
 ## Directory layout
 
@@ -370,9 +375,10 @@ All three are read-only with respect to `data/`.
 - The database records `run.created_at` but no completion timestamps, so per-tool runtimes are only
   available where a tool happened to store `runtime_seconds` in its result JSON. The turn latencies
   in `log/run_index.csv` include agent reasoning and are not clean benchmark timings.
-- No single manifest records model versions, NIM container image ids, service endpoints, code
-  commit, or random seeds. DiffDock, MolMIM, GenMol, PocketXMol, PrexSyn, Boltz-2, and ADMET-AI were
-  all reached as remote services whose versions are not pinned in this package.
+- `environment-manifest.json` records the available evidence, including the Boltz-2 request
+  settings. The exported agent model names are null; execution code commits, immutable service
+  versions, NIM image IDs and RNG seeds remain unrecorded. The inspected artifact revision is
+  identified separately from the unknown execution revision.
 - DiffDock generated 5 poses per ligand in run 5 and 10 in run 8; only rank-1 poses were merged into
   complexes and analysed with PLIP. All poses are retained in `data/sqltools/diffdock_nim/`.
 - PLIP's crystal-structure analysis covers both chains of each cocrystal and is aggregated across
@@ -386,5 +392,6 @@ All three are read-only with respect to `data/`.
   (`data/sqltools/pdb_cache/` holds the raw CIF/ENT downloads, `pdb_structures/` the converted PDB
   files actually used). Re-downloading may not give byte-identical files.
 
-Before public release, confirm the redistribution terms of the source CSV and of the RCSB-derived
-structure files, and add a model/tool/version and code-commit manifest.
+Before public release, resolve the study-derived data redistribution question documented in
+`DATA_SOURCES.md`. Recover missing execution metadata from contemporaneous records if possible;
+otherwise retain the explicit limitations in `environment-manifest.json`.

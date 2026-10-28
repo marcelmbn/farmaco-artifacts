@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "case_study": "AmpC retrospective benchmark",
+  "prepared_on": "2026-10-28",
+  "scope": "Retrospective inventory of evidence in this artifact package; not a complete or pinned execution environment.",
+  "artifact_repository": {
+    "url": "https://github.com/marcelmbn/farmaco-artifacts",
+    "snapshot_commit": "f524884876b62b7b2544c5533322cd2a182253f4",
+    "snapshot_meaning": "Archive revision inspected before adding this manifest. This is not the Fármaco code revision used to execute the experiments."
+  },
+  "executions": {
+    "recorded_database_workflow": {
+      "execution_date": "2026-09-10",
+      "history": "log/history.json",
+      "history_sha256": "d030029974c0d7aa91e1e11cf2a6981c9fe142c9239a277fc040a9c16fdd193f",
+      "turn_count": 10,
+      "agent_model_identifier": null,
+      "model_identifier_evidence": "Every archived turn has model_name=null.",
+      "farmaco_execution_commit": null,
+      "execution_commit_status": "not recorded",
+      "database": "data/farmaco.db",
+      "database_sha256": "c99ea7f820e190ba5cd3a6408dd1f20f88b5e85ba1c0cab949c65f6f3e0ab0b1"
+    },
+    "boltz2_shortlist_completion": {
+      "execution_date": "2026-09-18",
+      "history": "log/boltz2_rerun_history.json",
+      "history_sha256": "f8b2f617de2d06a008b0548deefdfeda7f3f511db9f02db77d0a13883c02d3ff",
+      "turn_count": 1,
+      "agent_model_identifier": null,
+      "model_identifier_evidence": "Every archived turn has model_name=null.",
+      "farmaco_execution_commit": null,
+      "execution_commit_status": "not recorded",
+      "database": "data/boltz2_rerun/farmaco.db",
+      "database_sha256": "b5d440b9efc1a50ca26b2f14a270cbd404a35281b0417ccc4a8e585f40c276df"
+    },
+    "no_database_ablation": {
+      "execution_date": "2026-09-18",
+      "history": "log/nodb/history.json",
+      "history_sha256": "a6b1193994d1c92c8b0def4e9eb853f195876c60351a69fb6fa8a3f6025814a6",
+      "turn_count": 11,
+      "agent_model_identifier": null,
+      "model_identifier_evidence": "Every archived turn has model_name=null.",
+      "farmaco_execution_commit": null,
+      "execution_commit_status": "not recorded"
+    }
+  },
+  "tools": {
+    "database_workflow_identifiers": [
+      "admet_ai_predict",
+      "boltz2_predict",
+      "clean_protein_structure",
+      "csv_import",
+      "diffdock_predict",
+      "download_pdb_structure",
+      "fetch_fasta_from_pdb",
+      "generate_ligand_conformer",
+      "genmol_generate",
+      "merge_protein_ligand_structure",
+      "molecular_shape_feature_compare_ref",
+      "molmim_molecule_sampler",
+      "plip_analyze_complex",
+      "pocketxmol_sample",
+      "posebusters_bust_structure",
+      "prexsyn_search",
+      "rdkit_descriptors_calculate",
+      "structural_alerts_screen",
+      "supplier_lookup"
+    ],
+    "additional_pocket_tools_recorded_in_conversation": [
+      "p2rank_predict",
+      "pocketeer_find_pockets"
+    ],
+    "exact_tool_versions": null,
+    "exact_model_checkpoint_versions": null,
+    "service_endpoints": null,
+    "service_container_image_ids": null,
+    "status": "Exact implementation versions, model checkpoint versions, endpoints and container images are not recorded in the archived execution evidence. Tool names identify capabilities, not immutable software versions."
+  },
+  "random_seeds": {
+    "recorded_rng_seeds": [],
+    "status": "No random-number-generator seed is recorded in the archived request/response JSON, databases or conversation exports. PrexSyn molecular seed identifiers and counts are not RNG seeds."
+  },
+  "boltz2_shortlist_completion": {
+    "tool_identifier": "boltz2_predict",
+    "model_family": "Boltz-2",
+    "service": "NVIDIA NIM (as identified in the archived workflow description)",
+    "exact_service_version": null,
+    "request_settings_shared_by_all_ten_predictions": {
+      "affinity_mw_correction": false,
+      "concatenate_msas": false,
+      "diffusion_samples": 1,
+      "diffusion_samples_affinity": 1,
+      "output_format": "mmcif",
+      "recycling_steps": 3,
+      "sampling_steps": 50,
+      "sampling_steps_affinity": 50,
+      "step_scale": 1.638,
+      "without_potentials": false
+    },
+    "pocket_conditioning": "No pocket constraints occur in the archived payloads.",
+    "database_counts": {
+      "target": 1,
+      "ligand": 10,
+      "run": 1,
+      "result": 10,
+      "metric": 40
+    },
+    "raw_service_responses": [
+      {
+        "path": "data/boltz2_rerun/sqltools/boltz2/1L2S_CC1_CNC_O_c2ccccc2_CCS_O_O_CC1_4d246e2a_output.json",
+        "sha256": "8c2992b27120861683d2aa253b55d68bed0f0cd0d10ec1646961ceb53c21158d"
+      },
+      {
+        "path": "data/boltz2_rerun/sqltools/boltz2/1L2S_CC1_NS_O_O_c2cc_Cl_cs2_CCS_O_O_CC1_5872d966_output.json",
+        "sha256": "e94f488e8e0cb581a4d40c0cfd93c767e42f9dda58e40077d7ebd5d23edd7965"
+      },
+      {
+        "path": "data/boltz2_rerun/sqltools/boltz2/1L2S_COC_O_CCS_O_O_NC_O_c1cccc_Cl_c1_f5a5958d_output.json",
+        "sha256": "31af1c1e9a787bf0c25c9fc7442e2a02338b29214d00d51930e23ca6e75c136a"
+      },
+      {
+        "path": "data/boltz2_rerun/sqltools/boltz2/1L2S_COc1cc2nc_C_sc2cc1NS_O_O_c1cccc_Cl_c1O_827430b6_output.json",
+        "sha256": "a09c8e0e033e8800044901e34bc5f1663f763ec8bf5ffd1033b690f94ff54a9a"
+      },
+      {
+        "path": "data/boltz2_rerun/sqltools/boltz2/1L2S_CS_O_Cc1ccccc1NS_O_O_c1cccc_Cl_c1O_51862336_output.json",
+        "sha256": "a0854440db40cf744c59ccc2f937ce5b93e4723b3279cd43730e0463cc261587"
+      },
+      {
+        "path": "data/boltz2_rerun/sqltools/boltz2/1L2S_C_C_Cl_CS_O_O_NC_O_c1ccccc1_cb91140b_output.json",
+        "sha256": "4aae4b3b7f56fc293d50a87581ef82f212aeabd833cccd02a2a7e6630717bd55"
+      },
+      {
+        "path": "data/boltz2_rerun/sqltools/boltz2/1L2S_Nc1ncc_NC_O_N_Cc2ccccc2_C2CNC_O_C2_c_O_n_0ba45d85_output.json",
+        "sha256": "3d7c16e646fab48e9cfddce60ba134508b733795e7e064b6fbcace5b1b8b6e89"
+      },
+      {
+        "path": "data/boltz2_rerun/sqltools/boltz2/1L2S_O_C1CCOc2cc_C_O_O_cc_c2_C2CCCN3CCCCC_CC3_8811a753_output.json",
+        "sha256": "c02aaf68a103770e6f78454e5603d73dfc510502ae9dd7864b10e1b77113abd0"
+      },
+      {
+        "path": "data/boltz2_rerun/sqltools/boltz2/1L2S_O_C_O_C_H_1CCC_C_H_S_O_O_N_c2cccccc2_C1_646db29c_output.json",
+        "sha256": "4da472a5e8c2ba43f2e16fd33a5c27b922e70c1e9946aa882521fee8770b72f0"
+      },
+      {
+        "path": "data/boltz2_rerun/sqltools/boltz2/1L2S_O_c1ccccc_NS_O_O_C2_CCCNC2_c1_8497cc07_output.json",
+        "sha256": "a91974efba8ca53c7da9c66a7f72a9c261bd98708fce6ab22e0d86d17c3fd322"
+      }
+    ],
+    "shared_msa": {
+      "path": "data/boltz2_rerun/sqltools/msa_search/79d0a63a019c6ceb69a44722298a43f9af181a9b78c60da4aa7a916e7ae8fd47-7ac3f44356a4ba638ae3415430b7a734e92714014d0c4cf14df52b235b3a9747.a3m",
+      "sha256": "7ac3f44356a4ba638ae3415430b7a734e92714014d0c4cf14df52b235b3a9747"
+    },
+    "random_seed": null
+  },
+  "source_data": {
+    "study_doi": "10.1038/s41589-024-01797-w",
+    "study_url": "https://doi.org/10.1038/s41589-024-01797-w",
+    "data_location": "Supplementary Table 1 and source data accompanying the paper; the data-availability statement also links to https://lsd.docking.org/.",
+    "exact_original_csv_download_url": null,
+    "local_csv_path": "input/ampc_beta-lactamase.csv",
+    "csv_sha256": "0e1187daf2110b114ff9170b8faf2b5666702f0c471b369ea5768b6df3353afd",
+    "csv_rows": 1521,
+    "redistribution_licence": "not confirmed",
+    "pdb_ids": [
+      "1L2S",
+      "9C81",
+      "9C6P",
+      "9C84",
+      "9DHL"
+    ],
+    "pdb_archive_licence": "CC0-1.0",
+    "pdb_policy_url": "https://www.rcsb.org/pages/policies",
+    "pdb_policy_checked_on": "2026-10-28",
+    "licensing_notes": "DATA_SOURCES.md"
+  },
+  "verification": {
+    "script": "scripts/reproduce_paper_numbers.py",
+    "script_sha256": "0744bd50ceff2890e63742d973b1a7ff71e707dbea0c06e67f9bebae0cfddf8c",
+    "checked_on": "2026-10-28",
+    "programmed_checks_passed": 165,
+    "regenerated_analysis_csvs_match_archived_bytes": true,
+    "scope": "Offline re-derivation from archived evidence, not re-execution of remote scientific services."
+  },
+  "unresolved": [
+    "Agent model identifier for the recorded workflow, Boltz-2 completion and no-database ablation.",
+    "Fármaco execution code commit for each run.",
+    "Exact remote service/tool/model versions and container images.",
+    "Random seeds: none are preserved in the available evidence.",
+    "Explicit redistribution terms for the study-derived CSV and data retained in the execution records."
+  ],
+  "historical_source_evidence": {
+    "checked_on": "2026-10-28",
+    "status": "Contemporaneous source configuration only; no deployment or run record links these source snapshots to the archived executions.",
+    "snapshots": [
+      {
+        "repository": ".",
+        "commit": "c9c159c392396f7a7c64fa214b8bddda1f88b550",
+        "path": "dockers/Dockerfile.agent",
+        "sha256": "69cd8b30587aff4fbaa8fc34367a9161040c8dd7ebcea7ce0d3082b047dff5dd"
+      },
+      {
+        "repository": ".",
+        "commit": "e6c5f5e75ffa496d73c339903b19a80e7d256299",
+        "path": "dockers/Dockerfile.agent",
+        "sha256": "69cd8b30587aff4fbaa8fc34367a9161040c8dd7ebcea7ce0d3082b047dff5dd"
+      },
+      {
+        "repository": ".",
+        "commit": "e6c5f5e75ffa496d73c339903b19a80e7d256299",
+        "path": "dockers/Dockerfile.prexsyn",
+        "sha256": "6c2989870175ff9cb28bf9c88efd2d98ee24e14c7fd846682df6a4cfcf08d978"
+      },
+      {
+        "repository": ".",
+        "commit": "e6c5f5e75ffa496d73c339903b19a80e7d256299",
+        "path": "dockers/Dockerfile.pocketxmol",
+        "sha256": "f7dffb97143637c9497dcd87cf52c7f8edd4472fc122161f312cb6a5a9e593ba"
+      },
+      {
+        "repository": "ElAgente",
+        "commit": "6398df7c899c1d0363d6fad11f17365f02b29dbc",
+        "path": "pyproject.toml",
+        "sha256": "4cf7a6dbf743aef08fb68eee72b6cf1364f7a6d8416e301bd8ad571c3f3a2489"
+      },
+      {
+        "repository": "ElAgente",
+        "commit": "f2083e317aa65355df4938ec69641a920a67b527",
+        "path": "pyproject.toml",
+        "sha256": "4cf7a6dbf743aef08fb68eee72b6cf1364f7a6d8416e301bd8ad571c3f3a2489"
+      },
+      {
+        "repository": "ElAgente",
+        "commit": "6398df7c899c1d0363d6fad11f17365f02b29dbc",
+        "path": ".env.example",
+        "sha256": "ef00c33d76b81f8cd482ece2f93ba3d8c86bc6e747c8b1e870ae789cc182c1bf"
+      },
+      {
+        "repository": "ElAgente",
+        "commit": "f2083e317aa65355df4938ec69641a920a67b527",
+        "path": ".env.example",
+        "sha256": "ef00c33d76b81f8cd482ece2f93ba3d8c86bc6e747c8b1e870ae789cc182c1bf"
+      },
+      {
+        "repository": "ElAgente/ElAgenteFarmaco",
+        "commit": "c0619f87b69e945046f91931c5e9a820495cf332",
+        "path": "interactive_manager_factory.py",
+        "sha256": "fd966577e0d35203d237290353699eeb2b6f8d80574b17ce6151652c97318363"
+      },
+      {
+        "repository": "ElAgente/ElAgenteFarmaco",
+        "commit": "c787a62a8f75d3f0ac461241675cc420c18192aa",
+        "path": "interactive_manager_factory.py",
+        "sha256": "fd966577e0d35203d237290353699eeb2b6f8d80574b17ce6151652c97318363"
+      },
+      {
+        "repository": "ElAgente/ElAgenteFarmaco",
+        "commit": "c787a62a8f75d3f0ac461241675cc420c18192aa",
+        "path": "no_db_manager_factory.py",
+        "sha256": "c8f083bfe6d1881414ac7fc5faba2747132a75d76e4cf962eca4b59f75c60d13"
+      },
+      {
+        "repository": "ElAgente/ElAgenteFarmaco",
+        "commit": "c787a62a8f75d3f0ac461241675cc420c18192aa",
+        "path": "sqldatabase/sql/tools/boltz2.py",
+        "sha256": "219ee2e784c62ab1ae5a844218cf580a668440817e12f04dec5bf0a66ed95ee7"
+      }
+    ],
+    "submodule_links": [
+      {
+        "elagente_demo_commit": "c9c159c392396f7a7c64fa214b8bddda1f88b550",
+        "ElAgente_commit": "6398df7c899c1d0363d6fad11f17365f02b29dbc",
+        "ElAgenteFarmaco_commit": "c05b0c5375029cea5193be732fdbdfefaa2c784a",
+        "timing_note": "Parent commit was recorded at 2026-09-10T13:41:07Z, after the first archived turn started at 13:28:47Z. It is not proof of the code used for the first turn or subsequent turns."
+      },
+      {
+        "elagente_demo_commit": "e6c5f5e75ffa496d73c339903b19a80e7d256299",
+        "ElAgente_commit": "f2083e317aa65355df4938ec69641a920a67b527",
+        "ElAgenteFarmaco_commit": "c787a62a8f75d3f0ac461241675cc420c18192aa",
+        "timing_note": "Parent commit was recorded at 2026-09-18T02:10:57Z, before the separate Boltz-2 turn at 02:51:21Z. Temporal proximity does not prove deployment."
+      }
+    ],
+    "agent_model_configuration": {
+      "factory_default": "claude-sonnet-4-5-20250929",
+      "environment_override": "MODEL_BUILD_AGENT",
+      "example_environment_value": "gpt-5.5",
+      "gpt_6_sol_default_change_commit": "0d802dd42f1caf11d08656e65ec230557b0fb176",
+      "gpt_6_sol_default_change_date": "2026-10-02",
+      "observed_runtime_model": null,
+      "limitation": "Environment overrides, explicit model arguments and persisted agent graphs prevent the code default from establishing the actual model used."
+    },
+    "declared_versions": {
+      "agent_image_base": "condaforge/miniforge3:26.3.2-3",
+      "rdkit_agent": "2025.09.5",
+      "plip": "3.0.0",
+      "p2rank": "2.5.1",
+      "beem": "v1.0.1",
+      "pocketeer": "0.3.0",
+      "posebusters": "0.6.3",
+      "gemmi": "0.7.5",
+      "biopython": "1.86",
+      "prexsyn_source_commit": "7b1e984",
+      "prexsyn_engine": "0.1.1.dev5",
+      "rdkit_prexsyn": "2025.09.4",
+      "torch_prexsyn": "2.5.1",
+      "torch_pocketxmol": "2.0.0"
+    },
+    "unpinned_source_configuration": {
+      "prexsyn_weights_revision": "main",
+      "pocketxmol_source_ref": "feat/api",
+      "pocketxmol_weights_url": "https://zenodo.org/records/17801271/files/model_weights.tar.gz"
+    },
+    "boltz2_endpoint_in_source": "https://health.api.nvidia.com/v1/biology/mit/boltz2/predict",
+    "runtime_version_status": "Declared pins and endpoint are recovered from source, not from a run-time environment dump. Exact executed binaries, images and checkpoint hashes remain unverified."
+  }
+}
