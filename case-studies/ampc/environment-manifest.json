@@ -14,34 +14,37 @@
       "history": "log/history.json",
       "history_sha256": "d030029974c0d7aa91e1e11cf2a6981c9fe142c9239a277fc040a9c16fdd193f",
       "turn_count": 10,
-      "agent_model_identifier": null,
-      "model_identifier_evidence": "Every archived turn has model_name=null.",
+      "agent_model_identifier": "gpt-5.5",
+      "model_identifier_evidence": "Confirmed by Marcel Müller on 2026-10-28. Every archived turn still has model_name=null; the raw execution exports are unchanged.",
       "farmaco_execution_commit": null,
       "execution_commit_status": "not recorded",
       "database": "data/farmaco.db",
-      "database_sha256": "c99ea7f820e190ba5cd3a6408dd1f20f88b5e85ba1c0cab949c65f6f3e0ab0b1"
+      "database_sha256": "c99ea7f820e190ba5cd3a6408dd1f20f88b5e85ba1c0cab949c65f6f3e0ab0b1",
+      "model_identifier_confirmed_on": "2026-10-28"
     },
     "boltz2_shortlist_completion": {
       "execution_date": "2026-09-18",
       "history": "log/boltz2_rerun_history.json",
       "history_sha256": "f8b2f617de2d06a008b0548deefdfeda7f3f511db9f02db77d0a13883c02d3ff",
       "turn_count": 1,
-      "agent_model_identifier": null,
-      "model_identifier_evidence": "Every archived turn has model_name=null.",
+      "agent_model_identifier": "gpt-5.5",
+      "model_identifier_evidence": "Confirmed by Marcel Müller on 2026-10-28. Every archived turn still has model_name=null; the raw execution exports are unchanged.",
       "farmaco_execution_commit": null,
       "execution_commit_status": "not recorded",
       "database": "data/boltz2_rerun/farmaco.db",
-      "database_sha256": "b5d440b9efc1a50ca26b2f14a270cbd404a35281b0417ccc4a8e585f40c276df"
+      "database_sha256": "b5d440b9efc1a50ca26b2f14a270cbd404a35281b0417ccc4a8e585f40c276df",
+      "model_identifier_confirmed_on": "2026-10-28"
     },
     "no_database_ablation": {
       "execution_date": "2026-09-18",
       "history": "log/nodb/history.json",
       "history_sha256": "a6b1193994d1c92c8b0def4e9eb853f195876c60351a69fb6fa8a3f6025814a6",
       "turn_count": 11,
-      "agent_model_identifier": null,
-      "model_identifier_evidence": "Every archived turn has model_name=null.",
+      "agent_model_identifier": "gpt-5.5",
+      "model_identifier_evidence": "Confirmed by Marcel Müller on 2026-10-28. Every archived turn still has model_name=null; the raw execution exports are unchanged.",
       "farmaco_execution_commit": null,
-      "execution_commit_status": "not recorded"
+      "execution_commit_status": "not recorded",
+      "model_identifier_confirmed_on": "2026-10-28"
     }
   },
   "tools": {
@@ -183,7 +186,6 @@
     "scope": "Offline re-derivation from archived evidence, not re-execution of remote scientific services."
   },
   "unresolved": [
-    "Agent model identifier for the recorded workflow, Boltz-2 completion and no-database ablation.",
     "Fármaco execution code commit for each run.",
     "Exact remote service/tool/model versions and container images.",
     "Random seeds: none are preserved in the available evidence.",
@@ -287,7 +289,9 @@
       "gpt_6_sol_default_change_commit": "0d802dd42f1caf11d08656e65ec230557b0fb176",
       "gpt_6_sol_default_change_date": "2026-10-02",
       "observed_runtime_model": null,
-      "limitation": "Environment overrides, explicit model arguments and persisted agent graphs prevent the code default from establishing the actual model used."
+      "limitation": "Environment overrides, explicit model arguments and persisted agent graphs prevent the code default from establishing the actual model used.",
+      "author_confirmed_runtime_model": "gpt-5.5",
+      "author_confirmation_date": "2026-10-28"
     },
     "declared_versions": {
       "agent_image_base": "condaforge/miniforge3:26.3.2-3",

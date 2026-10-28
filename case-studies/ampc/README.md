@@ -376,9 +376,10 @@ All three are read-only with respect to `data/`.
   available where a tool happened to store `runtime_seconds` in its result JSON. The turn latencies
   in `log/run_index.csv` include agent reasoning and are not clean benchmark timings.
 - `environment-manifest.json` records the available evidence, including the Boltz-2 request
-  settings. The exported agent model names are null; execution code commits, immutable service
-  versions, NIM image IDs and RNG seeds remain unrecorded. The inspected artifact revision is
-  identified separately from the unknown execution revision.
+  settings and Marcel Müller’s confirmation that all three AmpC executions used `gpt-5.5`.
+  The raw exported model names remain null. Execution code commits, immutable service versions,
+  NIM image IDs and RNG seeds remain unrecorded. The inspected artifact revision is identified
+  separately from the unknown execution revision.
 - DiffDock generated 5 poses per ligand in run 5 and 10 in run 8; only rank-1 poses were merged into
   complexes and analysed with PLIP. All poses are retained in `data/sqltools/diffdock_nim/`.
 - PLIP's crystal-structure analysis covers both chains of each cocrystal and is aggregated across
