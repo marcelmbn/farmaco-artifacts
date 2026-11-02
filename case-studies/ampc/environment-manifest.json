@@ -179,9 +179,9 @@
   },
   "verification": {
     "script": "scripts/reproduce_paper_numbers.py",
-    "script_sha256": "0744bd50ceff2890e63742d973b1a7ff71e707dbea0c06e67f9bebae0cfddf8c",
-    "checked_on": "2026-10-28",
-    "programmed_checks_passed": 165,
+    "script_sha256": "d8993707ae8c4282443976951b470ed8bfefbe31b2505b1c43076c75a7c3f9f1",
+    "checked_on": "2026-11-02",
+    "programmed_checks_passed": 175,
     "regenerated_analysis_csvs_match_archived_bytes": true,
     "scope": "Offline re-derivation from archived evidence, not re-execution of remote scientific services."
   },
@@ -316,5 +316,43 @@
     },
     "boltz2_endpoint_in_source": "https://health.api.nvidia.com/v1/biology/mit/boltz2/predict",
     "runtime_version_status": "Declared pins and endpoint are recovered from source, not from a run-time environment dump. Exact executed binaries, images and checkpoint hashes remain unverified."
+  },
+  "resource_accounting": {
+    "scope": "Original ten completed turns plus each configuration's successful Boltz-2 completion; eleven completed executions per configuration.",
+    "summary_csv": "analysis/resource_totals.csv",
+    "database_source_turns": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "12"
+    ],
+    "no_database_source_turns": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "excluded_database_source_turns": [
+      "11",
+      "11r"
+    ],
+    "completion_provenance": "Database-backed completion used a fresh conversation, workspace and database with the ten ligand SMILES supplied explicitly; no-database completion continued the original conversation.",
+    "token_accounting": "Recorded combined input-plus-output totals only; input, cache-read and output breakdowns are unavailable in the archived exports.",
+    "model_call_accounting": "The database-backed Boltz-2 completion call count is absent from the exported index; only its original ten-turn subtotal of 303 is known. The no-database expanded total is 106.",
+    "timing_accounting": "Sum of recorded server-side execution durations; excludes failed and empty recovery attempts and elapsed time between conversations. Unrecorded recovery costs are not reconstructed."
   }
 }

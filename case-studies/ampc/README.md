@@ -55,7 +55,9 @@ execution metadata; it is not a fully pinned environment.
   produced, including its per-tool result JSONs.
 - `analysis/`: normalized CSV tables rebuilt from `data/` by the scripts.
   `nodb_cost_comparison.csv` is the per-turn cost, latency, token, and call-count comparison
-  between the two configurations.
+  between the two configurations for the original ten turns. `resource_totals.csv` adds the
+  successful Boltz-2 completions and records ten-turn subtotals, completion-only values, and
+  expanded totals with their source turn numbers and model-call completeness.
 - `scripts/`: independent re-derivations of the reported numbers and the manuscript figure.
 - `figures/`: the manuscript figure focused on generated candidates: independent screening
   criteria for the 212 analyzed candidates and Boltz-2 predictions for the ten-compound shortlist.
@@ -84,8 +86,9 @@ prompt 4.
 Turns 1–10: 2.9 h of wall clock, 16.2 M tokens, USD 17.16 total. Forty-one tool runs are recorded in
 the database's `run` table.
 
-Two later turns finished the Boltz-2 step. They are not part of the cascade and are indexed
-separately in `log/run_index.csv`:
+Two later recovery attempts followed the failed Boltz-2 step. Only turn 12 completed it
+successfully. Both are indexed separately in `log/run_index.csv`; resource totals include
+turn 12 and exclude failed turn 11 and empty recovery turn 11r:
 
 | Turn | Prompt | What ran | Wall clock | Cost (USD) |
 |---:|---|---|---:|---:|
@@ -112,30 +115,54 @@ chat (`a3901d01-d78f-4d0f-b49e-ebdf778d39e6`), and is indexed in `log/nodb/run_i
 | 8 | p9 generative follow-up | 48 | 2.55 | 1,049 | 7 | **1.46** | 422 |
 | 9 | f1 which algorithm | 1 | **0.21** | 190 | 1 | 0.25 | 119 |
 | 10 | f2 PocketXMol and PrexSyn | 63 | 3.76 | 2,258 | 5 | **1.09** | 368 |
-| | **total** | **303** | **17.16** | **10,387** | **103** | **13.97** | **3,952** |
+| | Ten-turn subtotal | 303 | 17.16 | 10,387 | 103 | 13.97 | 3,952 |
+| 12 / 11 | Successful Boltz-2 completion | not recorded | 0.50 | 309 | 3 | 0.77 | 1,191 |
+| | **Expanded total** | **not recorded** | **17.66** | **10,696** | **106** | **14.74** | **5,143** |
 
-In aggregate the no-database run was cheaper and faster, because it made a third as many model
-calls: 186 of the database run's 230 tool calls address the database (106 read-only queries, 38
-workflow invocations, 23 workflow-tool descriptions, 19 subset selections by description), and each
-is a separate round trip that re-sends the accumulated conversation. Input volumes are comparable —
-16.1 M tokens against 15.4 M, 92.2 % and 93.8 % of them served from cache — so the difference rests
-on fresh input (1.25 M against 0.95 M) and output (129 k against 93 k).
+The expanded comparison covers eleven completed executions per configuration: database-backed
+turns 1–10 plus 12, and no-database turns 1–11. The separate database-backed completion used a
+fresh conversation, workspace, and database, with the ten shortlisted ligand SMILES supplied
+explicitly; the no-database completion continued its existing conversation. Failed database-backed
+turn 11 and empty recovery turn 11r are excluded. These are sums of recorded execution durations
+and model costs, not elapsed time between conversations or estimates of unrecorded recovery costs.
 
-The database is cheaper on the turns that reason over a large record set: retrospective selection
-over 1,521 compounds, pocket detection, and ADMET triage over 298 hits. Turn 9 is also cheaper with
+| Resource | With database | Without database |
+|---|---:|---:|
+| Model cost (USD) | 17.660070 | 14.741756 |
+| Summed execution time (s) | 10,695.79 | 5,143.41 |
+| Summed execution time (h, rounded) | 2.97 | 1.43 |
+| Input plus output tokens | 16,479,165 | 15,464,913 |
+| Model calls | unavailable for expanded scope | 106 |
+
+The original ten-turn token subtotals are 16,222,621 and 14,519,173. The successful Boltz-2
+completions add 256,544 and 945,740 tokens, respectively. The exports do not provide the
+input/cache-read/output breakdown, so those categories and cache percentages are not reported.
+The database-backed completion's model-call count is absent from the exported index; the known
+303 calls cover only its original ten turns. A blank `model_calls` value in `resource_totals.csv`
+means the full count is unavailable; `known_model_calls` is only a subtotal, and
+`model_calls_complete` distinguishes it from a complete count.
+
+The no-database configuration remains cheaper and faster with the completions included. For the
+original ten turns it made 103 model calls against 303: 186 of the database run's 230 tool calls
+address the database (106 read-only queries, 38 workflow invocations, 23 workflow-tool descriptions,
+19 subset selections by description), and each is a separate model round trip.
+
+Within the original ten turns, the database is cheaper on the turns that reason over a large record
+set: retrospective selection over 1,521 compounds, pocket detection, and ADMET triage over 298 hits. Turn 9 is also cheaper with
 the database, but it calls no tool in either configuration and the gap is USD 0.04. The database is
 more expensive wherever a turn is a long sequence of individually small operations.
 
-Two caveats. Each configuration was run once, so there is no estimate of run-to-run variation. The
+Each configuration was run once, so there is no estimate of run-to-run variation. The
 agent also chose different DiffDock sampling parameters in the two runs without being asked to — five
 poses at the service defaults with the database, one pose at ten time divisions and six diffusion
 steps without it — which lowers both runtime and returned JSON volume on the turns that dock or
 analyse poses. That flatters the no-database run on turns 6 and 10. It does not affect turn 4, where
 the no-database run was more expensive despite the cheaper sampling.
 
-The no-database run also completed the Boltz-2 affinity turn (an eleventh turn, indexed in
-`log/nodb/run_index.csv`) that the recorded workflow failed to produce. That failure was a remote
-service timeout rather than a consequence of the database, so the two outcomes are not comparable.
+The no-database run completed the Boltz-2 affinity step as its eleventh turn, indexed in
+`log/nodb/run_index.csv`. The original database-backed attempt failed because of a remote-service
+timeout; its successful separate completion is included in the expanded totals above. The differing
+conversation histories for these completions limit a direct comparison of their resource use.
 
 ## Results reproduced from the archived data
 

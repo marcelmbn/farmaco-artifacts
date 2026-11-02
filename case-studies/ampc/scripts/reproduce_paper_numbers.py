@@ -18,6 +18,7 @@ import json
 import sqlite3
 import statistics
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -651,7 +652,7 @@ NODB_REPORTED = [
 
 
 def stage_nodb_ablation():
-    """The no-database ablation table, re-derived from the recorded per-turn costs."""
+    """Reproduce ten-turn subtotals and totals including successful Boltz-2 completions."""
     print("\nNo-database ablation (2026-09-18, analysis/nodb_cost_comparison.csv)")
     with open(NODB, newline="") as handle:
         rows = list(csv.DictReader(handle))
@@ -688,7 +689,8 @@ def stage_nodb_ablation():
     check("turn 9 makes no tool call in either configuration",
           (int(rows[8]["db_tool_calls"]), int(rows[8]["nodb_tool_calls"])), (0, 0))
 
-    # The no-database run indexes eleven turns; the eleventh has no mode A counterpart.
+    # The no-database completion continues its original conversation; the database
+    # completion is separately archived as turn 12, after failed/empty recovery attempts.
     with open(ROOT / "log" / "nodb" / "run_index.csv", newline="") as handle:
         index = list(csv.DictReader(handle))
     check("no-database turns recorded", len(index), 11)
@@ -696,6 +698,71 @@ def stage_nodb_ablation():
           sorted({r["turn_status"] for r in index}), ["completed"])
     check("eleventh turn is the Boltz-2 one that failed with the database",
           index[10]["prompt"], "f3_boltz2_affinity_incomplete")
+
+    with open(ROOT / "log" / "run_index.csv", newline="") as handle:
+        db_index = list(csv.DictReader(handle))
+    resource_totals = []
+    fields = ["configuration", "scope", "source_turns", "completed_executions",
+              "total_cost_usd", "total_latency_seconds", "total_latency_hours", "total_tokens",
+              "model_calls", "known_model_calls", "model_calls_complete"]
+    for configuration, prefix, execution_index, completion_turn, history_path in [
+        ("database", "db", db_index, "12", "log/boltz2_rerun_history.json"),
+        ("no_database", "nodb", index, "11", "log/nodb/history.json"),
+    ]:
+        by_turn = {row["turn"]: row for row in execution_index}
+        original = [by_turn[str(turn)] for turn in range(1, 11)]
+        completion = by_turn[completion_turn]
+        check(f"{configuration} completion status", completion["turn_status"], "completed")
+        with open(ROOT / history_path) as handle:
+            history = json.load(handle)
+        check(f"{configuration} completion is in archived history",
+              completion["turn_id"] in {turn["turn_id"] for turn in history["turns"]}, True)
+        # Validate that the ten-turn comparison and independently exported run indexes
+        # use the same executions and recorded totals before adding the completion.
+        check(f"{configuration} ten-turn comparison matches execution index", all(
+            Decimal(row[f"{prefix}_{comparison_key}"]) == Decimal(archived[index_key])
+            for row, archived in zip(rows, original)
+            for comparison_key, index_key in [
+                ("cost_usd", "total_cost_usd"),
+                ("latency_seconds", "latency_seconds"),
+                ("total_tokens", "total_tokens"),
+            ]
+        ), True)
+        original_calls = sum(int(row[f"{prefix}_llm_calls"]) for row in rows)
+        completion_calls = int(completion["llm_call_count"]) if completion.get("llm_call_count") else None
+        for scope, selected, model_calls, known_calls in [
+            ("original_ten_turns", original, original_calls, original_calls),
+            ("successful_boltz2_completion", [completion], completion_calls, completion_calls or 0),
+            ("including_successful_boltz2", original + [completion],
+             None if completion_calls is None else original_calls + completion_calls,
+             original_calls + (completion_calls or 0)),
+        ]:
+            cost = sum(Decimal(row["total_cost_usd"]) for row in selected)
+            latency = sum(Decimal(row["latency_seconds"]) for row in selected)
+            tokens = sum(int(row["total_tokens"]) for row in selected)
+            resource_totals.append({
+                "configuration": configuration,
+                "scope": scope,
+                "source_turns": ";".join(row["turn"] for row in selected),
+                "completed_executions": len(selected),
+                "total_cost_usd": str(cost),
+                "total_latency_seconds": str(latency),
+                "total_latency_hours": f"{latency / Decimal(3600):.6f}",
+                "total_tokens": tokens,
+                "model_calls": model_calls,
+                "known_model_calls": known_calls,
+                "model_calls_complete": model_calls is not None,
+            })
+        expanded = resource_totals[-1]
+        expected = {
+            "database": ("17.660070", "10695.79", 16479165, None),
+            "no_database": ("14.741756", "5143.41", 15464913, 106),
+        }[configuration]
+        check(f"{configuration} completed executions included", expanded["completed_executions"], 11)
+        check(f"{configuration} expanded cost, latency, tokens, model calls",
+              (expanded["total_cost_usd"], expanded["total_latency_seconds"],
+               expanded["total_tokens"], expanded["model_calls"]), expected)
+    write_csv("resource_totals.csv", resource_totals, fields)
 
 
 def main():
