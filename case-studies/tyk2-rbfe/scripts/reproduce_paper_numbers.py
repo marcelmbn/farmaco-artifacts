@@ -122,6 +122,13 @@ metrics = {
         "JOIN ligand l ON l.id = m.ligand_id"
     )
 }
+# The archived predicted_pic50 metric copies the NIM affinity_pic50 score,
+# which is 1.364 * pIC50. Derive conventional pIC50 from the raw prediction;
+# keep the archived database and service responses unchanged.
+pic50 = {
+    lig: 6.0 - metrics[(lig, "binding_affinity")]
+    for lig in ("lig_jmc_23", "lig_jmc_27")
+}
 comparison = []
 for method, metric, higher_is_better in [
     ("DiffDock", "best_position_confidence", True),
@@ -129,7 +136,10 @@ for method, metric, higher_is_better in [
     ("Boltz-2", "binding_probability", True),
     ("Boltz-2", "binding_affinity", False),
 ]:
-    v23, v27 = metrics[("lig_jmc_23", metric)], metrics[("lig_jmc_27", metric)]
+    v23, v27 = (
+        pic50[lig] if metric == "predicted_pic50" else metrics[(lig, metric)]
+        for lig in ("lig_jmc_23", "lig_jmc_27")
+    )
     favors = "lig_jmc_27" if (v27 > v23) == higher_is_better else "lig_jmc_23"
     comparison.append(
         {"method": method, "metric": metric, "lig_jmc_23": v23, "lig_jmc_27": v27, "favors": favors}
@@ -155,10 +165,10 @@ comparison.append(
 write_csv("pair_method_comparison.csv", comparison)
 check("DiffDock confidence jmc_23", metrics[("lig_jmc_23", "best_position_confidence")], 0.305)
 check("DiffDock confidence jmc_27", metrics[("lig_jmc_27", "best_position_confidence")], 0.492)
-check("Boltz-2 pIC50 jmc_23", metrics[("lig_jmc_23", "predicted_pic50")], 9.271)
-check("Boltz-2 pIC50 jmc_27", metrics[("lig_jmc_27", "predicted_pic50")], 9.021)
-d_pic50 = metrics[("lig_jmc_23", "predicted_pic50")] - metrics[("lig_jmc_27", "predicted_pic50")]
-check("Boltz-2 implied ddG 23->27 (kcal/mol)", RT * math.log(10) * d_pic50, 0.34, 0.01)
+check("Boltz-2 pIC50 jmc_23", pic50["lig_jmc_23"], 6.797)
+check("Boltz-2 pIC50 jmc_27", pic50["lig_jmc_27"], 6.613)
+d_pic50 = pic50["lig_jmc_23"] - pic50["lig_jmc_27"]
+check("Boltz-2 energy-equivalent ddG 23->27 (kcal/mol)", RT * math.log(10) * d_pic50, 0.25, 0.01)
 
 # --- Network: six-edge star around lig_ejm_42 ---------------------------------------
 star = rbfe_rows(ROOT / "data/network/farmaco.db", exp)

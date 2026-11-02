@@ -82,16 +82,26 @@ reported Ki errors. Negative ΔΔG favours B in both the calculations and the ex
 |---|---|---:|---:|---|
 | Opal RBFE | ΔΔG(23→27), kcal/mol | 0 | −0.278 | 27 |
 | DiffDock | best pose confidence | 0.305 | 0.492 | 27 (pose confidence, not affinity) |
-| Boltz-2 | predicted pIC50 | 9.271 | 9.021 | 23 |
+| Boltz-2 | predicted pIC50 | 6.797 | 6.613 | 23 |
 | Boltz-2 | binding probability | 0.750 | 0.664 | 23 |
 | Experiment | Ki, nM | 2.5 ± 0.75 | 5.1 ± 1.5 | 23 |
 
 The experimental difference is +0.42 ± 0.25 kcal/mol in favour of `lig_jmc_23`. The RBFE estimate
 has the opposite sign, with an absolute error of 0.70 kcal/mol. The Boltz-2 pIC50 difference
-corresponds to +0.34 kcal/mol and matches the experimental direction. The agent's own summary called
-the evidence mixed and the two ligands "approximately tied", and suggested longer RBFE repeats or
+corresponds to an energy-equivalent estimate of +0.25 kcal/mol at 298.15 K and matches the
+experimental direction. The agent's own summary called the evidence mixed and the two ligands "approximately tied", and suggested longer RBFE repeats or
 experimental data to separate them. That was the appropriate reading: both the experimental and
 the predicted differences are below the typical accuracy of RBFE.
+
+The conventional pIC50 values above are calculated as `6 - affinity_pred_value` from the
+archived API responses (equivalently, `6 - binding_affinity` in the database). The service's
+`affinity_pic50` values, 9.2709375 and 9.020515625, already include a factor of 1.364 and were
+copied into the historical database metric `predicted_pic50`, labelled pIC50. The analysis
+now derives conventional pIC50 from the raw prediction and applies RT ln(10) once to its
+difference. The original responses, database, and conversation logs remain unchanged;
+the historical agent response therefore still contains the old scale and +0.34 estimate.
+This IC50-derived energy equivalent is not a measured binding free-energy difference or
+an RBFE result.
 
 DiffDock re-docked the RDKit-generated conformers against the whole protein rather than scoring the
 supplied poses, and Boltz-2 co-folded from sequence and SMILES. Neither follow-up used the uploaded
